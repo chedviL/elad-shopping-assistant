@@ -1,6 +1,6 @@
 # מסמך התקדמות — ELAD Shopping Assistant
 
-מסמך האב: [ELAD_Shopping_Assistant_Architecture_v0.3.md](ELAD_Shopping_Assistant_Architecture_v0.3.md).
+מסמך האב הוא מסמך פרטי מקומי (`docs/ELAD_Shopping_Assistant_Architecture_v0.3.md`), שאינו חלק מהמאגר; הפניות § בקוד מתייחסות אליו.
 מסמך זה מתעד מה מומש בפועל, אילו החלטות התקבלו ומה נבדק. הוראות הרצה: [README.md](../README.md).
 
 | שלב | מצב | תאריך |

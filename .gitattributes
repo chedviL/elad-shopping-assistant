@@ -13,3 +13,9 @@
 *.webp binary
 *.ico binary
 *.woff2 binary
+
+# The Claude Code ToolBox extension writes a machine-specific block (local paths) into CLAUDE.md.
+# This filter strips it at commit time; the local file keeps it. Filter definition (per clone, local):
+#   git config filter.strip-local-toolbox.clean "sed '/<!-- cloude-code-toolbox:mcp-skills-awareness-begin -->/,/<!-- cloude-code-toolbox:mcp-skills-awareness-end -->/d'"
+#   git config filter.strip-local-toolbox.smudge cat
+CLAUDE.md filter=strip-local-toolbox

@@ -1,7 +1,8 @@
 # ELAD Shopping Assistant
 
 Hebrew shopping assistant — Angular + ASP.NET Core (.NET 10) + Python AI service (FastAPI, Gemini) + PostgreSQL 17 with pgvector.
-Architecture (master document): [docs/ELAD_Shopping_Assistant_Architecture_v0.3.md](docs/ELAD_Shopping_Assistant_Architecture_v0.3.md).
+The architecture is defined in a private master document that is not part of this repository; section references (§) in
+code comments point to it. Decisions taken and verified results are recorded in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 > **Status: Phase 1 — Walking Skeleton.** Proves every communication hop with real calls. The diagnostics page,
 > `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table are temporary and are enabled

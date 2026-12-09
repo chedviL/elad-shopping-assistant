@@ -1,7 +1,7 @@
 # Claude Code — project context
 
-ELAD Shopping Assistant (Fullstack & AI take-home). **Master document:**
-[docs/ELAD_Shopping_Assistant_Architecture_v0.3.md](docs/ELAD_Shopping_Assistant_Architecture_v0.3.md) — read the relevant section before changing anything.
+ELAD Shopping Assistant (Fullstack & AI take-home). **Master document:** `docs/ELAD_Shopping_Assistant_Architecture_v0.3.md`
+— local only (git-ignored, never published; it contains personal content). Read the relevant section before changing anything.
 Current state: **Phase 1 — Walking Skeleton, approved** (README.md has run commands; [docs/PROGRESS.md](docs/PROGRESS.md) has decisions and results). Everything under `Skeleton` names is TEMPORARY.
 
 ## Standing rules
@@ -9,6 +9,8 @@ Current state: **Phase 1 — Walking Skeleton, approved** (README.md has run com
 - Do not change an architectural decision from the master document without explicit approval.
 - Never claim something works before running it. Report failures with the real output.
 - No secrets in the repo: `.env` is local (create with `scripts/init-env.ps1`), `.env.example` holds names only.
+- Never commit the master document, PDFs, local paths or personal details. CLAUDE.md's ToolBox block is stripped at commit
+  time by the `strip-local-toolbox` git filter (see `.gitattributes`); keep that filter configured.
 - Diagnostics/test routes (`[DiagnosticsOnly]`, `/internal/*`) must stay protected; `StartupGuards` refuses non-Development startup with diagnostics on or a static service token.
 - Pin exact versions; keep lock files (`packages.lock.json`, `uv.lock`, `package-lock.json`) committed.
 - Prefer clear, testable code over abstractions; no over-engineering.
