@@ -2,7 +2,7 @@
 
 ELAD Shopping Assistant (Fullstack & AI take-home). **Master document:** `docs/ELAD_Shopping_Assistant_Architecture_v0.3.md`
 — local only (git-ignored, never published; it contains personal content). Read the relevant section before changing anything.
-Current state: **Phase 1 — Walking Skeleton, approved** (README.md has run commands; [docs/PROGRESS.md](docs/PROGRESS.md) has decisions and results). Everything under `Skeleton` names is TEMPORARY.
+Current state: **Phase 2 — Business database & catalog foundation, awaiting approval** (Phase 1 approved). README.md has run commands; [docs/PROGRESS.md](docs/PROGRESS.md) has decisions and results; schema in [docs/DATABASE.md](docs/DATABASE.md). Everything under `Skeleton` names is TEMPORARY (removed in Phase 3).
 
 ## Standing rules
 - Work phase by phase; never start the next phase without the owner's approval.
@@ -11,7 +11,8 @@ Current state: **Phase 1 — Walking Skeleton, approved** (README.md has run com
 - No secrets in the repo: `.env` is local (create with `scripts/init-env.ps1`), `.env.example` holds names only.
 - Never commit the master document, PDFs, local paths or personal details. CLAUDE.md's ToolBox block is stripped at commit
   time by the `strip-local-toolbox` git filter (see `.gitattributes`); keep that filter configured.
-- Diagnostics/test routes (`[DiagnosticsOnly]`, `/internal/*`) must stay protected; `StartupGuards` refuses non-Development startup with diagnostics on or a static service token.
+- Diagnostics/test routes (`[DiagnosticsOnly]`, `/internal/*`) must stay protected; `StartupGuards` refuses non-Development startup with diagnostics on, a static service token, startup migrations or the dev catalog seed.
+- Catalog writes go through the Application services (one transaction + catalog advisory lock); cross-row rules live there, not in triggers. Never write catalog data with raw SQL; seed/import is insert-only and idempotent.
 - Pin exact versions; keep lock files (`packages.lock.json`, `uv.lock`, `package-lock.json`) committed.
 - Prefer clear, testable code over abstractions; no over-engineering.
 
@@ -26,6 +27,6 @@ Current state: **Phase 1 — Walking Skeleton, approved** (README.md has run com
 - **Always** run heavy commands through `scripts/run-guarded.ps1` (hard timeout + process-tree kill + free-RAM floor). One run at a time, never in parallel.
 - .NET run/test/ef execute in the Linux SDK container via `scripts/dotnet.ps1` (Windows Smart App Control blocks locally built DLLs on the host). Build first, then `test --no-build`.
 - Integration tests use real PostgreSQL+pgvector via Testcontainers (never EF InMemory). Containers carry label `elad-shopping.dev=1`.
-- Python: `uv run pytest` (pytest-timeout 30s per test). Live Gemini tests: `-m gemini`, skipped unless `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`.
+- Python: `uv run python -m pytest` (pytest-timeout 30s per test; SAC may block the `pytest.exe` launcher). Live Gemini tests: `-m gemini`, skipped unless `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`.
 - Angular: `npm run build`, `npx ng test --watch=false` (rollup is overridden to `@rollup/wasm-node` for the same SAC reason).
 - Do not skip or weaken tests to get green. Every network call has an explicit timeout.
