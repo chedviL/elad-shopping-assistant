@@ -1,0 +1,118 @@
+<h1>שלד מערכת — בדיקת תקשורת</h1>
+<p class="note">
+  דף אבחון זמני (שלב 1). מוכיח את כל הקפיצות: Angular → .NET → PostgreSQL / Python → .NET.
+</p>
+
+<section aria-labelledby="status-title">
+  <h2 id="status-title">מצב רכיבים</h2>
+  <button type="button" (click)="refreshStatus()" [disabled]="statusLoading()">
+    {{ statusLoading() ? 'בודק…' : 'רענון' }}
+  </button>
+  @if (statusError(); as err) {
+    <p class="error" role="alert">{{ err }}</p>
+  }
+  @if (status(); as s) {
+    <ul class="components">
+      <li [class.ok]="s.api.ok" [class.bad]="!s.api.ok">
+        .NET API: {{ s.api.ok ? 'תקין' : 'תקלה' }}
+      </li>
+      <li [class.ok]="s.database.ok" [class.bad]="!s.database.ok">
+        PostgreSQL: {{ s.database.ok ? 'תקין' : (s.database.detail ?? 'תקלה') }}
+        @if (s.databaseInfo; as db) {
+          <span class="meta"
+            >({{ db.serverVersion }}, pgvector {{ db.pgvectorVersion ?? '—' }})</span
+          >
+        }
+      </li>
+      <li [class.ok]="s.aiService.ok" [class.bad]="!s.aiService.ok">
+        שירות AI: {{ s.aiService.ok ? 'תקין' : (s.aiService.detail ?? 'תקלה') }}
+        @if (s.aiServiceInfo; as ai) {
+          <span class="meta"
+            >(LLM: {{ ai.llmProvider }}/{{ ai.llmModel }}, embedding: {{ ai.embeddingModel }})</span
+          >
+        }
+      </li>
+    </ul>
+  }
+</section>
+
+<section aria-labelledby="index-title">
+  <h2 id="index-title">אינדוקס וקטורי</h2>
+  <button type="button" (click)="indexDocuments()" [disabled]="indexing()">
+    {{ indexing() ? 'מאנדקס…' : 'יצירת embeddings לפריטי הבדיקה' }}
+  </button>
+  @if (indexError(); as err) {
+    <p class="error" role="alert">{{ err }}</p>
+  }
+  @if (indexResult(); as r) {
+    <p class="result">
+      אונדקסו {{ r.indexed }} מתוך {{ r.requested }} (מודל: {{ r.embeddingModel }})
+    </p>
+  }
+</section>
+
+<section aria-labelledby="run-title">
+  <h2 id="run-title">הרצת זרימה מלאה</h2>
+  <form (ngSubmit)="runSkeleton()">
+    <label for="message">הודעה</label>
+    <input
+      id="message"
+      name="message"
+      maxlength="2000"
+      [ngModel]="message()"
+      (ngModelChange)="message.set($event)"
+    />
+    <button type="submit" [disabled]="running() || !message().trim()">
+      {{ running() ? 'מריץ…' : 'הרצה' }}
+    </button>
+  </form>
+  @if (runError(); as err) {
+    <p class="error" role="alert">{{ err }}</p>
+  }
+  @if (run(); as r) {
+    <div class="run">
+      <p class="answer">{{ r.answer }}</p>
+      <p class="meta">
+        LLM: {{ r.llmProvider }}/{{ r.llmModel }} · קריאות: {{ r.llmCalls }} · embedding:
+        {{ r.embeddingModel }} · correlation: <code>{{ r.correlationId }}</code>
+      </p>
+
+      <h3>קריאות לכלים (Python → .NET)</h3>
+      @for (call of r.toolCalls; track $index) {
+        <pre dir="ltr"
+          >{{ call.name }} [{{ call.status }}] {{ call.arguments | json }} → {{
+            call.result ?? call.error | json
+          }}</pre>
+      } @empty {
+        <p class="meta">לא בוצעו קריאות לכלים.</p>
+      }
+
+      <h3>פריטים קרובים (pgvector)</h3>
+      @if (r.nearest.status === 'ok') {
+        <ol>
+          @for (item of r.nearest.items; track item.id) {
+            <li>
+              {{ item.sku }} — {{ item.nameHe }}
+              <span class="meta">(מרחק {{ item.distance.toFixed(4) }})</span>
+            </li>
+          } @empty {
+            <li class="meta">אין פריטים מאונדקסים למודל זה — יש להריץ אינדוקס.</li>
+          }
+        </ol>
+      } @else {
+        <p class="error">חיפוש וקטורי נכשל: {{ r.nearest.error }}</p>
+      }
+
+      <h3>שלבים</h3>
+      <ul class="steps">
+        @for (step of r.steps; track $index) {
+          <li [class.bad]="step.status === 'error'">
+            {{ step.name }} — {{ step.status }} ({{ step.durationMs.toFixed(0) }}ms){{
+              step.detail ? ': ' + step.detail : ''
+            }}
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</section>

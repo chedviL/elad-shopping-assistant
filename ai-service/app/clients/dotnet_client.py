@@ -1,0 +1,79 @@
+"""HTTP client for the .NET internal tools. Python never touches the database; it asks .NET."""
+
+from typing import Any
+
+import httpx
+
+from app.schemas.skeleton import IndexDocuments, NearestItem
+
+
+class DotnetToolError(Exception):
+    """A .NET tool call failed. Distinct from 'no results' — a failure is never an empty answer."""
+
+    def __init__(self, message: str, status_code: int | None = None, code: str | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.code = code
+
+
+def create_http_client(base_url: str, tools_token: str, timeout_seconds: float) -> httpx.AsyncClient:
+    """One pooled client for the app lifetime (created in the FastAPI lifespan)."""
+    headers = {"Authorization": f"Bearer {tools_token}"} if tools_token else {}
+    return httpx.AsyncClient(
+        base_url=base_url,
+        headers=headers,
+        timeout=httpx.Timeout(timeout_seconds, connect=3.0),
+    )
+
+
+class DotnetToolsClient:
+    def __init__(self, http: httpx.AsyncClient) -> None:
+        self._http = http
+
+    async def lookup_sku(self, sku: str, correlation_id: str) -> dict[str, Any]:
+        return await self._send(
+            "POST", "/internal/tools/skeleton/lookup-sku", correlation_id, json={"sku": sku}
+        )
+
+    async def nearest(
+        self, vector: list[float], model: str, limit: int, correlation_id: str
+    ) -> list[NearestItem]:
+        body = {"embedding": vector, "model": model, "limit": limit}
+        data = await self._send("POST", "/internal/tools/skeleton/nearest", correlation_id, json=body)
+        return [NearestItem.model_validate(item) for item in data["items"]]
+
+    async def list_index_documents(self, model: str, correlation_id: str) -> IndexDocuments:
+        data = await self._send(
+            "GET", "/internal/index/skeleton/documents", correlation_id, params={"model": model}
+        )
+        return IndexDocuments.model_validate(data)
+
+    async def save_embedding(
+        self, item_id: int, vector: list[float], model: str, correlation_id: str
+    ) -> None:
+        await self._send(
+            "PUT",
+            f"/internal/index/skeleton/documents/{item_id}/embedding",
+            correlation_id,
+            json={"embedding": vector, "model": model},
+        )
+
+    async def _send(self, method: str, path: str, correlation_id: str, **kwargs: Any) -> Any:
+        try:
+            response = await self._http.request(
+                method, path, headers={"X-Correlation-Id": correlation_id}, **kwargs
+            )
+        except httpx.TimeoutException as ex:
+            raise DotnetToolError(f".NET call timed out: {path}") from ex
+        except httpx.HTTPError as ex:
+            raise DotnetToolError(f".NET unreachable: {path}") from ex
+
+        if response.status_code >= 400:
+            code = None
+            if response.headers.get("content-type", "").startswith("application/problem+json"):
+                code = response.json().get("code")
+            raise DotnetToolError(
+                f".NET returned {response.status_code} for {path}", response.status_code, code
+            )
+
+        return response.json() if response.content else None

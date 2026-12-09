@@ -1,0 +1,62 @@
+"""Provider-neutral interfaces. The orchestrator depends only on these; Gemini and Fake implement them.
+
+LLM and embeddings are separate on purpose (architecture §17.2): changing the LLM does not require
+re-indexing, while changing the embedding model does.
+"""
+
+from dataclasses import dataclass, field
+from typing import Any, Protocol
+
+
+class ProviderError(Exception):
+    """The model provider failed (quota, timeout, network, invalid response)."""
+
+
+@dataclass(frozen=True)
+class ToolSpec:
+    name: str
+    description: str
+    parameters: dict[str, Any]  # JSON Schema of the arguments
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    name: str
+    args: dict[str, Any]
+    id: str | None = None
+
+
+@dataclass(frozen=True)
+class ToolResult:
+    call: ToolCall
+    response: dict[str, Any]  # what the model gets back (never secrets or stack traces)
+
+
+@dataclass(frozen=True)
+class LlmTurn:
+    text: str | None
+    tool_calls: list[ToolCall] = field(default_factory=list)
+
+
+class LlmConversation(Protocol):
+    """One request's exchange with the model. Keeps provider-specific history (e.g. Gemini
+    thought signatures) internally; the orchestrator owns the loop and the budget."""
+
+    async def next(self, tool_results: list[ToolResult] | None = None) -> LlmTurn: ...
+
+
+class LlmProvider(Protocol):
+    name: str
+    model: str
+
+    def start(self, *, system: str, user_message: str, tools: list[ToolSpec]) -> LlmConversation: ...
+
+
+class EmbeddingProvider(Protocol):
+    name: str
+    model: str
+    dimensions: int
+
+    async def embed_query(self, text: str) -> list[float]: ...
+
+    async def embed_document(self, text: str) -> list[float]: ...

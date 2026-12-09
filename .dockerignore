@@ -1,0 +1,19 @@
+# Build context is the repo root (so Dockerfiles can read certs/). Keep it small and secret-free.
+**/.git
+**/.env
+**/.env.*
+!**/.env.example
+**/.logs
+**/bin
+**/obj
+**/TestResults
+**/.vs
+**/node_modules
+**/dist
+**/.angular
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+docs/
+frontend/

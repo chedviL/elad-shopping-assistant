@@ -1,0 +1,54 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using Shopping.Tests.Integration.Infrastructure;
+
+namespace Shopping.Tests.Integration;
+
+/// <summary>Test/diagnostic routes must not be reachable in a public deployment.</summary>
+[Collection(DatabaseCollection.Name)]
+public sealed class DeploymentSafetyTests(PostgresFixture postgres)
+{
+    private CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    [Fact]
+    public async Task Diagnostics_routes_do_not_exist_when_disabled()
+    {
+        await using var factory = new ApiFactory(postgres.ConnectionString,
+            overrides: new Dictionary<string, string?> { ["Diagnostics:Enabled"] = "false" });
+        using var client = factory.CreateClient();
+
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/system/status", Ct)).StatusCode);
+
+        // Even with a valid service token, the test tools are gone.
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/internal/tools/skeleton/lookup-sku")
+        {
+            Content = JsonContent.Create(new { sku = "SKL-001" }),
+        };
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", ApiFactory.ToolsToken);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.SendAsync(request, Ct)).StatusCode);
+
+        // Health stays available.
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/health/live", Ct)).StatusCode);
+    }
+
+    [Fact]
+    public void Production_refuses_to_start_with_diagnostics_enabled()
+    {
+        using var factory = new ApiFactory(postgres.ConnectionString, environment: "Production",
+            overrides: new Dictionary<string, string?> { ["InternalAuth:StaticToken"] = "" });
+
+        var ex = Assert.ThrowsAny<Exception>(() => factory.CreateClient());
+        Assert.Contains("development-only", ex.ToString());
+    }
+
+    [Fact]
+    public void Production_refuses_to_start_with_a_static_service_token()
+    {
+        using var factory = new ApiFactory(postgres.ConnectionString, environment: "Production",
+            overrides: new Dictionary<string, string?> { ["Diagnostics:Enabled"] = "false" });
+
+        var ex = Assert.ThrowsAny<Exception>(() => factory.CreateClient());
+        Assert.Contains("Static service tokens are development-only", ex.ToString());
+    }
+}

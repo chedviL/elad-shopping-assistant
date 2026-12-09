@@ -1,0 +1,50 @@
+[project]
+name = "ai-service"
+version = "0.1.0"
+description = "AI orchestration service (FastAPI). Talks to model providers and to .NET tools only; never to the database."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi==0.165.2",
+    "uvicorn[standard]==0.56.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "httpx==0.29.0",
+    "google-genai==3.8.0",
+    # Uses the OS trust store for TLS (needed behind TLS-inspecting proxies/antivirus; harmless elsewhere).
+    "truststore==0.10.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-timeout==2.4.0",
+    "respx==0.23.1",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+# Not a distributable package: just an application with a lock file.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# A single hung test fails with a stack dump instead of blocking the run (thread method: works on Windows).
+timeout = 30
+timeout_method = "thread"
+markers = [
+    "gemini: calls the real Gemini API (skipped when GEMINI_API_KEY is not set)",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency-injection idiom (`x = Depends(...)`) is intentional, not a mutable default.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header", "fastapi.Query"]

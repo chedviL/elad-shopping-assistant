@@ -1,0 +1,88 @@
+import logging
+
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import JSONResponse
+
+from app.clients.dotnet_client import DotnetToolError
+from app.core.security import correlation_id, require_service_token
+from app.orchestration.skeleton_flow import Deps, LlmUnavailableError, index_skeleton, run_skeleton
+from app.providers.base import ProviderError
+from app.schemas.skeleton import IndexResponse, RunRequest, RunResponse, StatusResponse
+
+logger = logging.getLogger(__name__)
+
+public = APIRouter()
+# Everything under /internal requires the service token (only .NET may call it).
+internal = APIRouter(prefix="/internal", dependencies=[Depends(require_service_token)])
+
+
+def _deps(request: Request) -> Deps:
+    return request.app.state.deps
+
+
+def _problem(status: int, code: str, cid: str) -> JSONResponse:
+    # Machine-readable code only; no exception text or stack traces leave the service.
+    return JSONResponse(
+        status_code=status,
+        content={"code": code, "correlationId": cid},
+        media_type="application/problem+json",
+    )
+
+
+@public.get("/health")
+async def health() -> dict[str, str]:
+    """Liveness only; reveals nothing about configuration."""
+    return {"status": "ok"}
+
+
+@internal.get("/status", response_model=StatusResponse)
+async def status(deps: Deps = Depends(_deps)) -> StatusResponse:
+    return StatusResponse(
+        status="ok",
+        llm_provider=deps.llm.name,
+        llm_model=deps.llm.model,
+        embedding_provider=deps.embedder.name,
+        embedding_model=deps.embedder.model,
+        embedding_dimensions=deps.embedder.dimensions,
+    )
+
+
+@internal.post("/skeleton/run", response_model=RunResponse)
+async def skeleton_run(body: RunRequest, cid: str = Depends(correlation_id), deps: Deps = Depends(_deps)):
+    try:
+        result = await run_skeleton(body.message, cid, deps)
+    except LlmUnavailableError as ex:
+        logger.warning("LLM unavailable (correlation %s): %s", cid, ex)
+        return _problem(502, "llm_unavailable", cid)
+    # One structured summary line per run; never the user's message or the model's answer.
+    logger.info(
+        "skeleton.run correlation=%s llm=%s/%s llm_calls=%d tools=%s nearest=%s steps=%s",
+        cid,
+        result.llm_provider,
+        result.llm_model,
+        result.llm_calls,
+        ",".join(f"{t.name}:{t.status}" for t in result.tool_calls) or "none",
+        f"{result.nearest.status}:{len(result.nearest.items)}",
+        ",".join(f"{s.name}={s.status}/{s.duration_ms:.0f}ms" for s in result.steps),
+    )
+    return result
+
+
+@internal.post("/skeleton/index", response_model=IndexResponse)
+async def skeleton_index(cid: str = Depends(correlation_id), deps: Deps = Depends(_deps)):
+    try:
+        result = await index_skeleton(cid, deps)
+        logger.info(
+            "skeleton.index correlation=%s model=%s requested=%d indexed=%d",
+            cid,
+            result.embedding_model,
+            result.requested,
+            result.indexed,
+        )
+        return result
+    except ProviderError as ex:
+        logger.warning("Embedding provider failed during indexing (correlation %s): %s", cid, ex)
+        return _problem(502, "embedding_unavailable", cid)
+    except DotnetToolError as ex:
+        logger.warning("Tool call failed during indexing (correlation %s): %s", cid, ex)
+        return _problem(502, ex.code or "dotnet_unavailable", cid)

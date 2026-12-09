@@ -1,0 +1,39 @@
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Shopping.Application.Common;
+
+namespace Shopping.Api.Middleware;
+
+/// <summary>
+/// Maps known exceptions to ProblemDetails with a stable machine-readable code. Never returns
+/// stack traces or internal messages; unknown exceptions fall through to a generic 500.
+/// </summary>
+internal sealed class ApiExceptionHandler(IProblemDetailsService problemDetails, ILogger<ApiExceptionHandler> logger)
+    : IExceptionHandler
+{
+    public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken ct)
+    {
+        var (status, code, title) = exception switch
+        {
+            RequestValidationException v => (StatusCodes.Status400BadRequest, v.Code, v.Message),
+            DependencyUnavailableException d => (StatusCodes.Status503ServiceUnavailable, $"{d.Dependency}_unavailable", d.Message),
+            _ => (0, string.Empty, string.Empty),
+        };
+        if (status == 0) return false;
+
+        if (status >= 500) logger.LogWarning(exception, "Dependency failure: {Code}", code);
+
+        context.Response.StatusCode = status;
+        return await problemDetails.TryWriteAsync(new ProblemDetailsContext
+        {
+            HttpContext = context,
+            Exception = exception,
+            ProblemDetails = new ProblemDetails
+            {
+                Status = status,
+                Title = title,
+                Extensions = { ["code"] = code, ["correlationId"] = CorrelationIdMiddleware.Get(context) },
+            },
+        });
+    }
+}

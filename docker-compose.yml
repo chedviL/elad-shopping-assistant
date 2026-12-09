@@ -1,0 +1,78 @@
+# Local development stack (Phase 1 walking skeleton).
+#   docker compose up --build -d      then  cd frontend && npm start
+# Angular runs on the host (ng serve) and proxies /api and /health to the API below.
+# Every container has a hard memory limit so the stack cannot starve the host.
+
+name: elad-shopping
+
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INCLUDE_LOCAL_CA: "true"   # local dev only: trust certs/ (TLS-inspecting network)
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development   # enables diagnostics routes + auto-migration (local only)
+      ConnectionStrings__Shopping: "Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      AiService__BaseUrl: http://ai-service:8000
+      AiService__ServiceToken: ${AI_SERVICE_TOKEN:?set AI_SERVICE_TOKEN in .env}
+      InternalAuth__StaticToken: ${TOOLS_SERVICE_TOKEN:?set TOOLS_SERVICE_TOKEN in .env}
+    ports:
+      - "127.0.0.1:${API_PORT:-5080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai-service/Dockerfile
+      args:
+        INCLUDE_LOCAL_CA: "true"   # local dev only: trust certs/ (TLS-inspecting network)
+    environment:
+      DOTNET_BASE_URL: http://api:8080
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?set AI_SERVICE_TOKEN in .env}
+      TOOLS_SERVICE_TOKEN: ${TOOLS_SERVICE_TOKEN:?set TOOLS_SERVICE_TOKEN in .env}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-2}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-768}
+    # No published port: only .NET talks to Python (Angular → .NET only).
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+volumes:
+  pgdata:
