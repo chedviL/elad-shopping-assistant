@@ -51,4 +51,30 @@ public sealed class DeploymentSafetyTests(PostgresFixture postgres)
         var ex = Assert.ThrowsAny<Exception>(() => factory.CreateClient());
         Assert.Contains("Static service tokens are development-only", ex.ToString());
     }
+
+    [Fact]
+    public void Production_refuses_to_apply_migrations_on_startup()
+    {
+        using var factory = new ApiFactory(postgres.ConnectionString, environment: "Production",
+            overrides: new Dictionary<string, string?> { ["Diagnostics:Enabled"] = "false", ["InternalAuth:StaticToken"] = "" });
+
+        var ex = Assert.ThrowsAny<Exception>(() => factory.CreateClient());
+        Assert.Contains("Automatic migrations on startup are development-only", ex.ToString());
+    }
+
+    [Fact]
+    public void Production_refuses_to_seed_the_development_catalog()
+    {
+        using var factory = new ApiFactory(postgres.ConnectionString, environment: "Production",
+            overrides: new Dictionary<string, string?>
+            {
+                ["Diagnostics:Enabled"] = "false",
+                ["InternalAuth:StaticToken"] = "",
+                ["Database:ApplyMigrationsOnStartup"] = "false",
+                ["Database:SeedDevelopmentCatalog"] = "true",
+            });
+
+        var ex = Assert.ThrowsAny<Exception>(() => factory.CreateClient());
+        Assert.Contains("development catalog seed is development-only", ex.ToString());
+    }
 }
