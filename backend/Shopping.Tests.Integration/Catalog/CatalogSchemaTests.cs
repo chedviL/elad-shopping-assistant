@@ -47,7 +47,7 @@ public sealed class CatalogSchemaTests(PostgresFixture postgres) : IAsyncLifetim
             "ck_categories_not_own_parent", "ck_categories_slug_format", "ck_categories_size_systems_supported",
             "ck_products_attributes_object", "ck_product_variants_price_positive", "ck_product_variants_sale_price_valid",
             "ck_product_variants_stock_non_negative", "ck_product_variants_sku_format", "ck_colors_hex_format",
-            "ck_sizes_system_supported", "ck_product_images_storage_key_relative", "ck_attribute_definitions_data_type",
+            "ck_sizes_system_supported", "ck_attribute_definitions_unit_supported", "ck_product_images_storage_key_relative", "ck_attribute_definitions_data_type",
             "ck_attribute_definitions_allowed_values", "ck_product_search_documents_status",
             "ck_product_search_documents_ready_has_embedding", "ck_product_search_documents_embedding_metadata",
             "ck_product_search_documents_embedding_non_zero", "ck_product_search_documents_hash_format",
@@ -125,6 +125,10 @@ public sealed class CatalogSchemaTests(PostgresFixture postgres) : IAsyncLifetim
     [InlineData("23503", null, "DELETE FROM products WHERE slug = 'leather-handbag'")]
     [InlineData("23514", "ck_products_attributes_object", "UPDATE products SET attributes = '[]' WHERE slug = 'leather-handbag'")]
     [InlineData("23514", "ck_sizes_system_supported", "INSERT INTO sizes (label, size_system, sort_order) VALUES ('9', 'shoe_us', 1)")]
+    [InlineData("23514", "ck_sizes_system_supported", "INSERT INTO sizes (label, size_system, sort_order) VALUES ('104', 'kids_us', 1)")]
+    [InlineData("23514", "ck_categories_size_systems_supported", "UPDATE categories SET allowed_size_systems = ARRAY['kids_us'] WHERE slug = 'bags'")]
+    [InlineData("23514", "ck_attribute_definitions_unit_supported", "UPDATE attribute_definitions SET unit = 'kg' WHERE key = 'capacity_liters'")]
+    [InlineData("23514", "ck_attribute_definitions_unit_supported", "UPDATE attribute_definitions SET unit = 'ליטר' WHERE key = 'capacity_liters'")]
     [InlineData("23514", "ck_colors_hex_format", "INSERT INTO colors (code, name_he, color_family, hex_code) VALUES ('teal', 'טורקיז', 'blue', '#12345G')")]
     [InlineData("23514", "ck_attribute_definitions_allowed_values", "INSERT INTO attribute_definitions (key, label_he, description, data_type, synonyms, is_filterable, is_searchable, is_active) VALUES ('fit', 'גזרה', 'd', 'enum', '[]', true, true, true)")]
     [InlineData("23514", "ck_product_search_documents_ready_has_embedding", "UPDATE product_search_documents SET index_status = 'ready' WHERE product_id = (SELECT id FROM products WHERE slug = 'leather-handbag')")]

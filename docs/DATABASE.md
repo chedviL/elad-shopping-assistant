@@ -137,7 +137,8 @@ erDiagram
 - **מוצר** הוא דגם מסחרי עם קטגוריה ראשית אחת. **וריאנט** הוא SKU: צבע, מידה, מחיר, מחיר מבצע ומלאי.
   - המחיר והמלאי נמצאים **רק** בווריאנט.
   - מחיר אפקטיבי = `COALESCE(sale_price, price)`. הוא מחושב ואינו נשמר.
-- **מידות** שייכות למערכת מידות (`clothing_alpha`, `clothing_eu`, `footwear_eu`).
+- **מידות** שייכות למערכת מידות (`clothing_alpha`, `clothing_eu`, `footwear_eu`, `kids_eu`). ‏`kids_eu` (מ-Phase 3A) הוא מידות ילדים לפי גובה בס״מ (92–164).
+  - הרשימה סגורה: `SizeSystems.All` בקוד, ומשם נגזרים ה-CHECK‏ `ck_sizes_system_supported` ו-`ck_categories_size_systems_supported`.
   - הקטגוריה מגדירה אילו מערכות מותרות (`allowed_size_systems`).
   - `NULL` פירושו ירושה מההורה, ומערך ריק פירושו שאין מידות. שורש עם `NULL` אינו מאפשר מידות.
 - **תמונות:**
@@ -173,11 +174,13 @@ erDiagram
 
 ## 5. מסמכי חיפוש (`product_search_documents`)
 
-- מסמך אחד לכל מוצר, **נגזר** מנתוני הקטלוג בלבד, בטקסט עברי דטרמיניסטי (`SearchDocumentBuilder`, גרסה `catalog-doc-v1`).
+- מסמך אחד לכל מוצר, **נגזר** מנתוני הקטלוג בלבד, בטקסט עברי דטרמיניסטי (`SearchDocumentBuilder`, גרסה `catalog-doc-v2`).
   - השורות, לפי הסדר: שם, נתיב קטגוריה, קטגוריות נוספות, תיאור, ומאפיינים שמסומנים `is_searchable`.
-  - בוליאני מוצג כ"כן" או "לא", ומספר מוצג עם היחידה שלו.
+  - בוליאני מוצג כ"כן" או "לא", ומספר מוצג עם היחידה שלו בעברית (`22.5 ליטר`).
+  - יחידות הן רשימה סגורה (`AttributeUnits`): `cm`→ס״מ, `l`→ליטר, `g`→גרם, `in`→אינץ'. יחידה אחרת נדחית (`unsupported_unit`) גם ב-Domain וגם ב-CHECK‏ `ck_attribute_definitions_unit_supported`.
+  - הגרסה עלתה ל-`catalog-doc-v2` עם תצוגת היחידות בעברית, ולכן כל מסמך שנבנה בגרסה קודמת מקבל hash חדש.
   - **מחיר ומלאי אינם במסמך**, ולכן שינוי שלהם אינו מבטל את ה-embedding.
-- `content_hash` = ‏SHA-256 של `"catalog-doc-v1\n" + text`.
+- `content_hash` = ‏SHA-256 של `"catalog-doc-v2\n" + text`.
   - כל שינוי בטקסט מחזיר את המסמך ל-`pending` ומנקה את ה-embedding.
   - שינויים כאלה: פרטי מוצר, מאפיינים, קטגוריה, שם קטגוריה, תווית מאפיין.
 - **הגנה מתוצאת אינדוקס ישנה:**
@@ -304,10 +307,12 @@ erDiagram
 ## 9. מיגרציות
 
 - `20261209004746_InitialSkeleton` (Phase 1) ו-`20261209130705_CatalogSchema` (Phase 2).
+- `20261209185331_KidsEuSizesAndClosedUnits` (Phase 3A): מערכת המידות `kids_eu` ו-CHECK על רשימת היחידות הסגורה. שדרוג DB של Phase 2 נבדק.
   - המיגרציה החדשה מוסיפה טבלאות בלבד ואינה נוגעת ב-`skeleton_items`.
   - שדרוג DB קיים של Phase 1 שומר את הנתונים שלו (נבדק).
 - מיגרציה אוטומטית בעלייה וה-seed של הפיתוח פועלים **רק ב-Development**. `StartupGuards` מסרב לעלות עם אחד מהם בכל סביבה אחרת.
 - מיגרציה בסביבה ציבורית תהיה צעד מפורש ונפרד.
+- **DB הדגמה נפרד (`shopping_demo`):** נוצר ב-`scripts/demo-db.ps1` ומקבל מיגרציות ונתונים רק דרך כלי הקטלוג (`migrate`, `import`). ה-seed של הפיתוח לא נטען אליו. ראו [CATALOG_IMPORT.md](CATALOG_IMPORT.md).
 
 ## 10. צפייה ב-DB לקריאה בלבד (DBeaver / psql)
 

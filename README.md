@@ -4,9 +4,10 @@ Hebrew shopping assistant — Angular + ASP.NET Core (.NET 10) + Python AI servi
 The architecture is defined in a private master document that is not part of this repository; section references (§) in
 code comments point to it. Decisions taken and verified results are recorded in [docs/PROGRESS.md](docs/PROGRESS.md).
 
-> **Status: Phase 2 — Business database & catalog foundation.** The catalog schema (10 tables), the attribute
-> registry and derived search documents are in place, with a small deterministic development catalog. Schema:
-> [docs/DATABASE.md](docs/DATABASE.md); import/seed format: [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md).
+> **Status: Phase 3A — Catalog validation & import infrastructure (approved; final demo catalog R2.2).** A catalog tool validates a
+> catalog release against contract v2.1 and imports it, insert-only and idempotent, into a separate local demo
+> database (`shopping_demo`); a description-only release (R2.2) is applied with `update-descriptions`. Schema: [docs/DATABASE.md](docs/DATABASE.md); import format and tool:
+> [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md). Images, embeddings and search are not part of this phase.
 > The Phase 1 diagnostics page, `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table
 > are still temporary and are enabled only in Development.
 
@@ -27,10 +28,11 @@ Browser ── Angular (frontend/) ──/api, /health──► .NET API (backen
 
 | Path | Contents |
 |---|---|
-| `backend/` | `Shopping.Domain`, `Shopping.Application`, `Shopping.Infrastructure`, `Shopping.Api`, unit + integration tests (`Shopping.slnx`) |
+| `backend/` | `Shopping.Domain`, `Shopping.Application`, `Shopping.Infrastructure`, `Shopping.Api`, `Shopping.CatalogTool`, unit + integration tests (`Shopping.slnx`) |
 | `ai-service/` | FastAPI app: `api/`, `orchestration/`, `providers/` (gemini, fake), `tools/` (allowlist), `clients/` (.NET), tests |
 | `frontend/` | Angular 21 app: `core/api` (the only HTTP gateway), `features/skeleton` (temporary diagnostics page) |
-| `scripts/` | `init-env.ps1`, `dotnet.ps1`, `run-guarded.ps1`, `smoke.ps1`, `collect-local-ca.ps1` |
+| `scripts/` | `init-env.ps1`, `dotnet.ps1`, `run-guarded.ps1`, `smoke.ps1`, `collect-local-ca.ps1`, `demo-db.ps1`, `catalog-tool.ps1`, `catalog/` (registry generator) |
+| `catalog-data/` | Catalog releases and generated registry — local only, git-ignored |
 | `docker-compose.yml` | postgres, api, ai-service (local development only) |
 
 ## Prerequisites
@@ -66,6 +68,19 @@ overwritten). Outside Development the API refuses to start with either setting e
 To browse the database read-only (DBeaver or `psql`, no credentials on the command line) see
 [docs/DATABASE.md §10](docs/DATABASE.md#10-צפייה-ב-db-לקריאה-בלבד-dbeaver--psql).
 
+## Catalog demo database
+
+The catalog tool never writes to the development database. Full flow and rules: [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md).
+
+```powershell
+./scripts/demo-db.ps1                                         # create shopping_demo only if missing
+./scripts/catalog-tool.ps1 -Database shopping_demo migrate
+./scripts/catalog-tool.ps1 validate --registry /data/registry/contract-2.1 --release /data/releases/r2.1 --report /reports/validate.json
+./scripts/catalog-tool.ps1 -Database shopping_demo import --registry /data/registry/contract-2.1 --release /data/releases/r2.1 --dry-run
+./scripts/catalog-tool.ps1 -Database shopping_demo update-descriptions --registry /data/registry/contract-2.1 --release /data/releases/r2.2 --dry-run
+python -I scripts/catalog/generate_registry.py --contract docs/CATALOG_GENERATION_REVIEW.md --out catalog-data/registry/contract-2.1 [--check]
+```
+
 ## Tests
 
 On a memory-constrained machine wrap each command with the guard (hard timeout, kills the whole process tree, free-RAM floor), one at a time:
@@ -82,6 +97,7 @@ On a memory-constrained machine wrap each command with the guard (hard timeout, 
 | Python | `uv run python -m pytest` and `uv run ruff check .` (`ai-service/`) |
 | Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run python -m pytest -m gemini` (includes a real failover check) |
 | Angular | `npm run build` and `npx ng test --watch=false` (`frontend/`) |
+| Catalog scripts (registry generator, description patch) | `python -I scripts/catalog/test_generate_registry.py` and `python -I scripts/catalog/test_apply_description_patch.py` (repo root; fail if the contract is missing) |
 
 **Why `scripts/dotnet.ps1`?** It runs `dotnet` inside the official .NET 10 SDK Linux container. On machines where Windows
 Smart App Control blocks locally built DLLs, `dotnet run/test/ef` cannot run on the host. Elsewhere, plain `dotnet` in

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Shopping.Domain.Attributes;
 using Shopping.Domain.Catalog;
 using Shopping.Infrastructure.Persistence.Converters;
 
@@ -15,7 +16,10 @@ namespace Shopping.Infrastructure.Persistence.Configurations;
 
 internal static class Sql
 {
-    public const string SizeSystemList = "'clothing_alpha', 'clothing_eu', 'footwear_eu'";
+    // Generated from the Domain lists so the CHECK constraints can never drift from the code.
+    // Changing a list changes the model: add a migration (the snapshot diff makes it visible).
+    public static readonly string SizeSystemList = string.Join(", ", SizeSystems.All.Select(s => $"'{s}'"));
+    public static readonly string UnitList = string.Join(", ", AttributeUnits.All.Select(u => $"'{u}'"));
 }
 
 internal static class PropertyBuilderExtensions

@@ -97,6 +97,25 @@
           "Docker.DotNet.Enhanced.Handler.Abstractions": "4.3.3"
         }
       },
+      "Humanizer.Core": {
+        "type": "Transitive",
+        "resolved": "3.0.10",
+        "contentHash": "yZIhtw8sYuvsONzQbZxWpR60tMWYHXoo0DL6nyOqSFiU5POjBTSEyWFpTQtJEZuy+oqiYTXKXY/Mjx7KnqIQFw=="
+      },
+      "Json.More.Net": {
+        "type": "Transitive",
+        "resolved": "3.1.0",
+        "contentHash": "7qGdCuzlojAC0u1a3aPoVyZTEmwnQaEThsTpeeMfMVjj3OmSzXwfY4mHvx8tDJbqr4xB1pMqh9PkjV/Dl7kHzA=="
+      },
+      "JsonPointer.Net": {
+        "type": "Transitive",
+        "resolved": "7.1.0",
+        "contentHash": "wht0EXfuazcdA0CuTaCuzk7Mpv7jOyj+BEdTDMX/FfyGVuoeB/ecnIqPA+IOr9GCcQpdvNt5NmRQ8KJzPBWgQQ==",
+        "dependencies": {
+          "Humanizer.Core": "3.0.10",
+          "Json.More.Net": "3.1.0"
+        }
+      },
       "Microsoft.ApplicationInsights": {
         "type": "Transitive",
         "resolved": "2.23.0",
@@ -586,6 +605,14 @@
           "xunit.v3.runner.common": "[4.0.4]"
         }
       },
+      "catalog-tool": {
+        "type": "Project",
+        "dependencies": {
+          "JsonSchema.Net": "[9.7.1, )",
+          "Shopping.Application": "[1.0.0, )",
+          "Shopping.Infrastructure": "[1.0.0, )"
+        }
+      },
       "shopping.api": {
         "type": "Project",
         "dependencies": {
@@ -612,6 +639,15 @@
           "Pgvector.EntityFrameworkCore": "[0.3.0, )",
           "Shopping.Application": "[1.0.0, )",
           "Shopping.Domain": "[1.0.0, )"
+        }
+      },
+      "JsonSchema.Net": {
+        "type": "CentralTransitive",
+        "requested": "[9.7.1, )",
+        "resolved": "9.7.1",
+        "contentHash": "xIELkAgX5JXfmoDbK4EygPzXLC2mIxhIfaqxERZ7a1LvCSOIpnyU5JshI4/Siy3SGH9K4O6GOJOVUosTslYF1Q==",
+        "dependencies": {
+          "JsonPointer.Net": "7.1.0"
         }
       },
       "Microsoft.AspNetCore.OpenApi": {

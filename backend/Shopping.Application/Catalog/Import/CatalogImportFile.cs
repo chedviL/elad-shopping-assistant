@@ -51,7 +51,7 @@ public sealed record CategoryImport(
 
 public sealed record VariantImport(
     string Sku, string? ColorCode, string? SizeSystem, string? SizeLabel,
-    decimal Price, decimal? SalePrice, int StockQuantity, bool IsActive = true);
+    decimal Price, decimal? SalePrice, int StockQuantity, bool IsActive);
 
 public sealed record ImageImport(string StorageKey, string? ColorCode, string AltText, int DisplayOrder, bool IsPrimary);
 
@@ -76,4 +76,8 @@ public sealed record CatalogImportReport(
     int CategoriesCreated,
     int CategoryAttributesCreated,
     int ProductsCreated,
-    IReadOnlyList<string> Skipped);
+    IReadOnlyList<string> Skipped,
+    IReadOnlyList<ImportStageTiming> Stages);
+
+/// <summary>Wall-clock time of one import stage (inside the transaction) and how many entities it created.</summary>
+public sealed record ImportStageTiming(string Stage, int Created, long Milliseconds);

@@ -29,6 +29,24 @@ internal sealed class CatalogStore(ShoppingDbContext db) : ICatalogStore
         await transaction.CommitAsync(ct);
     }
 
+    public async Task InRolledBackTransactionAsync(Func<CancellationToken, Task> work, CancellationToken ct)
+    {
+        if (db.Database.CurrentTransaction is not null)
+            throw new InvalidOperationException("A dry run cannot join an open transaction: its writes would be committed by the caller.");
+
+        try
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({CatalogWriteLockKey})", ct);
+            await work(ct);
+            await transaction.RollbackAsync(ct);
+        }
+        finally
+        {
+            db.ChangeTracker.Clear(); // entities from the rolled-back transaction must not be reused
+        }
+    }
+
     public async Task<CatalogSnapshot> LoadSnapshotAsync(CancellationToken ct) => new(
         await db.Categories.ToListAsync(ct),
         await db.AttributeDefinitions.ToListAsync(ct),

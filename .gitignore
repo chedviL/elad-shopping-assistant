@@ -41,3 +41,6 @@ Thumbs.db
 # and source PDFs. They stay on the developer's machine only.
 docs/ELAD_Shopping_Assistant_Architecture_*.md
 *.pdf
+
+# Catalog releases (generated data, versioned by MANIFEST + sha256 outside Git; see docs/CATALOG_IMPORT.md)
+catalog-data/

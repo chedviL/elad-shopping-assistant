@@ -32,7 +32,7 @@ public sealed class AttributeDefinition
     /// <summary>Required for enum / enum_list, NULL for every other type.</summary>
     public IReadOnlyList<AllowedValue>? AllowedValues { get; private set; }
 
-    /// <summary>Agreed unit for numeric values (e.g. "l", "g", "cm"). Values are plain numbers in that unit.</summary>
+    /// <summary>Agreed unit for numeric values (closed list: <see cref="AttributeUnits"/>). Values are plain numbers in that unit.</summary>
     public string? Unit { get; private set; }
 
     /// <summary>Hebrew phrasings of the same concept. Synonyms never widen the meaning.</summary>
@@ -54,6 +54,9 @@ public sealed class AttributeDefinition
         var trimmedUnit = CatalogFormats.OptionalText(unit, "Unit", UnitMaxLength);
         if (trimmedUnit is not null && !dataType.IsNumeric())
             throw new DomainRuleException("invalid_unit", "Only integer/decimal attributes can have a unit.");
+        if (trimmedUnit is not null && !AttributeUnits.IsSupported(trimmedUnit))
+            throw new DomainRuleException("unsupported_unit",
+                $"Unknown unit '{trimmedUnit}'. Supported: {string.Join(", ", AttributeUnits.All)}.");
         Unit = trimmedUnit;
 
         if (dataType.IsEnumeration()) SetAllowedValues(allowedValues ?? []);

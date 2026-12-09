@@ -12,5 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Shopping.Api\Shopping.Api.csproj" />
+    <ProjectReference Include="..\Shopping.CatalogTool\Shopping.CatalogTool.csproj" />
   </ItemGroup>
 </Project>

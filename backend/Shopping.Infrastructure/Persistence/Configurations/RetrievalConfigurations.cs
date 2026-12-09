@@ -21,6 +21,7 @@ internal sealed class AttributeDefinitionConfiguration : IEntityTypeConfiguratio
                 "(data_type IN ('enum', 'enum_list')) = (allowed_values IS NOT NULL) "
                 + "AND (allowed_values IS NULL OR jsonb_typeof(allowed_values) = 'array')");
             t.HasCheckConstraint("ck_attribute_definitions_unit_numeric_only", "unit IS NULL OR data_type IN ('integer', 'decimal')");
+            t.HasCheckConstraint("ck_attribute_definitions_unit_supported", $"unit IS NULL OR unit IN ({Sql.UnitList})");
             t.HasCheckConstraint("ck_attribute_definitions_synonyms_array", "jsonb_typeof(synonyms) = 'array'");
             t.HasCheckConstraint("ck_attribute_definitions_label_not_blank", "btrim(label_he) <> ''");
         });

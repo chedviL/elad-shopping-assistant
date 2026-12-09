@@ -105,7 +105,7 @@ public sealed class SearchDocumentTests
             "תיאור: תיאור התיק\n" +
             "תווית material: ת-nylon\n" +
             "תווית laptop_compartment: כן\n" +
-            "תווית capacity_liters: 22.5 l\n" +
+            "תווית capacity_liters: 22.5 ליטר\n" +
             "תווית waterproof: לא\n" +
             "תווית intended_use: ת-work, ת-travel\n" +
             "תווית notes: הערה", text);

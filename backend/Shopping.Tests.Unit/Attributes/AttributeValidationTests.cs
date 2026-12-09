@@ -136,6 +136,9 @@ public sealed class AttributeValidationTests
         Assert.Equal("invalid_allowed_values", Code(() => new AttributeDefinition("x", "x", "d", AttributeDataType.Enum, [], null, null, true, true)));
         Assert.Equal("invalid_allowed_values", Code(() => new AttributeDefinition("x", "x", "d", AttributeDataType.Boolean, [new("a", "א")], null, null, true, true)));
         Assert.Equal("invalid_unit", Code(() => new AttributeDefinition("x", "x", "d", AttributeDataType.Text, null, "cm", null, true, true)));
+        Assert.Equal("unsupported_unit", Code(() => new AttributeDefinition("x", "x", "d", AttributeDataType.Decimal, null, "kg", null, true, true)));
+        Assert.Equal("unsupported_unit", Code(() => new AttributeDefinition("x", "x", "d", AttributeDataType.Integer, null, "ליטר", null, true, true)));
+        Assert.Equal("in", new AttributeDefinition("x", "x", "d", AttributeDataType.Decimal, null, " in ", null, true, true).Unit);
         Assert.Equal("invalid_code", Code(() => new AttributeDefinition("Bad Key", "x", "d", AttributeDataType.Text, null, null, null, true, true)));
         Assert.Equal("invalid_data_type", Code(() => AttributeDataTypes.Parse("object")));
     }

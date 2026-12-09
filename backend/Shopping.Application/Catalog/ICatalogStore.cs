@@ -19,6 +19,13 @@ public interface ICatalogStore
     /// </summary>
     Task InTransactionAsync(Func<CancellationToken, Task> work, CancellationToken ct);
 
+    /// <summary>
+    /// Dry run: runs <paramref name="work"/> in one transaction under the SAME catalog write lock, then
+    /// always rolls it back and forgets every tracked change. Writes made by <paramref name="work"/>
+    /// (which join this transaction) are validated by the real database and never committed.
+    /// </summary>
+    Task InRolledBackTransactionAsync(Func<CancellationToken, Task> work, CancellationToken ct);
+
     /// <summary>Categories, registry, category links, colors and sizes (small by design; tracked).</summary>
     Task<CatalogSnapshot> LoadSnapshotAsync(CancellationToken ct);
 

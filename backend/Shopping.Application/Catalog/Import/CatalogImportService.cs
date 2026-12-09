@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Shopping.Domain.Common;
 
 namespace Shopping.Application.Catalog.Import;
@@ -10,6 +11,8 @@ namespace Shopping.Application.Catalog.Import;
 ///   never updated or deleted. Re-running the same file changes nothing; data edited in the database
 ///   after a previous import is never reset.
 /// - Product granularity: an existing product slug skips the whole product (its variants and images too).
+/// - Dry run (<see cref="DryRunAsync"/>): the real import of several files in ONE transaction under the
+///   catalog lock, always rolled back. It proves the files load against the target database and measures time.
 /// </summary>
 public sealed class CatalogImportService(
     ICatalogStore store,
@@ -25,6 +28,13 @@ public sealed class CatalogImportService(
 
         int colors = 0, sizes = 0, attributes = 0, categoriesCreated = 0, links = 0, productsCreated = 0;
         var skipped = new List<string>();
+        var stages = new List<ImportStageTiming>();
+        var clock = Stopwatch.StartNew();
+        void Stage(string name, int created)
+        {
+            stages.Add(new ImportStageTiming(name, created, clock.ElapsedMilliseconds));
+            clock.Restart();
+        }
 
         await store.InTransactionAsync(async tx =>
         {
@@ -52,6 +62,7 @@ public sealed class CatalogImportService(
                 sizes++;
             }
             await store.SaveChangesAsync(tx);
+            Stage("colors_and_sizes", colors + sizes);
 
             foreach (var a in file.AttributeDefinitions ?? [])
             {
@@ -60,6 +71,7 @@ public sealed class CatalogImportService(
                     a.AllowedValues, a.Unit, a.Synonyms, a.IsFilterable, a.IsSearchable), tx);
                 attributes++;
             }
+            Stage("attribute_definitions", attributes);
 
             foreach (var c in file.Categories ?? [])
             {
@@ -88,6 +100,8 @@ public sealed class CatalogImportService(
                 }
             }
 
+            Stage("categories_and_links", categoriesCreated + links);
+
             foreach (var p in file.Products ?? [])
             {
                 if (await store.ProductSlugExistsAsync(p.Slug.Trim(), tx)) { skipped.Add($"product:{p.Slug}"); continue; }
@@ -104,8 +118,24 @@ public sealed class CatalogImportService(
                     p.IsActive), tx);
                 productsCreated++;
             }
+            Stage("products", productsCreated);
         }, ct);
 
-        return new CatalogImportReport(colors, sizes, attributes, categoriesCreated, links, productsCreated, skipped);
+        return new CatalogImportReport(colors, sizes, attributes, categoriesCreated, links, productsCreated, skipped, stages);
+    }
+
+    /// <summary>
+    /// Imports <paramref name="files"/> in order inside one rolled-back transaction (see the class remarks).
+    /// The first rule violation throws, exactly as a real import would; nothing is ever committed.
+    /// </summary>
+    public async Task<IReadOnlyList<CatalogImportReport>> DryRunAsync(IReadOnlyList<CatalogImportFile> files, CancellationToken ct)
+    {
+        var reports = new List<CatalogImportReport>();
+        await store.InRolledBackTransactionAsync(async tx =>
+        {
+            foreach (var file in files)
+                reports.Add(await ImportAsync(file, tx));
+        }, ct);
+        return reports;
     }
 }
