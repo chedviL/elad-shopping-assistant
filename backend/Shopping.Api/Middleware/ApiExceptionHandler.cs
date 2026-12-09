@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Shopping.Application.Common;
+using Shopping.Domain.Common;
 
 namespace Shopping.Api.Middleware;
 
@@ -16,6 +17,8 @@ internal sealed class ApiExceptionHandler(IProblemDetailsService problemDetails,
         var (status, code, title) = exception switch
         {
             RequestValidationException v => (StatusCodes.Status400BadRequest, v.Code, v.Message),
+            DomainRuleException r => (StatusCodes.Status400BadRequest, r.Code, r.Message),
+            ConflictException c => (StatusCodes.Status409Conflict, c.Code, c.Message),
             DependencyUnavailableException d => (StatusCodes.Status503ServiceUnavailable, $"{d.Dependency}_unavailable", d.Message),
             _ => (0, string.Empty, string.Empty),
         };

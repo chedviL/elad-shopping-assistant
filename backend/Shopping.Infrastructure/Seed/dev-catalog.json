@@ -1,0 +1,323 @@
+{
+  "formatVersion": 1,
+  "colors": [
+    { "code": "black", "nameHe": "שחור", "colorFamily": "black", "hexCode": "#000000" },
+    { "code": "white", "nameHe": "לבן", "colorFamily": "white", "hexCode": "#FFFFFF" },
+    { "code": "navy", "nameHe": "כחול נייבי", "colorFamily": "blue", "hexCode": "#1F2A44" },
+    { "code": "light_blue", "nameHe": "תכלת", "colorFamily": "blue", "hexCode": "#8EC5E8" },
+    { "code": "gray", "nameHe": "אפור", "colorFamily": "gray", "hexCode": "#808080" },
+    { "code": "beige", "nameHe": "בז'", "colorFamily": "beige", "hexCode": "#D8C3A5" },
+    { "code": "red", "nameHe": "אדום", "colorFamily": "red", "hexCode": "#C62828" }
+  ],
+  "sizes": [
+    { "sizeSystem": "clothing_alpha", "label": "XS", "sortOrder": 10 },
+    { "sizeSystem": "clothing_alpha", "label": "S", "sortOrder": 20 },
+    { "sizeSystem": "clothing_alpha", "label": "M", "sortOrder": 30 },
+    { "sizeSystem": "clothing_alpha", "label": "L", "sortOrder": 40 },
+    { "sizeSystem": "clothing_alpha", "label": "XL", "sortOrder": 50 },
+    { "sizeSystem": "clothing_eu", "label": "36", "sortOrder": 360 },
+    { "sizeSystem": "clothing_eu", "label": "38", "sortOrder": 380 },
+    { "sizeSystem": "clothing_eu", "label": "40", "sortOrder": 400 },
+    { "sizeSystem": "clothing_eu", "label": "42", "sortOrder": 420 },
+    { "sizeSystem": "clothing_eu", "label": "44", "sortOrder": 440 },
+    { "sizeSystem": "footwear_eu", "label": "36", "sortOrder": 360 },
+    { "sizeSystem": "footwear_eu", "label": "37", "sortOrder": 370 },
+    { "sizeSystem": "footwear_eu", "label": "38", "sortOrder": 380 },
+    { "sizeSystem": "footwear_eu", "label": "39", "sortOrder": 390 },
+    { "sizeSystem": "footwear_eu", "label": "40", "sortOrder": 400 },
+    { "sizeSystem": "footwear_eu", "label": "41", "sortOrder": 410 },
+    { "sizeSystem": "footwear_eu", "label": "42", "sortOrder": 420 },
+    { "sizeSystem": "footwear_eu", "label": "43", "sortOrder": 430 },
+    { "sizeSystem": "footwear_eu", "label": "44", "sortOrder": 440 }
+  ],
+  "attributeDefinitions": [
+    {
+      "key": "waterproof", "labelHe": "עמיד למים", "dataType": "boolean",
+      "description": "Fully waterproof according to the catalog source. Not the same as water_resistant (water-repellent).",
+      "synonyms": ["אטום למים"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "water_resistant", "labelHe": "דוחה מים", "dataType": "boolean",
+      "description": "Repels light rain and splashes. Does NOT mean waterproof.",
+      "synonyms": ["עמיד לטפטוף"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "material", "labelHe": "חומר", "dataType": "enum",
+      "description": "Main material of the product.",
+      "allowedValues": [
+        { "value": "leather", "labelHe": "עור" },
+        { "value": "cotton", "labelHe": "כותנה" },
+        { "value": "polyester", "labelHe": "פוליאסטר" },
+        { "value": "nylon", "labelHe": "ניילון" },
+        { "value": "wool", "labelHe": "צמר" },
+        { "value": "canvas", "labelHe": "קנבס" },
+        { "value": "mesh", "labelHe": "רשת נושמת" }
+      ],
+      "synonyms": ["חומר גלם", "בד"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "compartments", "labelHe": "מספר תאים", "dataType": "integer",
+      "description": "Number of separate closable compartments.",
+      "synonyms": ["תאים"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "capacity_liters", "labelHe": "נפח", "dataType": "decimal", "unit": "l",
+      "description": "Volume in liters.",
+      "synonyms": ["קיבולת"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "laptop_compartment", "labelHe": "תא למחשב נייד", "dataType": "boolean",
+      "description": "Has a dedicated padded laptop compartment.",
+      "synonyms": ["תא ללפטופ"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "hood", "labelHe": "ברדס", "dataType": "boolean",
+      "description": "Has an attached hood.",
+      "synonyms": ["כובע מחובר"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "closure_type", "labelHe": "סוג סגירה", "dataType": "enum",
+      "description": "Main closure mechanism.",
+      "allowedValues": [
+        { "value": "zipper", "labelHe": "רוכסן" },
+        { "value": "magnetic", "labelHe": "סגירה מגנטית" },
+        { "value": "buckle", "labelHe": "אבזם" },
+        { "value": "laces", "labelHe": "שרוכים" },
+        { "value": "velcro", "labelHe": "סקוץ'" },
+        { "value": "buttons", "labelHe": "כפתורים" }
+      ],
+      "synonyms": ["סגירה"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "season", "labelHe": "עונה", "dataType": "enum_list",
+      "description": "Seasons the product is intended for.",
+      "allowedValues": [
+        { "value": "summer", "labelHe": "קיץ" },
+        { "value": "winter", "labelHe": "חורף" },
+        { "value": "spring", "labelHe": "אביב" },
+        { "value": "autumn", "labelHe": "סתיו" },
+        { "value": "all_season", "labelHe": "כל השנה" }
+      ],
+      "synonyms": ["עונתיות"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "intended_use", "labelHe": "שימוש מיועד", "dataType": "enum_list",
+      "description": "Activities the product is designed for.",
+      "allowedValues": [
+        { "value": "running", "labelHe": "ריצה" },
+        { "value": "work", "labelHe": "עבודה" },
+        { "value": "travel", "labelHe": "טיולים ונסיעות" },
+        { "value": "everyday", "labelHe": "יומיומי" },
+        { "value": "hiking", "labelHe": "הליכה בשטח" },
+        { "value": "formal", "labelHe": "אירועים" }
+      ],
+      "synonyms": ["מתאים ל"], "isFilterable": true, "isSearchable": true
+    },
+    {
+      "key": "care_instructions", "labelHe": "הוראות טיפול", "dataType": "text",
+      "description": "Washing / cleaning instructions. Shown to users, not used for semantic search.",
+      "isFilterable": false, "isSearchable": false
+    }
+  ],
+  "categories": [
+    {
+      "slug": "clothing", "nameHe": "ביגוד", "displayOrder": 10, "isActive": true,
+      "allowedSizeSystems": ["clothing_alpha", "clothing_eu"],
+      "attributes": [
+        { "key": "material", "isRequired": true, "displayOrder": 10 },
+        { "key": "season", "isRequired": false, "displayOrder": 20 },
+        { "key": "care_instructions", "isRequired": false, "displayOrder": 90 }
+      ]
+    },
+    {
+      "slug": "outerwear", "parentSlug": "clothing", "nameHe": "מעילים", "displayOrder": 10, "isActive": true,
+      "attributes": [
+        { "key": "hood", "isRequired": false, "displayOrder": 30 },
+        { "key": "water_resistant", "isRequired": false, "displayOrder": 40 },
+        { "key": "waterproof", "isRequired": false, "displayOrder": 41 }
+      ]
+    },
+    {
+      "slug": "shirts", "parentSlug": "clothing", "nameHe": "חולצות", "displayOrder": 20, "isActive": true,
+      "allowedSizeSystems": ["clothing_eu"]
+    },
+    {
+      "slug": "footwear", "nameHe": "הנעלה", "displayOrder": 20, "isActive": true,
+      "allowedSizeSystems": ["footwear_eu"],
+      "attributes": [
+        { "key": "material", "isRequired": false, "displayOrder": 10 },
+        { "key": "closure_type", "isRequired": false, "displayOrder": 20 },
+        { "key": "waterproof", "isRequired": false, "displayOrder": 30 },
+        { "key": "intended_use", "isRequired": false, "displayOrder": 40 }
+      ]
+    },
+    {
+      "slug": "running-shoes", "parentSlug": "footwear", "nameHe": "נעלי ריצה", "displayOrder": 10, "isActive": true,
+      "attributes": [
+        { "key": "material", "isRequired": true, "displayOrder": 5 }
+      ]
+    },
+    { "slug": "boots", "parentSlug": "footwear", "nameHe": "מגפיים", "displayOrder": 20, "isActive": true },
+    {
+      "slug": "bags", "nameHe": "תיקים", "displayOrder": 30, "isActive": true,
+      "allowedSizeSystems": [],
+      "attributes": [
+        { "key": "material", "isRequired": true, "displayOrder": 10 },
+        { "key": "closure_type", "isRequired": false, "displayOrder": 20 },
+        { "key": "compartments", "isRequired": false, "displayOrder": 30 },
+        { "key": "waterproof", "isRequired": false, "displayOrder": 40 },
+        { "key": "water_resistant", "isRequired": false, "displayOrder": 41 },
+        { "key": "intended_use", "isRequired": false, "displayOrder": 50 }
+      ]
+    },
+    {
+      "slug": "backpacks", "parentSlug": "bags", "nameHe": "תיקי גב", "displayOrder": 10, "isActive": true,
+      "attributes": [
+        { "key": "laptop_compartment", "isRequired": true, "displayOrder": 15 },
+        { "key": "capacity_liters", "isRequired": false, "displayOrder": 35 }
+      ]
+    },
+    { "slug": "handbags", "parentSlug": "bags", "nameHe": "תיקי יד", "displayOrder": 20, "isActive": true },
+    {
+      "slug": "travel", "nameHe": "טיולים ונסיעות", "descriptionHe": "מוצרים שנוחים לנסיעות ולטיולים.",
+      "displayOrder": 40, "isActive": true
+    },
+    { "slug": "summer-collection", "nameHe": "קולקציית קיץ", "displayOrder": 50, "isActive": false },
+    { "slug": "summer-sale", "parentSlug": "summer-collection", "nameHe": "מבצעי קיץ", "displayOrder": 10, "isActive": true }
+  ],
+  "products": [
+    {
+      "slug": "urban-work-backpack",
+      "primaryCategorySlug": "backpacks",
+      "additionalCategorySlugs": ["travel"],
+      "nameHe": "תיק גב עירוני לעבודה",
+      "descriptionHe": "תיק גב עם תא מרופד למחשב נייד עד 15.6 אינץ', כיס קדמי לסידור ורצועות גב מרופדות. מתאים ליום עבודה ולנסיעות קצרות.",
+      "attributes": {
+        "material": "nylon", "closure_type": "zipper", "compartments": 3, "capacity_liters": 22.5,
+        "laptop_compartment": true, "waterproof": false, "water_resistant": true, "intended_use": ["work", "travel"]
+      },
+      "isActive": true,
+      "variants": [
+        { "sku": "BAG-UWB-BLK", "colorCode": "black", "price": 249.90, "stockQuantity": 7 },
+        { "sku": "BAG-UWB-NVY", "colorCode": "navy", "price": 249.90, "salePrice": 199.90, "stockQuantity": 0 }
+      ],
+      "images": [
+        { "storageKey": "catalog/products/urban-work-backpack/main.webp", "altText": "תיק גב עירוני שחור, מבט מלפנים", "displayOrder": 0, "isPrimary": true },
+        { "storageKey": "catalog/products/urban-work-backpack/navy.webp", "colorCode": "navy", "altText": "תיק גב עירוני בכחול נייבי", "displayOrder": 1, "isPrimary": false }
+      ]
+    },
+    {
+      "slug": "leather-handbag",
+      "primaryCategorySlug": "handbags",
+      "nameHe": "תיק יד מעור",
+      "descriptionHe": "תיק יד מעור בעיצוב נקי עם סגירה מגנטית ושני תאים פנימיים.",
+      "attributes": { "material": "leather", "closure_type": "magnetic", "compartments": 2 },
+      "isActive": true,
+      "variants": [
+        { "sku": "BAG-LHB-001", "price": 389.00, "stockQuantity": 4 }
+      ],
+      "images": [
+        { "storageKey": "catalog/products/leather-handbag/main.webp", "altText": "תיק יד מעור", "displayOrder": 0, "isPrimary": true }
+      ]
+    },
+    {
+      "slug": "city-running-shoe",
+      "primaryCategorySlug": "running-shoes",
+      "nameHe": "נעלי ריצה עירוניות",
+      "descriptionHe": "נעלי ריצה קלות עם רשת נושמת וסוליה גמישה, לריצה ולהליכה יומיומית בעיר.",
+      "attributes": { "material": "mesh", "closure_type": "laces", "waterproof": false, "intended_use": ["running", "everyday"] },
+      "isActive": true,
+      "variants": [
+        { "sku": "SHOE-CR-BLK-38", "colorCode": "black", "sizeSystem": "footwear_eu", "sizeLabel": "38", "price": 349.00, "stockQuantity": 0 },
+        { "sku": "SHOE-CR-BLK-40", "colorCode": "black", "sizeSystem": "footwear_eu", "sizeLabel": "40", "price": 349.00, "stockQuantity": 5 },
+        { "sku": "SHOE-CR-WHT-38", "colorCode": "white", "sizeSystem": "footwear_eu", "sizeLabel": "38", "price": 299.00, "salePrice": 199.00, "stockQuantity": 6 }
+      ],
+      "images": [
+        { "storageKey": "catalog/products/city-running-shoe/main.webp", "altText": "נעלי ריצה עירוניות שחורות", "displayOrder": 0, "isPrimary": true },
+        { "storageKey": "catalog/products/city-running-shoe/white.webp", "colorCode": "white", "altText": "נעלי ריצה עירוניות לבנות", "displayOrder": 1, "isPrimary": false }
+      ]
+    },
+    {
+      "slug": "light-rain-jacket",
+      "primaryCategorySlug": "outerwear",
+      "additionalCategorySlugs": ["travel"],
+      "nameHe": "מעיל גשם קל",
+      "descriptionHe": "מעיל קל עם ברדס, דוחה מים ומתאים לטפטוף קל באביב ובסתיו. מתקפל לכיס.",
+      "attributes": { "material": "polyester", "hood": true, "water_resistant": true, "season": ["spring", "autumn"] },
+      "isActive": true,
+      "variants": [
+        { "sku": "JKT-LR-NVY-S", "colorCode": "navy", "sizeSystem": "clothing_alpha", "sizeLabel": "S", "price": 329.00, "stockQuantity": 3 },
+        { "sku": "JKT-LR-NVY-M", "colorCode": "navy", "sizeSystem": "clothing_alpha", "sizeLabel": "M", "price": 329.00, "stockQuantity": 2 },
+        { "sku": "JKT-LR-LBL-M", "colorCode": "light_blue", "sizeSystem": "clothing_alpha", "sizeLabel": "M", "price": 329.00, "stockQuantity": 4 },
+        { "sku": "JKT-LR-LBL-L", "colorCode": "light_blue", "sizeSystem": "clothing_alpha", "sizeLabel": "L", "price": 329.00, "stockQuantity": 1, "isActive": false }
+      ],
+      "images": [
+        { "storageKey": "catalog/products/light-rain-jacket/main.webp", "altText": "מעיל גשם קל בכחול נייבי", "displayOrder": 0, "isPrimary": true },
+        { "storageKey": "catalog/products/light-rain-jacket/light-blue.webp", "colorCode": "light_blue", "altText": "מעיל גשם קל בתכלת", "displayOrder": 1, "isPrimary": false }
+      ]
+    },
+    {
+      "slug": "wool-winter-coat",
+      "primaryCategorySlug": "outerwear",
+      "nameHe": "מעיל צמר לחורף",
+      "descriptionHe": "מעיל צמר חם בגזרה ישרה לימי חורף קרים.",
+      "attributes": { "material": "wool", "hood": false, "waterproof": false, "season": ["winter"], "care_instructions": "ניקוי יבש בלבד" },
+      "isActive": true,
+      "variants": [
+        { "sku": "COAT-WW-GRY-M", "colorCode": "gray", "sizeSystem": "clothing_alpha", "sizeLabel": "M", "price": 690.00, "stockQuantity": 0 },
+        { "sku": "COAT-WW-GRY-L", "colorCode": "gray", "sizeSystem": "clothing_alpha", "sizeLabel": "L", "price": 690.00, "stockQuantity": 0 }
+      ],
+      "images": [
+        { "storageKey": "catalog/products/wool-winter-coat/main.webp", "altText": "מעיל צמר אפור", "displayOrder": 0, "isPrimary": true }
+      ]
+    },
+    {
+      "slug": "classic-oxford-shirt",
+      "primaryCategorySlug": "shirts",
+      "additionalCategorySlugs": ["summer-sale"],
+      "nameHe": "חולצה מכופתרת קלאסית",
+      "descriptionHe": "חולצת אוקספורד מכופתרת מכותנה, מתאימה לעבודה ולאירועים.",
+      "attributes": { "material": "cotton", "season": ["all_season"] },
+      "isActive": true,
+      "variants": [
+        { "sku": "SHIRT-OX-WHT-38", "colorCode": "white", "sizeSystem": "clothing_eu", "sizeLabel": "38", "price": 179.90, "stockQuantity": 10 },
+        { "sku": "SHIRT-OX-WHT-40", "colorCode": "white", "sizeSystem": "clothing_eu", "sizeLabel": "40", "price": 179.90, "stockQuantity": 8 },
+        { "sku": "SHIRT-OX-WHT-42", "colorCode": "white", "sizeSystem": "clothing_eu", "sizeLabel": "42", "price": 179.90, "stockQuantity": 0 }
+      ],
+      "images": [
+        { "storageKey": "catalog/products/classic-oxford-shirt/main.webp", "altText": "חולצה מכופתרת לבנה", "displayOrder": 0, "isPrimary": true }
+      ]
+    },
+    {
+      "slug": "waterproof-hiking-boot",
+      "primaryCategorySlug": "boots",
+      "nameHe": "מגפי הליכה עמידים למים",
+      "descriptionHe": "מגפי הליכה מעור עם סוליה מחוספסת ושכבה אטומה למים, למסלולים רטובים.",
+      "attributes": { "material": "leather", "closure_type": "laces", "waterproof": true, "intended_use": ["hiking"] },
+      "isActive": true,
+      "variants": [
+        { "sku": "BOOT-HK-BLK-41", "colorCode": "black", "sizeSystem": "footwear_eu", "sizeLabel": "41", "price": 549.00, "stockQuantity": 2 },
+        { "sku": "BOOT-HK-BLK-42", "colorCode": "black", "sizeSystem": "footwear_eu", "sizeLabel": "42", "price": 549.00, "stockQuantity": 0 },
+        { "sku": "BOOT-HK-BEI-42", "colorCode": "beige", "sizeSystem": "footwear_eu", "sizeLabel": "42", "price": 549.00, "stockQuantity": 3 }
+      ],
+      "images": [
+        { "storageKey": "catalog/products/waterproof-hiking-boot/main.webp", "altText": "מגפי הליכה שחורים", "displayOrder": 0, "isPrimary": true },
+        { "storageKey": "catalog/products/waterproof-hiking-boot/beige.webp", "colorCode": "beige", "altText": "מגפי הליכה בצבע בז'", "displayOrder": 1, "isPrimary": false }
+      ]
+    },
+    {
+      "slug": "canvas-tote-retired",
+      "primaryCategorySlug": "handbags",
+      "nameHe": "תיק טוט מקנבס",
+      "descriptionHe": "תיק טוט פשוט מקנבס. הדגם הופסק ואינו מוצע למכירה.",
+      "attributes": { "material": "canvas", "closure_type": "zipper" },
+      "isActive": false,
+      "variants": [
+        { "sku": "BAG-CT-BEI", "colorCode": "beige", "price": 119.00, "stockQuantity": 9 }
+      ],
+      "images": [
+        { "storageKey": "catalog/products/canvas-tote-retired/main.webp", "altText": "תיק טוט מקנבס בצבע בז'", "displayOrder": 0, "isPrimary": true }
+      ]
+    }
+  ]
+}

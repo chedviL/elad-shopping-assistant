@@ -4,9 +4,11 @@ Hebrew shopping assistant — Angular + ASP.NET Core (.NET 10) + Python AI servi
 The architecture is defined in a private master document that is not part of this repository; section references (§) in
 code comments point to it. Decisions taken and verified results are recorded in [docs/PROGRESS.md](docs/PROGRESS.md).
 
-> **Status: Phase 1 — Walking Skeleton.** Proves every communication hop with real calls. The diagnostics page,
-> `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table are temporary and are enabled
-> only in Development.
+> **Status: Phase 2 — Business database & catalog foundation.** The catalog schema (10 tables), the attribute
+> registry and derived search documents are in place, with a small deterministic development catalog. Schema:
+> [docs/DATABASE.md](docs/DATABASE.md); import/seed format: [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md).
+> The Phase 1 diagnostics page, `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table
+> are still temporary and are enabled only in Development.
 
 ## Architecture in one picture
 
@@ -57,7 +59,12 @@ cd frontend; npm start                          # http://localhost:4200 (proxies
 docker compose down                             # add -v to also delete the database volume
 ```
 
-Migrations are applied automatically on API startup in Development (`Database:ApplyMigrationsOnStartup`).
+Migrations are applied automatically on API startup in Development (`Database:ApplyMigrationsOnStartup`), followed by
+the idempotent development catalog seed (`Database:SeedDevelopmentCatalog`; existing entries are skipped, never
+overwritten). Outside Development the API refuses to start with either setting enabled.
+
+To browse the database read-only (DBeaver or `psql`, no credentials on the command line) see
+[docs/DATABASE.md §10](docs/DATABASE.md#10-צפייה-ב-db-לקריאה-בלבד-dbeaver--psql).
 
 ## Tests
 
@@ -72,14 +79,15 @@ On a memory-constrained machine wrap each command with the guard (hard timeout, 
 | .NET build | `../scripts/dotnet.ps1 build Shopping.slnx` (`backend/`) |
 | .NET unit | `../scripts/dotnet.ps1 test --project Shopping.Tests.Unit --no-build` |
 | .NET integration (real PostgreSQL + pgvector via Testcontainers) | `../scripts/dotnet.ps1 test --project Shopping.Tests.Integration --no-build` |
-| Python | `uv run pytest` and `uv run ruff check .` (`ai-service/`) |
-| Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run pytest -m gemini` (includes a real failover check) |
+| Python | `uv run python -m pytest` and `uv run ruff check .` (`ai-service/`) |
+| Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run python -m pytest -m gemini` (includes a real failover check) |
 | Angular | `npm run build` and `npx ng test --watch=false` (`frontend/`) |
 
 **Why `scripts/dotnet.ps1`?** It runs `dotnet` inside the official .NET 10 SDK Linux container. On machines where Windows
 Smart App Control blocks locally built DLLs, `dotnet run/test/ef` cannot run on the host. Elsewhere, plain `dotnet` in
 `backend/` works the same. EF migrations:
 `../scripts/dotnet.ps1 tool run dotnet-ef migrations add <Name> --project Shopping.Infrastructure --startup-project Shopping.Api --output-dir Persistence/Migrations`.
+For the same reason Python tests run as `python -m pytest`: Smart App Control may block the `pytest.exe` launcher that `uv` creates.
 
 ## Configuration
 

@@ -1,12 +1,16 @@
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+﻿using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using Shopping.Api;
 using Shopping.Api.Authentication;
 using Shopping.Api.Diagnostics;
 using Shopping.Api.Middleware;
+using Shopping.Application.Catalog;
+using Shopping.Application.Catalog.Import;
+using Shopping.Application.Search;
 using Shopping.Application.Skeleton;
 using Shopping.Infrastructure;
 using Shopping.Infrastructure.Persistence;
+using Shopping.Infrastructure.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +26,12 @@ builder.Services.AddInfrastructure();
 builder.Services.AddScoped<SkeletonToolService>();
 builder.Services.AddScoped<SkeletonRunService>();
 builder.Services.AddScoped<SystemStatusService>();
+// Catalog (Phase 2): write use cases, attribute registry, search documents, import.
+builder.Services.AddScoped<SearchDocumentService>();
+builder.Services.AddScoped<CategoryService>();
+builder.Services.AddScoped<AttributeRegistryService>();
+builder.Services.AddScoped<ProductService>();
+builder.Services.AddScoped<CatalogImportService>();
 
 builder.Services.AddOptions<DiagnosticsOptions>().BindConfiguration(DiagnosticsOptions.SectionName);
 builder.Services.AddInternalServiceAuthentication();
@@ -47,6 +57,15 @@ if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
 {
     using var scope = app.Services.CreateScope();
     await scope.ServiceProvider.GetRequiredService<ShoppingDbContext>().Database.MigrateAsync();
+}
+
+// Development only: idempotent, insert-only load of the small deterministic catalog (Seed/dev-catalog.json).
+if (app.Configuration.GetValue<bool>("Database:SeedDevelopmentCatalog"))
+{
+    var report = await DevelopmentCatalogSeeder.SeedAsync(app.Services, CancellationToken.None);
+    app.Logger.LogInformation(
+        "Development catalog seed: {Products} products, {Categories} categories, {Attributes} attributes created; {Skipped} existing entries skipped",
+        report.ProductsCreated, report.CategoriesCreated, report.AttributesCreated, report.Skipped.Count);
 }
 
 await app.RunAsync();

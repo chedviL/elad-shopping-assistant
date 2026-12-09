@@ -7,7 +7,7 @@
 |---|---|---|
 | Phase 1 — Walking Skeleton מקומי | הושלם ואושר | 2026-12-09 |
 | Phase 1.1 — ניהול ספקי AI ומפתחות | הושלם | 2026-12-09 |
-| Phase 2 — סכמת מסד הנתונים העסקית | לא התחיל (ממתין לאישור) | — |
+| Phase 2 — סכמת מסד הנתונים העסקית | הושלם, ממתין לאישור | 2026-12-09 |
 
 ---
 
@@ -98,7 +98,76 @@
 
 ---
 
-## רכיבים זמניים (להסרה או החלפה בשלב הסכמה העסקית)
+## Phase 2 — מסד הנתונים העסקי ויסודות הקטלוג
+
+**מטרה:** סכמת קטלוג אמיתית שאוכפת את כללי העסק, Registry של מאפיינים דינמיים ומסמכי חיפוש נגזרים.
+לא כולל כלים ל-LLM, חיפוש או שיחה (Phase 3 ואילך).
+פירוט מלא: [DATABASE.md](DATABASE.md) (סכמה, ERD, אכיפה, אינדקסים) ו-[CATALOG_IMPORT.md](CATALOG_IMPORT.md).
+
+### מה מומש
+
+- **10 טבלאות:** ‏`categories`, `products`, `product_categories`, `product_variants`, `colors`, `sizes`, `product_images`,
+  `attribute_definitions`, `category_attributes`, `product_search_documents`.
+  - שש הטבלאות של משתמשים ושיחה מתועדות בלבד.
+  - המיגרציה היא `20261209130705_CatalogSchema`. היא מוסיפה טבלאות בלבד, ו-`skeleton_items` נשאר עד Phase 3.
+- **Domain:** ישויות עם אינווריאנטים; ‏`CategoryTree` (ירושה, נראות, מניעת מעגלים); ‏`AttributeValidator`; ‏`ProductImageSelection`; ‏`ProductSearchDocument`.
+- **Application:**
+  - `ProductService`, `CategoryService`, `AttributeRegistryService`, `SearchDocumentService`, `CatalogImportService`.
+  - כל כתיבה רצה בטרנזקציה אחת עם נעילת advisory של הקטלוג.
+- **Infrastructure:**
+  - קונפיגורציות EF עם 36 CHECK, ‏12 FK ו-25 אינדקסים מפורשים, בשמות snake_case.
+  - `CatalogQueries`: ‏CTE רקורסיבי עם `CYCLE`, שאילתת SKU-first, ו-cosine מדויק.
+- **Seed פיתוח:**
+  - 8 מוצרים, 12 קטגוריות, 11 מאפיינים, 19 SKU.
+  - כולל מקרי קצה: מוצר לא פעיל, קטגוריה מכובה עם ילד פעיל, SKU לא פעיל, מוצר שכולו אזל, מבצע על SKU שאזל.
+  - הוא אידמפוטנטי ונטען ב-Development בלבד.
+
+### החלטות וסטיות ממסמך האב
+
+| החלטה | סיבה |
+|---|---|
+| ‏`products.slug` ייחודי (תוספת) | מפתח טבעי לייבוא אידמפוטנטי ולהפניות יציבות |
+| ‏`categories.allowed_size_systems text[]` (תוספת) | מגביל מערכות מידות לקטגוריה; ‏`NULL` = ירושה, `[]` = ללא מידות |
+| ‏`allowed_values` = מערך `{value, labelHe}` | קוד יציב למסננים, תווית עברית לתצוגה ולמסמך |
+| וריאנטים: צורה אחידה, מערכת מידות אחת, צבע ומידה לא ניתנים לשינוי | שילוב (צבע, מידה) הוא זהות ה-SKU; שינוי שלו הוא SKU חדש |
+| כללים בין שורות ב-Application (ולא triggers), תחת advisory lock | בדיקים, קריאים, ונותנים קוד שגיאה ברור; ה-DB אוכף כל מה שאפשר בשורה/אינדקס. פירוט המנגנון והמגבלות: DATABASE.md §7.1 |
+| ‏RESTRICT על כל FK, ‏CASCADE רק למסמך החיפוש | מכבים ולא מוחקים; המסמך נגזר וניתן לבנייה מחדש |
+| מחיר ומלאי אינם במסמך החיפוש | שינוי מחיר/מלאי אינו מחייב embedding מחדש |
+| אין HNSW/IVFFlat, אין GIN על `attributes` עדיין | סריקה מדויקת מספיקה לקטלוג קטן; אינדקסים יתווספו לפי מדידה (§6.6) |
+| כל המסמכים ב-seed הם `pending` | נקודות הקצה לאינדוקס והחיבור ל-Python נדחו ל-Phase 3; מחזור החיים נבדק בבדיקות |
+| ‏`StartupGuards`: גם מיגרציות בעלייה וה-seed נחסמים מחוץ ל-Development | מסמך האב §6.6: לא לבצע Migration בכל cold start |
+| ‏§22.1 במסמך האב (30–50 מוצרים וכלים ב-Phase 2) הוחלף | לפי הגדרת Phase 2 שאושרה: סכמה ויסודות בלבד |
+
+### תוצאות בפועל
+
+| בדיקה | תוצאה |
+|---|---|
+| ‏.NET יחידה | 88/88 |
+| ‏.NET אינטגרציה (PostgreSQL 17 + pgvector אמיתי) | 101/101 (מתוכן 86 חדשות בקטלוג, כולל 4 בדיקות concurrency אמיתיות, ועוד 2 חדשות ב-DeploymentSafety) |
+| בדיקות concurrency (‏3 הרצות חוזרות) | 4/4 בכל הרצה |
+| Python | 48/48 (ללא שינוי קוד) |
+| Angular | 7/7 + ‏`npm run build` תקין (ללא שינוי קוד) |
+| ‏`smoke.ps1` מול ה-stack המלא עם Gemini אמיתי, אחרי המיגרציה | 12/12 |
+| מיגרציה על ה-DB המקומי הקיים (volume של Phase 1) | הוחלה; 4 שורות `skeleton_items` נשמרו; seed יצר 8 מוצרים |
+| הפעלה חוזרת של ה-API | ‏"No migrations were applied"; ‏seed: ‏0 נוצרו, 76 דולגו |
+| סכמה פיזית (psql לקריאה בלבד) | 25 אינדקסים, 12 FK, 36 CHECK בקטלוג; ‏`CREATE TABLE` נדחה במצב read-only |
+
+**ממצאים במהלך העבודה:**
+- `pytest.exe` שנוצר ע"י uv נחסם ע"י Smart App Control. ‏`python -m pytest` עוקף זאת בלי לבטל את ההגנה.
+- 3 תקלות שנמצאו בבדיקות עצמן ותוקנו:
+  - המרת `InlineData` מ-int ל-`double?`
+  - ‏cast חסר ל-`"char"` ב-SQL
+  - תלות סדר בין שתי בדיקות
+
+### לא נכלל (Phase 3)
+
+- כלים ל-LLM (חיפוש, סינון, פרטי מוצר) ונקודות הקצה לאינדוקס.
+- התאמת Python ל-`product_search_documents`.
+- הסרת רכיבי ה-Skeleton.
+
+---
+
+## רכיבים זמניים (להסרה או החלפה ב-Phase 3)
 
 - הטבלה `skeleton_items`, הישות `SkeletonItem` והמיגרציה `InitialSkeleton`.
 - נתיבי `/api/skeleton/*`, `/internal/tools/skeleton/*` ו-`/internal/index/skeleton/*`.

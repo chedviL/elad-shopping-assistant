@@ -21,5 +21,12 @@ internal static class StartupGuards
         if (!string.IsNullOrEmpty(staticToken))
             throw new InvalidOperationException(
                 "Static service tokens are development-only. Cloud deployments must use Google-signed ID tokens.");
+
+        // Schema changes and demo data are never applied implicitly by a public instance:
+        // production migrations run as a separate, explicit step.
+        if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
+            throw new InvalidOperationException("Automatic migrations on startup are development-only.");
+        if (app.Configuration.GetValue<bool>("Database:SeedDevelopmentCatalog"))
+            throw new InvalidOperationException("The development catalog seed is development-only.");
     }
 }
