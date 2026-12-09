@@ -79,6 +79,12 @@ class GenerateRegistryTests(unittest.TestCase):
         abbr = list(self.rules["colorSkuAbbr"].values())
         self.assertEqual(len(abbr), len(set(abbr)))
 
+    def test_manifest_records_the_contract_hash_for_both_line_endings(self):
+        manifest = json.loads(self.files["REGISTRY-MANIFEST.json"])
+        lf = self.raw.replace(b"\r\n", b"\n")
+        self.assertEqual(gen.hashlib.sha256(lf).hexdigest(), manifest["contractSha256Lf"])
+        self.assertEqual(gen.hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest(), manifest["contractSha256Crlf"])
+
     def test_a_contract_with_a_missing_table_fails_loudly(self):
         broken = self.raw.decode("utf-8").replace("| code | nameHe", "| kode | nameHe").encode("utf-8")
         with self.assertRaises(gen.ContractError):

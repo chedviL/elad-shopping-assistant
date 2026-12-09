@@ -11,5 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Shopping.Application\Shopping.Application.csproj" />
     <ProjectReference Include="..\Shopping.Domain\Shopping.Domain.csproj" />
+    <!-- The catalog validator is pure (in-memory) code; its tests need no database. -->
+    <ProjectReference Include="..\Shopping.CatalogTool\Shopping.CatalogTool.csproj" />
   </ItemGroup>
 </Project>

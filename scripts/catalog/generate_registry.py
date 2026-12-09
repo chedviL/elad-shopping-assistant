@@ -23,7 +23,7 @@ import os
 import re
 import sys
 
-GENERATOR_VERSION = "1.0.0"
+GENERATOR_VERSION = "1.1.0"
 CONTRACT_VERSION = "2.1"
 SIZE_SYSTEM_ORDER = ["clothing_alpha", "clothing_eu", "kids_eu", "footwear_eu"]
 ROOTS_WITH_ATTRIBUTES = ["clothing", "footwear", "bags", "accessories"]
@@ -369,6 +369,8 @@ def generate(contract_bytes):
         "generatorVersion": GENERATOR_VERSION,
         "contractVersion": CONTRACT_VERSION,
         "contractSha256Lf": contract_sha,
+        # The same text with CRLF line endings (how a Windows checkout or an external delivery may record it).
+        "contractSha256Crlf": sha256_text(text.replace("\n", "\r\n")),
         "contractSha256Raw": hashlib.sha256(contract_bytes).hexdigest(),
         "files": [{"file": k, "bytes": len(v.encode("utf-8")), "sha256": sha256_text(v)} for k, v in files.items()],
     }

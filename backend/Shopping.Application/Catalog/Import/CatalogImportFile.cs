@@ -76,4 +76,8 @@ public sealed record CatalogImportReport(
     int CategoriesCreated,
     int CategoryAttributesCreated,
     int ProductsCreated,
-    IReadOnlyList<string> Skipped);
+    IReadOnlyList<string> Skipped,
+    IReadOnlyList<ImportStageTiming> Stages);
+
+/// <summary>Wall-clock time of one import stage (inside the transaction) and how many entities it created.</summary>
+public sealed record ImportStageTiming(string Stage, int Created, long Milliseconds);
