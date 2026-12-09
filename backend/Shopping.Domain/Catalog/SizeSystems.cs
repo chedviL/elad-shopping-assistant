@@ -13,8 +13,9 @@ public static class SizeSystems
     public const string ClothingAlpha = "clothing_alpha"; // XS, S, M, L, XL
     public const string ClothingEu = "clothing_eu";       // 36, 38, 40 ...
     public const string FootwearEu = "footwear_eu";       // 36, 37, 38 ...
+    public const string KidsEu = "kids_eu";               // 92, 98, 104 ... 164 (height in cm)
 
-    public static readonly IReadOnlyList<string> All = [ClothingAlpha, ClothingEu, FootwearEu];
+    public static readonly IReadOnlyList<string> All = [ClothingAlpha, ClothingEu, FootwearEu, KidsEu];
 
     public static string Validate(string? value)
     {

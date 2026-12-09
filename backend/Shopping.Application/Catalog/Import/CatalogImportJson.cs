@@ -6,7 +6,9 @@ namespace Shopping.Application.Catalog.Import;
 
 /// <summary>
 /// Strict reader for catalog import files: camelCase, unknown properties rejected (typos fail loudly),
-/// explicit null rejected for non-nullable fields, numbers must be JSON numbers (no "249.90" strings).
+/// explicit null rejected for non-nullable fields, numbers must be JSON numbers (no "249.90" strings),
+/// and EVERY field must be present (an unknown value is written as an explicit null): a missing field
+/// never silently becomes a default such as false, 0 or "inherit".
 /// </summary>
 public static class CatalogImportJson
 {
@@ -16,6 +18,7 @@ public static class CatalogImportJson
         PropertyNameCaseInsensitive = false,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         RespectNullableAnnotations = true,
+        RespectRequiredConstructorParameters = true,
         NumberHandling = JsonNumberHandling.Strict,
         ReadCommentHandling = JsonCommentHandling.Disallow,
     };

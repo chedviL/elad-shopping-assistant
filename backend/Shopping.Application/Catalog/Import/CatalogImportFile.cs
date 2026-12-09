@@ -51,7 +51,7 @@ public sealed record CategoryImport(
 
 public sealed record VariantImport(
     string Sku, string? ColorCode, string? SizeSystem, string? SizeLabel,
-    decimal Price, decimal? SalePrice, int StockQuantity, bool IsActive = true);
+    decimal Price, decimal? SalePrice, int StockQuantity, bool IsActive);
 
 public sealed record ImageImport(string StorageKey, string? ColorCode, string AltText, int DisplayOrder, bool IsPrimary);
 

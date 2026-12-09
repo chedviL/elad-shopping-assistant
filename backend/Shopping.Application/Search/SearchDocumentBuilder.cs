@@ -21,7 +21,7 @@ namespace Shopping.Application.Search;
 /// </summary>
 public static class SearchDocumentBuilder
 {
-    public const string Version = "catalog-doc-v1";
+    public const string Version = "catalog-doc-v2";
 
     public static (string Text, string ContentHash) Build(Product product, CatalogSnapshot snapshot)
     {
@@ -60,7 +60,7 @@ public static class SearchDocumentBuilder
     {
         AttributeDataType.Boolean => value.Boolean ? "כן" : "לא",
         AttributeDataType.Integer or AttributeDataType.Decimal =>
-            value.Number.ToString(CultureInfo.InvariantCulture) + (definition.Unit is null ? string.Empty : " " + definition.Unit),
+            value.Number.ToString(CultureInfo.InvariantCulture) + (definition.Unit is null ? string.Empty : " " + AttributeUnits.LabelHe(definition.Unit)),
         AttributeDataType.Enum => definition.LabelFor(value.Text!),
         AttributeDataType.EnumList => string.Join(", ",
             definition.AllowedValues!.Where(a => value.TextList!.Contains(a.Value)).Select(a => a.LabelHe)),

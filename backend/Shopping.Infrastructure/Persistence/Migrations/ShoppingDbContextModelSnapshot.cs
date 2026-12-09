@@ -107,6 +107,8 @@ namespace Shopping.Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("ck_attribute_definitions_synonyms_array", "jsonb_typeof(synonyms) = 'array'");
 
                             t.HasCheckConstraint("ck_attribute_definitions_unit_numeric_only", "unit IS NULL OR data_type IN ('integer', 'decimal')");
+
+                            t.HasCheckConstraint("ck_attribute_definitions_unit_supported", "unit IS NULL OR unit IN ('cm', 'l', 'g', 'in')");
                         });
                 });
 
@@ -204,7 +206,7 @@ namespace Shopping.Infrastructure.Persistence.Migrations
 
                             t.HasCheckConstraint("ck_categories_not_own_parent", "parent_id IS NULL OR parent_id <> id");
 
-                            t.HasCheckConstraint("ck_categories_size_systems_supported", "allowed_size_systems IS NULL OR allowed_size_systems <@ ARRAY['clothing_alpha', 'clothing_eu', 'footwear_eu']::text[]");
+                            t.HasCheckConstraint("ck_categories_size_systems_supported", "allowed_size_systems IS NULL OR allowed_size_systems <@ ARRAY['clothing_alpha', 'clothing_eu', 'footwear_eu', 'kids_eu']::text[]");
 
                             t.HasCheckConstraint("ck_categories_slug_format", "slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'");
                         });
@@ -539,7 +541,7 @@ namespace Shopping.Infrastructure.Persistence.Migrations
 
                             t.HasCheckConstraint("ck_sizes_sort_order_non_negative", "sort_order >= 0");
 
-                            t.HasCheckConstraint("ck_sizes_system_supported", "size_system IN ('clothing_alpha', 'clothing_eu', 'footwear_eu')");
+                            t.HasCheckConstraint("ck_sizes_system_supported", "size_system IN ('clothing_alpha', 'clothing_eu', 'footwear_eu', 'kids_eu')");
                         });
                 });
 

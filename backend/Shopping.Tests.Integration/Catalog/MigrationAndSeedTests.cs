@@ -18,6 +18,7 @@ namespace Shopping.Tests.Integration.Catalog;
 public sealed class MigrationAndSeedTests(PostgresFixture postgres)
 {
     private const string SkeletonMigration = "20261209004746_InitialSkeleton";
+    private const string Phase2CatalogMigration = "20261209130705_CatalogSchema";
 
     private static readonly string[] CatalogTables =
     [
@@ -60,6 +61,46 @@ public sealed class MigrationAndSeedTests(PostgresFixture postgres)
     }
 
     [Fact]
+    public async Task Upgrading_a_phase2_catalog_keeps_its_data_and_accepts_kids_sizes_and_closed_units()
+    {
+        var connectionString = await postgres.CreateDatabaseAsync($"t_upgrade2_{Guid.NewGuid():N}"[..30]);
+        await using var factory = new ApiFactory(connectionString, overrides: new Dictionary<string, string?>
+        {
+            ["Database:ApplyMigrationsOnStartup"] = "false",
+        });
+
+        // 1. A Phase 2 database with the development catalog and a user edit.
+        await WithContext(factory, db => db.GetService<IMigrator>().MigrateAsync(Phase2CatalogMigration, Ct));
+        Assert.Equal(8, (await DevelopmentCatalogSeeder.SeedAsync(factory.Services, Ct)).ProductsCreated);
+        await WithContext(factory, db => db.Database.ExecuteSqlRawAsync(
+            "UPDATE product_variants SET stock_quantity = 42 WHERE sku = 'BAG-LHB-001'", Ct));
+        await WithContext(factory, async db =>
+        {
+            var refused = await Assert.ThrowsAsync<Npgsql.PostgresException>(() => db.Database.ExecuteSqlRawAsync(
+                "INSERT INTO sizes (label, size_system, sort_order) VALUES ('104', 'kids_eu', 104)", Ct));
+            Assert.Equal("ck_sizes_system_supported", refused.ConstraintName); // the Phase 2 schema refuses kids_eu
+        });
+
+        // 2. Upgrade.
+        await WithContext(factory, db => db.GetService<IMigrator>().MigrateAsync(null, Ct));
+
+        await WithContext(factory, async db =>
+        {
+            Assert.Empty(await db.Database.GetPendingMigrationsAsync(Ct));
+            Assert.Equal(42, await db.Database.SqlQueryRaw<int>(
+                "SELECT stock_quantity AS \"Value\" FROM product_variants WHERE sku = 'BAG-LHB-001'").SingleAsync(Ct));
+            Assert.Equal(8, await db.Database.SqlQueryRaw<int>("SELECT count(*)::int AS \"Value\" FROM products").SingleAsync(Ct));
+            Assert.Equal(1, await db.Database.ExecuteSqlRawAsync(
+                "INSERT INTO sizes (label, size_system, sort_order) VALUES ('104', 'kids_eu', 104)", Ct));
+            Assert.Equal(1, await db.Database.ExecuteSqlRawAsync(
+                "UPDATE categories SET allowed_size_systems = ARRAY['kids_eu'] WHERE slug = 'shirts'", Ct));
+        });
+
+        // 3. A second seed run is still a no-op.
+        Assert.Equal(0, (await DevelopmentCatalogSeeder.SeedAsync(factory.Services, Ct)).ProductsCreated);
+    }
+
+    [Fact]
     public async Task Seeding_twice_changes_nothing_and_never_overwrites_edited_data()
     {
         var db = await postgres.CatalogDatabaseAsync(nameof(MigrationAndSeedTests) + "_seed");
@@ -95,10 +136,10 @@ public sealed class MigrationAndSeedTests(PostgresFixture postgres)
             [new CategoryImport(category, "bags", "קטגוריית בדיקה", null, 90, true, null, null)],
             [
                 new ProductImport(Unique("ok-bag"), category, null, "תיק תקין", "תיאור", Json("""{"material": "nylon"}"""), true,
-                    [new VariantImport(UniqueSku("OK"), color, null, null, 100m, null, 1)], null),
+                    [new VariantImport(UniqueSku("OK"), color, null, null, 100m, null, 1, true)], null),
                 // Published without the required "material" (inherited from bags) -> the whole file must roll back.
                 new ProductImport(Unique("bad-bag"), category, null, "תיק פגום", "תיאור", Json("{}"), true,
-                    [new VariantImport(UniqueSku("BAD"), null, null, null, 100m, null, 1)], null),
+                    [new VariantImport(UniqueSku("BAD"), null, null, null, 100m, null, 1, true)], null),
             ]);
 
         await Rejects("missing_required_attribute", () => db.RunAsync<CatalogImportService>(s => s.ImportAsync(file, Ct)));
