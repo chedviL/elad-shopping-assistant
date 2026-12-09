@@ -11,6 +11,10 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Small deterministic development catalog (format: docs/CATALOG_IMPORT.md). -->
+    <EmbeddedResource Include="Seed\dev-catalog.json" LogicalName="Shopping.Infrastructure.Seed.dev-catalog.json" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Shopping.Application\Shopping.Application.csproj" />
     <ProjectReference Include="..\Shopping.Domain\Shopping.Domain.csproj" />
   </ItemGroup>
