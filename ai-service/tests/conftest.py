@@ -20,7 +20,7 @@ def make_settings(**overrides) -> Settings:
         ai_service_token=INBOUND_TOKEN,
         tools_service_token=TOOLS_TOKEN,
         dotnet_base_url=DOTNET,
-        llm_provider="fake",
+        ai_provider="fake",
     )
     values.update(overrides)
     return Settings(_env_file=None, **values)  # never read the developer's real .env in tests

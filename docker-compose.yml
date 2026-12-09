@@ -58,8 +58,14 @@ services:
       DOTNET_BASE_URL: http://api:8080
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?set AI_SERVICE_TOKEN in .env}
       TOOLS_SERVICE_TOKEN: ${TOOLS_SERVICE_TOKEN:?set TOOLS_SERVICE_TOKEN in .env}
-      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # Explicit provider choice, required (gemini | fake). Gemini never falls back to Fake silently.
+      AI_PROVIDER: ${AI_PROVIDER:?set AI_PROVIDER in .env (gemini or fake)}
+      # KEY1 = primary; KEY2..5 = backups used only when a key/project is rejected (not for quota).
+      GEMINI_API_KEY1: ${GEMINI_API_KEY1:-}
+      GEMINI_API_KEY2: ${GEMINI_API_KEY2:-}
+      GEMINI_API_KEY3: ${GEMINI_API_KEY3:-}
+      GEMINI_API_KEY4: ${GEMINI_API_KEY4:-}
+      GEMINI_API_KEY5: ${GEMINI_API_KEY5:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
       GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-2}
       EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-768}

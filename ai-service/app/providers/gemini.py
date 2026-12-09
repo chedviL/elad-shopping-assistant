@@ -1,37 +1,34 @@
 """Gemini implementation (google-genai SDK, native async client).
 
 Model IDs come from configuration: Google retires model IDs regularly (e.g. gemini-2.0-flash is shut
-down), so nothing here hard-codes one.
+down), so nothing here hard-codes one. Every API call goes through GeminiKeyPool (key failover and
+bounded retry, see gemini_keys.py); this module only builds requests and reads responses.
 """
 
 from typing import Any
 
-from google import genai
-from google.genai import errors, types
+from google.genai import types
 
 from app.providers.base import LlmTurn, ProviderError, ToolCall, ToolResult, ToolSpec
-
-
-def _client(api_key: str, timeout_seconds: float) -> genai.Client:
-    return genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout_seconds * 1000)))
+from app.providers.gemini_keys import GeminiKeyPool
 
 
 class GeminiLlm:
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str, timeout_seconds: float) -> None:
+    def __init__(self, pool: GeminiKeyPool, model: str) -> None:
         self.model = model
-        self._client = _client(api_key, timeout_seconds)
+        self._pool = pool
 
     def start(self, *, system: str, user_message: str, tools: list[ToolSpec]) -> "GeminiConversation":
-        return GeminiConversation(self._client, self.model, system, user_message, tools)
+        return GeminiConversation(self._pool, self.model, system, user_message, tools)
 
 
 class GeminiConversation:
     def __init__(
-        self, client: genai.Client, model: str, system: str, user_message: str, tools: list[ToolSpec]
+        self, pool: GeminiKeyPool, model: str, system: str, user_message: str, tools: list[ToolSpec]
     ) -> None:
-        self._client = client
+        self._pool = pool
         self._model = model
         self._contents: list[types.Content] = [
             types.Content(role="user", parts=[types.Part.from_text(text=user_message)])
@@ -64,17 +61,16 @@ class GeminiConversation:
                 )
             )
 
-        try:
-            response = await self._client.aio.models.generate_content(
+        # The whole history is resent on every call, so a key failover mid-conversation is possible.
+        response = await self._pool.call(
+            "generate_content",
+            lambda client: client.aio.models.generate_content(
                 model=self._model, contents=self._contents, config=self._config
-            )
-        except errors.APIError as ex:
-            raise ProviderError(f"Gemini API error {ex.code}") from ex
-        except Exception as ex:  # network / timeout inside the SDK
-            raise ProviderError(f"Gemini call failed: {type(ex).__name__}") from ex
+            ),
+        )
 
         if not response.candidates or response.candidates[0].content is None:
-            raise ProviderError("Gemini returned no candidate content")
+            raise ProviderError("Gemini returned no candidate content", code="invalid_response")
 
         # Keep the model's own turn verbatim: Gemini 3+ requires its thought signatures to be sent back.
         content = response.candidates[0].content
@@ -91,10 +87,10 @@ class GeminiConversation:
 class GeminiEmbedder:
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str, dimensions: int, timeout_seconds: float) -> None:
+    def __init__(self, pool: GeminiKeyPool, model: str, dimensions: int) -> None:
         self.model = model
         self.dimensions = dimensions
-        self._client = _client(api_key, timeout_seconds)
+        self._pool = pool
         # gemini-embedding-2 rejects task_type; the task is written into the text instead.
         self._task_in_text = model.startswith("gemini-embedding-2")
 
@@ -112,18 +108,18 @@ class GeminiEmbedder:
         config: dict[str, Any] = {"output_dimensionality": self.dimensions}
         if task_type:
             config["task_type"] = task_type
-        try:
-            response = await self._client.aio.models.embed_content(
+        response = await self._pool.call(
+            "embed_content",
+            lambda client: client.aio.models.embed_content(
                 model=self.model, contents=text, config=types.EmbedContentConfig(**config)
-            )
-        except errors.APIError as ex:
-            raise ProviderError(f"Gemini embedding error {ex.code}") from ex
-        except Exception as ex:
-            raise ProviderError(f"Gemini embedding failed: {type(ex).__name__}") from ex
+            ),
+        )
 
         if not response.embeddings or not response.embeddings[0].values:
-            raise ProviderError("Gemini returned no embedding")
+            raise ProviderError("Gemini returned no embedding", code="invalid_response")
         values = list(response.embeddings[0].values)
         if len(values) != self.dimensions:
-            raise ProviderError(f"Expected {self.dimensions} dimensions, got {len(values)}")
+            raise ProviderError(
+                f"Expected {self.dimensions} dimensions, got {len(values)}", code="invalid_response"
+            )
         return values

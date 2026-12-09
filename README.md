@@ -38,7 +38,8 @@ Docker Desktop, Node.js 24 LTS, Python 3.13 + [uv](https://docs.astral.sh/uv/), 
 
 ```powershell
 ./scripts/init-env.ps1          # creates .env with random local secrets (never committed)
-# optional: put a real key in .env -> GEMINI_API_KEY=...   (without it the Fake provider is used)
+# then choose the provider explicitly in .env:
+#   AI_PROVIDER=gemini + GEMINI_API_KEY1 (primary) [+ GEMINI_API_KEY2..5 backups]   or   AI_PROVIDER=fake (offline)
 cd frontend; npm ci; cd ..
 cd ai-service; uv sync; cd ..
 ```
@@ -71,7 +72,7 @@ On a memory-constrained machine wrap each command with the guard (hard timeout, 
 | .NET unit | `../scripts/dotnet.ps1 test --project Shopping.Tests.Unit --no-build` |
 | .NET integration (real PostgreSQL + pgvector via Testcontainers) | `../scripts/dotnet.ps1 test --project Shopping.Tests.Integration --no-build` |
 | Python | `uv run pytest` and `uv run ruff check .` (`ai-service/`) |
-| Python, live Gemini (needs `GEMINI_API_KEY`) | `uv run pytest -m gemini` |
+| Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run pytest -m gemini` (includes a real failover check) |
 | Angular | `npm run build` and `npx ng test --watch=false` (`frontend/`) |
 
 **Why `scripts/dotnet.ps1`?** It runs `dotnet` inside the official .NET 10 SDK Linux container. On machines where Windows
@@ -88,7 +89,27 @@ All settings come from environment variables (`.env` for Compose; see `.env.exam
 | `POSTGRES_*` | postgres, api | Local database credentials |
 | `AI_SERVICE_TOKEN` | api → ai-service | Static dev token .NET presents to Python |
 | `TOOLS_SERVICE_TOKEN` | ai-service → api | Static dev token Python presents to .NET internal tools |
-| `LLM_PROVIDER` | ai-service | `auto` (Gemini if a key exists, else Fake), `gemini`, `fake` |
-| `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS` | ai-service | Model provider settings |
+| `AI_PROVIDER` | ai-service | **Required**: `gemini` or `fake`. No default, no silent fallback (see below) |
+| `GEMINI_API_KEY1` … `GEMINI_API_KEY5` | ai-service | Key 1 = primary, 2–5 = backups (one Google Cloud project each) |
+| `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS` | ai-service | Model IDs (defaults: `gemini-3.5-flash-lite`, `gemini-embedding-2`, 768) |
+| `GEMINI_TIMEOUT_SECONDS`, `GEMINI_MAX_ATTEMPTS`, `GEMINI_RETRY_BUDGET_SECONDS` | ai-service | Per-attempt timeout (15 s), attempts per key (3), total retry budget (20 s) |
 
 Static tokens and diagnostics routes are **development only**: the API refuses to start outside Development if either is enabled.
+
+### AI provider and keys
+
+- `AI_PROVIDER` is chosen explicitly. With `gemini`, the service refuses to start without `GEMINI_API_KEY1`, and a failing
+  Gemini returns an error code (`llm_auth_failed`, `llm_quota_exceeded`, `llm_unavailable`, `llm_bad_request`); it is
+  **never** answered by the Fake provider. `fake` is for tests and offline local runs only.
+- Key handling lives entirely in `ai-service/app/providers/gemini_keys.py` (the orchestrator never sees keys):
+
+| Failure | Retry same key | Use next key | Result code |
+|---|---|---|---|
+| Key/project rejected (401, 403, invalid key) | no | **yes** | `auth_failed` if all keys are rejected |
+| Quota / rate limit (429) | only if Google's own retry delay fits the budget | **never** | `quota_exceeded` |
+| Overload / server error (408, 5xx), network timeout | yes, exponential backoff 0.5 s → 1 s → 2 s (cap 4 s, jitter) | no (provider-wide) | `unavailable` |
+| Invalid request (other 4xx), TLS verification failure | no | no | `bad_request` |
+
+- A rejected key is skipped for 10 minutes, then tried again. The SDK's own retries are disabled so attempts never multiply.
+- Logs name keys only by position (`key=key2`), with the correlation id; key values are never logged, and configuration
+  errors never echo values.

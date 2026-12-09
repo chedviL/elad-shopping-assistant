@@ -27,6 +27,10 @@ NEAREST_LIMIT = 3
 class LlmUnavailableError(Exception):
     """The model could not produce an answer. Reported as an error, never as an empty answer."""
 
+    def __init__(self, message: str, code: str) -> None:
+        super().__init__(message)
+        self.code = code  # provider-neutral category from ProviderError (e.g. quota_exceeded)
+
 
 @dataclass
 class Deps:
@@ -59,7 +63,7 @@ async def run_skeleton(message: str, correlation_id: str, deps: Deps) -> RunResp
             steps.append(
                 Step(name=f"llm.call#{llm_calls}", status="error", duration_ms=_ms(started), detail=str(ex))
             )
-            raise LlmUnavailableError(str(ex)) from ex
+            raise LlmUnavailableError(str(ex), ex.code) from ex
         detail = f"{len(turn.tool_calls)} tool call(s)" if turn.tool_calls else "final text"
         steps.append(Step(name=f"llm.call#{llm_calls}", status="ok", duration_ms=_ms(started), detail=detail))
         return turn
@@ -113,7 +117,7 @@ async def _nearest(message: str, correlation_id: str, deps: Deps, steps: list[St
         vector = await deps.embedder.embed_query(message)
     except ProviderError as ex:
         steps.append(Step(name="embedding.query", status="error", duration_ms=_ms(started), detail=str(ex)))
-        return NearestOutcome(status="error", error="embedding_failed")
+        return NearestOutcome(status="error", error=f"embedding_{ex.code}")
     steps.append(
         Step(name="embedding.query", status="ok", duration_ms=_ms(started), detail=f"{len(vector)} dims")
     )

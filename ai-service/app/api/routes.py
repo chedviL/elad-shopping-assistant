@@ -52,8 +52,8 @@ async def skeleton_run(body: RunRequest, cid: str = Depends(correlation_id), dep
     try:
         result = await run_skeleton(body.message, cid, deps)
     except LlmUnavailableError as ex:
-        logger.warning("LLM unavailable (correlation %s): %s", cid, ex)
-        return _problem(502, "llm_unavailable", cid)
+        logger.warning("LLM failed code=%s (correlation %s): %s", ex.code, cid, ex)
+        return _problem(502, f"llm_{ex.code}", cid)
     # One structured summary line per run; never the user's message or the model's answer.
     logger.info(
         "skeleton.run correlation=%s llm=%s/%s llm_calls=%d tools=%s nearest=%s steps=%s",
@@ -81,8 +81,8 @@ async def skeleton_index(cid: str = Depends(correlation_id), deps: Deps = Depend
         )
         return result
     except ProviderError as ex:
-        logger.warning("Embedding provider failed during indexing (correlation %s): %s", cid, ex)
-        return _problem(502, "embedding_unavailable", cid)
+        logger.warning("Embedding failed during indexing code=%s (correlation %s): %s", ex.code, cid, ex)
+        return _problem(502, f"embedding_{ex.code}", cid)
     except DotnetToolError as ex:
         logger.warning("Tool call failed during indexing (correlation %s): %s", cid, ex)
         return _problem(502, ex.code or "dotnet_unavailable", cid)

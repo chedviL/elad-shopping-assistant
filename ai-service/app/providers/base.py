@@ -9,7 +9,18 @@ from typing import Any, Protocol
 
 
 class ProviderError(Exception):
-    """The model provider failed (quota, timeout, network, invalid response)."""
+    """The model provider failed. `code` is a provider-neutral category the caller may report:
+
+    auth_failed     every configured key/project was rejected
+    quota_exceeded  rate/quota limit (never worked around by switching keys)
+    unavailable     provider overloaded, server error or network failure after limited retries
+    bad_request     the provider rejected the request itself (retrying cannot help)
+    invalid_response  the provider answered, but not in a usable shape
+    """
+
+    def __init__(self, message: str, code: str = "unavailable") -> None:
+        super().__init__(message)
+        self.code = code
 
 
 @dataclass(frozen=True)

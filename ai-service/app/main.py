@@ -1,4 +1,8 @@
-"""FastAPI entry point. Run locally: `uv run uvicorn app.main:app --port 8000`."""
+"""FastAPI entry point (app factory). Run locally: `uv run uvicorn --factory app.main:create_app --port 8000`.
+
+There is no module-level app instance on purpose: importing this module has no side effects and needs no
+configuration; settings are read (and validated) only when the server actually starts.
+"""
 
 import logging
 from collections.abc import AsyncIterator
@@ -52,6 +56,3 @@ def create_app(
     app.include_router(public)
     app.include_router(internal)
     return app
-
-
-app = create_app()

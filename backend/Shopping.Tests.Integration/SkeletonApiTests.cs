@@ -130,7 +130,7 @@ public sealed class SkeletonApiTests(PostgresFixture postgres) : IAsyncLifetime
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         var problem = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
-        Assert.Equal("ai-service_unavailable", problem.GetProperty("code").GetString());
+        Assert.Equal("ai_service_unavailable", problem.GetProperty("code").GetString());
         Assert.True(response.Headers.Contains("X-Correlation-Id"));
     }
 
