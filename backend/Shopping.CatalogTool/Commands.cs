@@ -242,8 +242,32 @@ internal static class Commands
         try { parsed = JsonSerializer.Deserialize<AttachmentsFile>(file.Bytes, CatalogImportJson.Options) ?? throw new InputException("Empty attachments file."); }
         catch (JsonException ex) { throw new InputException($"{file.Name} is not valid: {ex.Message}"); }
 
-        var issues = ValidateAttachments(parsed, file.Name);
+        var dryRun = cli.Flag("--dry-run");
         await using var services = BuildServices(cli);
+        var outcome = await AttachAsync(services, parsed, file.Name, dryRun, ct);
+        var result = new Dictionary<string, object?>
+        {
+            ["tool"] = "catalog-tool attach-images", ["file"] = new InputFile(file.Name, file.Sha256), ["dryRun"] = dryRun,
+            ["issues"] = outcome.Issues, ["added"] = outcome.Added, ["skippedIdentical"] = outcome.SkippedIdentical, ["failure"] = outcome.Failure,
+        };
+        Write(cli, JsonSerializer.Serialize(result, ValidationReport.JsonOptions));
+        foreach (var issue in outcome.Issues) Console.WriteLine($"  {issue.RuleId} {issue.Entity} {issue.Path}: {issue.Message}");
+        if (outcome.Failure is not null) { Console.WriteLine($"attach-images failed and was rolled back: {outcome.Failure}"); return 1; }
+        if (outcome.Issues.Any(i => i.Severity == Severity.Error)) { Console.WriteLine("attach-images: not started - the file has errors."); return 1; }
+        Console.WriteLine($"attach-images{(dryRun ? " (dry-run, rolled back)" : "")}: added={outcome.Added} skippedIdentical={outcome.SkippedIdentical}");
+        return 0;
+    }
+
+    internal sealed record AttachOutcome(List<ValidationIssue> Issues, int Added, int SkippedIdentical, string? Failure);
+
+    /// <summary>
+    /// Validates the attachments against the file rules and the database, then adds them through
+    /// <see cref="ProductService.AddImageAsync"/> in ONE transaction (all or none). Idempotent: a storageKey that
+    /// already exists with identical data is skipped; with different data it is an error (never updated).
+    /// </summary>
+    internal static async Task<AttachOutcome> AttachAsync(IServiceProvider services, AttachmentsFile parsed, string fileName, bool dryRun, CancellationToken ct)
+    {
+        var issues = ValidateAttachments(parsed, fileName);
         var toAdd = new List<Attachment>();
         var skipped = 0;
         using (var scope = services.CreateScope())
@@ -254,34 +278,24 @@ internal static class Commands
             {
                 var path = $"$.attachments[{i}]";
                 var product = await store.FindProductBySlugAsync(a.ProductSlug, ct);
-                if (product is null) { issues.Add(new ValidationIssue("I-08", Severity.Error, file.Name, path, a.ProductSlug, "Product does not exist in the database.")); continue; }
+                if (product is null) { issues.Add(new ValidationIssue("I-08", Severity.Error, fileName, path, a.ProductSlug, "Product does not exist in the database.")); continue; }
                 if (!product.Variants.Any(v => v.Color?.Code == a.ColorCode))
-                    issues.Add(new ValidationIssue("I-08", Severity.Error, file.Name, path + ".colorCode", a.ProductSlug, "Color is not one of the product's variant colors.", null, a.ColorCode));
+                    issues.Add(new ValidationIssue("I-08", Severity.Error, fileName, path + ".colorCode", a.ProductSlug, "Color is not one of the product's variant colors.", null, a.ColorCode));
                 var existing = product.Images.FirstOrDefault(im => im.StorageKey == a.StorageKey);
                 if (existing is not null)
                 {
                     var color = snapshot.Colors.FirstOrDefault(c => c.Id == existing.ColorId)?.Code;
-                    if (color == a.ColorCode && existing.AltText == a.AltText.Trim() && existing.DisplayOrder == a.DisplayOrder && !existing.IsPrimary) skipped++;
-                    else issues.Add(new ValidationIssue("I-08", Severity.Error, file.Name, path, a.ProductSlug, "storageKey exists with different data (attachments are never updated)."));
+                    if (color == a.ColorCode && existing.AltText == HebrewText.Normalize(a.AltText) && existing.DisplayOrder == a.DisplayOrder && !existing.IsPrimary) skipped++;
+                    else issues.Add(new ValidationIssue("I-08", Severity.Error, fileName, path, a.ProductSlug, "storageKey exists with different data (attachments are never updated)."));
                     continue;
                 }
                 if (product.Images.Any(im => im.DisplayOrder == a.DisplayOrder))
-                    issues.Add(new ValidationIssue("I-08", Severity.Error, file.Name, path + ".displayOrder", a.ProductSlug, "displayOrder already used by another image of the product."));
+                    issues.Add(new ValidationIssue("I-08", Severity.Error, fileName, path + ".displayOrder", a.ProductSlug, "displayOrder already used by another image of the product."));
                 toAdd.Add(a);
             }
         }
+        if (issues.Any(i => i.Severity == Severity.Error)) return new AttachOutcome(issues, 0, skipped, null);
 
-        var errors = issues.Count(i => i.Severity == Severity.Error);
-        var result = new Dictionary<string, object?> { ["tool"] = "catalog-tool attach-images", ["file"] = new InputFile(file.Name, file.Sha256), ["issues"] = issues };
-        if (errors > 0)
-        {
-            foreach (var issue in issues) Console.WriteLine($"  {issue.RuleId} {issue.Entity} {issue.Path}: {issue.Message}");
-            Write(cli, JsonSerializer.Serialize(result, ValidationReport.JsonOptions));
-            Console.WriteLine($"attach-images: not started - {errors} error(s).");
-            return 1;
-        }
-
-        var dryRun = cli.Flag("--dry-run");
         using (var scope = services.CreateScope())
         {
             var store = scope.ServiceProvider.GetRequiredService<ICatalogStore>();
@@ -294,20 +308,14 @@ internal static class Commands
             try
             {
                 if (dryRun) await store.InRolledBackTransactionAsync(AddAll, ct);
-                else await store.InTransactionAsync(AddAll, ct); // all attachments of the file, or none
+                else await store.InTransactionAsync(AddAll, ct);
             }
             catch (DomainRuleException ex)
             {
-                Console.WriteLine($"attach-images failed and was rolled back: {ex.Code}: {ex.Message}");
-                return 1;
+                return new AttachOutcome(issues, 0, skipped, $"{ex.Code}: {ex.Message}");
             }
         }
-        result["added"] = toAdd.Count;
-        result["skippedIdentical"] = skipped;
-        result["dryRun"] = dryRun;
-        Write(cli, JsonSerializer.Serialize(result, ValidationReport.JsonOptions));
-        Console.WriteLine($"attach-images{(dryRun ? " (dry-run, rolled back)" : "")}: added={toAdd.Count} skippedIdentical={skipped}");
-        return 0;
+        return new AttachOutcome(issues, toAdd.Count, skipped, null);
     }
 
     /// <summary>I-08 / I-03 / U-08 on the attachments file itself (contract §14.5).</summary>
