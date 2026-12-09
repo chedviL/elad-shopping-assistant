@@ -14,6 +14,7 @@
 | **אידמפוטנטי** | הרצה חוזרת של אותו קובץ לא משנה דבר. נתונים שנערכו ב-DB אחרי ייבוא קודם לא מתאפסים |
 | **גרנולריות מוצר** | slug קיים מדלג על המוצר כולו, כולל הווריאנטים והתמונות שלו |
 | **קריאה קפדנית** | שדה לא מוכר (שגיאת כתיב), `null` בשדה חובה, או מספר כמחרוזת (`"249.90"`) — נדחים (`invalid_import_file`) |
+| **כל השדות חובה** (מ-Phase 3A, חוזה v2.1) | כל שדה במבנה חייב להופיע במפורש, גם כשערכו `null` (למשל `"salePrice": null`). שדה חסר נדחה (`invalid_import_file`); אין ברירות מחדל שקטות |
 
 הדוח (`CatalogImportReport`) מחזיר את מספר הישויות שנוצרו מכל סוג, ואת רשימת הדילוגים בפורמט `kind:key`
 (למשל `product:leather-handbag`).
@@ -88,4 +89,52 @@
   - `colorCode` חייב להיות צבע של אחד הווריאנטים.
   - לכל היותר תמונה אחת `isPrimary`.
 
+- **מערכות מידות:** ‏`clothing_alpha`, `clothing_eu`, `footwear_eu`, `kids_eu` (מידות ילדים לפי גובה, 92–164).
+- **יחידות:** רשימה סגורה בלבד: ‏`cm`, `l`, `g`, `in`. במסמך החיפוש הן מוצגות בעברית (ס״מ, ליטר, גרם, אינץ'). יחידה אחרת נדחית (`unsupported_unit`).
+
 הרשימה המלאה של כללי הסכמה: [DATABASE.md](DATABASE.md).
+
+---
+
+## כלי הקטלוג (`catalog-tool`, מ-Phase 3A)
+
+אפליקציית קונסול ב-[`backend/Shopping.CatalogTool`](../backend/Shopping.CatalogTool). היא כותבת **רק** דרך `CatalogImportService` ושירותי ה-Application,
+באותה טרנזקציה ובאותה נעילת advisory כמו כל כתיבה אחרת.
+
+| פקודה | מה עושה | נוגעת ב-DB |
+|---|---|---|
+| `validate` | בודקת release (או קובצי מוצרים) מול ה-registry וכללי החוזה: ‏S/U/R/A/V/I/B/C וכיסוי F01–F26 | לא |
+| `import --dry-run` | אימות מלא, ואז ייבוא אמיתי בתוך טרנזקציה שתמיד מתבטלת (rollback), עם זמני כל שלב | קריאה + כתיבה שמתבטלת |
+| `import` | אימות, בדיקות DB (‏U-11, U-12), ואז ייבוא insert-only אידמפוטנטי | כן |
+| `attach-images` | מצרפת תמונות למוצרים קיימים מקובץ `image-attachments.json`: הכול או כלום, ותמונה זהה שכבר קיימת מדולגת | כן |
+| `migrate` | מחילה מיגרציות EF על ה-DB שנבחר | כן |
+
+**כללי בטיחות:**
+- מחרוזת החיבור נקראת **רק** מ-`CATALOG_DB_CONNECTION`. ‏`--target-database` חובה בכל פקודה שנוגעת ב-DB, והכלי מסרב לרוץ אם שם ה-DB במחרוזת שונה ממנו.
+- קודי יציאה: ‏`0` הצלחה, ‏`1` שגיאות אימות או ייבוא, ‏`2` שגיאת קלט או שימוש.
+- `--allow-pending-images` מאשר מוצרים ללא תמונות (אזהרה I-07). אושר **לסביבת ההדגמה המקומית בלבד**.
+- אזהרות ניתנות להשתקה רק דרך קובץ `--suppressions` עם סיבה לכל פריט. השתקה שלא נוצלה מדווחת (`SUP-01`). שגיאות אינן ניתנות להשתקה.
+
+**סדר העבודה (חוזה §16.3):**
+
+```powershell
+./scripts/dotnet.ps1 build Shopping.slnx                       # (backend/) הכלי רץ מה-DLL הבנוי
+./scripts/demo-db.ps1                                          # יוצר shopping_demo רק אם אינו קיים
+./scripts/catalog-tool.ps1 -Database shopping_demo migrate
+./scripts/catalog-tool.ps1 validate --registry /data/registry/contract-2.1 --release /data/releases/r2.1 `
+    --suppressions /data/validation/suppressions-r2.1.json --allow-pending-images --report /reports/validate-r2.1.json
+./scripts/catalog-tool.ps1 -Database shopping_demo import --registry /data/registry/contract-2.1 --release /data/releases/r2.1 `
+    --suppressions /data/validation/suppressions-r2.1.json --allow-pending-images --dry-run --report /reports/dry-run-r2.1.json
+# ואחרי dry run נקי: אותה פקודה בלי --dry-run
+```
+
+- כל הרצה עוברת דרך `scripts/run-guarded.ps1`, אחת בכל פעם.
+- `scripts/catalog-tool.ps1` מריץ את הכלי בקונטיינר ה-SDK. ‏`catalog-data/` מחובר לקריאה בלבד ב-`/data`, והדוחות נכתבים ל-`.logs/catalog-tool/` (‏`/reports`).
+- עם `-Database`, הקונטיינר מצטרף לרשת ה-compose ומקבל את מחרוזת החיבור לפי שם משתנה. הערך לא מופיע בשורת פקודה או בלוג.
+
+**שלמות ה-release וה-registry:**
+- ה-release נבדק מול ה-MANIFEST שלו: ‏SHA-256 לכל קובץ, וגם hash של מסמך החוזה (‏R-08). ה-hash מתקבל בשלוש צורות: ‏LF, ‏CRLF או הבתים כפי שהם, כי שורות הקובץ תלויות בפלטפורמה.
+- ה-registry (צבעים, מידות, מאפיינים, קטגוריות, כללים וסכמת JSON) נוצר באופן דטרמיניסטי מהחוזה על ידי
+  [`scripts/catalog/generate_registry.py`](../scripts/catalog/generate_registry.py) (Python stdlib בלבד), עם MANIFEST משלו.
+  הרצה חוזרת נותנת בתים זהים.
+- `catalog-data/` (ה-releases, ה-registry וקובצי ההשתקה) **אינו** ב-Git.

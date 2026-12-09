@@ -307,10 +307,12 @@ erDiagram
 ## 9. מיגרציות
 
 - `20261209004746_InitialSkeleton` (Phase 1) ו-`20261209130705_CatalogSchema` (Phase 2).
+- `20261209185331_KidsEuSizesAndClosedUnits` (Phase 3A): מערכת המידות `kids_eu` ו-CHECK על רשימת היחידות הסגורה. שדרוג DB של Phase 2 נבדק.
   - המיגרציה החדשה מוסיפה טבלאות בלבד ואינה נוגעת ב-`skeleton_items`.
   - שדרוג DB קיים של Phase 1 שומר את הנתונים שלו (נבדק).
 - מיגרציה אוטומטית בעלייה וה-seed של הפיתוח פועלים **רק ב-Development**. `StartupGuards` מסרב לעלות עם אחד מהם בכל סביבה אחרת.
 - מיגרציה בסביבה ציבורית תהיה צעד מפורש ונפרד.
+- **DB הדגמה נפרד (`shopping_demo`):** נוצר ב-`scripts/demo-db.ps1` ומקבל מיגרציות ונתונים רק דרך כלי הקטלוג (`migrate`, `import`). ה-seed של הפיתוח לא נטען אליו. ראו [CATALOG_IMPORT.md](CATALOG_IMPORT.md).
 
 ## 10. צפייה ב-DB לקריאה בלבד (DBeaver / psql)
 
