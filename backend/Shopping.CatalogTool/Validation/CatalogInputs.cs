@@ -97,10 +97,14 @@ public sealed class ReleaseBundle
     public required string ContractSha256 { get; init; }
     public required LoadedFile Manifest { get; init; }
     public required LoadedFile ProductsFile { get; init; }
+    public required string Directory { get; init; }
+
+    /// <summary>File names listed in the manifest (all verified against their sha256 on load).</summary>
+    public required IReadOnlyList<string> ListedFiles { get; init; }
 
     public static ReleaseBundle Load(string directory)
     {
-        var manifests = Directory.Exists(directory) ? Directory.GetFiles(directory, "MANIFEST-*.json") : [];
+        var manifests = System.IO.Directory.Exists(directory) ? System.IO.Directory.GetFiles(directory, "MANIFEST-*.json") : [];
         if (manifests.Length != 1)
             throw new InputException($"Expected exactly one MANIFEST-*.json in {directory}, found {manifests.Length}.");
         var manifestFile = LoadedFile.Read(manifests[0]);
@@ -116,7 +120,7 @@ public sealed class ReleaseBundle
         }
 
         var listed = root.GetProperty("files").EnumerateArray().Select(f => f.GetProperty("name").GetString()).ToHashSet();
-        var unlisted = Directory.GetFiles(directory).Select(Path.GetFileName)
+        var unlisted = System.IO.Directory.GetFiles(directory).Select(Path.GetFileName)
             .Where(n => n != manifestFile.Name && !listed.Contains(n)).ToList();
         if (unlisted.Count > 0)
             throw new InputException($"Files not listed in the release manifest: {string.Join(", ", unlisted)}.");
@@ -128,6 +132,8 @@ public sealed class ReleaseBundle
             ContractSha256 = root.GetProperty("contractSha256").GetString()!,
             Manifest = manifestFile,
             ProductsFile = LoadedFile.Read(Path.Combine(directory, root.GetProperty("importFiles").GetProperty("products").GetString()!)),
+            Directory = directory,
+            ListedFiles = listed.OfType<string>().ToList(),
         };
     }
 }

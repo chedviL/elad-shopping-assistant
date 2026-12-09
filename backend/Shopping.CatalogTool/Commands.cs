@@ -349,6 +349,175 @@ internal static class Commands
     internal static List<ValidationIssue> ValidateAttachmentsJson(byte[] json, string name) =>
         ValidateAttachments(JsonSerializer.Deserialize<AttachmentsFile>(json, CatalogImportJson.Options)!, name);
 
+    // =========================================================================================== update-descriptions
+    internal sealed record DescriptionChangelog(
+        string From, string To, string ContractVersion, string ProductsScope, IReadOnlyDictionary<string, string> SlugRenames,
+        IReadOnlyList<JsonElement> ModelPrefixChanges, int AddedSkuCount, int RemovedSkuCount, int RetainedSkuFieldChanges,
+        bool BriefsChanged, IReadOnlyList<ChangelogProduct> Products);
+
+    internal sealed record ChangelogProduct(string ModelPrefix, string Slug, IReadOnlyList<FieldChange> ProductFieldChanges, IReadOnlyList<string> Reason);
+
+    internal sealed record FieldChange(string Op, string Path, string OldValue, string Value);
+
+    internal sealed record DescriptionUpdateOutcome(
+        List<ValidationIssue> Issues, DescriptionUpdateReport? Report, string? Failure, Dictionary<string, long>? Verification);
+
+    /// <summary>
+    /// A release that changes ONLY descriptionHe (e.g. R2.2) cannot be re-imported: the import is insert-only. This command
+    /// validates the release like an import, checks that its changelog contains nothing but descriptionHe replacements that
+    /// match the release, checks that the database holds the base catalog (U-11 all products present, U-12 registry
+    /// identical), and then replaces the descriptions through <see cref="ProductService.UpdateDescriptionsAsync"/> in one
+    /// transaction. The changelog's old value is the precondition for every product.
+    /// </summary>
+    public static async Task<int> UpdateDescriptionsAsync(CommandLine cli, CancellationToken ct)
+    {
+        var dryRun = cli.Flag("--dry-run");
+        var (report, registry, products) = Validate(cli, importing: true);
+        PrintSummary(report);
+        var result = new Dictionary<string, object?> { ["tool"] = "catalog-tool update-descriptions", ["dryRun"] = dryRun, ["validation"] = report };
+        if (report.Counts.Errors > 0 || products.Data is null)
+        {
+            Write(cli, JsonSerializer.Serialize(result, ValidationReport.JsonOptions));
+            Console.WriteLine("update-descriptions: not started - validation has errors.");
+            return 1;
+        }
+
+        var release = ReleaseBundle.Load(cli.Required("--release"));
+        var changelogNames = release.ListedFiles.Where(n => n.StartsWith("catalog-changelog-", StringComparison.Ordinal)).ToList();
+        if (changelogNames.Count != 1) throw new InputException($"Expected exactly one catalog-changelog-*.json in the release, found {changelogNames.Count}.");
+        var changelogFile = LoadedFile.Read(Path.Combine(release.Directory, changelogNames[0]));
+        DescriptionChangelog changelog;
+        try { changelog = JsonSerializer.Deserialize<DescriptionChangelog>(changelogFile.Bytes, CatalogImportJson.Options) ?? throw new InputException("Empty changelog."); }
+        catch (JsonException ex) { throw new InputException($"{changelogFile.Name} is not a description-only changelog: {ex.Message}"); }
+        result["changelog"] = new InputFile(changelogFile.Name, changelogFile.Sha256);
+
+        await using var services = BuildServices(cli);
+        using (var scope = services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ShoppingDbContext>();
+            var pending = (await db.Database.GetPendingMigrationsAsync(ct)).ToList();
+            if (pending.Count > 0)
+                throw new InputException($"The target database has {pending.Count} pending migration(s); run 'catalog-tool migrate' first.");
+            var checks = await DatabaseChecks.RunAsync(scope.ServiceProvider.GetRequiredService<ICatalogStore>(), registry.Registry,
+                registry.RegistryFile.Name, products.Data, products.File.Name, ct);
+            result["databaseChecks"] = new { issues = checks.Issues, checks.ExistingRegistryEntities, checks.ProductsAlreadyImported };
+            if (checks.Issues.Count > 0 || !checks.ProductsAlreadyImported)
+            {
+                foreach (var issue in checks.Issues) Console.WriteLine($"  {issue.RuleId} {issue.Entity}: {issue.Message}");
+                Write(cli, JsonSerializer.Serialize(result, ValidationReport.JsonOptions));
+                Console.WriteLine("update-descriptions: not started - the database must already hold every product of the release and the same registry.");
+                return 1;
+            }
+        }
+
+        var clock = Stopwatch.StartNew();
+        var descriptions = (products.Data.Products ?? []).ToDictionary(p => p.Slug, p => p.DescriptionHe, StringComparer.Ordinal);
+        var outcome = await UpdateDescriptionsCoreAsync(services, changelog, release.Release, descriptions, changelogFile.Name, dryRun, ct);
+        result["issues"] = outcome.Issues;
+        result["report"] = outcome.Report;
+        result["failure"] = outcome.Failure;
+        result["verification"] = outcome.Verification;
+        result["updateMs"] = clock.ElapsedMilliseconds;
+        foreach (var issue in outcome.Issues) Console.WriteLine($"  {issue.RuleId} {issue.Entity} {issue.Path}: {issue.Message}");
+        if (outcome.Failure is null && outcome.Issues.Count == 0)
+            using (var scope = services.CreateScope())
+                result["databaseCounts"] = await CountsAsync(scope.ServiceProvider.GetRequiredService<ShoppingDbContext>(), ct);
+        Write(cli, JsonSerializer.Serialize(result, ValidationReport.JsonOptions));
+
+        if (outcome.Issues.Count > 0) { Console.WriteLine("update-descriptions: not started - the changelog is not a description-only change of this release."); return 1; }
+        if (outcome.Failure is not null) { Console.WriteLine($"update-descriptions failed and was rolled back: {outcome.Failure}"); return 1; }
+        var r = outcome.Report!;
+        Console.WriteLine($"update-descriptions{(dryRun ? " (dry-run, rolled back)" : " (committed)")}: updated={r.Updated} alreadyCurrent={r.AlreadyCurrent} " +
+                          $"documentsChanged={r.DocumentsChanged} ({clock.ElapsedMilliseconds} ms)");
+        if (outcome.Verification is { } v)
+            Console.WriteLine("verification (read-only): " + JsonSerializer.Serialize(v));
+        Console.WriteLine("database counts (read-only): " + JsonSerializer.Serialize(result["databaseCounts"]));
+        return 0;
+    }
+
+    /// <summary>Changelog checks, the update itself (dry run = rolled back) and a read-only verification of every product.</summary>
+    internal static async Task<DescriptionUpdateOutcome> UpdateDescriptionsCoreAsync(IServiceProvider services, DescriptionChangelog changelog,
+        string releaseName, IReadOnlyDictionary<string, string> releaseDescriptions, string fileName, bool dryRun, CancellationToken ct)
+    {
+        var issues = ValidateDescriptionChangelog(changelog, releaseName, releaseDescriptions, fileName);
+        if (issues.Count > 0) return new DescriptionUpdateOutcome(issues, null, null, null);
+
+        var changes = changelog.Products.Select(p => new DescriptionChange(p.Slug, p.ProductFieldChanges[0].OldValue, p.ProductFieldChanges[0].Value)).ToList();
+        DescriptionUpdateReport? report = null;
+        using (var scope = services.CreateScope())
+        {
+            var store = scope.ServiceProvider.GetRequiredService<ICatalogStore>();
+            var productService = scope.ServiceProvider.GetRequiredService<ProductService>();
+            try
+            {
+                if (dryRun) await store.InRolledBackTransactionAsync(async tx => report = await productService.UpdateDescriptionsAsync(changes, tx), ct);
+                else report = await productService.UpdateDescriptionsAsync(changes, ct);
+            }
+            catch (DomainRuleException ex)
+            {
+                return new DescriptionUpdateOutcome(issues, null, $"{ex.Code}: {ex.Message}", null);
+            }
+        }
+        if (dryRun) return new DescriptionUpdateOutcome(issues, report, null, null);
+
+        using (var scope = services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ShoppingDbContext>();
+            var slugs = changes.Select(c => c.Slug).ToList();
+            var rows = await db.Products.AsNoTracking().Where(p => slugs.Contains(p.Slug))
+                .Join(db.ProductSearchDocuments.AsNoTracking(), p => p.Id, d => d.ProductId, (p, d) => new
+                {
+                    p.Slug, p.DescriptionHe, d.DocumentText, d.ContentHash, d.BuilderVersion, d.IndexStatus,
+                })
+                .ToListAsync(ct);
+            var expected = changes.ToDictionary(c => c.Slug, c => c.NewDescriptionHe, StringComparer.Ordinal);
+            var verification = new Dictionary<string, long>
+            {
+                ["products"] = changes.Count,
+                ["withDocument"] = rows.Count,
+                ["descriptionEqualsRelease"] = rows.Count(r => r.DescriptionHe == expected[r.Slug]),
+                ["documentContainsDescription"] = rows.Count(r => r.DocumentText.Split('\n').Contains("תיאור: " + r.DescriptionHe)),
+                ["documentHashMatchesText"] = rows.Count(r => r.ContentHash == SearchDocumentBuilder.Hash(r.DocumentText)),
+                ["documentCurrentBuilder"] = rows.Count(r => r.BuilderVersion == SearchDocumentBuilder.Version),
+                ["documentPending"] = rows.Count(r => r.IndexStatus == IndexStatus.Pending),
+            };
+            if (verification.Where(kv => kv.Key != "documentPending").Any(kv => kv.Value != changes.Count))
+                return new DescriptionUpdateOutcome(issues, report, "verification_failed: " + JsonSerializer.Serialize(verification), verification);
+            return new DescriptionUpdateOutcome(issues, report, null, verification);
+        }
+    }
+
+    /// <summary>The changelog must describe exactly a descriptionHe-only change whose new values are the release's descriptions.</summary>
+    internal static List<ValidationIssue> ValidateDescriptionChangelog(DescriptionChangelog changelog, string releaseName,
+        IReadOnlyDictionary<string, string> releaseDescriptions, string name)
+    {
+        var issues = new List<ValidationIssue>();
+        void Error(string? path, string entity, string message) => issues.Add(new ValidationIssue("CHG-01", Severity.Error, name, path, entity, message));
+        if (changelog.To != releaseName) Error("$.to", "changelog", $"The changelog leads to {changelog.To}, not to the release {releaseName}.");
+        if (changelog.SlugRenames.Count > 0 || changelog.ModelPrefixChanges.Count > 0 || changelog.AddedSkuCount != 0 || changelog.RemovedSkuCount != 0
+            || changelog.RetainedSkuFieldChanges != 0 || changelog.BriefsChanged)
+            Error("$", "changelog", "The changelog changes more than descriptions (renames, SKUs or briefs).");
+        if (changelog.Products.Count == 0) Error("$.products", "changelog", "The changelog lists no products.");
+        foreach (var g in changelog.Products.GroupBy(p => p.Slug, StringComparer.Ordinal).Where(g => g.Count() > 1))
+            Error("$.products", g.Key, "Product listed more than once.");
+        foreach (var (p, i) in changelog.Products.Select((p, i) => (p, i)))
+        {
+            var path = $"$.products[{i}]";
+            if (p.ProductFieldChanges.Count != 1 || p.ProductFieldChanges[0] is not { Op: "replace", Path: "/descriptionHe" })
+            {
+                Error(path + ".productFieldChanges", p.Slug, "Only one 'replace /descriptionHe' change per product is allowed.");
+                continue;
+            }
+            if (!releaseDescriptions.TryGetValue(p.Slug, out var released))
+                Error(path + ".slug", p.Slug, "Product is not in the release.");
+            else if (released != p.ProductFieldChanges[0].Value)
+                Error(path + ".productFieldChanges[0].value", p.Slug, "The new value differs from the release's descriptionHe.");
+            if (p.ProductFieldChanges[0].OldValue == p.ProductFieldChanges[0].Value)
+                Error(path + ".productFieldChanges[0]", p.Slug, "Old and new value are identical.");
+        }
+        return issues;
+    }
+
     // =========================================================================================== migrate
     public static async Task<int> MigrateAsync(CommandLine cli, CancellationToken ct)
     {

@@ -12,6 +12,8 @@ internal sealed class CommandLine
           catalog-tool import   --registry <dir> --release <dir> --target-database <name>
                                 [--dry-run] [--allow-pending-images] [--suppressions <file>] [--report <file>]
           catalog-tool attach-images --file <image-attachments.json> --target-database <name> [--dry-run] [--report <file>]
+          catalog-tool update-descriptions --registry <dir> --release <dir> --target-database <name>
+                                [--dry-run] [--allow-pending-images] [--suppressions <file>] [--report <file>]
           catalog-tool migrate  --target-database <name>
         The database connection string is read from the CATALOG_DB_CONNECTION environment variable only.
         """;

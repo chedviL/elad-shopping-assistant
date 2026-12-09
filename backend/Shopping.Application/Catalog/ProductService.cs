@@ -11,6 +11,12 @@ public sealed record VariantInput(
 
 public sealed record ImageInput(string StorageKey, string? ColorCode, string AltText, int DisplayOrder, bool IsPrimary);
 
+/// <summary>One description replacement: the text expected in the database now, and its new value.</summary>
+public sealed record DescriptionChange(string Slug, string ExpectedDescriptionHe, string NewDescriptionHe);
+
+/// <summary>Updated = descriptions replaced; AlreadyCurrent = already had the new text; DocumentsChanged = search documents with a new hash.</summary>
+public sealed record DescriptionUpdateReport(int Updated, int AlreadyCurrent, int DocumentsChanged);
+
 public sealed record CreateProductCommand(
     string Slug,
     string PrimaryCategorySlug,
@@ -81,6 +87,54 @@ public sealed class ProductService(ICatalogStore store, SearchDocumentService do
 
     public Task UpdateDetailsAsync(string slug, string nameHe, string descriptionHe, CancellationToken ct) =>
         MutateAsync(slug, (product, _, now) => product.UpdateDetails(nameHe, descriptionHe, now), ct);
+
+    /// <summary>
+    /// Replaces the descriptions of many products in ONE transaction under the catalog write lock (all or none),
+    /// e.g. a reviewed catalog release that changes only descriptionHe. Each change carries the description it
+    /// expects to replace: a product whose current text is neither the expected nor the new text is rejected
+    /// (<c>description_precondition_failed</c>), so a later manual edit is never overwritten silently. A product
+    /// that already has the new text is counted as already current (re-runs change nothing). Search documents
+    /// of the changed products are rebuilt in the same commit.
+    /// </summary>
+    public async Task<DescriptionUpdateReport> UpdateDescriptionsAsync(IReadOnlyList<DescriptionChange> changes, CancellationToken ct)
+    {
+        var duplicate = changes.GroupBy(c => c.Slug, StringComparer.Ordinal).FirstOrDefault(g => g.Count() > 1);
+        if (duplicate is not null)
+            throw new DomainRuleException("duplicate_product_slug", $"Product '{duplicate.Key}' appears more than once.");
+
+        DescriptionUpdateReport report = new(0, 0, 0);
+        await store.InTransactionAsync(async tx =>
+        {
+            var snapshot = await store.LoadSnapshotAsync(tx);
+            var now = clock.GetUtcNow();
+            var changed = new List<Product>();
+            var alreadyCurrent = 0;
+            foreach (var change in changes)
+            {
+                var product = await store.FindProductBySlugAsync(CatalogFormats.Slug(change.Slug, "Product slug"), tx)
+                    ?? throw new DomainRuleException("product_not_found", $"Product '{change.Slug}' does not exist.");
+                var target = CatalogFormats.RequiredText(change.NewDescriptionHe, "Product description", Product.DescriptionMaxLength);
+                if (product.DescriptionHe == target) { alreadyCurrent++; continue; }
+                var expected = CatalogFormats.RequiredText(change.ExpectedDescriptionHe, "Product description", Product.DescriptionMaxLength);
+                if (product.DescriptionHe != expected)
+                    throw new DomainRuleException("description_precondition_failed",
+                        $"Product '{product.Slug}' has a description that is neither the expected old text nor the new text; nothing was changed.");
+
+                product.UpdateDetails(product.NameHe, target, now);
+                CatalogConsistency.EnsureValid(product, snapshot);
+                changed.Add(product);
+            }
+
+            var before = (await store.FindSearchDocumentsAsync(changed.Select(p => p.Id).ToList(), tx))
+                .ToDictionary(d => d.Key, d => d.Value.ContentHash);
+            await documents.RefreshAsync(changed, snapshot, tx);
+            var after = await store.FindSearchDocumentsAsync(changed.Select(p => p.Id).ToList(), tx);
+            var documentsChanged = changed.Count(p => !before.TryGetValue(p.Id, out var hash) || after[p.Id].ContentHash != hash);
+            await store.SaveChangesAsync(tx);
+            report = new DescriptionUpdateReport(changed.Count, alreadyCurrent, documentsChanged);
+        }, ct);
+        return report;
+    }
 
     public Task SetAttributesAsync(string slug, ProductAttributes attributes, CancellationToken ct) =>
         MutateAsync(slug, (product, _, now) => product.SetAttributes(attributes, now), ct);

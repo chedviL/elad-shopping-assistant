@@ -20,6 +20,7 @@ internal static class Program
                 "validate" => await Commands.ValidateAsync(cli),
                 "import" => await Commands.ImportAsync(cli, cts.Token),
                 "attach-images" => await Commands.AttachImagesAsync(cli, cts.Token),
+                "update-descriptions" => await Commands.UpdateDescriptionsAsync(cli, cts.Token),
                 "migrate" => await Commands.MigrateAsync(cli, cts.Token),
                 _ => throw new InputException(CommandLine.Usage),
             };
