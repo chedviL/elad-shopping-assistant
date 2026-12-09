@@ -1,8 +1,10 @@
 """Tests for generate_registry.py (standard library unittest).
 
 Run:  python -I scripts/catalog/test_generate_registry.py
-The contract is a local document; tests that need it are skipped when it is absent.
+The contract (docs/CATALOG_GENERATION_REVIEW.md) is part of the repository. If it is missing the tests FAIL, never skip:
+a silent skip would hide that the registry can no longer be reproduced.
 """
+import hashlib
 import json
 import os
 import sys
@@ -15,15 +17,25 @@ import generate_registry as gen  # noqa: E402
 CONTRACT = os.path.join(HERE, "..", "..", "docs", "CATALOG_GENERATION_REVIEW.md")
 
 
-@unittest.skipUnless(os.path.exists(CONTRACT), "contract document not present")
+# sha256 of contract v2.1 with LF line endings, as recorded in the catalog releases (R-08). Changing the contract is a
+# deliberate, approved step: update this value together with the contract version.
+CONTRACT_SHA256_LF = "b34ca765a4263260ad70bc56d5a8626efb9daed9df0348ad9f3276022f2d5da0"
+
+
 class GenerateRegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not os.path.exists(CONTRACT):
+            raise AssertionError(f"Contract document missing: {os.path.normpath(CONTRACT)} must be in the repository.")
         with open(CONTRACT, "rb") as f:
             cls.raw = f.read()
         cls.files = gen.generate(cls.raw)
         cls.registry = json.loads(cls.files["catalog-registry.json"])
         cls.rules = json.loads(cls.files["catalog-rules.json"])
+
+    def test_the_contract_is_the_approved_version(self):
+        lf = self.raw.replace(b"\r\n", b"\n")
+        self.assertEqual(CONTRACT_SHA256_LF, hashlib.sha256(lf).hexdigest())
 
     def test_output_is_byte_for_byte_deterministic(self):
         self.assertEqual(self.files, gen.generate(self.raw))
