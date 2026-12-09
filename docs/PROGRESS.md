@@ -8,7 +8,7 @@
 | Phase 1 — Walking Skeleton מקומי | הושלם ואושר | 2026-12-09 |
 | Phase 1.1 — ניהול ספקי AI ומפתחות | הושלם | 2026-12-09 |
 | Phase 2 — סכמת מסד הנתונים העסקית | הושלם ואושר | 2026-12-09 |
-| Phase 3A — תשתית אימות וייבוא קטלוג | הושלם, ממתין לאישור | 2026-12-09 |
+| Phase 3A — תשתית אימות וייבוא קטלוג | הושלם ואושר (R2.2 = גרסת הקטלוג הסופית) | 2026-12-09 |
 
 ---
 
@@ -206,6 +206,21 @@
   - הוא שוחזר מ-R2: לפי ה-MANIFEST הקבצים זהים, וה-sha256 אומת אחרי השחזור.
   - העותק הפגום שמור ב-`catalog-data/archive/r2.1-briefs-corrupted-after-release/`.
   - אף ייבוא לא הושפע: הוא התרחש לפני השינוי, ובכל מקרה ה-briefs אינם נקראים בייבוא.
+
+**שחזור R2.2.** ‏`catalog-data/` אינו ב-Git, לפי ההחלטה שאושרה. לכן R2.2 נשמרת כך שאפשר לבנות ולאמת אותה מחדש:
+
+| קלט / פלט | sha256 |
+|---|---|
+| ‏`releases/r2.1/MANIFEST-r2.1.json` (בסיס) | `31bd1c3a9220600ad15fd19ddad794b115a79a853289f3e09cc1c156448009a0` |
+| ‏`patches/catalog-descriptions-refined.json` | `604b21d7be9f7c21412e313fc4f5e16d4045e22a7389dc23f986668209b5f1df` |
+| ‏`releases/r2.2/MANIFEST-r2.2.json` | `a12071a71780262e86ef14005f7fa844ab6a66e66c462c0e44a1afbb6df0996b` |
+| ‏`releases/r2.2/catalog-products-r2.2.json` | `13a4fedb11babcf1db76cbf364232a3f0196fa97b625f77a64b40a2822a4279e` |
+| ‏`releases/r2.2/image-briefs-r2.2.json` (זהה ל-R2 ול-R2.1) | `0ea2afd357e0b1c6a3a299b7a30c84eaec76cba49ef8178d24d49604153c8cd1` |
+| ‏`validation/suppressions-r2.2.json` | `0989c06d1baa77ec1caeaa4f3a03c009fc69b1243c66f7a7513574520dab221e` |
+
+- הפקודה ב-[CATALOG_IMPORT.md](CATALOG_IMPORT.md), עם ה-release notes של R2.2 כ-`--notes`, בונה מחדש תיקייה זהה בבתים.
+- זה נבדק: בנייה מחדש לתיקייה זמנית ו-`diff -r` מול `releases/r2.2` לא הראו אף הבדל.
+- ה-registry נבנה מחדש מהחוזה שבמאגר (`generate_registry.py --check`).
 
 ### מה מומש (‏W1–W11)
 

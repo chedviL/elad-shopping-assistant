@@ -4,7 +4,7 @@ Hebrew shopping assistant — Angular + ASP.NET Core (.NET 10) + Python AI servi
 The architecture is defined in a private master document that is not part of this repository; section references (§) in
 code comments point to it. Decisions taken and verified results are recorded in [docs/PROGRESS.md](docs/PROGRESS.md).
 
-> **Status: Phase 3A — Catalog validation & import infrastructure (awaiting approval).** A catalog tool validates a
+> **Status: Phase 3A — Catalog validation & import infrastructure (approved; final demo catalog R2.2).** A catalog tool validates a
 > catalog release against contract v2.1 and imports it, insert-only and idempotent, into a separate local demo
 > database (`shopping_demo`); a description-only release (R2.2) is applied with `update-descriptions`. Schema: [docs/DATABASE.md](docs/DATABASE.md); import format and tool:
 > [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md). Images, embeddings and search are not part of this phase.

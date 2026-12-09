@@ -2,7 +2,7 @@
 
 ELAD Shopping Assistant (Fullstack & AI take-home). **Master document:** `docs/ELAD_Shopping_Assistant_Architecture_v0.3.md`
 — local only (git-ignored, never published; it contains personal content). Read the relevant section before changing anything.
-Current state: **Phase 3A — Catalog validation & import infrastructure, awaiting approval** (Phases 1–2 approved; branch `phase-3a-catalog-import`). The catalog tool writes only to the separate `shopping_demo` DB (current release R2.2); `catalog-data/` stays out of Git, the catalog contract `docs/CATALOG_GENERATION_REVIEW.md` is in Git (the generator and its tests depend on it). README.md has run commands; [docs/PROGRESS.md](docs/PROGRESS.md) has decisions and results; schema in [docs/DATABASE.md](docs/DATABASE.md). Everything under `Skeleton` names is TEMPORARY (removed in Phase 3).
+Current state: **Phase 3A — Catalog validation & import infrastructure, approved and merged** (tag `v0.3-catalog-import`; R2.2 is the final demo catalog). Next phase only on the owner's instruction. The catalog tool writes only to the separate `shopping_demo` DB (current release R2.2); `catalog-data/` stays out of Git, the catalog contract `docs/CATALOG_GENERATION_REVIEW.md` is in Git (the generator and its tests depend on it). README.md has run commands; [docs/PROGRESS.md](docs/PROGRESS.md) has decisions and results; schema in [docs/DATABASE.md](docs/DATABASE.md). Everything under `Skeleton` names is TEMPORARY (removed in Phase 3).
 
 ## Standing rules
 - Work phase by phase; never start the next phase without the owner's approval.
