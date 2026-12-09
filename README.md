@@ -6,7 +6,7 @@ code comments point to it. Decisions taken and verified results are recorded in 
 
 > **Status: Phase 3A — Catalog validation & import infrastructure (awaiting approval).** A catalog tool validates a
 > catalog release against contract v2.1 and imports it, insert-only and idempotent, into a separate local demo
-> database (`shopping_demo`). Schema: [docs/DATABASE.md](docs/DATABASE.md); import format and tool:
+> database (`shopping_demo`); a description-only release (R2.2) is applied with `update-descriptions`. Schema: [docs/DATABASE.md](docs/DATABASE.md); import format and tool:
 > [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md). Images, embeddings and search are not part of this phase.
 > The Phase 1 diagnostics page, `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table
 > are still temporary and are enabled only in Development.
@@ -77,7 +77,8 @@ The catalog tool never writes to the development database. Full flow and rules: 
 ./scripts/catalog-tool.ps1 -Database shopping_demo migrate
 ./scripts/catalog-tool.ps1 validate --registry /data/registry/contract-2.1 --release /data/releases/r2.1 --report /reports/validate.json
 ./scripts/catalog-tool.ps1 -Database shopping_demo import --registry /data/registry/contract-2.1 --release /data/releases/r2.1 --dry-run
-python scripts/catalog/generate_registry.py --contract <contract.md> --out catalog-data/registry/contract-2.1 [--check]
+./scripts/catalog-tool.ps1 -Database shopping_demo update-descriptions --registry /data/registry/contract-2.1 --release /data/releases/r2.2 --dry-run
+python -I scripts/catalog/generate_registry.py --contract docs/CATALOG_GENERATION_REVIEW.md --out catalog-data/registry/contract-2.1 [--check]
 ```
 
 ## Tests
@@ -96,7 +97,7 @@ On a memory-constrained machine wrap each command with the guard (hard timeout, 
 | Python | `uv run python -m pytest` and `uv run ruff check .` (`ai-service/`) |
 | Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run python -m pytest -m gemini` (includes a real failover check) |
 | Angular | `npm run build` and `npx ng test --watch=false` (`frontend/`) |
-| Registry generator | `python -m unittest test_generate_registry` (`scripts/catalog/`) |
+| Catalog scripts (registry generator, description patch) | `python -I scripts/catalog/test_generate_registry.py` and `python -I scripts/catalog/test_apply_description_patch.py` (repo root; fail if the contract is missing) |
 
 **Why `scripts/dotnet.ps1`?** It runs `dotnet` inside the official .NET 10 SDK Linux container. On machines where Windows
 Smart App Control blocks locally built DLLs, `dotnet run/test/ef` cannot run on the host. Elsewhere, plain `dotnet` in

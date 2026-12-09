@@ -106,6 +106,7 @@
 | `validate` | בודקת release (או קובצי מוצרים) מול ה-registry וכללי החוזה: ‏S/U/R/A/V/I/B/C וכיסוי F01–F26 | לא |
 | `import --dry-run` | אימות מלא, ואז ייבוא אמיתי בתוך טרנזקציה שתמיד מתבטלת (rollback), עם זמני כל שלב | קריאה + כתיבה שמתבטלת |
 | `import` | אימות, בדיקות DB (‏U-11, U-12), ואז ייבוא insert-only אידמפוטנטי | כן |
+| `update-descriptions [--dry-run]` | עבור release שמשנה רק `descriptionHe` (למשל R2.2): אימות מלא של ה-release, בדיקת changelog, בדיקות DB, ואז החלפת התיאורים בטרנזקציה אחת ובדיקה לקריאה בלבד אחרי ה-commit | כן |
 | `attach-images` | מצרפת תמונות למוצרים קיימים מקובץ `image-attachments.json`: הכול או כלום, ותמונה זהה שכבר קיימת מדולגת | כן |
 | `migrate` | מחילה מיגרציות EF על ה-DB שנבחר | כן |
 
@@ -137,4 +138,24 @@
 - ה-registry (צבעים, מידות, מאפיינים, קטגוריות, כללים וסכמת JSON) נוצר באופן דטרמיניסטי מהחוזה על ידי
   [`scripts/catalog/generate_registry.py`](../scripts/catalog/generate_registry.py) (Python stdlib בלבד), עם MANIFEST משלו.
   הרצה חוזרת נותנת בתים זהים.
-- `catalog-data/` (ה-releases, ה-registry וקובצי ההשתקה) **אינו** ב-Git.
+- `catalog-data/` (ה-releases, ה-registry וקובצי ההשתקה) **אינו** ב-Git. חוזה הנתונים (`docs/CATALOG_GENERATION_REVIEW.md`) כן במאגר,
+  כדי שאפשר יהיה לשחזר את ה-registry ולהריץ את בדיקות המחולל בכל מחשב. בלי החוזה הבדיקות נכשלות, ולא מדלגות.
+
+**release שמשנה רק תיאורים (מ-R2.2):**
+- הייבוא הוא insert-only, ולכן מוצרים שכבר יובאו לא מתעדכנים בייבוא חוזר.
+- [`scripts/catalog/apply_description_patch.py`](../scripts/catalog/apply_description_patch.py) בונה release חדש מ-release קיים ומקובץ תיאורים
+  (`{"formatVersion": 1, "descriptions": [{"slug", "descriptionHe"}]}`):
+  - הסקריפט דטרמיניסטי ומחליף רק את מחרוזות `descriptionHe`.
+  - הוא כותב changelog, ‏ledger ו-MANIFEST, ולעולם לא דורס release קיים.
+  - הוא נעצר על קובץ שלא מכסה בדיוק את מוצרי ה-release, על טקסט לא מנורמל, ועל כל הבדל אחר.
+- `catalog-tool update-descriptions` מעדכן DB שכבר מכיל את ה-release הקודם:
+  - הוא דורש changelog שכל השינויים בו הם `replace /descriptionHe` ותואמים ל-release, וגם U-11 (כל המוצרים קיימים) ו-U-12.
+  - העדכון עובר דרך `ProductService.UpdateDescriptionsAsync`: טרנזקציה אחת ונעילת הקטלוג. הערך הישן הוא תנאי מוקדם, ולכן עריכה ידנית מאוחרת לא נדרסת בשקט.
+  - מסמכי החיפוש נבנים מחדש באותו commit (‏hash חדש, ‏`pending`). הרצה חוזרת לא משנה דבר.
+
+```powershell
+python -I scripts/catalog/apply_description_patch.py --base catalog-data/releases/r2.1 `
+    --patch catalog-data/patches/catalog-descriptions-refined.json --notes <notes.md> --out catalog-data/releases/r2.2 --release R2.2
+./scripts/catalog-tool.ps1 -Database shopping_demo update-descriptions --registry /data/registry/contract-2.1 --release /data/releases/r2.2 `
+    --suppressions /data/validation/suppressions-r2.2.json --allow-pending-images --dry-run
+```
