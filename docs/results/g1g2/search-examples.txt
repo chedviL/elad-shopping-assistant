@@ -1,0 +1,30 @@
+» נעלי ספורט לבנות לנשים במידה 38 עד 300 ש"ח
+  status=success eligibleProducts=3 eligibleSkus=3 undecidedProducts=0
+  1. סניקרס מגרש עם תפר קשת – עור [stride-lab-leather-court-seam-sneaker] — F-SNK-0001-WHT-38 לבן 38 ₪279.90 (במקום 359.90); 1 מק"טים מתאימים
+  2. סניקרס מגרש עם תפר קשת – דמוי עור [stride-lab-faux-leather-court-seam-sneaker] — F-SNK-0002-WHT-38 לבן 38 ₪300.00; 1 מק"טים מתאימים
+  3. סניקרס עם לשונית אחיזה [stride-lab-tab-sneaker] — F-SNK-0003-WHT-38 לבן 38 ₪299.90; 1 מק"טים מתאימים
+» תיק גב שחור לעבודה שנכנס בו מחשב 15 אינץ'
+  status=success eligibleProducts=2 eligibleSkus=2 undecidedProducts=0
+  1. תיק גב נפתח כמזוודה [tavor-works-station-backpack] — B-BPK-0003-BLK שחור  ₪379.90; 1 מק"טים מתאימים
+  2. תיק גב מתגלגל בגישת צד [tavor-works-rolltop-backpack-slip-pocket] — B-BPK-0008-BLK שחור  ₪209.90; 1 מק"טים מתאימים
+» חולצה אדומה במידה M או כחולה במידה L
+  status=success eligibleProducts=5 eligibleSkus=5 undecidedProducts=0
+  1. חולצת ריב בצווארון עומד [kalia-ribbed-neck-tee] — W-TSH-0002-BLU-L כחול L ₪99.90; 1 מק"טים מתאימים
+  2. חולצה מכופתרת ברכיסה נסתרת – פשתן [sela-classic-linen-concealed-placket-shirt] — M-SHR-0002-BLU-L כחול L ₪339.90; 1 מק"טים מתאימים
+  3. חולצת אריג עם כיסי מפוח במכפלת כפולה [harbor-lane-utility-overshirt] — M-SHR-0006-BLU-L כחול L ₪229.90; 1 מק"טים מתאימים
+» מעיל לגשם קל בגווני כחול
+  status=success eligibleProducts=4 eligibleSkus=10 undecidedProducts=7
+  1. מעיל גשם מתקפל עם כיס מעטפה [northline-foldaway-raincoat] — W-RNC-0002-NVY-XS כחול נייבי XS ₪409.90; 2 מק"טים מתאימים
+  2. ז׳קט מעטפת עם ברדס מתקפל ולולאת תלייה [harbor-lane-packable-shell] — K-JKT-0003-NVY-134 כחול נייבי 134 ₪199.90; 4 מק"טים מתאימים
+  3. מעיל גשם ברכיסה דו־כיוונית [aravah-outdoor-storm-flap-raincoat-inside-loop] — M-RNC-0001-NVY-XL כחול נייבי XL ₪489.90; 2 מק"טים מתאימים
+» סווטשירט עם ברדס
+  status=success eligibleProducts=6 eligibleSkus=36 undecidedProducts=0
+  1. קפוצ׳ון עם כיס קנגורו [noa-basics-kangaroo-hoodie] — W-SWT-0001-NVY-XS כחול נייבי XS ₪129.90; 4 מק"טים מתאימים
+  2. קפוצ׳ון עם כיסים נסתרים [noa-basics-side-pocket-hoodie] — W-SWT-0004-LGR-M אפור בהיר M ₪139.90; 5 מק"טים מתאימים
+  3. קפוצ׳ון עם כיס קנגורו ולולאת עורף [ofek-active-kangaroo-hoodie] — M-SWT-0002-NVY-M כחול נייבי M ₪169.90; 7 מק"טים מתאימים
+» נעלי ריצה במידה 47
+  status=no_matches eligibleProducts=0 eligibleSkus=0 undecidedProducts=0
+» ארנק מעור אמיתי במבצע
+  status=success eligibleProducts=1 eligibleSkus=1 undecidedProducts=0
+  1. ארנק מתקפל עם מניפת כרטיסים נשלפת [gefen-leather-folded-card-wallet-textured-edge] — A-WLT-0003-BRN חום  ₪269.90 (במקום 359.90); 1 מק"טים מתאימים
+» תיק שחור + תנאי 'מעור' שלא נאמר → source_not_found (search.branches[0].must[1].sourceText)

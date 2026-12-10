@@ -14,4 +14,8 @@
     <!-- The catalog validator is pure (in-memory) code; its tests need no database. -->
     <ProjectReference Include="..\Shopping.CatalogTool\Shopping.CatalogTool.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Wire-contract fixtures shared with the Python Pydantic tests (ai-service/tests/test_wire_fixtures.py). -->
+    <None Include="..\contracts\search-wire-fixtures.json" Link="Fixtures\search-wire-fixtures.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

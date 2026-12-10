@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Shopping.Application.Abstractions;
 using Shopping.Application.Catalog;
+using Shopping.Application.Search.Structured;
 using Shopping.Infrastructure.AiService;
 using Shopping.Infrastructure.Persistence;
 
@@ -31,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<ISkeletonItemRepository, SkeletonItemRepository>();
         services.AddScoped<ICatalogStore, CatalogStore>();
         services.AddScoped<ICatalogQueries, CatalogQueries>();
+        services.AddScoped<IStructuredSearchQueries, StructuredSearchQueries>();
         services.AddScoped<IDatabaseProbe, DatabaseProbe>();
 
         services.AddOptions<AiServiceOptions>()

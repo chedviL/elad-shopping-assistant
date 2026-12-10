@@ -1,0 +1,50 @@
+{
+  "description": "Shared wire-contract fixtures for search_products (lean, contractVersion 1.0). Python validates the shape with Pydantic (ai-service/tests/test_wire_fixtures.py); .NET deserializes the same JSON and normalizes it (Shopping.Tests.Unit/Search/WireFixtureTests.cs). Codes refer to the small unit-test Registry, not to R2.2.",
+  "valid": [
+    {
+      "name": "spec example: black leather bag up to 300, preferably light",
+      "arguments": {
+        "branches": [{"must": [
+          {"field": "category", "operator": "in", "values": ["bags"], "sourceText": "תיק"},
+          {"field": "color", "operator": "eq", "values": ["black"], "sourceText": "שחור"},
+          {"field": "attribute.material", "operator": "eq", "values": ["leather"], "sourceText": "מעור"},
+          {"field": "effective_price", "operator": "lte", "values": ["300.00"], "sourceText": "עד 300"}
+        ]}],
+        "preferences": [{"field": "attribute.weight_g", "operator": "lower", "values": [], "sourceText": "עדיף קל", "unit": "g"}],
+        "options": {"sortBy": "relevance"}
+      }
+    },
+    {
+      "name": "paired OR: red M or blue L",
+      "arguments": {
+        "branches": [
+          {"must": [{"field": "category", "operator": "eq", "values": ["clothing"], "sourceText": "חולצה"}, {"field": "color", "operator": "eq", "values": ["red"], "sourceText": "אדום"}, {"field": "size", "operator": "eq", "values": ["clothing_alpha:M"], "sourceText": "M"}]},
+          {"must": [{"field": "category", "operator": "eq", "values": ["clothing"], "sourceText": "חולצה"}, {"field": "color", "operator": "eq", "values": ["blue"], "sourceText": "כחול"}, {"field": "size", "operator": "eq", "values": ["clothing_alpha:L"], "sourceText": "L"}]}
+        ]
+      }
+    },
+    {
+      "name": "open discovery with a residual semantic need",
+      "arguments": {"branches": [{"must": []}], "semanticQuery": "משהו אלגנטי לאירוע"}
+    },
+    {
+      "name": "list attribute, derived capability, quantity and a price in shekels",
+      "arguments": {
+        "branches": [{"must": [
+          {"field": "attribute.season", "operator": "contains", "values": ["summer"], "sourceText": "לקיץ"},
+          {"field": "capability.supports_light_rain", "operator": "eq", "values": ["true"], "sourceText": "לטפטוף"},
+          {"field": "quantity", "operator": "eq", "values": ["2"], "sourceText": "שני זוגות"},
+          {"field": "effective_price", "operator": "lt", "values": ["250"], "sourceText": "פחות מ-250 ש\"ח", "unit": "₪"}
+        ]}],
+        "options": {"sortBy": "price_asc"}
+      }
+    }
+  ],
+  "invalidShape": [
+    {"name": "unknown top-level field", "arguments": {"branches": [{"must": []}], "sql": "SELECT 1"}},
+    {"name": "unknown clause field", "arguments": {"branches": [{"must": [{"field": "color", "operator": "eq", "values": ["black"], "sourceText": "שחור", "confidence": 0.9}]}]}},
+    {"name": "clause without sourceText", "arguments": {"branches": [{"must": [{"field": "color", "operator": "eq", "values": ["black"]}]}]}},
+    {"name": "missing branches", "arguments": {"preferences": []}},
+    {"name": "three OR branches", "arguments": {"branches": [{"must": []}, {"must": []}, {"must": []}]}}
+  ]
+}

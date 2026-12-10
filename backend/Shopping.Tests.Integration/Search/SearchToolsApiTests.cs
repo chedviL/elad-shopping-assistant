@@ -1,0 +1,221 @@
+using System.Globalization;
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Shopping.Tests.Integration.Infrastructure;
+using static Shopping.Tests.Integration.Catalog.CatalogTestKit;
+
+namespace Shopping.Tests.Integration.Search;
+
+/// <summary>
+/// The internal tool endpoints over HTTP with the real R2.2 data: service-token auth, the wire contract (camelCase,
+/// decimal strings, unknown fields rejected), error codes with paths, refine over the active search, and get_products.
+/// </summary>
+[Collection(DatabaseCollection.Name)]
+public sealed class SearchToolsApiTests(PostgresFixture postgres) : IAsyncLifetime
+{
+    private CatalogDatabase _db = null!;
+    private R22Oracle _oracle = null!;
+    private HttpClient _client = null!;
+
+    public async ValueTask InitializeAsync()
+    {
+        (_db, _oracle) = await R22Catalog.LoadAsync(postgres);
+        _client = _db.Factory.CreateClient();
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        _client.Dispose();
+        return ValueTask.CompletedTask;
+    }
+
+    private async Task<HttpResponseMessage> Post(string url, object body, string? token = ApiFactory.ToolsToken)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, url) { Content = JsonContent.Create(body) };
+        if (token is not null) request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        return await _client.SendAsync(request, Ct);
+    }
+
+    private static object Envelope(object? search = null, object? refine = null, object? activeSearch = null, string? message = null, string? schemaVersion = null) => new
+    {
+        contractVersion = "1.0", requestId = "req-api", toolCallId = "tc-api", originalMessageId = "m1", originalMessage = message,
+        schemaVersion, search, refine, activeSearch, limit = 5,
+    };
+
+    private static object Clause(string field, string op, string[] values, string source) => new { field, @operator = op, values, sourceText = source };
+
+    private static async Task<JsonNode> Json(HttpResponseMessage response, HttpStatusCode expected)
+    {
+        var text = await response.Content.ReadAsStringAsync(Ct);
+        Assert.True(response.StatusCode == expected, $"{(int)response.StatusCode}: {text}");
+        return JsonNode.Parse(text)!;
+    }
+
+    [Fact]
+    public async Task Tools_require_the_service_token()
+    {
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Post("/internal/tools/search", Envelope(), token: null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Post("/internal/tools/search", Envelope(), token: "wrong")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await _client.GetAsync("/internal/catalog/schema", Ct)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Search_returns_decimal_strings_typed_facts_and_the_normalized_intent()
+    {
+        var message = "תיק גב שחור עד 300 שקל";
+        var body = Envelope(new
+        {
+            branches = new[] { new { must = new[]
+            {
+                Clause("category", "eq", ["backpacks"], "תיק גב"),
+                Clause("color", "eq", ["black"], "שחור"),
+                Clause("effective_price", "lte", ["300"], "עד 300"),
+            } } },
+        }, message: message);
+        var json = await Json(await Post("/internal/tools/search", body), HttpStatusCode.OK);
+
+        Assert.Equal("success", (string)json["status"]!);
+        Assert.Equal("structured", (string)json["retrievalMode"]!);
+        var candidate = json["candidates"]![0]!;
+        var variant = candidate["matchingVariants"]![0]!;
+        Assert.Matches(@"^\d+\.\d{2}$", (string)variant["effectivePrice"]!);
+        Assert.Equal(JsonValueKind.String, variant["effectivePrice"]!.GetValueKind());
+        var priceFact = candidate["facts"]!.AsArray().First(f => (string)f!["field"]! == "effective_price")!;
+        Assert.Equal("decimal", (string)priceFact["value"]!["kind"]!);
+        Assert.Equal("explicit", (string)json["normalizedIntent"]!["branches"]![0]!["requirements"]![0]!["source"]!["origin"]!);
+        Assert.StartsWith("sha256:", (string)json["intentFingerprint"]!);
+    }
+
+    [Fact]
+    public async Task Errors_carry_a_code_and_a_path_and_no_match_is_a_200()
+    {
+        var invented = Envelope(new { branches = new[] { new { must = new[] { Clause("attribute.material", "eq", ["leather"], "מעור") } } } },
+            message: "תיק שחור");
+        var problem = await Json(await Post("/internal/tools/search", invented), HttpStatusCode.UnprocessableEntity);
+        Assert.Equal(("source_not_found", "search.branches[0].must[0].sourceText"), ((string)problem["code"]!, (string)problem["path"]!));
+
+        var badOperator = Envelope(new { branches = new[] { new { must = new[] { Clause("attribute.material", "contains", ["leather"], "עור") } } } });
+        Assert.Equal("invalid_operator", (string)(await Json(await Post("/internal/tools/search", badOperator), HttpStatusCode.UnprocessableEntity))["code"]!);
+
+        var unknownField = new { contractVersion = "1.0", requestId = "r", toolCallId = "t", search = new { branches = Array.Empty<object>(), sql = "DROP" } };
+        Assert.Equal(HttpStatusCode.BadRequest, (await Post("/internal/tools/search", unknownField)).StatusCode);
+
+        var stale = Envelope(new { branches = new[] { new { must = Array.Empty<object>() } } }, schemaVersion: "schema-old");
+        Assert.Equal("schema_mismatch", (string)(await Json(await Post("/internal/tools/search", stale), HttpStatusCode.Conflict))["code"]!);
+
+        var none = Envelope(new { branches = new[] { new { must = new[] { Clause("size", "eq", ["footwear_eu:47"], "47") } } } });
+        var empty = await Json(await Post("/internal/tools/search", none), HttpStatusCode.OK);
+        Assert.Equal("no_matches", (string)empty["status"]!);
+        Assert.Empty(empty["candidates"]!.AsArray());
+    }
+
+    [Fact]
+    public async Task Schema_endpoint_versions_requests()
+    {
+        var schema = await Json(await SendGet("/internal/catalog/schema"), HttpStatusCode.OK);
+        var version = (string)schema["schemaVersion"]!;
+        Assert.StartsWith("schema-", version);
+        Assert.Equal(39, schema["attributes"]!.AsArray().Count);
+        var current = Envelope(new { branches = new[] { new { must = Array.Empty<object>() } } }, schemaVersion: version);
+        Assert.Equal(version, (string)(await Json(await Post("/internal/tools/search", current), HttpStatusCode.OK))["schemaVersion"]!);
+    }
+
+    private async Task<HttpResponseMessage> SendGet(string url)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", ApiFactory.ToolsToken);
+        return await _client.SendAsync(request, Ct);
+    }
+
+    [Fact]
+    public async Task Refine_changes_only_the_named_field_and_keeps_the_rest_of_the_active_search()
+    {
+        var active = new { branches = new[] { new { must = new[]
+        {
+            Clause("category", "eq", ["backpacks"], "תיק גב"),
+            Clause("color", "eq", ["black"], "שחור"),
+        } } } };
+        var refine = new { changes = new[] { new { operation = "replace", field = "color", clauses = new[] { Clause("color", "eq", ["navy"], "כחול כהה") }, sourceText = "כחול כהה" } } };
+        var json = await Json(await Post("/internal/tools/search", Envelope(refine: refine, activeSearch: active, message: "ואם יש בכחול כהה?")), HttpStatusCode.OK);
+
+        var requirements = json["normalizedIntent"]!["branches"]![0]!["requirements"]!.AsArray();
+        Assert.Equal(["category", "color"], requirements.Select(r => (string)r!["key"]!));
+        Assert.Equal(["inherited", "explicit"], requirements.Select(r => (string)r!["source"]!["origin"]!));
+        Assert.All(json["candidates"]!.AsArray(), c => Assert.All(c!["matchingVariants"]!.AsArray(), v => Assert.Equal("navy", (string)v!["colorCode"]!)));
+        var expected = SearchOracle.Expect(_oracle, [[new("category", "eq", ["backpacks"], "x"), new("color", "eq", ["navy"], "x")]]);
+        Assert.Equal(expected.Products, (int)json["coverage"]!["structuredEligibleProducts"]!);
+    }
+
+    // ------------------------------------------------------------------------------------------------ get_products
+
+    private async Task<long> ProductId(string slug) =>
+        await _db.ScalarAsync<long>("SELECT id FROM products WHERE slug = $1", slug);
+
+    private async Task<long> VariantId(string sku) =>
+        await _db.ScalarAsync<long>("SELECT id FROM product_variants WHERE sku = $1", sku);
+
+    private async Task<JsonNode> Get(object[] references, object[]? constraints = null, HttpStatusCode expected = HttpStatusCode.OK) =>
+        await Json(await Post("/internal/tools/get-products", new
+        {
+            contractVersion = "1.0", requestId = "req-get", toolCallId = "tc-get", resolvedReferences = references,
+            questionKind = "availability", variantConstraints = constraints,
+        }), expected);
+
+    private static object Ref(long productId, long? variantId = null) =>
+        new { productId = productId.ToString(CultureInfo.InvariantCulture), variantId = variantId?.ToString(CultureInfo.InvariantCulture), origin = "presented" };
+
+    [Fact]
+    public async Task Get_products_reports_live_availability_per_requested_combination()
+    {
+        // A public product with an available SKU, a sold-out SKU and a color it does not carry.
+        var product = _oracle.Products.First(p => _oracle.IsPublic(p)
+            && p.Variants.Any(v => v.Recommendable) && p.Variants.Any(v => v is { Active: true, Stock: 0, Color: not null }));
+        var soldOut = product.Variants.First(v => v is { Active: true, Stock: 0 });
+        var otherColorsInStock = product.Variants.Any(v => v.Color == soldOut.Color && v.Recommendable);
+        var missingColor = _oracle.ColorFamilies.Keys.First(c => product.Variants.All(v => v.Color != c));
+        var id = await ProductId(product.Slug);
+
+        var details = await Get([Ref(id)]);
+        var item = details["items"]![0]!;
+        Assert.Equal(("available", product.Slug), ((string)item["availability"]!, (string)item["productSlug"]!));
+        Assert.Equal(product.Variants.Count(v => v.Active), (int)item["variantCount"]!);
+        Assert.DoesNotContain(item["variants"]!.AsArray(), v => !(bool)v!["isActive"]!);
+        Assert.NotEmpty(item["facts"]!.AsArray());
+
+        var exact = await Get([Ref(id, await VariantId(soldOut.Sku))]);
+        Assert.Equal("out_of_stock", (string)exact["items"]![0]!["availability"]!);
+        Assert.Equal("success", (string)exact["status"]!); // the lookup succeeded; the product is not available
+
+        var colorQuestion = await Get([Ref(id)], [new { field = "color", @operator = "eq", values = new[] { soldOut.Color }, sourceText = "צבע" }]);
+        Assert.Equal(otherColorsInStock ? "available" : "out_of_stock", (string)colorQuestion["items"]![0]!["availability"]!);
+
+        var notCarried = await Get([Ref(id)], [new { field = "color", @operator = "eq", values = new[] { missingColor }, sourceText = "צבע" }]);
+        Assert.Equal("not_carried", (string)notCarried["items"]![0]!["availability"]!);
+        Assert.Empty(notCarried["items"]![0]!["variants"]!.AsArray());
+    }
+
+    [Fact]
+    public async Task Get_products_never_discloses_inactive_or_hidden_products_and_rejects_foreign_variants()
+    {
+        var inactive = _oracle.Products.First(p => !p.Active);
+        var item = (await Get([Ref(await ProductId(inactive.Slug))]))["items"]![0]!;
+        Assert.Equal("unavailable", (string)item["availability"]!);
+        Assert.Null(item["nameHe"]);
+        Assert.Empty(item["variants"]!.AsArray());
+
+        var missing = (await Get([Ref(999_999_999)]))["items"]![0]!;
+        Assert.Equal("unavailable", (string)missing["availability"]!);
+
+        var inactiveSku = _oracle.Products.Where(_oracle.IsPublic).SelectMany(p => p.Variants.Select(v => (p, v))).First(x => x.v is { Active: false, Stock: > 0 });
+        var inactiveVariant = (await Get([Ref(await ProductId(inactiveSku.p.Slug), await VariantId(inactiveSku.v.Sku))]))["items"]![0]!;
+        Assert.Equal("unavailable", (string)inactiveVariant["availability"]!); // positive stock on an inactive SKU is not "in stock"
+
+        var a = _oracle.Products.First(_oracle.IsPublic);
+        var b = _oracle.Products.Last(_oracle.IsPublic);
+        var foreign = await Get([Ref(await ProductId(a.Slug), await VariantId(b.Variants[0].Sku))], expected: HttpStatusCode.UnprocessableEntity);
+        Assert.Equal("ambiguous_reference", (string)foreign["code"]!);
+    }
+}

@@ -18,6 +18,7 @@ internal sealed class ApiExceptionHandler(IProblemDetailsService problemDetails,
         {
             RequestValidationException v => (StatusCodes.Status400BadRequest, v.Code, v.Message),
             DomainRuleException r => (StatusCodes.Status400BadRequest, r.Code, r.Message),
+            UnprocessableRequestException u => (StatusCodes.Status422UnprocessableEntity, u.Code, u.Message),
             ConflictException c => (StatusCodes.Status409Conflict, c.Code, c.Message),
             DependencyUnavailableException d => (StatusCodes.Status503ServiceUnavailable, $"{d.Dependency}_unavailable", d.Message),
             _ => (0, string.Empty, string.Empty),
@@ -27,16 +28,18 @@ internal sealed class ApiExceptionHandler(IProblemDetailsService problemDetails,
         if (status >= 500) logger.LogWarning(exception, "Dependency failure: {Code}", code);
 
         context.Response.StatusCode = status;
+        var details = new ProblemDetails
+        {
+            Status = status,
+            Title = title,
+            Extensions = { ["code"] = code, ["correlationId"] = CorrelationIdMiddleware.Get(context) },
+        };
+        if (exception is UnprocessableRequestException { Path: not null } unprocessable) details.Extensions["path"] = unprocessable.Path;
         return await problemDetails.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = context,
             Exception = exception,
-            ProblemDetails = new ProblemDetails
-            {
-                Status = status,
-                Title = title,
-                Extensions = { ["code"] = code, ["correlationId"] = CorrelationIdMiddleware.Get(context) },
-            },
+            ProblemDetails = details,
         });
     }
 }

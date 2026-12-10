@@ -33,7 +33,12 @@ dotnet tool restore >/dev/null
 dotnet $quotedArgs
 "@ -replace "`r", ''
 
-docker run --rm `
+# The local catalog release (git-ignored) is mounted READ-ONLY when present: the R2.2 search integration tests import it
+# into their own throwaway Testcontainers database. Nothing is ever written back to catalog-data/.
+$catalogMount = @()
+if (Test-Path "${repo}\catalog-data") { $catalogMount = @('-v', "${repo}\catalog-data:/src/catalog-data:ro", '-e', 'CATALOG_DATA_DIR=/src/catalog-data', '-e', 'REQUIRE_R22_CATALOG=1') }
+
+docker run --rm @catalogMount `
     --memory 2g --memory-swap 2g `
     --label elad-shopping.dev=1 `
     -v "${repo}\backend:/src/backend" `

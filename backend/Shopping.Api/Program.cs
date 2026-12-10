@@ -7,6 +7,7 @@ using Shopping.Api.Middleware;
 using Shopping.Application.Catalog;
 using Shopping.Application.Catalog.Import;
 using Shopping.Application.Search;
+using Shopping.Application.Search.Structured;
 using Shopping.Application.Skeleton;
 using Shopping.Infrastructure;
 using Shopping.Infrastructure.Persistence;
@@ -32,6 +33,9 @@ builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<AttributeRegistryService>();
 builder.Services.AddScoped<ProductService>();
 builder.Services.AddScoped<CatalogImportService>();
+// Phase 4 G1/G2: structured search tools (no LLM, no embeddings).
+builder.Services.AddScoped<StructuredSearchService>();
+builder.Services.AddScoped<GetProductsService>();
 
 builder.Services.AddOptions<DiagnosticsOptions>().BindConfiguration(DiagnosticsOptions.SectionName);
 builder.Services.AddInternalServiceAuthentication();

@@ -1,0 +1,238 @@
+using System.Text.Json;
+using Shopping.Application.Common;
+using Shopping.Application.Search.Structured;
+using static Shopping.Tests.Unit.Search.StructuredSearchTestData;
+
+namespace Shopping.Tests.Unit.Search;
+
+/// <summary>G1: parsing, operator matrix, units, unknowns, sources, contradictions, DNF limits and fingerprints.</summary>
+public sealed class IntentNormalizerTests
+{
+    private static UnprocessableRequestException Rejects(string code, Action action)
+    {
+        var ex = Assert.Throws<UnprocessableRequestException>(action);
+        Assert.Equal(code, ex.Code);
+        return ex;
+    }
+
+    [Fact]
+    public void Spec_example_bag_black_leather_up_to_300_becomes_typed_requirements_with_derived_scope()
+    {
+        var intent = Normalize(
+            C("category", "in", "bags"), C("color", "eq", "black"), C("attribute.material", "eq", "leather"),
+            C("effective_price", "lte", "300.00"));
+
+        var r = Assert.Single(intent.Branches).Requirements;
+        Assert.Equal(["category", "color", "material", "effective_price"], r.Select(x => x.Key));
+        Assert.Equal(["product", "sku", "product", "sku"], r.Select(x => x.Scope));
+        Assert.Equal("eq", r[0].Operator); // in with one value is eq
+        Assert.Equal(300.00m, r[3].Value.AsDecimal());
+        Assert.All(r, x => Assert.Equal("must", x.Importance));
+        Assert.All(r, x => Assert.Equal("m1", x.Source.MessageId));
+        Assert.Equal(1, intent.Branches[0].RequestedQuantity);
+        Assert.StartsWith("sha256:", intent.Fingerprint);
+    }
+
+    [Fact]
+    public void Fingerprint_ignores_clause_and_branch_order_but_not_values()
+    {
+        var a = Normalizer().Normalize(new SearchArguments([
+            new WireBranch([C("color", "eq", "red"), C("size", "eq", "clothing_alpha:M")]),
+            new WireBranch([C("color", "eq", "blue")])]), "m1", null);
+        var b = Normalizer().Normalize(new SearchArguments([
+            new WireBranch([C("color", "eq", "blue")]),
+            new WireBranch([C("size", "eq", "clothing_alpha:m"), C("color", "in", "red")])]), "m2", null);
+        var c = Normalizer().Normalize(new SearchArguments([
+            new WireBranch([C("color", "eq", "blue")]),
+            new WireBranch([C("size", "eq", "clothing_alpha:L"), C("color", "eq", "red")])]), "m1", null);
+
+        Assert.Equal(a.Fingerprint, b.Fingerprint);
+        Assert.NotEqual(a.Fingerprint, c.Fingerprint);
+    }
+
+    [Fact]
+    public void Exact_duplicates_collapse_and_nothing_else_is_dropped()
+    {
+        var intent = Normalize(C("color", "eq", "black"), C("color", "in", "black"), C("attribute.waterproof", "eq", "TRUE"));
+        Assert.Equal(["color", "waterproof"], intent.Branches[0].Requirements.Select(r => r.Key));
+        Assert.True(intent.Branches[0].Requirements[1].Value.AsBoolean());
+    }
+
+    [Theory]
+    [InlineData("brand", "eq", "x", "unknown_field")]
+    [InlineData("attribute.brand", "eq", "x", "unknown_field")]
+    [InlineData("capability.supports_flying", "eq", "true", "unknown_field")]
+    [InlineData("color", "eq", "gold", "unknown_color")]
+    [InlineData("color_family", "eq", "gold", "unknown_color_family")]
+    [InlineData("category", "eq", "shoes", "unknown_category")]
+    [InlineData("attribute.material", "eq", "cotton", "unknown_value")]
+    [InlineData("attribute.season", "contains", "monsoon", "unknown_value")]
+    public void Unknown_fields_and_codes_are_rejected_never_dropped(string field, string op, string value, string code) =>
+        Rejects(code, () => Normalize(C(field, op, value)));
+
+    [Theory]
+    [InlineData("attribute.material", "contains", "leather")] // enum is scalar
+    [InlineData("attribute.waterproof", "gte", "true")]       // boolean has no order
+    [InlineData("attribute.season", "eq", "summer")]          // list attribute: contains, not eq
+    [InlineData("category", "neq", "bags")]                   // not supported in P0
+    [InlineData("effective_price", "in", "100")]
+    [InlineData("text", "eq", "נוח")]
+    public void Operators_outside_the_matrix_are_rejected(string field, string op, string value) =>
+        Rejects("invalid_operator", () => Normalize(C(field, op, value)));
+
+    [Fact]
+    public void Lower_and_higher_are_preferences_only_and_need_a_numeric_field()
+    {
+        Rejects("invalid_operator", () => Normalize(new WireClause("attribute.weight_g", "lower", [], "קל")));
+        var intent = Normalizer().Normalize(new SearchArguments([new WireBranch([])],
+            [new WireClause("attribute.weight_g", "lower", [], "עדיף קל")]), "m1", null);
+        var preference = Assert.Single(intent.Preferences);
+        Assert.Equal(("weight_g", "lower", "prefer", "none"), (preference.Key, preference.Operator, preference.Importance, preference.Value.Kind));
+        Rejects("invalid_operator", () => Normalizer().Normalize(new SearchArguments([new WireBranch([])],
+            [new WireClause("attribute.material", "lower", [], "x")]), "m1", null));
+    }
+
+    [Fact]
+    public void Not_filterable_attribute_is_unsupported_not_ignored() =>
+        Rejects("unsupported_requirement", () => Normalize(C("attribute.care_instructions", "eq", "כביסה")));
+
+    [Fact]
+    public void Sizes_need_their_system_and_an_uncarried_label_is_valid_input()
+    {
+        Rejects("ambiguous_size", () => Normalize(C("size", "eq", "38")));
+        Rejects("invalid_value", () => Normalize(C("size", "eq", "us:9")));
+        var size = Normalize(C("size", "eq", "footwear_eu:47")).Branches[0].Requirements[0];
+        Assert.Equal(new SizeKey("footwear_eu", "47"), size.Value.Value);
+        var sizes = Normalize(C("size", "in", "clothing_alpha:m", "clothing_alpha:L")).Branches[0].Requirements[0];
+        Assert.Equal([new SizeKey("clothing_alpha", "M"), new SizeKey("clothing_alpha", "L")], sizes.Value.AsSizes());
+    }
+
+    [Theory]
+    [InlineData("300.001")]
+    [InlineData("abc")]
+    [InlineData("1,000")]
+    [InlineData("-5")]
+    [InlineData("3e2")]
+    public void Prices_are_exact_non_negative_decimals_with_at_most_two_places(string value) =>
+        Rejects("invalid_value", () => Normalize(C("effective_price", "lte", value)));
+
+    [Fact]
+    public void Price_bounds_keep_exact_values_and_currency_is_ils_only()
+    {
+        Assert.Equal(300.01m, Normalize(C("effective_price", "lte", "300.01")).Branches[0].Requirements[0].Value.AsDecimal());
+        Assert.Equal(300m, Normalize(CU("effective_price", "lte", "300", "₪")).Branches[0].Requirements[0].Value.AsDecimal());
+        Rejects("unsupported_currency", () => Normalize(CU("effective_price", "lte", "100", "USD")));
+    }
+
+    [Fact]
+    public void Units_convert_exactly_to_the_attribute_unit()
+    {
+        Assert.Equal(500m, Normalize(CU("attribute.weight_g", "lte", "0.5", "kg")).Branches[0].Requirements[0].Value.AsDecimal());
+        Assert.Equal(0.75m, Normalize(CU("attribute.capacity_liters", "gte", "750", "ml")).Branches[0].Requirements[0].Value.AsDecimal());
+        Assert.Equal(499.5m, Normalize(C("attribute.weight_g", "lte", "499.5")).Branches[0].Requirements[0].Value.AsDecimal()); // no rounding
+        Rejects("unsupported_unit", () => Normalize(CU("attribute.weight_g", "lte", "5", "cm")));
+        Rejects("invalid_value", () => Normalize(CU("attribute.material", "eq", "leather", "kg")));
+    }
+
+    [Theory]
+    [InlineData("color", "eq", "black", "color", "eq", "white")]
+    [InlineData("attribute.waterproof", "eq", "true", "attribute.waterproof", "eq", "false")]
+    [InlineData("color", "eq", "black", "color", "neq", "black")]
+    [InlineData("effective_price", "gte", "400", "effective_price", "lte", "300")]
+    [InlineData("effective_price", "gt", "300", "effective_price", "lte", "300")]
+    [InlineData("attribute.weight_g", "lt", "500", "attribute.weight_g", "gte", "500")]
+    public void Known_contradictions_in_one_branch_are_rejected_not_turned_into_or(string f1, string o1, string v1, string f2, string o2, string v2) =>
+        Rejects("contradiction", () => Normalize(C(f1, o1, v1), C(f2, o2, v2)));
+
+    [Fact]
+    public void Same_bound_inclusive_is_not_a_contradiction_and_two_categories_are_allowed()
+    {
+        Normalize(C("effective_price", "gte", "300"), C("effective_price", "lte", "300"));
+        Normalize(C("category", "eq", "bags"), C("category", "eq", "last-season"));
+    }
+
+    [Fact]
+    public void Every_condition_must_quote_the_customer_unless_inherited()
+    {
+        var normalizer = Normalizer();
+        var message = "תיק   שָׁחוֹר עד 300 ש״ח";
+        var ok = new SearchArguments([new WireBranch([
+            new WireClause("color", "eq", ["black"], "שחור"),
+            new WireClause("effective_price", "lte", ["300"], "עד 300 ש\"ח")])]);
+        normalizer.Normalize(ok, "m1", message);
+
+        var invented = new SearchArguments([new WireBranch([new WireClause("attribute.material", "eq", ["leather"], "מעור")])]);
+        var ex = Rejects("source_not_found", () => normalizer.Normalize(invented, "m1", message));
+        Assert.Equal("search.branches[0].must[0].sourceText", ex.Path);
+
+        var inherited = new HashSet<WireClause>(ReferenceEqualityComparer.Instance) { invented.Branches[0].Must[0] };
+        var intent = normalizer.Normalize(invented, "m2", message, inherited);
+        Assert.Equal("inherited", intent.Branches[0].Requirements[0].Source.Origin);
+
+        Rejects("missing_source", () => normalizer.Normalize(Args(new WireClause("color", "eq", ["black"], " ")), "m1", null));
+    }
+
+    [Fact]
+    public void Branch_limits_follow_the_bounded_dnf()
+    {
+        var three = new SearchArguments([new WireBranch([C("color", "eq", "red")]), new WireBranch([C("color", "eq", "blue")]), new WireBranch([C("color", "eq", "black")])]);
+        Rejects("invalid_branches", () => Normalizer().Normalize(three, null, null));
+        Rejects("invalid_branches", () => Normalizer().Normalize(new SearchArguments([]), null, null));
+        var emptyNextToOther = new SearchArguments([new WireBranch([]), new WireBranch([C("color", "eq", "blue")])]);
+        Rejects("empty_branch_in_or", () => Normalizer().Normalize(emptyNextToOther, null, null));
+        Assert.Empty(Normalizer().Normalize(new SearchArguments([new WireBranch([])]), null, null).Branches[0].Requirements);
+        Rejects("too_many_conditions", () => Normalize(Enumerable.Range(0, 13).Select(i => C("effective_price", "lte", $"{100 + i}")).ToArray()));
+        Rejects("invalid_value", () => Normalize(new WireClause("color", "in", [], "x")));
+    }
+
+    [Fact]
+    public void Quantity_becomes_stock_of_the_same_sku()
+    {
+        var branch = Normalize(C("quantity", "eq", "3")).Branches[0];
+        Assert.Equal(("stock_quantity", "gte", 3L), (branch.Requirements[0].Key, branch.Requirements[0].Operator, (long)branch.Requirements[0].Value.Value!));
+        Assert.Equal(3, branch.RequestedQuantity);
+        Rejects("invalid_value", () => Normalize(C("quantity", "eq", "1.5")));
+        Rejects("invalid_value", () => Normalize(C("quantity", "eq", "0")));
+    }
+
+    [Fact]
+    public void Capabilities_are_derived_and_fail_closed()
+    {
+        var rain = Normalize(C("capability.supports_light_rain", "eq", "true")).Branches[0].Requirements[0];
+        Assert.Equal("derived", rain.Scope);
+        Rejects("unsupported_requirement", () => Normalize(C("capability.supports_light_rain", "eq", "false")));
+        Assert.Equal(15m, Normalize(C("capability.supports_laptop_inches", "gte", "15")).Branches[0].Requirements[0].Value.AsDecimal());
+        Rejects("unsupported_unit", () => Normalize(CU("capability.supports_laptop_inches", "gte", "38", "cm")));
+        Rejects("unknown_value", () => Normalize(C("capability.supports_season", "eq", "all_season")));
+
+        // Without water_resistant in the Registry the capability is not offered at all.
+        var missingInput = Normalizer(Snapshot(withLightRainInputs: false));
+        Rejects("unknown_field", () => missingInput.Normalize(Args(C("capability.supports_light_rain", "eq", "true")), null, null));
+    }
+
+    [Fact]
+    public void Sort_options_are_validated_against_the_registry()
+    {
+        var sort = Normalizer().Normalize(Args() with { Options = new WireOptions("attribute_asc", "attribute.weight_g") }, null, null).Sort;
+        Assert.Equal(new IntentSort("attribute_asc", "weight_g"), sort);
+        Rejects("invalid_sort", () => Normalizer().Normalize(Args() with { Options = new WireOptions("attribute_desc", "material") }, null, null));
+        Rejects("invalid_sort", () => Normalizer().Normalize(Args() with { Options = new WireOptions("relevance", "weight_g") }, null, null));
+        Rejects("invalid_sort", () => Normalizer().Normalize(Args() with { Options = new WireOptions("rating", null) }, null, null));
+    }
+
+    [Fact]
+    public void Variant_constraints_accept_color_and_size_only()
+    {
+        var constraints = Normalizer().NormalizeVariantConstraints([C("color", "eq", "navy"), C("size", "eq", "footwear_eu:38")], "m1", null);
+        Assert.Equal(["color", "size"], constraints.Select(c => c.Key));
+        Rejects("unsupported_requirement", () => Normalizer().NormalizeVariantConstraints([C("effective_price", "lte", "100")], "m1", null));
+    }
+
+    [Fact]
+    public void Typed_values_serialize_with_decimal_strings_and_size_objects()
+    {
+        var json = JsonSerializer.Serialize(new[] { TypedValue.Decimal(300.00m), TypedValue.Size(new SizeKey("footwear_eu", "38")), TypedValue.None, TypedValue.Integer(3) },
+            new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        Assert.Equal("""[{"kind":"decimal","value":"300.00"},{"kind":"size","value":{"system":"footwear_eu","label":"38"}},{"kind":"none","value":null},{"kind":"integer","value":3}]""", json);
+    }
+}
