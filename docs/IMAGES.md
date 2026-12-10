@@ -98,21 +98,61 @@ python -I scripts/images/check_images.py --catalog catalog-data/releases/r2.2/ca
 
 השדות התפעוליים נשמרים רק ב-ledger, ולא בחוזה הייבוא.
 
-## הצגת התמונות באתר: המלצה
+## קובצי השחרור: מיקום עמיד
 
-ה-bucket נשאר פרטי. .NET בונה לכל storageKey ‏**Signed URL** (V4, קריאה בלבד, תוקף קצר, למשל 15–60 דקות) בזהות `shopping-api`, ומחזיר אותו בתוצאות.
-- התמונות לא עוברות דרך השרת, ואין צורך לשנות את Public Access Prevention.
-- ב-Cloud Run החתימה נעשית דרך IAM Credentials ‏(`signBlob`). לשם כך `shopping-api` צריך `roles/iam.serviceAccountTokenCreator` **על עצמו בלבד**. זו הרשאה שעוד לא הוענקה, וטעונה אישור.
-- חלופה פשוטה יותר אם יוחלט כך: הגשה דרך endpoint ב-.NET (‏`/api/images/{key}`) עם cache headers.
-- החלופה הפשוטה ביותר, bucket ציבורי לקריאה, דורשת לבטל Public Access Prevention. **לא** בוצעה.
+הקבצים שהפריסה צריכה נשמרים ב-bucket, ב-`gs://shopping-product-images-517221/ops/image-transfer/release/r2.2/`.
+- הם נכתבו כיצירה בלבד, וה-MD5 שלהם אומת מול העותק המקומי.
+- הם לא תלויים בעותק המקומי (‏`catalog-data/images/r2.2/`, מחוץ ל-Git) או ב-Drive.
+- ל-bucket יש soft delete של 7 ימים.
 
-בכל מקרה ה-URL נבנה בשרת, בפונקציית הבחירה הקיימת (`ProductImageSelection.ForColor`). המודל לא ממציא URL.
+| קובץ | SHA-256 |
+|---|---|
+| ‏`images_manifest.json` | `4e9de7cd6823a42c8db0e240b76376aaf7f5815a9a44009684a727ff0c5c93d8` |
+| ‏`image-attachments.json` (קלט `attach-images`) | `300fd2effb10d2e269cc122eac6795eab964c75afaa8c32f36bcc7532aaa651d` |
+| ‏`upload-ledger.json` | `efe282cc3d808e850af5796bdf1c00ca75584c2d03b5fb660732c71c68f5711d` |
+| ‏`qc-summary.json` | `43b223bc60b106c097dabaa3871a9140445846fc3870cd50c71f2fb9761fab1d` |
+| ‏`SHA256SUMS` | רשימת ה-hashes שלמעלה |
+
+הדוחות המלאים של ההרצה, כולל דפי הסקירה ו-`qa_report.json`, נמצאים ב-`ops/image-transfer/runs/20261210T045837Z/`.
+
+## הצגת התמונות באתר: הוחלט Signed URLs
+
+**ההחלטה (אושרה 2026-12-10):** ‏bucket פרטי, Signed URLs והרשאות מינימליות. המימוש בשלב האינטגרציה.
+
+.NET בונה לכל storageKey ‏Signed URL (V4, ‏GET בלבד, תוקף קצר, למשל 15–60 דקות) בזהות `shopping-api`, ומחזיר אותו בתוצאות.
+- התמונות לא עוברות דרך השרת, ו-Public Access Prevention נשאר `enforced`.
+- ה-URL נבנה בשרת בלבד, אחרי `ProductImageSelection.ForColor`. המודל לא ממציא URL.
+
+## משימות שנותרו לשלב האינטגרציה
+
+1. **הרשאה:** להעניק ל-`shopping-api@shopping-assistant-517221.iam.gserviceaccount.com` את `roles/iam.serviceAccountTokenCreator` **על ה-service account עצמו בלבד**, לחתימה דרך IAM `signBlob` ב-Cloud Run.
+   - ‏`roles/storage.objectViewer` על ה-bucket כבר קיים.
+   - אין הרשאות פרויקט רחבות ואין מפתחות JSON.
+2. **מימוש ב-.NET (Infrastructure):**
+   - ‏`IImageUrlSigner`/`IImageStorage`: ‏Signed URL V4 ל-GET, עם תוקף מוגדר בתצורה.
+   - שם ה-bucket מתצורה.
+   - ‏mock בבדיקות, ובדיקת אינטגרציה אחת מול GCS אמיתי שמסומנת לריצה ידנית.
+3. **תוצאות החיפוש וה-API:** להחזיר לכל מוצר את התמונה הנבחרת, לפי `ProductImageSelection` ו-`matchedColorCode`, כ-URL חתום או כסימון שאין תמונה (placeholder לפי §14.6).
+   - בדיקת אינטגרציה: צבע ללא תמונה מחזיר placeholder, ולא תמונה של צבע אחר.
+4. **פיתוח מקומי:** החלטה איך מציגים תמונות מקומית. אפשרויות:
+   - חתימה מקומית בזהות המפתחת (ADC עם impersonation של `shopping-api`).
+   - placeholder בלבד.
+5. **Angular:** ‏`img` עם ה-URL שהתקבל, lazy loading ו-alt text, ורענון כשפג תוקף ה-URL (בקשה חוזרת לתוצאה).
+6. **שיוך ב-DB:**
+   - ב-`shopping_demo`: אחרי שהשיחה המקבילה מסיימת לעבוד עליו, ובאישור.
+   - ב-DB של הענן: אחרי ייבוא R2.2.
+   - בשני המקרים אותה פקודת `attach-images`, עם `image-attachments.json` מהמיקום העמיד, ואותן בדיקות קבלה.
+7. **CORS / cache:**
+   - ל-`<img>` לא נדרש CORS.
+   - ‏Cache-Control באובייקטים: `public, max-age=86400`. לשקול אם להתאים לתוקף ה-URL.
+8. **ניקוי:** ה-DB המקומי `shopping_images` נשאר לבדיקה. אפשר למחוק אותו אחרי שהשיוך ב-`shopping_demo` אומת. המחיקה רק באישור.
+9. **אופציונלי:** סקירה חזותית של 111 החשודות, מתוכן 87 שאושרו "as is". החלפת תמונה נעשית ב-storageKey חדש או אובייקט חדש, לעולם לא בדריסה.
 
 ## שיוך ל-DB (פקודה לשחזור)
 
 הקובץ `image-attachments.json` (450 רשומות, ‏sha256 `300fd2effb10d2e269cc122eac6795eab964c75afaa8c32f36bcc7532aaa651d`):
 - מקורו ב-`produce.py finalize`.
-- עותק שלו נשמר ב-`gs://shopping-product-images-517221/ops/image-transfer/runs/20261210T045837Z/`.
+- המקור הקבוע לפריסה: `gs://shopping-product-images-517221/ops/image-transfer/release/r2.2/image-attachments.json`.
 - במחשב המקומי הוא נמצא ב-`catalog-data/images/r2.2/` (מחוץ ל-Git).
 
 ```powershell
