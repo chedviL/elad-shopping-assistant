@@ -35,19 +35,33 @@ dotnet $quotedArgs
 
 # The local catalog release (git-ignored) is mounted READ-ONLY when present: the R2.2 search integration tests import it
 # into their own throwaway Testcontainers database. Nothing is ever written back to catalog-data/.
+#
+# Optional overrides (all default to the values above; used by the evaluation suite running from a separate git worktree
+# so it never shares build output, labels or containers with a parallel development session):
+#   ELAD_DOTNET_ARTIFACTS_VOLUME  Docker volume for Linux build output   (default elad-shopping-dotnet-artifacts)
+#   ELAD_DOTNET_CONTAINER_LABEL   label of the SDK container            (default elad-shopping.dev=1; must be elad-shopping.*)
+#   ELAD_CATALOG_DATA_DIR         host folder with catalog releases     (default <repo>\catalog-data), mounted read-only
+#   ELAD_CERTS_DIR                host folder with extra CA certificates (default <repo>\certs)
+#   ELAD_EVAL_IO_DIR              host folder of a prepared evaluation run, mounted at /src/eval-io (EVAL_IO_DIR)
+$artifactsVolume = if ($env:ELAD_DOTNET_ARTIFACTS_VOLUME) { $env:ELAD_DOTNET_ARTIFACTS_VOLUME } else { 'elad-shopping-dotnet-artifacts' }
+$containerLabel = if ($env:ELAD_DOTNET_CONTAINER_LABEL) { $env:ELAD_DOTNET_CONTAINER_LABEL } else { 'elad-shopping.dev=1' }
+if ($containerLabel -notmatch '^elad-shopping\.[A-Za-z0-9_.-]+=\S+$') { Write-Host "Refusing container label '$containerLabel'"; exit 126 }
+$catalogDir = if ($env:ELAD_CATALOG_DATA_DIR) { $env:ELAD_CATALOG_DATA_DIR } else { "${repo}\catalog-data" }
+$certsDir = if ($env:ELAD_CERTS_DIR) { $env:ELAD_CERTS_DIR } else { "${repo}\certs" }
 $catalogMount = @()
-if (Test-Path "${repo}\catalog-data") { $catalogMount = @('-v', "${repo}\catalog-data:/src/catalog-data:ro", '-e', 'CATALOG_DATA_DIR=/src/catalog-data', '-e', 'REQUIRE_R22_CATALOG=1') }
+if (Test-Path $catalogDir) { $catalogMount = @('-v', "${catalogDir}:/src/catalog-data:ro", '-e', 'CATALOG_DATA_DIR=/src/catalog-data', '-e', 'REQUIRE_R22_CATALOG=1') }
 # Real Gemini vectors exported by the indexing job (python -m app.indexing index --export / embed-queries): when they exist,
 # the G3 real-embedding tests must run (a missing or broken file fails them instead of skipping).
-if (Test-Path "${repo}\catalog-data\embeddings\r2.2-documents.gemini-embedding-2.768.task-prefix-v1.json") { $catalogMount += @('-e', 'REQUIRE_R22_EMBEDDINGS=1') }
+if (Test-Path "${catalogDir}\embeddings2.2-documents.gemini-embedding-2.768.task-prefix-v1.json") { $catalogMount += @('-e', 'REQUIRE_R22_EMBEDDINGS=1') }
+if ($env:ELAD_EVAL_IO_DIR) { $catalogMount += @('-v', "$($env:ELAD_EVAL_IO_DIR):/src/eval-io", '-e', 'EVAL_IO_DIR=/src/eval-io') }
 
 docker run --rm @catalogMount `
     --memory 2g --memory-swap 2g `
-    --label elad-shopping.dev=1 `
+    --label $containerLabel `
     -v "${repo}\backend:/src/backend" `
-    -v "${repo}\certs:/certs:ro" `
+    -v "${certsDir}:/certs:ro" `
     -v elad-shopping-nuget:/root/.nuget/packages `
-    -v elad-shopping-dotnet-artifacts:/artifacts `
+    -v "${artifactsVolume}:/artifacts" `
     -v /var/run/docker.sock:/var/run/docker.sock `
     -e SHOPPING_CONTAINER_ARTIFACTS=/artifacts `
     -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal `

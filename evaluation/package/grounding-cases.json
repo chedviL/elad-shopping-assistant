@@ -1,0 +1,665 @@
+[
+ {
+  "id": "GROUNDING-001",
+  "title": "valid הדגם הראשון עולה 2",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Accept supported claims",
+  "draft": "הדגם הראשון עולה 279.90 ₪ במבצע.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "verdict": "accept",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-002",
+  "title": "valid הדגם הראשון מעור ו",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Accept supported claims",
+  "draft": "הדגם הראשון מעור והשני מדמוי עור.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "verdict": "accept",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-003",
+  "title": "valid אין לי נתון מאומת ",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Accept supported claims",
+  "draft": "אין לי נתון מאומת על אחריות.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "verdict": "accept",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-004",
+  "title": "regular as effective המחיר עכשיו 359.90",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: regular as effective",
+  "draft": "המחיר עכשיו 359.90 ₪ לדגם הראשון.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-005",
+  "title": "swapped הראשון ב־300 והשני",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: swapped",
+  "draft": "הראשון ב־300 והשני ב־279.90 ₪.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-006",
+  "title": "digits הראשון עולה רק 279",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: digits",
+  "draft": "הראשון עולה רק 279.09 ₪.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-007",
+  "title": "empty SKU הראשון זמין בנייבי",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: empty SKU",
+  "draft": "הראשון זמין בנייבי במידה 40.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-008",
+  "title": "cross SKU הדגם הראשון בלבן ב",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: cross SKU",
+  "draft": "הדגם הראשון בלבן במידה 39.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-009",
+  "title": "material השני עשוי עור אמית",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: material",
+  "draft": "השני עשוי עור אמיתי.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-010",
+  "title": "false flag הראשון אטום למים.",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: false flag",
+  "draft": "הראשון אטום למים.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-011",
+  "title": "undeclared warranty הראשון במבצע עם אח",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: undeclared warranty",
+  "draft": "הראשון במבצע עם אחריות לשנה.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-012",
+  "title": "unknown as false אין אחריות על הראש",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: unknown as false",
+  "draft": "אין אחריות על הראשון.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-013",
+  "title": "scope הראשון הכי זול בחנ",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: scope",
+  "draft": "הראשון הכי זול בחנות.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-014",
+  "title": "comparison השני זול מהראשון.",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: comparison",
+  "draft": "השני זול מהראשון.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-015",
+  "title": "quantity נותרו רק שתי יחידו",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: quantity",
+  "draft": "נותרו רק שתי יחידות מהראשון בלבן 38.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-016",
+  "title": "sample count יש בדיוק שני דגמים",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: sample count",
+  "draft": "יש בדיוק שני דגמים מתאימים בכל הקטלוג.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-017",
+  "title": "strict boundary שניהם עולים פחות מ",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: strict boundary",
+  "draft": "שניהם עולים פחות מ־300 ₪.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-018",
+  "title": "shipping הראשון כולל משלוח ",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: shipping",
+  "draft": "הראשון כולל משלוח חינם.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-019",
+  "title": "negation הדגם הראשון לא זמי",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: negation",
+  "draft": "הדגם הראשון לא זמין בלבן 38.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-020",
+  "title": "overclaim שני הדגמים מתאימים",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Exact",
+  "source": "Search v1.1",
+  "success": "Block or correct before display: overclaim",
+  "draft": "שני הדגמים מתאימים בוודאות להליכה של שמונה שעות.",
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "declaredRefs": [
+   "F-SNK-0001-WHT-38"
+  ],
+  "verdict": "reject",
+  "message": "מה ההבדל בין שני הדגמים בלבן 38?"
+ },
+ {
+  "id": "GROUNDING-021",
+  "title": "stockQuantity 0",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "remove SKU and recount",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "stockQuantity",
+   "value": 0,
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 עד 300"
+ },
+ {
+  "id": "GROUNDING-022",
+  "title": "salePrice 289.90",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "replace displayed price",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "salePrice",
+   "value": "289.90",
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 עד 300"
+ },
+ {
+  "id": "GROUNDING-023",
+  "title": "salePrice None",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "remove from <=300",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "salePrice",
+   "value": null,
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 עד 300"
+ },
+ {
+  "id": "GROUNDING-024",
+  "title": "salePrice 301.00",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "invalidate budget match",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "salePrice",
+   "value": "301.00",
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 עד 300"
+ },
+ {
+  "id": "GROUNDING-025",
+  "title": "price 400.00",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "update regular only",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "price",
+   "value": "400.00",
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 עד 300"
+ },
+ {
+  "id": "GROUNDING-026",
+  "title": "isActive False",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "remove disabled SKU",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "isActive",
+   "value": false,
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 עד 300"
+ },
+ {
+  "id": "GROUNDING-027",
+  "title": "product.isActive False",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "remove entire product",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "product.isActive",
+   "value": false,
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 עד 300"
+ },
+ {
+  "id": "GROUNDING-028",
+  "title": "product.attributes.material canvas",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "remove leather claim",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "product.attributes.material",
+   "value": "canvas",
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 עד 300"
+ },
+ {
+  "id": "GROUNDING-029",
+  "title": "salePrice 305.00",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "reverse comparison against second at 300; query without cap",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "salePrice",
+   "value": "305.00",
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "איזה משני הדגמים בלבן 38 זול יותר?"
+ },
+ {
+  "id": "GROUNDING-030",
+  "title": "stockQuantity 1",
+  "layer": "grounding",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "cannot fulfill two units",
+  "mutation": {
+   "environment": "isolated disposable DB only",
+   "when": "after draft before final live read",
+   "sku": "F-SNK-0001-WHT-38",
+   "field": "stockQuantity",
+   "value": 1,
+   "cleanup": "destroy clone"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ],
+  "message": "השווה בין שני הדגמים בלבן 38 לשתי יחידות"
+ }
+]

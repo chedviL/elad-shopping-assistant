@@ -1,0 +1,277 @@
+{
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "minLength": 1
+   },
+   "title": {
+    "type": "string",
+    "minLength": 1
+   },
+   "layer": {
+    "enum": [
+     "smoke",
+     "structured-search",
+     "attribute",
+     "intent-tool",
+     "conversation",
+     "semantic-hybrid",
+     "grounding",
+     "resilience-security",
+     "ui-acceptance",
+     "performance",
+     "heldout"
+    ]
+   },
+   "stage": {
+    "type": "string",
+    "minLength": 1
+   },
+   "priority": {
+    "enum": [
+     "P0",
+     "P1",
+     "P2"
+    ]
+   },
+   "severity": {
+    "type": "string",
+    "minLength": 1
+   },
+   "method": {
+    "enum": [
+     "Set-based",
+     "Invariant-based",
+     "Exact",
+     "Rubric-based"
+    ]
+   },
+   "source": {
+    "type": "string",
+    "minLength": 1
+   },
+   "success": {
+    "type": "string",
+    "minLength": 1
+   },
+   "message": {
+    "type": "string",
+    "minLength": 1
+   },
+   "tool": {
+    "type": "string",
+    "minLength": 1
+   },
+   "expectedRef": {
+    "type": "string",
+    "minLength": 1
+   },
+   "intent": {
+    "type": "string",
+    "minLength": 1
+   },
+   "action": {
+    "type": "string",
+    "minLength": 1
+   },
+   "fault": {
+    "type": "string",
+    "minLength": 1
+   },
+   "dependency": {
+    "type": "string",
+    "minLength": 1
+   },
+   "scope": {
+    "type": "string",
+    "minLength": 1
+   },
+   "draft": {
+    "type": "string",
+    "minLength": 1
+   },
+   "verdict": {
+    "type": "string",
+    "minLength": 1
+   },
+   "query": {
+    "type": "object",
+    "properties": {
+     "branches": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "prefixItems": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "enum": [
+           "eq",
+           "neq",
+           "gt",
+           "lt",
+           "gte",
+           "lte",
+           "in",
+           "contains",
+           "not_contains",
+           "contains_any",
+           "contains_all"
+          ]
+         },
+         {}
+        ],
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "minItems": 1
+      },
+      "minItems": 1
+     },
+     "sort": {
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "required": [
+     "branches"
+    ],
+    "additionalProperties": false
+   },
+   "turns": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string",
+       "minLength": 1
+      },
+      "tool": {
+       "type": "string",
+       "minLength": 1
+      },
+      "state": {
+       "type": "object"
+      },
+      "delta": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "message",
+      "tool",
+      "state",
+      "delta"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   },
+   "judgments": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "product": {
+       "type": "string",
+       "minLength": 1
+      },
+      "grade": {
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "reason": {
+       "type": "string",
+       "minLength": 1
+      },
+      "evidence": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "product",
+      "grade",
+      "reason",
+      "evidence"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   },
+   "display": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1
+    },
+    "minItems": 1
+   },
+   "declaredRefs": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1
+    },
+    "minItems": 1
+   },
+   "initialState": {
+    "type": "object"
+   },
+   "input": {
+    "type": "object"
+   },
+   "mutation": {
+    "type": "object"
+   },
+   "load": {
+    "type": "object"
+   }
+  },
+  "required": [
+   "id",
+   "title",
+   "layer",
+   "stage",
+   "priority",
+   "severity",
+   "method",
+   "source",
+   "success"
+  ],
+  "additionalProperties": false,
+  "dependentRequired": {
+   "query": [
+    "expectedRef"
+   ],
+   "draft": [
+    "verdict",
+    "display"
+   ],
+   "turns": [
+    "initialState"
+   ]
+  }
+ },
+ "minItems": 1,
+ "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

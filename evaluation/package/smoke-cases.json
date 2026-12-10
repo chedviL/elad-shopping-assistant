@@ -1,0 +1,835 @@
+[
+ {
+  "id": "SMOKE-001",
+  "title": "דוגמת המטלה",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "sneakers"
+     ],
+     [
+      "color",
+      "eq",
+      "white"
+     ],
+     [
+      "size",
+      "eq",
+      "footwear_eu:38"
+     ],
+     [
+      "price",
+      "lte",
+      "300.00"
+     ]
+    ]
+   ]
+  },
+  "tool": "search_products",
+  "message": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+  "expectedRef": "expected-results.json#/SMOKE-001"
+ },
+ {
+  "id": "SMOKE-002",
+  "title": "inactive product",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "A-HAT-0001-GLD"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-002"
+ },
+ {
+  "id": "SMOKE-003",
+  "title": "inactive SKU",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "W-COT-0001-CHR-XL"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-003"
+ },
+ {
+  "id": "SMOKE-004",
+  "title": "empty SKU",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "F-SNK-0001-NVY-40"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-004"
+ },
+ {
+  "id": "SMOKE-005",
+  "title": "one left",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "F-SNK-0003-BLK-36"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-005"
+ },
+ {
+  "id": "SMOKE-006",
+  "title": "cannot pool units",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "F-SNK-0003-BLK-36"
+     ],
+     [
+      "stock",
+      "gte",
+      2
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-006"
+ },
+ {
+  "id": "SMOKE-007",
+  "title": "category footwear",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "footwear"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-007"
+ },
+ {
+  "id": "SMOKE-008",
+  "title": "category tops",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "tops"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-008"
+ },
+ {
+  "id": "SMOKE-009",
+  "title": "category travel",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "travel"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-009"
+ },
+ {
+  "id": "SMOKE-010",
+  "title": "category last-season",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "last-season"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-010"
+ },
+ {
+  "id": "SMOKE-011",
+  "title": "family blue",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "family",
+      "eq",
+      "blue"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-011"
+ },
+ {
+  "id": "SMOKE-012",
+  "title": "color blue",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "color",
+      "eq",
+      "blue"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-012"
+ },
+ {
+  "id": "SMOKE-013",
+  "title": "sale True",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sale",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-013"
+ },
+ {
+  "id": "SMOKE-014",
+  "title": "waterproof False",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "waterproof",
+      "eq",
+      false
+     ],
+     [
+      "category",
+      "eq",
+      "footwear"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-014"
+ },
+ {
+  "id": "SMOKE-015",
+  "title": "material leather",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "material",
+      "eq",
+      "leather"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-015"
+ },
+ {
+  "id": "SMOKE-016",
+  "title": "size footwear_eu:38",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "size",
+      "eq",
+      "footwear_eu:38"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-016"
+ },
+ {
+  "id": "SMOKE-017",
+  "title": "size clothing_eu:38",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "size",
+      "eq",
+      "clothing_eu:38"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-017"
+ },
+ {
+  "id": "SMOKE-018",
+  "title": "sale boundary eq",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "F-SNK-0001-WHT-37"
+     ],
+     [
+      "price",
+      "eq",
+      "279.90"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-018"
+ },
+ {
+  "id": "SMOKE-019",
+  "title": "sale boundary lt",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "F-SNK-0001-WHT-37"
+     ],
+     [
+      "price",
+      "lt",
+      "279.90"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-019"
+ },
+ {
+  "id": "SMOKE-020",
+  "title": "sale boundary lte",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "F-SNK-0001-WHT-37"
+     ],
+     [
+      "price",
+      "lte",
+      "279.90"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-020"
+ },
+ {
+  "id": "SMOKE-021",
+  "title": "sale boundary gt",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "F-SNK-0001-WHT-37"
+     ],
+     [
+      "price",
+      "gt",
+      "279.90"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-021"
+ },
+ {
+  "id": "SMOKE-022",
+  "title": "sale boundary gte",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sku",
+      "eq",
+      "F-SNK-0001-WHT-37"
+     ],
+     [
+      "price",
+      "gte",
+      "279.90"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-022"
+ },
+ {
+  "id": "SMOKE-023",
+  "title": "cross SKU trap",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "product",
+      "eq",
+      "stride-lab-leather-court-seam-sneaker"
+     ],
+     [
+      "color",
+      "eq",
+      "white"
+     ],
+     [
+      "size",
+      "eq",
+      "footwear_eu:39"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-023"
+ },
+ {
+  "id": "SMOKE-024",
+  "title": "paired OR",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "clothing"
+     ],
+     [
+      "color",
+      "eq",
+      "red"
+     ],
+     [
+      "size",
+      "eq",
+      "clothing_alpha:M"
+     ]
+    ],
+    [
+     [
+      "category",
+      "eq",
+      "clothing"
+     ],
+     [
+      "color",
+      "eq",
+      "blue"
+     ],
+     [
+      "size",
+      "eq",
+      "clothing_alpha:L"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/SMOKE-024"
+ },
+ {
+  "id": "SMOKE-025",
+  "title": "rank before limit asc",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ]
+   ],
+   "sort": "asc",
+   "limit": 3
+  },
+  "expectedRef": "expected-results.json#/SMOKE-025"
+ },
+ {
+  "id": "SMOKE-026",
+  "title": "rank before limit desc",
+  "layer": "smoke",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ]
+   ],
+   "sort": "desc",
+   "limit": 3
+  },
+  "expectedRef": "expected-results.json#/SMOKE-026"
+ },
+ {
+  "id": "SMOKE-027",
+  "title": "reject brand",
+  "layer": "smoke",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Adapter rejects before execution, no repair by dropping a clause",
+  "input": {
+   "field": "brand",
+   "operator": "gt",
+   "values": [
+    "stride_lab"
+   ]
+  }
+ },
+ {
+  "id": "SMOKE-028",
+  "title": "reject waterproof",
+  "layer": "smoke",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Adapter rejects before execution, no repair by dropping a clause",
+  "input": {
+   "field": "waterproof",
+   "operator": "lt",
+   "values": [
+    "True"
+   ]
+  }
+ },
+ {
+  "id": "SMOKE-029",
+  "title": "reject style",
+  "layer": "smoke",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Adapter rejects before execution, no repair by dropping a clause",
+  "input": {
+   "field": "style",
+   "operator": "contains_any",
+   "values": []
+  }
+ },
+ {
+  "id": "SMOKE-030",
+  "title": "reject weight_g",
+  "layer": "smoke",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Adapter rejects before execution, no repair by dropping a clause",
+  "input": {
+   "field": "weight_g",
+   "operator": "eq",
+   "values": [
+    "abc"
+   ]
+  }
+ },
+ {
+  "id": "SMOKE-031",
+  "title": "reject category",
+  "layer": "smoke",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Adapter rejects before execution, no repair by dropping a clause",
+  "input": {
+   "field": "category",
+   "operator": "neq",
+   "values": [
+    "bags"
+   ]
+  }
+ },
+ {
+  "id": "SMOKE-032",
+  "title": "reject stock",
+  "layer": "smoke",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Adapter rejects before execution, no repair by dropping a clause",
+  "input": {
+   "field": "stock",
+   "operator": "eq",
+   "values": [
+    "0"
+   ]
+  }
+ },
+ {
+  "id": "SMOKE-033",
+  "title": "reject quantity",
+  "layer": "smoke",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Adapter rejects before execution, no repair by dropping a clause",
+  "input": {
+   "field": "quantity",
+   "operator": "eq",
+   "values": [
+    "-1"
+   ]
+  }
+ },
+ {
+  "id": "SMOKE-034",
+  "title": "reject sql",
+  "layer": "smoke",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Adapter rejects before execution, no repair by dropping a clause",
+  "input": {
+   "field": "sql",
+   "operator": "eq",
+   "values": [
+    "SELECT 1"
+   ]
+  }
+ }
+]

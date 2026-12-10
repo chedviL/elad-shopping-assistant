@@ -1,0 +1,1065 @@
+[
+ {
+  "id": "CONVERSATION-001",
+  "title": "תיקים ← בעצם כחול",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקים",
+    "tool": "search_products",
+    "delta": "category=bags",
+    "state": {
+     "category": "bags"
+    }
+   },
+   {
+    "message": "רק בשחור",
+    "tool": "refine_search",
+    "delta": "color=black",
+    "state": {
+     "category": "bags",
+     "color": "black"
+    }
+   },
+   {
+    "message": "בעצם כחול",
+    "tool": "refine_search",
+    "delta": "color=blue",
+    "state": {
+     "category": "bags",
+     "color": "blue"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-002",
+  "title": "סניקרס ← סליחה 39",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "סניקרס",
+    "tool": "search_products",
+    "delta": "category=sneakers",
+    "state": {
+     "category": "sneakers"
+    }
+   },
+   {
+    "message": "מידה 38",
+    "tool": "refine_search",
+    "delta": "size=footwear_eu:38",
+    "state": {
+     "category": "sneakers",
+     "size": "footwear_eu:38"
+    }
+   },
+   {
+    "message": "סליחה 39",
+    "tool": "refine_search",
+    "delta": "size=footwear_eu:39",
+    "state": {
+     "category": "sneakers",
+     "size": "footwear_eu:39"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-003",
+  "title": "תיק גב ← אפשר עד 400",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיק גב",
+    "tool": "search_products",
+    "delta": "category=backpacks",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "עד 300",
+    "tool": "refine_search",
+    "delta": "priceMax=300",
+    "state": {
+     "category": "backpacks",
+     "priceMax": "300"
+    }
+   },
+   {
+    "message": "אפשר עד 400",
+    "tool": "refine_search",
+    "delta": "priceMax=400",
+    "state": {
+     "category": "backpacks",
+     "priceMax": "400"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-004",
+  "title": "מעילי גשם ← הכובע לא משנה",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "מעילי גשם",
+    "tool": "search_products",
+    "delta": "category=raincoats",
+    "state": {
+     "category": "raincoats"
+    }
+   },
+   {
+    "message": "רק עם כובע",
+    "tool": "refine_search",
+    "delta": "hood=true",
+    "state": {
+     "category": "raincoats",
+     "hood": "true"
+    }
+   },
+   {
+    "message": "הכובע לא משנה",
+    "tool": "refine_search",
+    "delta": "-hood",
+    "state": {
+     "category": "raincoats"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-005",
+  "title": "נעלי ריצה ← הלבן חובה",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "נעלי ריצה",
+    "tool": "search_products",
+    "delta": "category=running-shoes",
+    "state": {
+     "category": "running-shoes"
+    }
+   },
+   {
+    "message": "רצוי לבנות",
+    "tool": "refine_search",
+    "delta": "preferColor=white",
+    "state": {
+     "category": "running-shoes",
+     "preferColor": "white"
+    }
+   },
+   {
+    "message": "הלבן חובה",
+    "tool": "refine_search",
+    "delta": "-preferColor,color=white",
+    "state": {
+     "category": "running-shoes",
+     "color": "white"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-006",
+  "title": "תיק שחור ← משהו זול יותר מהראשון",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיק שחור",
+    "tool": "search_products",
+    "delta": "category=bags,color=black",
+    "state": {
+     "category": "bags",
+     "color": "black"
+    }
+   },
+   {
+    "message": "עד 500",
+    "tool": "refine_search",
+    "delta": "priceMax=500",
+    "state": {
+     "category": "bags",
+     "color": "black",
+     "priceMax": "500"
+    }
+   },
+   {
+    "message": "משהו זול יותר מהראשון",
+    "tool": "refine_search",
+    "delta": "priceLT=@1.price",
+    "state": {
+     "category": "bags",
+     "color": "black",
+     "priceMax": "500",
+     "priceLT": "@1.price"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-007",
+  "title": "נעלי ריצה ← עכשיו חיפוש חדש של תיק",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "נעלי ריצה",
+    "tool": "search_products",
+    "delta": "category=running-shoes",
+    "state": {
+     "category": "running-shoes"
+    }
+   },
+   {
+    "message": "עד 700",
+    "tool": "refine_search",
+    "delta": "priceMax=700",
+    "state": {
+     "category": "running-shoes",
+     "priceMax": "700"
+    }
+   },
+   {
+    "message": "עכשיו חיפוש חדש של תיק",
+    "tool": "search_products",
+    "delta": "!category=bags",
+    "state": {
+     "category": "bags"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-008",
+  "title": "תיק גב שחור ← תיק נסיעות במקום גב עם אותם תנאים",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיק גב שחור",
+    "tool": "search_products",
+    "delta": "category=backpacks,color=black",
+    "state": {
+     "category": "backpacks",
+     "color": "black"
+    }
+   },
+   {
+    "message": "עד 500",
+    "tool": "refine_search",
+    "delta": "priceMax=500",
+    "state": {
+     "category": "backpacks",
+     "color": "black",
+     "priceMax": "500"
+    }
+   },
+   {
+    "message": "תיק נסיעות במקום גב עם אותם תנאים",
+    "tool": "refine_search",
+    "delta": "category=travel-bags",
+    "state": {
+     "category": "travel-bags",
+     "color": "black",
+     "priceMax": "500"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-009",
+  "title": "תיק ← ושל השני?",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיק",
+    "tool": "search_products",
+    "delta": "category=bags",
+    "state": {
+     "category": "bags"
+    }
+   },
+   {
+    "message": "מה המחיר של הראשון?",
+    "tool": "get_products",
+    "delta": "@1",
+    "state": {
+     "category": "bags"
+    }
+   },
+   {
+    "message": "ושל השני?",
+    "tool": "get_products",
+    "delta": "@2",
+    "state": {
+     "category": "bags"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-010",
+  "title": "נעליים ← מה החומר של השני?",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "נעליים",
+    "tool": "search_products",
+    "delta": "category=footwear",
+    "state": {
+     "category": "footwear"
+    }
+   },
+   {
+    "message": "השווה את שני הראשונים",
+    "tool": "get_products",
+    "delta": "@1+2",
+    "state": {
+     "category": "footwear"
+    }
+   },
+   {
+    "message": "מה החומר של השני?",
+    "tool": "get_products",
+    "delta": "@2",
+    "state": {
+     "category": "footwear"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-011",
+  "title": "תיקי גב ← הוא אטום למים?",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקי גב",
+    "tool": "search_products",
+    "delta": "category=backpacks",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "מה הנפח של הראשון?",
+    "tool": "get_products",
+    "delta": "@1",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "הוא אטום למים?",
+    "tool": "get_products",
+    "delta": "@1",
+    "state": {
+     "category": "backpacks"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-012",
+  "title": "תיקי נסיעות ← יש לו אחריות?",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקי נסיעות",
+    "tool": "search_products",
+    "delta": "category=travel-bags",
+    "state": {
+     "category": "travel-bags"
+    }
+   },
+   {
+    "message": "ספר לי על {name1}",
+    "tool": "get_products",
+    "delta": "@1",
+    "state": {
+     "category": "travel-bags"
+    }
+   },
+   {
+    "message": "יש לו אחריות?",
+    "tool": "get_products",
+    "delta": "@1",
+    "state": {
+     "category": "travel-bags"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-013",
+  "title": "נעליים שחורות ← בלי הגבלת מחיר",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "נעליים שחורות",
+    "tool": "search_products",
+    "delta": "category=footwear,color=black",
+    "state": {
+     "category": "footwear",
+     "color": "black"
+    }
+   },
+   {
+    "message": "עד 600",
+    "tool": "refine_search",
+    "delta": "priceMax=600",
+    "state": {
+     "category": "footwear",
+     "color": "black",
+     "priceMax": "600"
+    }
+   },
+   {
+    "message": "בלי הגבלת מחיר",
+    "tool": "refine_search",
+    "delta": "-priceMax",
+    "state": {
+     "category": "footwear",
+     "color": "black"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-014",
+  "title": "תיק גב ← ועד 400",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיק גב",
+    "tool": "search_products",
+    "delta": "category=backpacks",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "מעל 200",
+    "tool": "refine_search",
+    "delta": "priceGT=200",
+    "state": {
+     "category": "backpacks",
+     "priceGT": "200"
+    }
+   },
+   {
+    "message": "ועד 400",
+    "tool": "refine_search",
+    "delta": "priceMax=400",
+    "state": {
+     "category": "backpacks",
+     "priceGT": "200",
+     "priceMax": "400"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-015",
+  "title": "נעלי ריצה ← גם לגברים במקום רק לנשים, מספיק אחד מהם",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "נעלי ריצה",
+    "tool": "search_products",
+    "delta": "category=running-shoes",
+    "state": {
+     "category": "running-shoes"
+    }
+   },
+   {
+    "message": "לנשים",
+    "tool": "refine_search",
+    "delta": "audience=women",
+    "state": {
+     "category": "running-shoes",
+     "audience": "women"
+    }
+   },
+   {
+    "message": "גם לגברים במקום רק לנשים, מספיק אחד מהם",
+    "tool": "refine_search",
+    "delta": "audience=women/men",
+    "state": {
+     "category": "running-shoes",
+     "audience": "women/men"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-016",
+  "title": "תיקים ← הפוך",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקים",
+    "tool": "search_products",
+    "delta": "category=bags",
+    "state": {
+     "category": "bags"
+    }
+   },
+   {
+    "message": "מהזול ליקר",
+    "tool": "refine_search",
+    "delta": "sort=asc",
+    "state": {
+     "category": "bags",
+     "sort": "asc"
+    }
+   },
+   {
+    "message": "הפוך",
+    "tool": "refine_search",
+    "delta": "sort=desc",
+    "state": {
+     "category": "bags",
+     "sort": "desc"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-017",
+  "title": "סניקרס ← גם במחיר רגיל בסדר",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "סניקרס",
+    "tool": "search_products",
+    "delta": "category=sneakers",
+    "state": {
+     "category": "sneakers"
+    }
+   },
+   {
+    "message": "רק במבצע",
+    "tool": "refine_search",
+    "delta": "sale=true",
+    "state": {
+     "category": "sneakers",
+     "sale": "true"
+    }
+   },
+   {
+    "message": "גם במחיר רגיל בסדר",
+    "tool": "refine_search",
+    "delta": "-sale",
+    "state": {
+     "category": "sneakers"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-018",
+  "title": "תיקים ← בעצם שלושה לפחות",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקים",
+    "tool": "search_products",
+    "delta": "category=bags",
+    "state": {
+     "category": "bags"
+    }
+   },
+   {
+    "message": "לפחות שני תאים",
+    "tool": "refine_search",
+    "delta": "compartmentsMin=2",
+    "state": {
+     "category": "bags",
+     "compartmentsMin": "2"
+    }
+   },
+   {
+    "message": "בעצם שלושה לפחות",
+    "tool": "refine_search",
+    "delta": "compartmentsMin=3",
+    "state": {
+     "category": "bags",
+     "compartmentsMin": "3"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-019",
+  "title": "תיק גב ← תוריד את ההעדפה",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיק גב",
+    "tool": "search_products",
+    "delta": "category=backpacks",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "רצוי קל",
+    "tool": "refine_search",
+    "delta": "prefer=light",
+    "state": {
+     "category": "backpacks",
+     "prefer": "light"
+    }
+   },
+   {
+    "message": "תוריד את ההעדפה",
+    "tool": "refine_search",
+    "delta": "-prefer",
+    "state": {
+     "category": "backpacks"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-020",
+  "title": "מעילים ← אפשר שחור או כחול",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "מעילים",
+    "tool": "search_products",
+    "delta": "category=coats",
+    "state": {
+     "category": "coats"
+    }
+   },
+   {
+    "message": "רק שחור",
+    "tool": "refine_search",
+    "delta": "color=black",
+    "state": {
+     "category": "coats",
+     "color": "black"
+    }
+   },
+   {
+    "message": "אפשר שחור או כחול",
+    "tool": "refine_search",
+    "delta": "color=black/blue",
+    "state": {
+     "category": "coats",
+     "color": "black/blue"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-021",
+  "title": "תיקי גב ← התכוונתי לכל היותר 15",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקי גב",
+    "tool": "search_products",
+    "delta": "category=backpacks",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "לפחות 15 ליטר",
+    "tool": "refine_search",
+    "delta": "capacityMin=15",
+    "state": {
+     "category": "backpacks",
+     "capacityMin": "15"
+    }
+   },
+   {
+    "message": "התכוונתי לכל היותר 15",
+    "tool": "refine_search",
+    "delta": "-capacityMin,capacityMax=15",
+    "state": {
+     "category": "backpacks",
+     "capacityMax": "15"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-022",
+  "title": "נעלי ריצה ← בעצם רוחב רגיל",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "נעלי ריצה",
+    "tool": "search_products",
+    "delta": "category=running-shoes",
+    "state": {
+     "category": "running-shoes"
+    }
+   },
+   {
+    "message": "רק רחבות",
+    "tool": "refine_search",
+    "delta": "shoe_width=wide",
+    "state": {
+     "category": "running-shoes",
+     "shoe_width": "wide"
+    }
+   },
+   {
+    "message": "בעצם רוחב רגיל",
+    "tool": "refine_search",
+    "delta": "shoe_width=regular",
+    "state": {
+     "category": "running-shoes",
+     "shoe_width": "regular"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-023",
+  "title": "תיקים ← רק נייבי",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקים",
+    "tool": "search_products",
+    "delta": "category=bags",
+    "state": {
+     "category": "bags"
+    }
+   },
+   {
+    "message": "כחול על כל גווניו",
+    "tool": "refine_search",
+    "delta": "family=blue",
+    "state": {
+     "category": "bags",
+     "family": "blue"
+    }
+   },
+   {
+    "message": "רק נייבי",
+    "tool": "refine_search",
+    "delta": "-family,color=navy",
+    "state": {
+     "category": "bags",
+     "color": "navy"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-024",
+  "title": "תיקי גב ← שיתאים ל־15 אינץ׳",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקי גב",
+    "tool": "search_products",
+    "delta": "category=backpacks",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "עם תא למחשב",
+    "tool": "refine_search",
+    "delta": "laptop=true",
+    "state": {
+     "category": "backpacks",
+     "laptop": "true"
+    }
+   },
+   {
+    "message": "שיתאים ל־15 אינץ׳",
+    "tool": "refine_search",
+    "delta": "inchesMin=15",
+    "state": {
+     "category": "backpacks",
+     "laptop": "true",
+     "inchesMin": "15"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-025",
+  "title": "תיקים ← אחת תספיק",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקים",
+    "tool": "search_products",
+    "delta": "category=bags",
+    "state": {
+     "category": "bags"
+    }
+   },
+   {
+    "message": "שתי יחידות זהות",
+    "tool": "refine_search",
+    "delta": "quantity=2",
+    "state": {
+     "category": "bags",
+     "quantity": "2"
+    }
+   },
+   {
+    "message": "אחת תספיק",
+    "tool": "refine_search",
+    "delta": "quantity=1",
+    "state": {
+     "category": "bags",
+     "quantity": "1"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ },
+ {
+  "id": "CONVERSATION-026",
+  "title": "תיקי גב ← מה החומר שלו?",
+  "layer": "conversation",
+  "stage": "G5",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Compare every state and trusted reference. Unchanged keys survive. Never use ranking position before display.",
+  "turns": [
+   {
+    "message": "תיקי גב",
+    "tool": "search_products",
+    "delta": "category=backpacks",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "מה משקל התיק עם {uniqueFeature}?",
+    "tool": "get_products",
+    "delta": "@feature",
+    "state": {
+     "category": "backpacks"
+    }
+   },
+   {
+    "message": "מה החומר שלו?",
+    "tool": "get_products",
+    "delta": "@feature",
+    "state": {
+     "category": "backpacks"
+    }
+   }
+  ],
+  "initialState": {},
+  "dependency": "trace with displayed order and resolvable references"
+ }
+]

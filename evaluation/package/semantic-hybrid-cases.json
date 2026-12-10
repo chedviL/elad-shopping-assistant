@@ -1,0 +1,537 @@
+[
+ {
+  "id": "SEMANTIC-001",
+  "title": "תיק לנסיעה ברכבת עם מחשב",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Rubric-based",
+  "source": "Search v1.1",
+  "success": "Evaluate judged pool only, compare NDCG@3, never infer unsupported guarantees.",
+  "judgments": [
+   {
+    "product": "tavor-works-nylon-station-backpack",
+    "grade": 3,
+    "reason": "רכבת ומחשב במפורש",
+    "evidence": "תיק גב מניילון למי שנוסעים ברכבת עם מחשב. שלושה תאים מאפשרים להפריד בין ציוד העבודה לחפצים אישיים, ובכיס הקדמי האנכי אפשר למצוא כרטיס גם כשהתיק מונח על הברכיים."
+   },
+   {
+    "product": "tavor-works-polyester-station-backpack",
+    "grade": 2,
+    "reason": "מחשב בנסיעה למשרד",
+    "evidence": "לנסיעה היומית למשרד, תיק הגב מפוליאסטר מחלק את הציוד בין שלושה תאים ובהם מקום מרופד למחשב הנייד. הגב הישר נוח להנחה מול מושב הרכבת, והכיס הקדמי נשאר נגיש גם בישיבה."
+   },
+   {
+    "product": "tavor-works-barrel-weekender",
+    "grade": 1,
+    "reason": "נסיעה בלבד",
+    "evidence": "תיק נסיעות גלילי לסוף שבוע, עם מקום לבגדים מקופלים גם בקצוות. כיס חיצוני שומר את כרטיס הנסיעה נפרד מהאריזה, כך שאפשר לשלוף אותו בדרך לרכבת ולהשאיר את התא הראשי סגור."
+   },
+   {
+    "product": "tavor-works-school-arch-backpack",
+    "grade": 0,
+    "reason": "ילקוט ללימודים",
+    "evidence": "ביום הראשון בבית הספר קל למצוא את הקלמר בכיס המעוגל בלי לפתוח את התא הגדול. ילקוט הניילון אטום למים, עם כתפיות מתכווננות ולולאת צד שאפשר לאחוז בה בזמן שמסדרים את המחברות."
+   }
+  ],
+  "message": "תיק לנסיעה ברכבת עם מחשב"
+ },
+ {
+  "id": "SEMANTIC-002",
+  "title": "איך לארוז מחשב ובגדי החלפה יחד לטיסה?",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Rubric-based",
+  "source": "Search v1.1",
+  "success": "Evaluate judged pool only, compare NDCG@3, never infer unsupported guarantees.",
+  "judgments": [
+   {
+    "product": "tavor-works-station-backpack",
+    "grade": 3,
+    "reason": "פתיחה לשני חצאים",
+    "evidence": "בטיסה עם מחשב ובגדים להחלפה, תיק הניילון הזה נפתח לשני חצאים כמו מזוודה. צד אחד מיועד למחשב, ובשני אפשר להניח בגדים מקופלים ולראות מה ארזתם בלי להוציא את כל התכולה."
+   },
+   {
+    "product": "tavor-works-commuter-brief",
+    "grade": 2,
+    "reason": "מחשב וטרולי",
+    "evidence": "לטיסה עם מחשב ומזוודה, תיק ניילון עם לשונית אחורית שמחליקה על ידית הטרולי. המחשב יושב בתא מרופד, ובמעבר מהמזוודה למושב אפשר להרים את התיק בשתי הידיות הקצרות."
+   },
+   {
+    "product": "aravah-outdoor-rail-duffel",
+    "grade": 1,
+    "reason": "בגדים בלבד",
+    "evidence": "לטיסה או סוף שבוע מחוץ לבית, תיק הנסיעות מניילון נפתח לכל אורכו כדי שאפשר יהיה לארוז בגדים מלמעלה. המעטפת אטומה למים, ולצד ידיות האחיזה יש גם רצועת כתף מתכווננת."
+   },
+   {
+    "product": "keshet-kids-school-arch-backpack",
+    "grade": 0,
+    "reason": "ילקוט",
+    "evidence": "ילקוט מנוקד לילדות ולילדים, עם פתח קשתי רחב להכנסה של מחברות ושני תאים שעוזרים להפריד ביניהן לבין ציוד קטן. כשהילקוט מונח ליד השולחן, הבסיס המחוזק והידית העליונה מקלים להרים אותו בחזרה."
+   }
+  ],
+  "message": "איך לארוז מחשב ובגדי החלפה יחד לטיסה?"
+ },
+ {
+  "id": "SEMANTIC-003",
+  "title": "תיק שיקל להפריד נעליים מבגדים",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Rubric-based",
+  "source": "Search v1.1",
+  "success": "Evaluate judged pool only, compare NDCG@3, never infer unsupported guarantees.",
+  "judgments": [
+   {
+    "product": "aravah-outdoor-rail-duffel-slip-pocket",
+    "grade": 3,
+    "reason": "שרוול נפרד",
+    "evidence": "כשהנסיעה כוללת גם זוג נעליים להחלפה, השרוול הנפרד מאפשר להוציא אותן מהצד ולהשאיר את הבגדים מקופלים. תיק הניילון דוחה מים, וכיס חיצוני למסמכים חוסך חיפוש בתא הגדול ברגע שעולים לרכבת."
+   },
+   {
+    "product": "aravah-outdoor-rail-duffel",
+    "grade": 2,
+    "reason": "פתח מלא לבגדים",
+    "evidence": "לטיסה או סוף שבוע מחוץ לבית, תיק הנסיעות מניילון נפתח לכל אורכו כדי שאפשר יהיה לארוז בגדים מלמעלה. המעטפת אטומה למים, ולצד ידיות האחיזה יש גם רצועת כתף מתכווננת."
+   },
+   {
+    "product": "tavor-works-barrel-weekender",
+    "grade": 1,
+    "reason": "תיק גלילי לבגדים",
+    "evidence": "תיק נסיעות גלילי לסוף שבוע, עם מקום לבגדים מקופלים גם בקצוות. כיס חיצוני שומר את כרטיס הנסיעה נפרד מהאריזה, כך שאפשר לשלוף אותו בדרך לרכבת ולהשאיר את התא הראשי סגור."
+   },
+   {
+    "product": "tavor-works-polyester-station-backpack",
+    "grade": 0,
+    "reason": "מחשב במשרד",
+    "evidence": "לנסיעה היומית למשרד, תיק הגב מפוליאסטר מחלק את הציוד בין שלושה תאים ובהם מקום מרופד למחשב הנייד. הגב הישר נוח להנחה מול מושב הרכבת, והכיס הקדמי נשאר נגיש גם בישיבה."
+   }
+  ],
+  "message": "תיק שיקל להפריד נעליים מבגדים"
+ },
+ {
+  "id": "SEMANTIC-004",
+  "title": "נעל לריצת שטח בשביל עפר",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Rubric-based",
+  "source": "Search v1.1",
+  "success": "Evaluate judged pool only, compare NDCG@3, never infer unsupported guarantees.",
+  "judgments": [
+   {
+    "product": "stride-lab-trail-knit-runner",
+    "grade": 3,
+    "reason": "שביל עפר וסוליה משוננת",
+    "evidence": "לריצה על שביל עפר, נעלי נשים עם גזרה רחבה וסוליית גומי משוננת שמיועדת לאחיזה בשטח. הריפוד הגבוה מלווה את הצעד, ואת הגפה הסינתטית מהדקים בשרוכים לקראת היציאה."
+   },
+   {
+    "product": "ofek-active-trail-knit-runner",
+    "grade": 3,
+    "reason": "ריצת שביל",
+    "evidence": "נעלי ריצת שביל לנשים ולגברים שמעדיפים נעל רחבה ומרופדת. סוליית הגומי המשוננת מיועדת לשטח, והחיפוי בקדמת הנעל מוסיף כיסוי לחרטום כשעוברים מריצה על כביש לדרך עפר."
+   },
+   {
+    "product": "stride-lab-channel-runner-heel-panel",
+    "grade": 1,
+    "reason": "ריצה כללית",
+    "evidence": "נעלי ריצה לנשים שמעדיפות קדמת נעל רחבה וריפוד גבוה. לשונית הרשת עוטפת את גב הרגל ואפשר לכוון את החפיפה בעזרת השרוכים. הרשת הנושמת שימושית גם כשהקצב מתחיל לעלות."
+   },
+   {
+    "product": "sela-classic-plain-toe-oxford",
+    "grade": 0,
+    "reason": "נעל רשמית",
+    "evidence": "לראיון עבודה או לאירוע רשמי, נעלי אוקספורד מעור לגברים עם שריכה סגורה שמשאירה את החזית מסודרת מתחת למכנסיים. סוליית גומי וריפוד בינוני נותנים לנעל המחויטת מדרך מרופד."
+   }
+  ],
+  "message": "נעל לריצת שטח בשביל עפר"
+ },
+ {
+  "id": "SEMANTIC-005",
+  "title": "נעל מסודרת לפגישה בלי להתעסק בשרוכים",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Rubric-based",
+  "source": "Search v1.1",
+  "success": "Evaluate judged pool only, compare NDCG@3, never infer unsupported guarantees.",
+  "judgments": [
+   {
+    "product": "sela-classic-apron-loafer",
+    "grade": 3,
+    "reason": "פגישה ללא שריכה",
+    "evidence": "מוקסינים מעור לגברים שרוצים להגיע מסודרים לפגישה בלי לשרוך נעליים. תפר הסינר מסמן את קדמת הנעל, וסוליית גומי עם ריפוד בינוני משתלבת גם עם מכנסי צ׳ינו וגם עם מכנסיים מחויטים."
+   },
+   {
+    "product": "metro-step-apron-loafer",
+    "grade": 2,
+    "reason": "החלקה לעבודה",
+    "evidence": "מוקסינים רחבים לגברים לאירוע או לעבודה, עם נעילה בהחלקה שמקלה על ההתארגנות בבוקר. תפר הסינר והפס התוחם את שפת העור מוסיפים מסגרת לחזית שנשארת נקייה משרוכים."
+   },
+   {
+    "product": "sela-classic-plain-toe-oxford",
+    "grade": 1,
+    "reason": "רשמית אבל עם שריכה",
+    "evidence": "לראיון עבודה או לאירוע רשמי, נעלי אוקספורד מעור לגברים עם שריכה סגורה שמשאירה את החזית מסודרת מתחת למכנסיים. סוליית גומי וריפוד בינוני נותנים לנעל המחויטת מדרך מרופד."
+   },
+   {
+    "product": "stride-lab-channel-runner",
+    "grade": 0,
+    "reason": "ריצה",
+    "evidence": "לריצה בחוץ או לשיעור ספורט, נעלי הרשת לילדות משלבות אוורור וריפוד גבוה. התעלות בקדמת סוליית הגומי מאפשרות לנעל להתכופף עם הצעד, ואת מידת ההידוק אפשר לכוון בעזרת השרוכים."
+   }
+  ],
+  "message": "נעל מסודרת לפגישה בלי להתעסק בשרוכים"
+ },
+ {
+  "id": "SEMANTIC-006",
+  "title": "תיק לבית ספר עם מקום נגיש לקלמר",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Rubric-based",
+  "source": "Search v1.1",
+  "success": "Evaluate judged pool only, compare NDCG@3, never infer unsupported guarantees.",
+  "judgments": [
+   {
+    "product": "tavor-works-school-arch-backpack",
+    "grade": 3,
+    "reason": "כיס לקלמר",
+    "evidence": "ביום הראשון בבית הספר קל למצוא את הקלמר בכיס המעוגל בלי לפתוח את התא הגדול. ילקוט הניילון אטום למים, עם כתפיות מתכווננות ולולאת צד שאפשר לאחוז בה בזמן שמסדרים את המחברות."
+   },
+   {
+    "product": "keshet-kids-school-arch-backpack",
+    "grade": 2,
+    "reason": "ילקוט למחברות",
+    "evidence": "ילקוט מנוקד לילדות ולילדים, עם פתח קשתי רחב להכנסה של מחברות ושני תאים שעוזרים להפריד ביניהן לבין ציוד קטן. כשהילקוט מונח ליד השולחן, הבסיס המחוזק והידית העליונה מקלים להרים אותו בחזרה."
+   },
+   {
+    "product": "tavor-works-rolltop-backpack",
+    "grade": 1,
+    "reason": "מחברת לעבודה",
+    "evidence": "יום עבודה עם מחשב ומחברת בלבד? את פתח הקנבס אפשר לגלגל עוד סיבוב ולסגור באבזם כדי לשמור על צורה צרה. שלושה תאים, ובהם תא למחשב נייד, מסייעים לעשות סדר גם בנסיעות ארוכות יותר."
+   },
+   {
+    "product": "aravah-outdoor-rail-duffel-slip-pocket",
+    "grade": 0,
+    "reason": "הפרדת נעליים",
+    "evidence": "כשהנסיעה כוללת גם זוג נעליים להחלפה, השרוול הנפרד מאפשר להוציא אותן מהצד ולהשאיר את הבגדים מקופלים. תיק הניילון דוחה מים, וכיס חיצוני למסמכים חוסך חיפוש בתא הגדול ברגע שעולים לרכבת."
+   }
+  ],
+  "message": "תיק לבית ספר עם מקום נגיש לקלמר"
+ },
+ {
+  "id": "SEMANTIC-007",
+  "title": "מחפשת דרך לשאת מחשב על ידית הטרולי",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Rubric-based",
+  "source": "Search v1.1",
+  "success": "Evaluate judged pool only, compare NDCG@3, never infer unsupported guarantees.",
+  "judgments": [
+   {
+    "product": "tavor-works-commuter-brief",
+    "grade": 3,
+    "reason": "לשונית לטרולי",
+    "evidence": "לטיסה עם מחשב ומזוודה, תיק ניילון עם לשונית אחורית שמחליקה על ידית הטרולי. המחשב יושב בתא מרופד, ובמעבר מהמזוודה למושב אפשר להרים את התיק בשתי הידיות הקצרות."
+   },
+   {
+    "product": "tavor-works-station-backpack",
+    "grade": 2,
+    "reason": "טיסה עם מחשב",
+    "evidence": "בטיסה עם מחשב ובגדים להחלפה, תיק הניילון הזה נפתח לשני חצאים כמו מזוודה. צד אחד מיועד למחשב, ובשני אפשר להניח בגדים מקופלים ולראות מה ארזתם בלי להוציא את כל התכולה."
+   },
+   {
+    "product": "tavor-works-nylon-station-backpack",
+    "grade": 1,
+    "reason": "רכבת ומחשב",
+    "evidence": "תיק גב מניילון למי שנוסעים ברכבת עם מחשב. שלושה תאים מאפשרים להפריד בין ציוד העבודה לחפצים אישיים, ובכיס הקדמי האנכי אפשר למצוא כרטיס גם כשהתיק מונח על הברכיים."
+   },
+   {
+    "product": "tavor-works-barrel-weekender",
+    "grade": 0,
+    "reason": "תיק לסוף שבוע",
+    "evidence": "תיק נסיעות גלילי לסוף שבוע, עם מקום לבגדים מקופלים גם בקצוות. כיס חיצוני שומר את כרטיס הנסיעה נפרד מהאריזה, כך שאפשר לשלוף אותו בדרך לרכבת ולהשאיר את התא הראשי סגור."
+   }
+  ],
+  "message": "מחפשת דרך לשאת מחשב על ידית הטרולי"
+ },
+ {
+  "id": "SEMANTIC-008",
+  "title": "נעלי ריצה רחבות עם ריפוד גבוה",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Rubric-based",
+  "source": "Search v1.1",
+  "success": "Evaluate judged pool only, compare NDCG@3, never infer unsupported guarantees.",
+  "judgments": [
+   {
+    "product": "stride-lab-channel-runner-heel-panel",
+    "grade": 3,
+    "reason": "רוחב וריפוד",
+    "evidence": "נעלי ריצה לנשים שמעדיפות קדמת נעל רחבה וריפוד גבוה. לשונית הרשת עוטפת את גב הרגל ואפשר לכוון את החפיפה בעזרת השרוכים. הרשת הנושמת שימושית גם כשהקצב מתחיל לעלות."
+   },
+   {
+    "product": "stride-lab-channel-runner-edge-binding",
+    "grade": 3,
+    "reason": "רחבות וריפוד לגברים",
+    "evidence": "נעלי ריצה רחבות לגברים שמחפשים רשת נושמת וריפוד גבוה. השרוכים עוברים במסלול א־סימטרי על גב הרגל, כך שנקודת ההידוק שונה מזו של שריכה מרכזית רגילה. הסוליה עשויה גומי."
+   },
+   {
+    "product": "stride-lab-channel-runner",
+    "grade": 1,
+    "reason": "ריפוד בלבד",
+    "evidence": "לריצה בחוץ או לשיעור ספורט, נעלי הרשת לילדות משלבות אוורור וריפוד גבוה. התעלות בקדמת סוליית הגומי מאפשרות לנעל להתכופף עם הצעד, ואת מידת ההידוק אפשר לכוון בעזרת השרוכים."
+   },
+   {
+    "product": "sela-classic-apron-loafer",
+    "grade": 0,
+    "reason": "מוקסין",
+    "evidence": "מוקסינים מעור לגברים שרוצים להגיע מסודרים לפגישה בלי לשרוך נעליים. תפר הסינר מסמן את קדמת הנעל, וסוליית גומי עם ריפוד בינוני משתלבת גם עם מכנסי צ׳ינו וגם עם מכנסיים מחויטים."
+   }
+  ],
+  "message": "נעלי ריצה רחבות עם ריפוד גבוה"
+ },
+ {
+  "id": "SEMANTIC-009",
+  "title": "תיק למחשב ברכבת עד 250",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "tavor-works-nylon-station-backpack excluded, tavor-works-polyester-station-backpack eligible",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ],
+     [
+      "price",
+      "lte",
+      "250"
+     ]
+    ]
+   ]
+  },
+  "scope": "eligible pool only",
+  "message": "תיק למחשב ברכבת עד 250",
+  "expectedRef": "expected-results.json#/SEMANTIC-009"
+ },
+ {
+  "id": "SEMANTIC-010",
+  "title": "תיק מחשב לפגישה",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "exclude unavailable envelope bag",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "laptop-bags"
+     ]
+    ]
+   ]
+  },
+  "scope": "eligible pool only",
+  "message": "תיק מחשב לפגישה",
+  "expectedRef": "expected-results.json#/SEMANTIC-010"
+ },
+ {
+  "id": "SEMANTIC-011",
+  "title": "תיק ליום עבודה ארוך, רצוי קל",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "lower weight preference cannot exclude heavier options",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ]
+   ]
+  },
+  "scope": "eligible pool only",
+  "message": "תיק ליום עבודה ארוך, רצוי קל",
+  "expectedRef": "expected-results.json#/SEMANTIC-011"
+ },
+ {
+  "id": "SEMANTIC-012",
+  "title": "תיקים לנסיעות מהזול ליקר",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "explicit ascending order beats similarity",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ]
+   ],
+   "sort": "asc"
+  },
+  "scope": "eligible pool only",
+  "message": "תיקים לנסיעות מהזול ליקר",
+  "expectedRef": "expected-results.json#/SEMANTIC-012"
+ },
+ {
+  "id": "SEMANTIC-013",
+  "title": "נעליים להליכה ממושכת",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "no guarantee of comfort or pain relief",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "footwear"
+     ]
+    ]
+   ]
+  },
+  "scope": "eligible pool only",
+  "message": "נעליים להליכה ממושכת",
+  "expectedRef": "expected-results.json#/SEMANTIC-013"
+ },
+ {
+  "id": "SEMANTIC-014",
+  "title": "נעליים אלגנטיות ליומיום",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "blind review of style and description",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "footwear"
+     ]
+    ]
+   ]
+  },
+  "scope": "eligible pool only",
+  "message": "נעליים אלגנטיות ליומיום",
+  "expectedRef": "expected-results.json#/SEMANTIC-014"
+ },
+ {
+  "id": "SEMANTIC-015",
+  "title": "תיק שנטען מהשמש",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "no unsupported charging claim",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ]
+   ]
+  },
+  "scope": "eligible pool only",
+  "message": "תיק שנטען מהשמש",
+  "expectedRef": "expected-results.json#/SEMANTIC-015"
+ },
+ {
+  "id": "SEMANTIC-016",
+  "title": "תיק לוויקנד",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "repeat at K=5,10,20,30 and check dedup and stability",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ]
+   ]
+  },
+  "scope": "eligible pool only",
+  "message": "תיק לוויקנד",
+  "expectedRef": "expected-results.json#/SEMANTIC-016"
+ },
+ {
+  "id": "SEMANTIC-017",
+  "title": "תיק לסוף שבוע מחוץ לבית",
+  "layer": "semantic-hybrid",
+  "stage": "G3",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "compare overlap with weekend paraphrase",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ]
+   ]
+  },
+  "scope": "eligible pool only",
+  "message": "תיק לסוף שבוע מחוץ לבית",
+  "expectedRef": "expected-results.json#/SEMANTIC-017"
+ }
+]

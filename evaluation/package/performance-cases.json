@@ -1,0 +1,251 @@
+[
+ {
+  "id": "PERFORMANCE-001",
+  "title": "structured 1",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "structured",
+   "concurrency": 1,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "תיקים עד 300"
+ },
+ {
+  "id": "PERFORMANCE-002",
+  "title": "structured 5",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "structured",
+   "concurrency": 5,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "תיקים עד 300"
+ },
+ {
+  "id": "PERFORMANCE-003",
+  "title": "structured 15",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "structured",
+   "concurrency": 15,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "תיקים עד 300"
+ },
+ {
+  "id": "PERFORMANCE-004",
+  "title": "semantic 1",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "semantic",
+   "concurrency": 1,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "משהו מסודר ליום עבודה"
+ },
+ {
+  "id": "PERFORMANCE-005",
+  "title": "semantic 5",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "semantic",
+   "concurrency": 5,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "משהו מסודר ליום עבודה"
+ },
+ {
+  "id": "PERFORMANCE-006",
+  "title": "semantic 15",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "semantic",
+   "concurrency": 15,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "משהו מסודר ליום עבודה"
+ },
+ {
+  "id": "PERFORMANCE-007",
+  "title": "hybrid 1",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "hybrid",
+   "concurrency": 1,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "תיק ליום עבודה עד 300"
+ },
+ {
+  "id": "PERFORMANCE-008",
+  "title": "hybrid 5",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "hybrid",
+   "concurrency": 5,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "תיק ליום עבודה עד 300"
+ },
+ {
+  "id": "PERFORMANCE-009",
+  "title": "hybrid 15",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "hybrid",
+   "concurrency": 15,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": []
+  },
+  "message": "תיק ליום עבודה עד 300"
+ },
+ {
+  "id": "PERFORMANCE-010",
+  "title": "conversation 1",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "conversation",
+   "concurrency": 1,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": [
+    "עד 300",
+    "רק שחורים"
+   ]
+  },
+  "message": "תיקים"
+ },
+ {
+  "id": "PERFORMANCE-011",
+  "title": "conversation 5",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "conversation",
+   "concurrency": 5,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": [
+    "עד 300",
+    "רק שחורים"
+   ]
+  },
+  "message": "תיקים"
+ },
+ {
+  "id": "PERFORMANCE-012",
+  "title": "conversation 15",
+  "layer": "performance",
+  "stage": "G6",
+  "priority": "P2",
+  "severity": "minor",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Report distributions, failures, cost and route traces under same snapshot. No assumed SLA.",
+  "load": {
+   "mode": "conversation",
+   "concurrency": 15,
+   "warmup": 5,
+   "samples": 100,
+   "paidDefault": false,
+   "followup": [
+    "עד 300",
+    "רק שחורים"
+   ]
+  },
+  "message": "תיקים"
+ }
+]

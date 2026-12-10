@@ -1,0 +1,7808 @@
+[
+ {
+  "id": "ATTRIBUTE-001",
+  "title": "brand eq \"aravah_outdoor\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "brand",
+      "eq",
+      "aravah_outdoor"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-001"
+ },
+ {
+  "id": "ATTRIBUTE-002",
+  "title": "brand eq \"tavor_works\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "brand",
+      "eq",
+      "tavor_works"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-002"
+ },
+ {
+  "id": "ATTRIBUTE-003",
+  "title": "brand neq \"aravah_outdoor\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "brand",
+      "neq",
+      "aravah_outdoor"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-003"
+ },
+ {
+  "id": "ATTRIBUTE-004",
+  "title": "brand neq \"tavor_works\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "brand",
+      "neq",
+      "tavor_works"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-004"
+ },
+ {
+  "id": "ATTRIBUTE-005",
+  "title": "brand in [\"aravah_outdoor\", \"tavor_works\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "brand",
+      "in",
+      [
+       "aravah_outdoor",
+       "tavor_works"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-005"
+ },
+ {
+  "id": "ATTRIBUTE-006",
+  "title": "target_audience contains \"boys\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "target_audience",
+      "contains",
+      "boys"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-006"
+ },
+ {
+  "id": "ATTRIBUTE-007",
+  "title": "target_audience contains \"women\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "target_audience",
+      "contains",
+      "women"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-007"
+ },
+ {
+  "id": "ATTRIBUTE-008",
+  "title": "target_audience not_contains \"boys\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "target_audience",
+      "not_contains",
+      "boys"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-008"
+ },
+ {
+  "id": "ATTRIBUTE-009",
+  "title": "target_audience not_contains \"women\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "target_audience",
+      "not_contains",
+      "women"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-009"
+ },
+ {
+  "id": "ATTRIBUTE-010",
+  "title": "target_audience contains_any [\"boys\", \"women\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "target_audience",
+      "contains_any",
+      [
+       "boys",
+       "women"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-010"
+ },
+ {
+  "id": "ATTRIBUTE-011",
+  "title": "target_audience contains_all [\"boys\", \"women\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "target_audience",
+      "contains_all",
+      [
+       "boys",
+       "women"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-011"
+ },
+ {
+  "id": "ATTRIBUTE-012",
+  "title": "material eq \"canvas\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "material",
+      "eq",
+      "canvas"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-012"
+ },
+ {
+  "id": "ATTRIBUTE-013",
+  "title": "material eq \"wool\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "material",
+      "eq",
+      "wool"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-013"
+ },
+ {
+  "id": "ATTRIBUTE-014",
+  "title": "material neq \"canvas\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "material",
+      "neq",
+      "canvas"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-014"
+ },
+ {
+  "id": "ATTRIBUTE-015",
+  "title": "material neq \"wool\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "material",
+      "neq",
+      "wool"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-015"
+ },
+ {
+  "id": "ATTRIBUTE-016",
+  "title": "material in [\"canvas\", \"wool\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "material",
+      "in",
+      [
+       "canvas",
+       "wool"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-016"
+ },
+ {
+  "id": "ATTRIBUTE-017",
+  "title": "fit eq \"oversized\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fit",
+      "eq",
+      "oversized"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-017"
+ },
+ {
+  "id": "ATTRIBUTE-018",
+  "title": "fit eq \"relaxed\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fit",
+      "eq",
+      "relaxed"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-018"
+ },
+ {
+  "id": "ATTRIBUTE-019",
+  "title": "fit neq \"oversized\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fit",
+      "neq",
+      "oversized"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-019"
+ },
+ {
+  "id": "ATTRIBUTE-020",
+  "title": "fit neq \"relaxed\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fit",
+      "neq",
+      "relaxed"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-020"
+ },
+ {
+  "id": "ATTRIBUTE-021",
+  "title": "fit in [\"oversized\", \"relaxed\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fit",
+      "in",
+      [
+       "oversized",
+       "relaxed"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-021"
+ },
+ {
+  "id": "ATTRIBUTE-022",
+  "title": "pattern eq \"checked\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "pattern",
+      "eq",
+      "checked"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-022"
+ },
+ {
+  "id": "ATTRIBUTE-023",
+  "title": "pattern eq \"striped\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "pattern",
+      "eq",
+      "striped"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-023"
+ },
+ {
+  "id": "ATTRIBUTE-024",
+  "title": "pattern neq \"checked\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "pattern",
+      "neq",
+      "checked"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-024"
+ },
+ {
+  "id": "ATTRIBUTE-025",
+  "title": "pattern neq \"striped\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "pattern",
+      "neq",
+      "striped"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-025"
+ },
+ {
+  "id": "ATTRIBUTE-026",
+  "title": "pattern in [\"checked\", \"striped\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "pattern",
+      "in",
+      [
+       "checked",
+       "striped"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-026"
+ },
+ {
+  "id": "ATTRIBUTE-027",
+  "title": "style contains \"casual\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "style",
+      "contains",
+      "casual"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-027"
+ },
+ {
+  "id": "ATTRIBUTE-028",
+  "title": "style contains \"sporty\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "style",
+      "contains",
+      "sporty"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-028"
+ },
+ {
+  "id": "ATTRIBUTE-029",
+  "title": "style not_contains \"casual\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "style",
+      "not_contains",
+      "casual"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-029"
+ },
+ {
+  "id": "ATTRIBUTE-030",
+  "title": "style not_contains \"sporty\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "style",
+      "not_contains",
+      "sporty"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-030"
+ },
+ {
+  "id": "ATTRIBUTE-031",
+  "title": "style contains_any [\"casual\", \"sporty\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "style",
+      "contains_any",
+      [
+       "casual",
+       "sporty"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-031"
+ },
+ {
+  "id": "ATTRIBUTE-032",
+  "title": "style contains_all [\"casual\", \"sporty\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "style",
+      "contains_all",
+      [
+       "casual",
+       "sporty"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-032"
+ },
+ {
+  "id": "ATTRIBUTE-033",
+  "title": "season contains \"all_season\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "season",
+      "contains",
+      "all_season"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-033"
+ },
+ {
+  "id": "ATTRIBUTE-034",
+  "title": "season contains \"winter\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "season",
+      "contains",
+      "winter"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-034"
+ },
+ {
+  "id": "ATTRIBUTE-035",
+  "title": "season not_contains \"all_season\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "season",
+      "not_contains",
+      "all_season"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-035"
+ },
+ {
+  "id": "ATTRIBUTE-036",
+  "title": "season not_contains \"winter\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "season",
+      "not_contains",
+      "winter"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-036"
+ },
+ {
+  "id": "ATTRIBUTE-037",
+  "title": "season contains_any [\"all_season\", \"winter\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "season",
+      "contains_any",
+      [
+       "all_season",
+       "winter"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-037"
+ },
+ {
+  "id": "ATTRIBUTE-038",
+  "title": "season contains_all [\"all_season\", \"winter\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "season",
+      "contains_all",
+      [
+       "all_season",
+       "winter"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-038"
+ },
+ {
+  "id": "ATTRIBUTE-039",
+  "title": "intended_use contains \"events\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "intended_use",
+      "contains",
+      "events"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-039"
+ },
+ {
+  "id": "ATTRIBUTE-040",
+  "title": "intended_use contains \"work\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "intended_use",
+      "contains",
+      "work"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-040"
+ },
+ {
+  "id": "ATTRIBUTE-041",
+  "title": "intended_use not_contains \"events\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "intended_use",
+      "not_contains",
+      "events"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-041"
+ },
+ {
+  "id": "ATTRIBUTE-042",
+  "title": "intended_use not_contains \"work\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "intended_use",
+      "not_contains",
+      "work"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-042"
+ },
+ {
+  "id": "ATTRIBUTE-043",
+  "title": "intended_use contains_any [\"events\", \"work\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "intended_use",
+      "contains_any",
+      [
+       "events",
+       "work"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-043"
+ },
+ {
+  "id": "ATTRIBUTE-044",
+  "title": "intended_use contains_all [\"events\", \"work\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "intended_use",
+      "contains_all",
+      [
+       "events",
+       "work"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-044"
+ },
+ {
+  "id": "ATTRIBUTE-045",
+  "title": "fabric_weight eq \"heavy\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fabric_weight",
+      "eq",
+      "heavy"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-045"
+ },
+ {
+  "id": "ATTRIBUTE-046",
+  "title": "fabric_weight eq \"medium\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fabric_weight",
+      "eq",
+      "medium"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-046"
+ },
+ {
+  "id": "ATTRIBUTE-047",
+  "title": "fabric_weight neq \"heavy\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fabric_weight",
+      "neq",
+      "heavy"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-047"
+ },
+ {
+  "id": "ATTRIBUTE-048",
+  "title": "fabric_weight neq \"medium\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fabric_weight",
+      "neq",
+      "medium"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-048"
+ },
+ {
+  "id": "ATTRIBUTE-049",
+  "title": "fabric_weight in [\"heavy\", \"medium\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "fabric_weight",
+      "in",
+      [
+       "heavy",
+       "medium"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-049"
+ },
+ {
+  "id": "ATTRIBUTE-050",
+  "title": "stretch eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "stretch",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-050"
+ },
+ {
+  "id": "ATTRIBUTE-051",
+  "title": "stretch eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "stretch",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-051"
+ },
+ {
+  "id": "ATTRIBUTE-052",
+  "title": "stretch neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "stretch",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-052"
+ },
+ {
+  "id": "ATTRIBUTE-053",
+  "title": "stretch neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "stretch",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-053"
+ },
+ {
+  "id": "ATTRIBUTE-054",
+  "title": "sleeve_length eq \"elbow\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sleeve_length",
+      "eq",
+      "elbow"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-054"
+ },
+ {
+  "id": "ATTRIBUTE-055",
+  "title": "sleeve_length eq \"three_quarter\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sleeve_length",
+      "eq",
+      "three_quarter"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-055"
+ },
+ {
+  "id": "ATTRIBUTE-056",
+  "title": "sleeve_length neq \"elbow\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sleeve_length",
+      "neq",
+      "elbow"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-056"
+ },
+ {
+  "id": "ATTRIBUTE-057",
+  "title": "sleeve_length neq \"three_quarter\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sleeve_length",
+      "neq",
+      "three_quarter"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-057"
+ },
+ {
+  "id": "ATTRIBUTE-058",
+  "title": "sleeve_length in [\"elbow\", \"three_quarter\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sleeve_length",
+      "in",
+      [
+       "elbow",
+       "three_quarter"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-058"
+ },
+ {
+  "id": "ATTRIBUTE-059",
+  "title": "neckline eq \"boat\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "neckline",
+      "eq",
+      "boat"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-059"
+ },
+ {
+  "id": "ATTRIBUTE-060",
+  "title": "neckline eq \"high\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "neckline",
+      "eq",
+      "high"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-060"
+ },
+ {
+  "id": "ATTRIBUTE-061",
+  "title": "neckline neq \"boat\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "neckline",
+      "neq",
+      "boat"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-061"
+ },
+ {
+  "id": "ATTRIBUTE-062",
+  "title": "neckline neq \"high\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "neckline",
+      "neq",
+      "high"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-062"
+ },
+ {
+  "id": "ATTRIBUTE-063",
+  "title": "neckline in [\"boat\", \"high\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "neckline",
+      "in",
+      [
+       "boat",
+       "high"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-063"
+ },
+ {
+  "id": "ATTRIBUTE-064",
+  "title": "sheer eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sheer",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-064"
+ },
+ {
+  "id": "ATTRIBUTE-065",
+  "title": "sheer eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sheer",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-065"
+ },
+ {
+  "id": "ATTRIBUTE-066",
+  "title": "sheer neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sheer",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-066"
+ },
+ {
+  "id": "ATTRIBUTE-067",
+  "title": "sheer neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sheer",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-067"
+ },
+ {
+  "id": "ATTRIBUTE-068",
+  "title": "garment_length eq \"knee\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "garment_length",
+      "eq",
+      "knee"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-068"
+ },
+ {
+  "id": "ATTRIBUTE-069",
+  "title": "garment_length eq \"short\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "garment_length",
+      "eq",
+      "short"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-069"
+ },
+ {
+  "id": "ATTRIBUTE-070",
+  "title": "garment_length neq \"knee\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "garment_length",
+      "neq",
+      "knee"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-070"
+ },
+ {
+  "id": "ATTRIBUTE-071",
+  "title": "garment_length neq \"short\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "garment_length",
+      "neq",
+      "short"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-071"
+ },
+ {
+  "id": "ATTRIBUTE-072",
+  "title": "garment_length in [\"knee\", \"short\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "garment_length",
+      "in",
+      [
+       "knee",
+       "short"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-072"
+ },
+ {
+  "id": "ATTRIBUTE-073",
+  "title": "warmth_level eq \"medium\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "warmth_level",
+      "eq",
+      "medium"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-073"
+ },
+ {
+  "id": "ATTRIBUTE-074",
+  "title": "warmth_level eq \"warm\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "warmth_level",
+      "eq",
+      "warm"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-074"
+ },
+ {
+  "id": "ATTRIBUTE-075",
+  "title": "warmth_level neq \"medium\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "warmth_level",
+      "neq",
+      "medium"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-075"
+ },
+ {
+  "id": "ATTRIBUTE-076",
+  "title": "warmth_level neq \"warm\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "warmth_level",
+      "neq",
+      "warm"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-076"
+ },
+ {
+  "id": "ATTRIBUTE-077",
+  "title": "warmth_level in [\"medium\", \"warm\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "warmth_level",
+      "in",
+      [
+       "medium",
+       "warm"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-077"
+ },
+ {
+  "id": "ATTRIBUTE-078",
+  "title": "hood eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "hood",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-078"
+ },
+ {
+  "id": "ATTRIBUTE-079",
+  "title": "hood eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "hood",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-079"
+ },
+ {
+  "id": "ATTRIBUTE-080",
+  "title": "hood neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "hood",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-080"
+ },
+ {
+  "id": "ATTRIBUTE-081",
+  "title": "hood neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "hood",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-081"
+ },
+ {
+  "id": "ATTRIBUTE-082",
+  "title": "lining eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "lining",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-082"
+ },
+ {
+  "id": "ATTRIBUTE-083",
+  "title": "lining eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "lining",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-083"
+ },
+ {
+  "id": "ATTRIBUTE-084",
+  "title": "lining neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "lining",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-084"
+ },
+ {
+  "id": "ATTRIBUTE-085",
+  "title": "lining neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "lining",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-085"
+ },
+ {
+  "id": "ATTRIBUTE-086",
+  "title": "waterproof eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "waterproof",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-086"
+ },
+ {
+  "id": "ATTRIBUTE-087",
+  "title": "waterproof eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "waterproof",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-087"
+ },
+ {
+  "id": "ATTRIBUTE-088",
+  "title": "waterproof neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "waterproof",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-088"
+ },
+ {
+  "id": "ATTRIBUTE-089",
+  "title": "waterproof neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "waterproof",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-089"
+ },
+ {
+  "id": "ATTRIBUTE-090",
+  "title": "water_resistant eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "water_resistant",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-090"
+ },
+ {
+  "id": "ATTRIBUTE-091",
+  "title": "water_resistant eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "water_resistant",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-091"
+ },
+ {
+  "id": "ATTRIBUTE-092",
+  "title": "water_resistant neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "water_resistant",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-092"
+ },
+ {
+  "id": "ATTRIBUTE-093",
+  "title": "water_resistant neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "water_resistant",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-093"
+ },
+ {
+  "id": "ATTRIBUTE-094",
+  "title": "closure_type eq \"buckle\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "closure_type",
+      "eq",
+      "buckle"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-094"
+ },
+ {
+  "id": "ATTRIBUTE-095",
+  "title": "closure_type eq \"zipper\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "closure_type",
+      "eq",
+      "zipper"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-095"
+ },
+ {
+  "id": "ATTRIBUTE-096",
+  "title": "closure_type neq \"buckle\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "closure_type",
+      "neq",
+      "buckle"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-096"
+ },
+ {
+  "id": "ATTRIBUTE-097",
+  "title": "closure_type neq \"zipper\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "closure_type",
+      "neq",
+      "zipper"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-097"
+ },
+ {
+  "id": "ATTRIBUTE-098",
+  "title": "closure_type in [\"buckle\", \"zipper\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "closure_type",
+      "in",
+      [
+       "buckle",
+       "zipper"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-098"
+ },
+ {
+  "id": "ATTRIBUTE-099",
+  "title": "breathable eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "breathable",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-099"
+ },
+ {
+  "id": "ATTRIBUTE-100",
+  "title": "breathable eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "breathable",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-100"
+ },
+ {
+  "id": "ATTRIBUTE-101",
+  "title": "breathable neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "breathable",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-101"
+ },
+ {
+  "id": "ATTRIBUTE-102",
+  "title": "breathable neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "breathable",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-102"
+ },
+ {
+  "id": "ATTRIBUTE-103",
+  "title": "sole_material eq \"eva\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sole_material",
+      "eq",
+      "eva"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-103"
+ },
+ {
+  "id": "ATTRIBUTE-104",
+  "title": "sole_material eq \"synthetic\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sole_material",
+      "eq",
+      "synthetic"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-104"
+ },
+ {
+  "id": "ATTRIBUTE-105",
+  "title": "sole_material neq \"eva\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sole_material",
+      "neq",
+      "eva"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-105"
+ },
+ {
+  "id": "ATTRIBUTE-106",
+  "title": "sole_material neq \"synthetic\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sole_material",
+      "neq",
+      "synthetic"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-106"
+ },
+ {
+  "id": "ATTRIBUTE-107",
+  "title": "sole_material in [\"eva\", \"synthetic\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "sole_material",
+      "in",
+      [
+       "eva",
+       "synthetic"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-107"
+ },
+ {
+  "id": "ATTRIBUTE-108",
+  "title": "cushioning eq \"high\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "cushioning",
+      "eq",
+      "high"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-108"
+ },
+ {
+  "id": "ATTRIBUTE-109",
+  "title": "cushioning eq \"moderate\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "cushioning",
+      "eq",
+      "moderate"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-109"
+ },
+ {
+  "id": "ATTRIBUTE-110",
+  "title": "cushioning neq \"high\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "cushioning",
+      "neq",
+      "high"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-110"
+ },
+ {
+  "id": "ATTRIBUTE-111",
+  "title": "cushioning neq \"moderate\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "cushioning",
+      "neq",
+      "moderate"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-111"
+ },
+ {
+  "id": "ATTRIBUTE-112",
+  "title": "cushioning in [\"high\", \"moderate\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "cushioning",
+      "in",
+      [
+       "high",
+       "moderate"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-112"
+ },
+ {
+  "id": "ATTRIBUTE-113",
+  "title": "outsole_grip eq \"enhanced\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "outsole_grip",
+      "eq",
+      "enhanced"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-113"
+ },
+ {
+  "id": "ATTRIBUTE-114",
+  "title": "outsole_grip eq \"trail\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "outsole_grip",
+      "eq",
+      "trail"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-114"
+ },
+ {
+  "id": "ATTRIBUTE-115",
+  "title": "outsole_grip neq \"enhanced\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "outsole_grip",
+      "neq",
+      "enhanced"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-115"
+ },
+ {
+  "id": "ATTRIBUTE-116",
+  "title": "outsole_grip neq \"trail\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "outsole_grip",
+      "neq",
+      "trail"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-116"
+ },
+ {
+  "id": "ATTRIBUTE-117",
+  "title": "outsole_grip in [\"enhanced\", \"trail\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "outsole_grip",
+      "in",
+      [
+       "enhanced",
+       "trail"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-117"
+ },
+ {
+  "id": "ATTRIBUTE-118",
+  "title": "shoe_width eq \"narrow\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "shoe_width",
+      "eq",
+      "narrow"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-118"
+ },
+ {
+  "id": "ATTRIBUTE-119",
+  "title": "shoe_width eq \"wide\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "shoe_width",
+      "eq",
+      "wide"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-119"
+ },
+ {
+  "id": "ATTRIBUTE-120",
+  "title": "shoe_width neq \"narrow\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "shoe_width",
+      "neq",
+      "narrow"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-120"
+ },
+ {
+  "id": "ATTRIBUTE-121",
+  "title": "shoe_width neq \"wide\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "shoe_width",
+      "neq",
+      "wide"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-121"
+ },
+ {
+  "id": "ATTRIBUTE-122",
+  "title": "shoe_width in [\"narrow\", \"wide\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "shoe_width",
+      "in",
+      [
+       "narrow",
+       "wide"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-122"
+ },
+ {
+  "id": "ATTRIBUTE-123",
+  "title": "heel_height_cm eq 0",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "eq",
+      0
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-123"
+ },
+ {
+  "id": "ATTRIBUTE-124",
+  "title": "heel_height_cm eq 7",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "eq",
+      7
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-124"
+ },
+ {
+  "id": "ATTRIBUTE-125",
+  "title": "heel_height_cm neq 0",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "neq",
+      0
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-125"
+ },
+ {
+  "id": "ATTRIBUTE-126",
+  "title": "heel_height_cm neq 7",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "neq",
+      7
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-126"
+ },
+ {
+  "id": "ATTRIBUTE-127",
+  "title": "heel_height_cm in [0, 7]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "in",
+      [
+       0,
+       7
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-127"
+ },
+ {
+  "id": "ATTRIBUTE-128",
+  "title": "heel_height_cm lt 0",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "lt",
+      0
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-128"
+ },
+ {
+  "id": "ATTRIBUTE-129",
+  "title": "heel_height_cm lt \"4.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "lt",
+      "4.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-129"
+ },
+ {
+  "id": "ATTRIBUTE-130",
+  "title": "heel_height_cm lt 7",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "lt",
+      7
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-130"
+ },
+ {
+  "id": "ATTRIBUTE-131",
+  "title": "heel_height_cm lte 0",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "lte",
+      0
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-131"
+ },
+ {
+  "id": "ATTRIBUTE-132",
+  "title": "heel_height_cm lte \"4.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "lte",
+      "4.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-132"
+ },
+ {
+  "id": "ATTRIBUTE-133",
+  "title": "heel_height_cm lte 7",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "lte",
+      7
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-133"
+ },
+ {
+  "id": "ATTRIBUTE-134",
+  "title": "heel_height_cm gte 0",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "gte",
+      0
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-134"
+ },
+ {
+  "id": "ATTRIBUTE-135",
+  "title": "heel_height_cm gte \"4.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "gte",
+      "4.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-135"
+ },
+ {
+  "id": "ATTRIBUTE-136",
+  "title": "heel_height_cm gte 7",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "gte",
+      7
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-136"
+ },
+ {
+  "id": "ATTRIBUTE-137",
+  "title": "heel_height_cm gt 0",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "gt",
+      0
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-137"
+ },
+ {
+  "id": "ATTRIBUTE-138",
+  "title": "heel_height_cm gt \"4.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "gt",
+      "4.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-138"
+ },
+ {
+  "id": "ATTRIBUTE-139",
+  "title": "heel_height_cm gt 7",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "heel_height_cm",
+      "gt",
+      7
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-139"
+ },
+ {
+  "id": "ATTRIBUTE-140",
+  "title": "weight_g eq 117",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "eq",
+      117
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-140"
+ },
+ {
+  "id": "ATTRIBUTE-141",
+  "title": "weight_g eq 826",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "eq",
+      826
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-141"
+ },
+ {
+  "id": "ATTRIBUTE-142",
+  "title": "weight_g neq 117",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "neq",
+      117
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-142"
+ },
+ {
+  "id": "ATTRIBUTE-143",
+  "title": "weight_g neq 826",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "neq",
+      826
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-143"
+ },
+ {
+  "id": "ATTRIBUTE-144",
+  "title": "weight_g in [117, 826]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "in",
+      [
+       117,
+       826
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-144"
+ },
+ {
+  "id": "ATTRIBUTE-145",
+  "title": "weight_g lt 117",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "lt",
+      117
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-145"
+ },
+ {
+  "id": "ATTRIBUTE-146",
+  "title": "weight_g lt 288",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "lt",
+      288
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-146"
+ },
+ {
+  "id": "ATTRIBUTE-147",
+  "title": "weight_g lt 826",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "lt",
+      826
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-147"
+ },
+ {
+  "id": "ATTRIBUTE-148",
+  "title": "weight_g lte 117",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "lte",
+      117
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-148"
+ },
+ {
+  "id": "ATTRIBUTE-149",
+  "title": "weight_g lte 288",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "lte",
+      288
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-149"
+ },
+ {
+  "id": "ATTRIBUTE-150",
+  "title": "weight_g lte 826",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "lte",
+      826
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-150"
+ },
+ {
+  "id": "ATTRIBUTE-151",
+  "title": "weight_g gte 117",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "gte",
+      117
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-151"
+ },
+ {
+  "id": "ATTRIBUTE-152",
+  "title": "weight_g gte 288",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "gte",
+      288
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-152"
+ },
+ {
+  "id": "ATTRIBUTE-153",
+  "title": "weight_g gte 826",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "gte",
+      826
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-153"
+ },
+ {
+  "id": "ATTRIBUTE-154",
+  "title": "weight_g gt 117",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "gt",
+      117
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-154"
+ },
+ {
+  "id": "ATTRIBUTE-155",
+  "title": "weight_g gt 288",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "gt",
+      288
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-155"
+ },
+ {
+  "id": "ATTRIBUTE-156",
+  "title": "weight_g gt 826",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "weight_g",
+      "gt",
+      826
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-156"
+ },
+ {
+  "id": "ATTRIBUTE-157",
+  "title": "capacity_liters eq \"18.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "eq",
+      "18.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-157"
+ },
+ {
+  "id": "ATTRIBUTE-158",
+  "title": "capacity_liters eq \"43.1\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "eq",
+      "43.1"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-158"
+ },
+ {
+  "id": "ATTRIBUTE-159",
+  "title": "capacity_liters neq \"18.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "neq",
+      "18.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-159"
+ },
+ {
+  "id": "ATTRIBUTE-160",
+  "title": "capacity_liters neq \"43.1\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "neq",
+      "43.1"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-160"
+ },
+ {
+  "id": "ATTRIBUTE-161",
+  "title": "capacity_liters in [\"18.5\", \"43.1\"]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "in",
+      [
+       "18.5",
+       "43.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-161"
+ },
+ {
+  "id": "ATTRIBUTE-162",
+  "title": "capacity_liters lt \"18.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "lt",
+      "18.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-162"
+ },
+ {
+  "id": "ATTRIBUTE-163",
+  "title": "capacity_liters lt \"22.9\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "lt",
+      "22.9"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-163"
+ },
+ {
+  "id": "ATTRIBUTE-164",
+  "title": "capacity_liters lt \"43.1\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "lt",
+      "43.1"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-164"
+ },
+ {
+  "id": "ATTRIBUTE-165",
+  "title": "capacity_liters lte \"18.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "lte",
+      "18.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-165"
+ },
+ {
+  "id": "ATTRIBUTE-166",
+  "title": "capacity_liters lte \"22.9\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "lte",
+      "22.9"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-166"
+ },
+ {
+  "id": "ATTRIBUTE-167",
+  "title": "capacity_liters lte \"43.1\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "lte",
+      "43.1"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-167"
+ },
+ {
+  "id": "ATTRIBUTE-168",
+  "title": "capacity_liters gte \"18.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "gte",
+      "18.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-168"
+ },
+ {
+  "id": "ATTRIBUTE-169",
+  "title": "capacity_liters gte \"22.9\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "gte",
+      "22.9"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-169"
+ },
+ {
+  "id": "ATTRIBUTE-170",
+  "title": "capacity_liters gte \"43.1\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "gte",
+      "43.1"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-170"
+ },
+ {
+  "id": "ATTRIBUTE-171",
+  "title": "capacity_liters gt \"18.5\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "gt",
+      "18.5"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-171"
+ },
+ {
+  "id": "ATTRIBUTE-172",
+  "title": "capacity_liters gt \"22.9\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "gt",
+      "22.9"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-172"
+ },
+ {
+  "id": "ATTRIBUTE-173",
+  "title": "capacity_liters gt \"43.1\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "capacity_liters",
+      "gt",
+      "43.1"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-173"
+ },
+ {
+  "id": "ATTRIBUTE-174",
+  "title": "compartments eq 1",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "eq",
+      1
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-174"
+ },
+ {
+  "id": "ATTRIBUTE-175",
+  "title": "compartments eq 3",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "eq",
+      3
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-175"
+ },
+ {
+  "id": "ATTRIBUTE-176",
+  "title": "compartments neq 1",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "neq",
+      1
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-176"
+ },
+ {
+  "id": "ATTRIBUTE-177",
+  "title": "compartments neq 3",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "neq",
+      3
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-177"
+ },
+ {
+  "id": "ATTRIBUTE-178",
+  "title": "compartments in [1, 3]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "in",
+      [
+       1,
+       3
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-178"
+ },
+ {
+  "id": "ATTRIBUTE-179",
+  "title": "compartments lt 1",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "lt",
+      1
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-179"
+ },
+ {
+  "id": "ATTRIBUTE-180",
+  "title": "compartments lt 2",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "lt",
+      2
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-180"
+ },
+ {
+  "id": "ATTRIBUTE-181",
+  "title": "compartments lt 3",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "lt",
+      3
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-181"
+ },
+ {
+  "id": "ATTRIBUTE-182",
+  "title": "compartments lte 1",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "lte",
+      1
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-182"
+ },
+ {
+  "id": "ATTRIBUTE-183",
+  "title": "compartments lte 2",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "lte",
+      2
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-183"
+ },
+ {
+  "id": "ATTRIBUTE-184",
+  "title": "compartments lte 3",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "lte",
+      3
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-184"
+ },
+ {
+  "id": "ATTRIBUTE-185",
+  "title": "compartments gte 1",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "gte",
+      1
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-185"
+ },
+ {
+  "id": "ATTRIBUTE-186",
+  "title": "compartments gte 2",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "gte",
+      2
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-186"
+ },
+ {
+  "id": "ATTRIBUTE-187",
+  "title": "compartments gte 3",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "gte",
+      3
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-187"
+ },
+ {
+  "id": "ATTRIBUTE-188",
+  "title": "compartments gt 1",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "gt",
+      1
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-188"
+ },
+ {
+  "id": "ATTRIBUTE-189",
+  "title": "compartments gt 2",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "gt",
+      2
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-189"
+ },
+ {
+  "id": "ATTRIBUTE-190",
+  "title": "compartments gt 3",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "compartments",
+      "gt",
+      3
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-190"
+ },
+ {
+  "id": "ATTRIBUTE-191",
+  "title": "card_slots eq 6",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "eq",
+      6
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-191"
+ },
+ {
+  "id": "ATTRIBUTE-192",
+  "title": "card_slots eq 12",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "eq",
+      12
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-192"
+ },
+ {
+  "id": "ATTRIBUTE-193",
+  "title": "card_slots neq 6",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "neq",
+      6
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-193"
+ },
+ {
+  "id": "ATTRIBUTE-194",
+  "title": "card_slots neq 12",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "neq",
+      12
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-194"
+ },
+ {
+  "id": "ATTRIBUTE-195",
+  "title": "card_slots in [6, 12]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "in",
+      [
+       6,
+       12
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-195"
+ },
+ {
+  "id": "ATTRIBUTE-196",
+  "title": "card_slots lt 6",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "lt",
+      6
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-196"
+ },
+ {
+  "id": "ATTRIBUTE-197",
+  "title": "card_slots lt 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "lt",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-197"
+ },
+ {
+  "id": "ATTRIBUTE-198",
+  "title": "card_slots lt 12",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "lt",
+      12
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-198"
+ },
+ {
+  "id": "ATTRIBUTE-199",
+  "title": "card_slots lte 6",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "lte",
+      6
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-199"
+ },
+ {
+  "id": "ATTRIBUTE-200",
+  "title": "card_slots lte 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "lte",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-200"
+ },
+ {
+  "id": "ATTRIBUTE-201",
+  "title": "card_slots lte 12",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "lte",
+      12
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-201"
+ },
+ {
+  "id": "ATTRIBUTE-202",
+  "title": "card_slots gte 6",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "gte",
+      6
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-202"
+ },
+ {
+  "id": "ATTRIBUTE-203",
+  "title": "card_slots gte 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "gte",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-203"
+ },
+ {
+  "id": "ATTRIBUTE-204",
+  "title": "card_slots gte 12",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "gte",
+      12
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-204"
+ },
+ {
+  "id": "ATTRIBUTE-205",
+  "title": "card_slots gt 6",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "gt",
+      6
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-205"
+ },
+ {
+  "id": "ATTRIBUTE-206",
+  "title": "card_slots gt 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "gt",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-206"
+ },
+ {
+  "id": "ATTRIBUTE-207",
+  "title": "card_slots gt 12",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "card_slots",
+      "gt",
+      12
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-207"
+ },
+ {
+  "id": "ATTRIBUTE-208",
+  "title": "laptop_compartment eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "laptop_compartment",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-208"
+ },
+ {
+  "id": "ATTRIBUTE-209",
+  "title": "laptop_compartment eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "laptop_compartment",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-209"
+ },
+ {
+  "id": "ATTRIBUTE-210",
+  "title": "laptop_compartment neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "laptop_compartment",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-210"
+ },
+ {
+  "id": "ATTRIBUTE-211",
+  "title": "laptop_compartment neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "laptop_compartment",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-211"
+ },
+ {
+  "id": "ATTRIBUTE-212",
+  "title": "max_laptop_inches eq 14",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "eq",
+      14
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-212"
+ },
+ {
+  "id": "ATTRIBUTE-213",
+  "title": "max_laptop_inches eq 16",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "eq",
+      16
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-213"
+ },
+ {
+  "id": "ATTRIBUTE-214",
+  "title": "max_laptop_inches neq 14",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "neq",
+      14
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-214"
+ },
+ {
+  "id": "ATTRIBUTE-215",
+  "title": "max_laptop_inches neq 16",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "neq",
+      16
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-215"
+ },
+ {
+  "id": "ATTRIBUTE-216",
+  "title": "max_laptop_inches in [14, 16]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "in",
+      [
+       14,
+       16
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-216"
+ },
+ {
+  "id": "ATTRIBUTE-217",
+  "title": "max_laptop_inches lt 14",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "lt",
+      14
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-217"
+ },
+ {
+  "id": "ATTRIBUTE-218",
+  "title": "max_laptop_inches lt \"15.6\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "lt",
+      "15.6"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-218"
+ },
+ {
+  "id": "ATTRIBUTE-219",
+  "title": "max_laptop_inches lt 16",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "lt",
+      16
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-219"
+ },
+ {
+  "id": "ATTRIBUTE-220",
+  "title": "max_laptop_inches lte 14",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "lte",
+      14
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-220"
+ },
+ {
+  "id": "ATTRIBUTE-221",
+  "title": "max_laptop_inches lte \"15.6\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "lte",
+      "15.6"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-221"
+ },
+ {
+  "id": "ATTRIBUTE-222",
+  "title": "max_laptop_inches lte 16",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "lte",
+      16
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-222"
+ },
+ {
+  "id": "ATTRIBUTE-223",
+  "title": "max_laptop_inches gte 14",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "gte",
+      14
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-223"
+ },
+ {
+  "id": "ATTRIBUTE-224",
+  "title": "max_laptop_inches gte \"15.6\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "gte",
+      "15.6"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-224"
+ },
+ {
+  "id": "ATTRIBUTE-225",
+  "title": "max_laptop_inches gte 16",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "gte",
+      16
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-225"
+ },
+ {
+  "id": "ATTRIBUTE-226",
+  "title": "max_laptop_inches gt 14",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "gt",
+      14
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-226"
+ },
+ {
+  "id": "ATTRIBUTE-227",
+  "title": "max_laptop_inches gt \"15.6\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "gt",
+      "15.6"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-227"
+ },
+ {
+  "id": "ATTRIBUTE-228",
+  "title": "max_laptop_inches gt 16",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "max_laptop_inches",
+      "gt",
+      16
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-228"
+ },
+ {
+  "id": "ATTRIBUTE-229",
+  "title": "adjustable_straps eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "adjustable_straps",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-229"
+ },
+ {
+  "id": "ATTRIBUTE-230",
+  "title": "adjustable_straps eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "adjustable_straps",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-230"
+ },
+ {
+  "id": "ATTRIBUTE-231",
+  "title": "adjustable_straps neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "adjustable_straps",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-231"
+ },
+ {
+  "id": "ATTRIBUTE-232",
+  "title": "adjustable_straps neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "adjustable_straps",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-232"
+ },
+ {
+  "id": "ATTRIBUTE-233",
+  "title": "height_cm eq 10",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "eq",
+      10
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-233"
+ },
+ {
+  "id": "ATTRIBUTE-234",
+  "title": "height_cm eq 46",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "eq",
+      46
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-234"
+ },
+ {
+  "id": "ATTRIBUTE-235",
+  "title": "height_cm neq 10",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "neq",
+      10
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-235"
+ },
+ {
+  "id": "ATTRIBUTE-236",
+  "title": "height_cm neq 46",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "neq",
+      46
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-236"
+ },
+ {
+  "id": "ATTRIBUTE-237",
+  "title": "height_cm in [10, 46]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "in",
+      [
+       10,
+       46
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-237"
+ },
+ {
+  "id": "ATTRIBUTE-238",
+  "title": "height_cm lt 10",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "lt",
+      10
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-238"
+ },
+ {
+  "id": "ATTRIBUTE-239",
+  "title": "height_cm lt 33",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "lt",
+      33
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-239"
+ },
+ {
+  "id": "ATTRIBUTE-240",
+  "title": "height_cm lt 46",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "lt",
+      46
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-240"
+ },
+ {
+  "id": "ATTRIBUTE-241",
+  "title": "height_cm lte 10",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "lte",
+      10
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-241"
+ },
+ {
+  "id": "ATTRIBUTE-242",
+  "title": "height_cm lte 33",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "lte",
+      33
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-242"
+ },
+ {
+  "id": "ATTRIBUTE-243",
+  "title": "height_cm lte 46",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "lte",
+      46
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-243"
+ },
+ {
+  "id": "ATTRIBUTE-244",
+  "title": "height_cm gte 10",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "gte",
+      10
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-244"
+ },
+ {
+  "id": "ATTRIBUTE-245",
+  "title": "height_cm gte 33",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "gte",
+      33
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-245"
+ },
+ {
+  "id": "ATTRIBUTE-246",
+  "title": "height_cm gte 46",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "gte",
+      46
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-246"
+ },
+ {
+  "id": "ATTRIBUTE-247",
+  "title": "height_cm gt 10",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "gt",
+      10
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-247"
+ },
+ {
+  "id": "ATTRIBUTE-248",
+  "title": "height_cm gt 33",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "gt",
+      33
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-248"
+ },
+ {
+  "id": "ATTRIBUTE-249",
+  "title": "height_cm gt 46",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "height_cm",
+      "gt",
+      46
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-249"
+ },
+ {
+  "id": "ATTRIBUTE-250",
+  "title": "width_cm eq \"3.0\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "eq",
+      "3.0"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-250"
+ },
+ {
+  "id": "ATTRIBUTE-251",
+  "title": "width_cm eq 56",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "eq",
+      56
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-251"
+ },
+ {
+  "id": "ATTRIBUTE-252",
+  "title": "width_cm neq \"3.0\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "neq",
+      "3.0"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-252"
+ },
+ {
+  "id": "ATTRIBUTE-253",
+  "title": "width_cm neq 56",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "neq",
+      56
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-253"
+ },
+ {
+  "id": "ATTRIBUTE-254",
+  "title": "width_cm in [\"3.0\", 56]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "in",
+      [
+       "3.0",
+       56
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-254"
+ },
+ {
+  "id": "ATTRIBUTE-255",
+  "title": "width_cm lt \"3.0\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "lt",
+      "3.0"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-255"
+ },
+ {
+  "id": "ATTRIBUTE-256",
+  "title": "width_cm lt 31",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "lt",
+      31
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-256"
+ },
+ {
+  "id": "ATTRIBUTE-257",
+  "title": "width_cm lt 56",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "lt",
+      56
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-257"
+ },
+ {
+  "id": "ATTRIBUTE-258",
+  "title": "width_cm lte \"3.0\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "lte",
+      "3.0"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-258"
+ },
+ {
+  "id": "ATTRIBUTE-259",
+  "title": "width_cm lte 31",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "lte",
+      31
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-259"
+ },
+ {
+  "id": "ATTRIBUTE-260",
+  "title": "width_cm lte 56",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "lte",
+      56
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-260"
+ },
+ {
+  "id": "ATTRIBUTE-261",
+  "title": "width_cm gte \"3.0\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "gte",
+      "3.0"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-261"
+ },
+ {
+  "id": "ATTRIBUTE-262",
+  "title": "width_cm gte 31",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "gte",
+      31
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-262"
+ },
+ {
+  "id": "ATTRIBUTE-263",
+  "title": "width_cm gte 56",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "gte",
+      56
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-263"
+ },
+ {
+  "id": "ATTRIBUTE-264",
+  "title": "width_cm gt \"3.0\"",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "gt",
+      "3.0"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-264"
+ },
+ {
+  "id": "ATTRIBUTE-265",
+  "title": "width_cm gt 31",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "gt",
+      31
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-265"
+ },
+ {
+  "id": "ATTRIBUTE-266",
+  "title": "width_cm gt 56",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "width_cm",
+      "gt",
+      56
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-266"
+ },
+ {
+  "id": "ATTRIBUTE-267",
+  "title": "depth_cm eq 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "eq",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-267"
+ },
+ {
+  "id": "ATTRIBUTE-268",
+  "title": "depth_cm eq 30",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "eq",
+      30
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-268"
+ },
+ {
+  "id": "ATTRIBUTE-269",
+  "title": "depth_cm neq 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "neq",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-269"
+ },
+ {
+  "id": "ATTRIBUTE-270",
+  "title": "depth_cm neq 30",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "neq",
+      30
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-270"
+ },
+ {
+  "id": "ATTRIBUTE-271",
+  "title": "depth_cm in [8, 30]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "in",
+      [
+       8,
+       30
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-271"
+ },
+ {
+  "id": "ATTRIBUTE-272",
+  "title": "depth_cm lt 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "lt",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-272"
+ },
+ {
+  "id": "ATTRIBUTE-273",
+  "title": "depth_cm lt 17",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "lt",
+      17
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-273"
+ },
+ {
+  "id": "ATTRIBUTE-274",
+  "title": "depth_cm lt 30",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "lt",
+      30
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-274"
+ },
+ {
+  "id": "ATTRIBUTE-275",
+  "title": "depth_cm lte 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "lte",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-275"
+ },
+ {
+  "id": "ATTRIBUTE-276",
+  "title": "depth_cm lte 17",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "lte",
+      17
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-276"
+ },
+ {
+  "id": "ATTRIBUTE-277",
+  "title": "depth_cm lte 30",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "lte",
+      30
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-277"
+ },
+ {
+  "id": "ATTRIBUTE-278",
+  "title": "depth_cm gte 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "gte",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-278"
+ },
+ {
+  "id": "ATTRIBUTE-279",
+  "title": "depth_cm gte 17",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "gte",
+      17
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-279"
+ },
+ {
+  "id": "ATTRIBUTE-280",
+  "title": "depth_cm gte 30",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "gte",
+      30
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-280"
+ },
+ {
+  "id": "ATTRIBUTE-281",
+  "title": "depth_cm gt 8",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "gt",
+      8
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-281"
+ },
+ {
+  "id": "ATTRIBUTE-282",
+  "title": "depth_cm gt 17",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "gt",
+      17
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-282"
+ },
+ {
+  "id": "ATTRIBUTE-283",
+  "title": "depth_cm gt 30",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "depth_cm",
+      "gt",
+      30
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-283"
+ },
+ {
+  "id": "ATTRIBUTE-284",
+  "title": "length_cm eq 162",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "eq",
+      162
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-284"
+ },
+ {
+  "id": "ATTRIBUTE-285",
+  "title": "length_cm eq 174",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "eq",
+      174
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-285"
+ },
+ {
+  "id": "ATTRIBUTE-286",
+  "title": "length_cm neq 162",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "neq",
+      162
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-286"
+ },
+ {
+  "id": "ATTRIBUTE-287",
+  "title": "length_cm neq 174",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "neq",
+      174
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-287"
+ },
+ {
+  "id": "ATTRIBUTE-288",
+  "title": "length_cm in [162, 174]",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "in",
+      [
+       162,
+       174
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-288"
+ },
+ {
+  "id": "ATTRIBUTE-289",
+  "title": "length_cm lt 162",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "lt",
+      162
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-289"
+ },
+ {
+  "id": "ATTRIBUTE-290",
+  "title": "length_cm lt 168",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "lt",
+      168
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-290"
+ },
+ {
+  "id": "ATTRIBUTE-291",
+  "title": "length_cm lt 174",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "lt",
+      174
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-291"
+ },
+ {
+  "id": "ATTRIBUTE-292",
+  "title": "length_cm lte 162",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "lte",
+      162
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-292"
+ },
+ {
+  "id": "ATTRIBUTE-293",
+  "title": "length_cm lte 168",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "lte",
+      168
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-293"
+ },
+ {
+  "id": "ATTRIBUTE-294",
+  "title": "length_cm lte 174",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "lte",
+      174
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-294"
+ },
+ {
+  "id": "ATTRIBUTE-295",
+  "title": "length_cm gte 162",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "gte",
+      162
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-295"
+ },
+ {
+  "id": "ATTRIBUTE-296",
+  "title": "length_cm gte 168",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "gte",
+      168
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-296"
+ },
+ {
+  "id": "ATTRIBUTE-297",
+  "title": "length_cm gte 174",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "gte",
+      174
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-297"
+ },
+ {
+  "id": "ATTRIBUTE-298",
+  "title": "length_cm gt 162",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "gt",
+      162
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-298"
+ },
+ {
+  "id": "ATTRIBUTE-299",
+  "title": "length_cm gt 168",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "gt",
+      168
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-299"
+ },
+ {
+  "id": "ATTRIBUTE-300",
+  "title": "length_cm gt 174",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "length_cm",
+      "gt",
+      174
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-300"
+ },
+ {
+  "id": "ATTRIBUTE-301",
+  "title": "uv_protection eq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "uv_protection",
+      "eq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-301"
+ },
+ {
+  "id": "ATTRIBUTE-302",
+  "title": "uv_protection eq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "uv_protection",
+      "eq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-302"
+ },
+ {
+  "id": "ATTRIBUTE-303",
+  "title": "uv_protection neq true",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "uv_protection",
+      "neq",
+      true
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-303"
+ },
+ {
+  "id": "ATTRIBUTE-304",
+  "title": "uv_protection neq false",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "uv_protection",
+      "neq",
+      false
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/ATTRIBUTE-304"
+ },
+ {
+  "id": "ATTRIBUTE-305",
+  "title": "care_instructions",
+  "layer": "attribute",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject hard filter. Read only as sourced evidence.",
+  "input": {
+   "field": "care_instructions",
+   "operator": "match_text",
+   "value": "לנגב במטלית לחה ולייבש הרחק ממקור חום."
+  }
+ },
+ {
+  "id": "ATTRIBUTE-306",
+  "title": "brand invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "brand",
+   "operator": "lt",
+   "values": [
+    "stride_lab"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-307",
+  "title": "target_audience invalid eq",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "target_audience",
+   "operator": "eq",
+   "values": [
+    "women"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-308",
+  "title": "material invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "material",
+   "operator": "lt",
+   "values": [
+    "leather"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-309",
+  "title": "fit invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "fit",
+   "operator": "lt",
+   "values": [
+    "regular"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-310",
+  "title": "pattern invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "pattern",
+   "operator": "lt",
+   "values": [
+    "solid"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-311",
+  "title": "style invalid eq",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "style",
+   "operator": "eq",
+   "values": [
+    "casual"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-312",
+  "title": "season invalid eq",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "season",
+   "operator": "eq",
+   "values": [
+    "all_season"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-313",
+  "title": "intended_use invalid eq",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "intended_use",
+   "operator": "eq",
+   "values": [
+    "everyday"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-314",
+  "title": "fabric_weight invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "fabric_weight",
+   "operator": "lt",
+   "values": [
+    "medium"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-315",
+  "title": "stretch invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "stretch",
+   "operator": "gte",
+   "values": [
+    "False"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-316",
+  "title": "sleeve_length invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "sleeve_length",
+   "operator": "lt",
+   "values": [
+    "three_quarter"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-317",
+  "title": "neckline invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "neckline",
+   "operator": "lt",
+   "values": [
+    "crew"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-318",
+  "title": "sheer invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "sheer",
+   "operator": "gte",
+   "values": [
+    "False"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-319",
+  "title": "garment_length invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "garment_length",
+   "operator": "lt",
+   "values": [
+    "knee"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-320",
+  "title": "warmth_level invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "warmth_level",
+   "operator": "lt",
+   "values": [
+    "medium"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-321",
+  "title": "hood invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "hood",
+   "operator": "gte",
+   "values": [
+    "True"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-322",
+  "title": "lining invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "lining",
+   "operator": "gte",
+   "values": [
+    "False"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-323",
+  "title": "waterproof invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "waterproof",
+   "operator": "gte",
+   "values": [
+    "False"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-324",
+  "title": "water_resistant invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "water_resistant",
+   "operator": "gte",
+   "values": [
+    "False"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-325",
+  "title": "closure_type invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "closure_type",
+   "operator": "lt",
+   "values": [
+    "laces"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-326",
+  "title": "breathable invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "breathable",
+   "operator": "gte",
+   "values": [
+    "True"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-327",
+  "title": "sole_material invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "sole_material",
+   "operator": "lt",
+   "values": [
+    "rubber"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-328",
+  "title": "cushioning invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "cushioning",
+   "operator": "lt",
+   "values": [
+    "moderate"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-329",
+  "title": "outsole_grip invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "outsole_grip",
+   "operator": "lt",
+   "values": [
+    "standard"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-330",
+  "title": "shoe_width invalid lt",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "shoe_width",
+   "operator": "lt",
+   "values": [
+    "regular"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-331",
+  "title": "heel_height_cm invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "heel_height_cm",
+   "operator": "contains",
+   "values": [
+    "0"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-332",
+  "title": "weight_g invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "weight_g",
+   "operator": "contains",
+   "values": [
+    "270"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-333",
+  "title": "capacity_liters invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "capacity_liters",
+   "operator": "contains",
+   "values": [
+    "23.0"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-334",
+  "title": "compartments invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "compartments",
+   "operator": "contains",
+   "values": [
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-335",
+  "title": "card_slots invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "card_slots",
+   "operator": "contains",
+   "values": [
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-336",
+  "title": "laptop_compartment invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "laptop_compartment",
+   "operator": "gte",
+   "values": [
+    "True"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-337",
+  "title": "max_laptop_inches invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "max_laptop_inches",
+   "operator": "contains",
+   "values": [
+    "16"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-338",
+  "title": "adjustable_straps invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "adjustable_straps",
+   "operator": "gte",
+   "values": [
+    "True"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-339",
+  "title": "height_cm invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "height_cm",
+   "operator": "contains",
+   "values": [
+    "46"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-340",
+  "title": "width_cm invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "width_cm",
+   "operator": "contains",
+   "values": [
+    "32"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-341",
+  "title": "depth_cm invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "depth_cm",
+   "operator": "contains",
+   "values": [
+    "20"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-342",
+  "title": "length_cm invalid contains",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "length_cm",
+   "operator": "contains",
+   "values": [
+    "162"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-343",
+  "title": "uv_protection invalid gte",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "uv_protection",
+   "operator": "gte",
+   "values": [
+    "True"
+   ]
+  }
+ },
+ {
+  "id": "ATTRIBUTE-344",
+  "title": "care_instructions invalid eq",
+  "layer": "attribute",
+  "stage": "G1",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Invariant-based",
+  "source": "Search v1.1",
+  "success": "Reject invalid field/operator pair before retrieval",
+  "input": {
+   "field": "care_instructions",
+   "operator": "eq",
+   "values": [
+    "לנגב במטלית לחה ולייבש הרחק ממקור חום."
+   ]
+  }
+ }
+]

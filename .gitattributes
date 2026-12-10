@@ -19,3 +19,6 @@
 #   git config filter.strip-local-toolbox.clean "sed '/<!-- cloude-code-toolbox:mcp-skills-awareness-begin -->/,/<!-- cloude-code-toolbox:mcp-skills-awareness-end -->/d'"
 #   git config filter.strip-local-toolbox.smudge cat
 CLAUDE.md filter=strip-local-toolbox
+
+# External evaluation package: stored byte-for-byte (its SHA-256 values are checked; some files use CRLF).
+evaluation/package/** -text

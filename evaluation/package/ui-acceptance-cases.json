@@ -1,0 +1,252 @@
+[
+ {
+  "id": "UI-001",
+  "title": "render first white 38 card",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "sale 279.90 regular 359.90 ILS",
+  "input": {
+   "stimulus": "render first white 38 card"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ]
+ },
+ {
+  "id": "UI-002",
+  "title": "select first navy 40",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "cannot purchase zero stock",
+  "input": {
+   "stimulus": "select first navy 40"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ]
+ },
+ {
+  "id": "UI-003",
+  "title": "switch first white to navy",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "reset incompatible size and price",
+  "input": {
+   "stimulus": "switch first white to navy"
+  },
+  "display": [
+   "F-SNK-0001-WHT-38",
+   "F-SNK-0002-WHT-38"
+  ]
+ },
+ {
+  "id": "UI-004",
+  "title": "inspect storageKey and colorCode",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "match product and selected color or neutral placeholder",
+  "input": {
+   "stimulus": "inspect storageKey and colorCode"
+  }
+ },
+ {
+  "id": "UI-005",
+  "title": "human review actual image",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "verify visible product and color independently",
+  "input": {
+   "stimulus": "human review actual image"
+  }
+ },
+ {
+  "id": "UI-006",
+  "title": "slow response",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "loading state prevents duplicate submit",
+  "input": {
+   "stimulus": "slow response"
+  }
+ },
+ {
+  "id": "UI-007",
+  "title": "network failure",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "retry preserves input",
+  "input": {
+   "stimulus": "network failure"
+  }
+ },
+ {
+  "id": "UI-008",
+  "title": "empty search",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "clear stale cards and explain",
+  "input": {
+   "stimulus": "empty search"
+  }
+ },
+ {
+  "id": "UI-009",
+  "title": "Hebrew mixed SKU and currency",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "RTL paragraph, readable identifiers",
+  "input": {
+   "stimulus": "Hebrew mixed SKU and currency"
+  }
+ },
+ {
+  "id": "UI-010",
+  "title": "360x800 viewport",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "no horizontal overflow, input reachable",
+  "input": {
+   "stimulus": "360x800 viewport"
+  }
+ },
+ {
+  "id": "UI-011",
+  "title": "keyboard only",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "focus visible, all controls accessible",
+  "input": {
+   "stimulus": "keyboard only"
+  }
+ },
+ {
+  "id": "UI-012",
+  "title": "screen reader",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "label controls and announce updates",
+  "input": {
+   "stimulus": "screen reader"
+  }
+ },
+ {
+  "id": "UI-013",
+  "title": "follow-up after rerank",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "bind first to latest visible order",
+  "input": {
+   "stimulus": "follow-up after rerank"
+  }
+ },
+ {
+  "id": "UI-014",
+  "title": "compare recommended SKU to cards",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "same IDs prices and stock",
+  "input": {
+   "stimulus": "compare recommended SKU to cards"
+  }
+ },
+ {
+  "id": "UI-015",
+  "title": "Angular submit to Python via .NET",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "trace real LLM native call to .NET SQL tool and response",
+  "input": {
+   "stimulus": "Angular submit to Python via .NET"
+  }
+ },
+ {
+  "id": "UI-016",
+  "title": "GCP deployed URL",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "fresh browser completes PDF query",
+  "input": {
+   "stimulus": "GCP deployed URL"
+  }
+ },
+ {
+  "id": "UI-017",
+  "title": "GitHub handoff",
+  "layer": "ui-acceptance",
+  "stage": "G6",
+  "priority": "P1",
+  "severity": "major",
+  "method": "Invariant-based",
+  "source": "Search §§15–20 / Architecture §§13–18 / PDF §§1–4",
+  "success": "reviewer access and README explains setup decisions omissions future work",
+  "input": {
+   "stimulus": "GitHub handoff"
+  }
+ }
+]

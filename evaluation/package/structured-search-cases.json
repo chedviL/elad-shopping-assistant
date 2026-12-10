@@ -1,0 +1,1448 @@
+[
+ {
+  "id": "STRUCTURED-001",
+  "title": "taxonomy clothing",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "clothing"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-001"
+ },
+ {
+  "id": "STRUCTURED-002",
+  "title": "taxonomy t-shirts",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "t-shirts"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-002"
+ },
+ {
+  "id": "STRUCTURED-003",
+  "title": "taxonomy shirts-blouses",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "shirts-blouses"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-003"
+ },
+ {
+  "id": "STRUCTURED-004",
+  "title": "taxonomy knitwear",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "knitwear"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-004"
+ },
+ {
+  "id": "STRUCTURED-005",
+  "title": "taxonomy sweatshirts",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "sweatshirts"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-005"
+ },
+ {
+  "id": "STRUCTURED-006",
+  "title": "taxonomy bottoms",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bottoms"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-006"
+ },
+ {
+  "id": "STRUCTURED-007",
+  "title": "taxonomy jeans",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "jeans"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-007"
+ },
+ {
+  "id": "STRUCTURED-008",
+  "title": "taxonomy trousers",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "trousers"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-008"
+ },
+ {
+  "id": "STRUCTURED-009",
+  "title": "taxonomy shorts",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "shorts"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-009"
+ },
+ {
+  "id": "STRUCTURED-010",
+  "title": "taxonomy skirts",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "skirts"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-010"
+ },
+ {
+  "id": "STRUCTURED-011",
+  "title": "taxonomy dresses",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "dresses"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-011"
+ },
+ {
+  "id": "STRUCTURED-012",
+  "title": "taxonomy outerwear",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "outerwear"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-012"
+ },
+ {
+  "id": "STRUCTURED-013",
+  "title": "taxonomy coats",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "coats"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-013"
+ },
+ {
+  "id": "STRUCTURED-014",
+  "title": "taxonomy jackets",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "jackets"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-014"
+ },
+ {
+  "id": "STRUCTURED-015",
+  "title": "taxonomy raincoats",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "raincoats"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-015"
+ },
+ {
+  "id": "STRUCTURED-016",
+  "title": "taxonomy activewear",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "activewear"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-016"
+ },
+ {
+  "id": "STRUCTURED-017",
+  "title": "taxonomy sleepwear",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "sleepwear"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-017"
+ },
+ {
+  "id": "STRUCTURED-018",
+  "title": "taxonomy sneakers",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "sneakers"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-018"
+ },
+ {
+  "id": "STRUCTURED-019",
+  "title": "taxonomy casual-sneakers",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "casual-sneakers"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-019"
+ },
+ {
+  "id": "STRUCTURED-020",
+  "title": "taxonomy running-shoes",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "running-shoes"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-020"
+ },
+ {
+  "id": "STRUCTURED-021",
+  "title": "taxonomy training-shoes",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "training-shoes"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-021"
+ },
+ {
+  "id": "STRUCTURED-022",
+  "title": "taxonomy boots",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "boots"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-022"
+ },
+ {
+  "id": "STRUCTURED-023",
+  "title": "taxonomy fashion-boots",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "fashion-boots"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-023"
+ },
+ {
+  "id": "STRUCTURED-024",
+  "title": "taxonomy hiking-boots",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "hiking-boots"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-024"
+ },
+ {
+  "id": "STRUCTURED-025",
+  "title": "taxonomy sandals",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "sandals"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-025"
+ },
+ {
+  "id": "STRUCTURED-026",
+  "title": "taxonomy slippers",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "slippers"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-026"
+ },
+ {
+  "id": "STRUCTURED-027",
+  "title": "taxonomy dress-shoes",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "dress-shoes"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-027"
+ },
+ {
+  "id": "STRUCTURED-028",
+  "title": "taxonomy flats",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "flats"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-028"
+ },
+ {
+  "id": "STRUCTURED-029",
+  "title": "taxonomy heels",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "heels"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-029"
+ },
+ {
+  "id": "STRUCTURED-030",
+  "title": "taxonomy loafers-oxfords",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "loafers-oxfords"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-030"
+ },
+ {
+  "id": "STRUCTURED-031",
+  "title": "taxonomy bags",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-031"
+ },
+ {
+  "id": "STRUCTURED-032",
+  "title": "taxonomy backpacks",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "backpacks"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-032"
+ },
+ {
+  "id": "STRUCTURED-033",
+  "title": "taxonomy handbags",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "handbags"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-033"
+ },
+ {
+  "id": "STRUCTURED-034",
+  "title": "taxonomy crossbody-bags",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "crossbody-bags"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-034"
+ },
+ {
+  "id": "STRUCTURED-035",
+  "title": "taxonomy tote-bags",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "tote-bags"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-035"
+ },
+ {
+  "id": "STRUCTURED-036",
+  "title": "taxonomy travel-bags",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "travel-bags"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-036"
+ },
+ {
+  "id": "STRUCTURED-037",
+  "title": "taxonomy laptop-bags",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "laptop-bags"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-037"
+ },
+ {
+  "id": "STRUCTURED-038",
+  "title": "taxonomy accessories",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "accessories"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-038"
+ },
+ {
+  "id": "STRUCTURED-039",
+  "title": "taxonomy hats",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "hats"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-039"
+ },
+ {
+  "id": "STRUCTURED-040",
+  "title": "taxonomy scarves",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "scarves"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-040"
+ },
+ {
+  "id": "STRUCTURED-041",
+  "title": "taxonomy belts",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "belts"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-041"
+ },
+ {
+  "id": "STRUCTURED-042",
+  "title": "taxonomy wallets",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "wallets"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-042"
+ },
+ {
+  "id": "STRUCTURED-043",
+  "title": "taxonomy gloves",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "gloves"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-043"
+ },
+ {
+  "id": "STRUCTURED-044",
+  "title": "taxonomy sunglasses",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "sunglasses"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-044"
+ },
+ {
+  "id": "STRUCTURED-045",
+  "title": "taxonomy collections",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "collections"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-045"
+ },
+ {
+  "id": "STRUCTURED-046",
+  "title": "taxonomy back-to-school",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "back-to-school"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-046"
+ },
+ {
+  "id": "STRUCTURED-047",
+  "title": "taxonomy events",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "events"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-047"
+ },
+ {
+  "id": "STRUCTURED-048",
+  "title": "taxonomy winter-essentials",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "winter-essentials"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-048"
+ },
+ {
+  "id": "STRUCTURED-049",
+  "title": "taxonomy archive",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "archive"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-049"
+ },
+ {
+  "id": "STRUCTURED-050",
+  "title": "kids_eu:104",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "size",
+      "eq",
+      "kids_eu:104"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-050"
+ },
+ {
+  "id": "STRUCTURED-051",
+  "title": "kids_eu:98",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "size",
+      "eq",
+      "kids_eu:98"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-051"
+ },
+ {
+  "id": "STRUCTURED-052",
+  "title": "clothing_alpha:L",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "size",
+      "eq",
+      "clothing_alpha:L"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-052"
+ },
+ {
+  "id": "STRUCTURED-053",
+  "title": "clothing_alpha:XXXL",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "size",
+      "eq",
+      "clothing_alpha:XXXL"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-053"
+ },
+ {
+  "id": "STRUCTURED-054",
+  "title": "['color', 'neq', 'black']",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "color",
+      "neq",
+      "black"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-054"
+ },
+ {
+  "id": "STRUCTURED-055",
+  "title": "['size', 'neq', 'footwear_eu:38']",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "size",
+      "neq",
+      "footwear_eu:38"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-055"
+ },
+ {
+  "id": "STRUCTURED-056",
+  "title": "['color', 'in', ['navy', 'blue']]",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "color",
+      "in",
+      [
+       "navy",
+       "blue"
+      ]
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-056"
+ },
+ {
+  "id": "STRUCTURED-057",
+  "title": "['stock', 'gte', 3]",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "stock",
+      "gte",
+      3
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-057"
+ },
+ {
+  "id": "STRUCTURED-058",
+  "title": "['price', 'lt', '1.00']",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "price",
+      "lt",
+      "1.00"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-058"
+ },
+ {
+  "id": "STRUCTURED-059",
+  "title": "['price', 'eq', '300.00']",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "price",
+      "eq",
+      "300.00"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-059"
+ },
+ {
+  "id": "STRUCTURED-060",
+  "title": "conflict",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "color",
+      "eq",
+      "black"
+     ],
+     [
+      "color",
+      "eq",
+      "white"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-060"
+ },
+ {
+  "id": "STRUCTURED-061",
+  "title": "interval",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "price",
+      "gte",
+      "199.90"
+     ],
+     [
+      "price",
+      "lt",
+      "299.90"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-061"
+ },
+ {
+  "id": "STRUCTURED-062",
+  "title": "overlapping branches",
+  "layer": "structured-search",
+  "stage": "G2",
+  "priority": "P0",
+  "severity": "critical",
+  "method": "Set-based",
+  "source": "catalog.json + 2.1 §§3,6–10 + Search D07/08",
+  "success": "Compare complete pre-limit sets and both counts. Reject cross-SKU matches. Check representative and sort before truncation.",
+  "query": {
+   "branches": [
+    [
+     [
+      "category",
+      "eq",
+      "bags"
+     ]
+    ],
+    [
+     [
+      "category",
+      "eq",
+      "backpacks"
+     ]
+    ]
+   ]
+  },
+  "expectedRef": "expected-results.json#/STRUCTURED-062"
+ }
+]

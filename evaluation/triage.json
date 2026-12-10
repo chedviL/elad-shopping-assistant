@@ -1,0 +1,27 @@
+{
+ "about": "Human classification of FAIL results. Overrides automatic rules. Truth sets are never edited here.",
+ "cases": {
+  "STRUCTURED-060": {
+   "classification": "TEST_DEFECT",
+   "rationale": "The case puts color eq black AND color eq white in one branch and expects an empty set. Search spec v1.1 §7.2 requires: 'Known contradiction (… two different eq on the same scalar in AND …): return contradiction/clarify; do not convert to OR'. The system answers HTTP 422 code=contradiction path=search.branches[0], which is the specified behaviour. Proposed fix (needs owner approval, not applied): expected outcome = rejection with code contradiction; original case kept unchanged in the package.",
+   "evidence": "docs/SEARCH_ENGINE_SPECIFICATION_v1.1.md §7.2 (line 547); run 20261210-135026-deterministic",
+   "decidedBy": "evaluation session", "date": "2026-12-10"
+  },
+  "STRUCTURED-055": {
+   "classification": "BUG",
+   "rationale": "size neq footwear_eu:38 is rejected with invalid_operator ('Allowed: eq, in'). Search spec v1.1 §7.2 allows negation for colour and size in P0 when the SKU has a code ('ב-P0 צבע/מידה negation כאשר קיים קוד, לא על null'). The implementation (SearchFields.CoreFields: size eq/in) is narrower than the spec. The truth set (SKUs that have a size other than footwear_eu:38; unsized SKUs excluded) follows the spec's null rule. If the owner decides size negation is out of P0, the spec must say so and this becomes SPEC_CONFLICT. See findings/F-1-size-neq.md.",
+   "evidence": "spec §7.2 line 544; backend/Shopping.Application/Search/Structured/SearchFields.cs (CoreFields, Size)",
+   "decidedBy": "evaluation session", "date": "2026-12-10"
+  },
+  "ATTRIBUTE-127": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (heel_height_cm in [0,7]). Spec §9.1 allows eq, neq, lt, lte, gt, gte for integer/decimal; the package expects a set for an operator the spec excludes. The system's 422 invalid_operator is correct. Same for the nine cases below.", "evidence": "spec §9.1 table", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-144": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (weight_g); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-161": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (capacity_liters); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-178": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (compartments); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-195": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (card_slots); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-216": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (max_laptop_inches); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-237": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (height_cm); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-254": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (width_cm); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-271": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (depth_cm); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"},
+  "ATTRIBUTE-288": {"classification": "SPEC_CONFLICT", "rationale": "Numeric 'in' (length_cm); see ATTRIBUTE-127.", "evidence": "spec §9.1", "decidedBy": "evaluation session", "date": "2026-12-10"}
+ }
+}
