@@ -9,24 +9,33 @@ from typing import Any
 
 from google.genai import types
 
-from app.providers.base import LlmTurn, ProviderError, ToolCall, ToolResult, ToolSpec
+from app.providers.base import LlmTurn, LlmUsage, ProviderError, ToolCall, ToolResult, ToolSpec
 from app.providers.gemini_keys import GeminiKeyPool
 
 
 class GeminiLlm:
     name = "gemini"
 
-    def __init__(self, pool: GeminiKeyPool, model: str) -> None:
+    def __init__(self, pool: GeminiKeyPool, model: str, function_calling_mode: str = "auto") -> None:
         self.model = model
         self._pool = pool
+        # "auto": the model may produce calls that ignore the declared schema; "validated": calls are
+        # constrained to the schema (text answers are still allowed). Chosen by configuration, see G0 results.
+        self._mode = types.FunctionCallingConfigMode(function_calling_mode.upper())
 
     def start(self, *, system: str, user_message: str, tools: list[ToolSpec]) -> "GeminiConversation":
-        return GeminiConversation(self._pool, self.model, system, user_message, tools)
+        return GeminiConversation(self._pool, self.model, system, user_message, tools, self._mode)
 
 
 class GeminiConversation:
     def __init__(
-        self, pool: GeminiKeyPool, model: str, system: str, user_message: str, tools: list[ToolSpec]
+        self,
+        pool: GeminiKeyPool,
+        model: str,
+        system: str,
+        user_message: str,
+        tools: list[ToolSpec],
+        mode: types.FunctionCallingConfigMode = types.FunctionCallingConfigMode.AUTO,
     ) -> None:
         self._pool = pool
         self._model = model
@@ -47,6 +56,9 @@ class GeminiConversation:
             ],
             # We execute tools ourselves (validated, budgeted, via .NET) — never let the SDK do it.
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+            tool_config=types.ToolConfig(function_calling_config=types.FunctionCallingConfig(mode=mode))
+            if tools
+            else None,
         )
 
     async def next(self, tool_results: list[ToolResult] | None = None) -> LlmTurn:
@@ -81,7 +93,26 @@ class GeminiConversation:
             for fc in (response.function_calls or [])
         ]
         text = "".join(p.text for p in (content.parts or []) if p.text and not p.thought) or None
-        return LlmTurn(text=None if calls else text, tool_calls=calls)
+        reason = response.candidates[0].finish_reason
+        return LlmTurn(
+            text=None if calls else text,
+            tool_calls=calls,
+            usage=_usage(response),
+            finish_reason=reason.value if reason is not None else None,
+        )
+
+
+def _usage(response: types.GenerateContentResponse) -> LlmUsage | None:
+    u = response.usage_metadata
+    if u is None:
+        return None
+    return LlmUsage(
+        prompt_tokens=u.prompt_token_count,
+        output_tokens=u.candidates_token_count,
+        thought_tokens=u.thoughts_token_count,
+        total_tokens=u.total_token_count,
+        cache_read_tokens=u.cached_content_token_count,
+    )
 
 
 class GeminiEmbedder:

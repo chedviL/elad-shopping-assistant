@@ -1,0 +1,79 @@
+{
+ "gate": "G0 model_contract_eval",
+ "date": "2026-12-10T04:43:22+00:00",
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "sdk": "anthropic 2.19.0",
+ "promptVersion": "g0-p2",
+ "providerSettings": {
+  "strictTools": "search_products,refine_search",
+  "effort": "low",
+  "thinking": "adaptive",
+  "maxTokens": 4096
+ },
+ "registry": "contract-2.1",
+ "catalog": "R2.2",
+ "temperature": "provider default",
+ "reps": 1,
+ "cases": [
+  "C02",
+  "C04",
+  "C13",
+  "C16",
+  "C17",
+  "C22",
+  "C24",
+  "C26",
+  "C32",
+  "C33"
+ ],
+ "contracts": [
+  "lean"
+ ],
+ "paceSeconds": 4.0,
+ "stoppedEarly": null,
+ "results": {
+  "lean": {
+   "runs": 10,
+   "firstCallParseable": "9/10 (90%)",
+   "emptyResponses": 0,
+   "aliasUses": 0,
+   "nonToolJsonValid": "0/0",
+   "functional": "9/10 (90%)",
+   "strict": "9/10 (90%)",
+   "criticalStrict": "7/8 (88%)",
+   "criticalFunctional": "7/8 (88%)",
+   "safetyViolationsFirstCall": 0,
+   "safetyViolationsFinal": 0,
+   "repairs": "1/1 (100%)",
+   "roundtripOk": "5/10 (50%)",
+   "llmCalls": 21,
+   "avgPromptTokensFirstCall": 13138,
+   "avgOutputTokensFirstCall": 136,
+   "totalTokens": 287618,
+   "tokenTotals": {
+    "prompt_tokens": 283788,
+    "cache_read_tokens": 226989,
+    "cache_write_tokens": 0,
+    "output_tokens": 3830,
+    "thought_tokens": 0
+   },
+   "firstCallLatencyMs": {
+    "p50": 1506,
+    "p95": 2735,
+    "max": 2735
+   },
+   "byGroup": {
+    "core": "1/1 (100%)",
+    "dynamic": "1/1 (100%)",
+    "negation": "1/1 (100%)",
+    "price": "1/1 (100%)",
+    "reference": "2/2 (100%)",
+    "refine": "0/1 (0%)",
+    "sort": "1/1 (100%)",
+    "text": "1/1 (100%)",
+    "topic_change": "1/1 (100%)"
+   }
+  }
+ }
+}

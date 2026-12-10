@@ -8,6 +8,8 @@ code comments point to it. Decisions taken and verified results are recorded in 
 > catalog release against contract v2.1 and imports it, insert-only and idempotent, into a separate local demo
 > database (`shopping_demo`); a description-only release (R2.2) is applied with `update-descriptions`. Schema: [docs/DATABASE.md](docs/DATABASE.md); import format and tool:
 > [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md). Images, embeddings and search are not part of this phase.
+> **Phase 4 (search) in progress — G0 contract experiment done, awaiting review**: real-Gemini Function Calling
+> experiment that chose the search tool contract (`ai-service/evals/g0_contract/`, results in docs/PROGRESS.md).
 > The Phase 1 diagnostics page, `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table
 > are still temporary and are enabled only in Development.
 
@@ -96,6 +98,7 @@ On a memory-constrained machine wrap each command with the guard (hard timeout, 
 | .NET integration (real PostgreSQL + pgvector via Testcontainers) | `../scripts/dotnet.ps1 test --project Shopping.Tests.Integration --no-build` |
 | Python | `uv run python -m pytest` and `uv run ruff check .` (`ai-service/`) |
 | Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run python -m pytest -m gemini` (includes a real failover check) |
+| G0 contract experiment (real Gemini calls, uses quota) | `uv run python -m evals.g0_contract.run --set heldout --contracts simple,lean --reps 2` (`ai-service/`; results under `evals/g0_contract/results/`) |
 | Angular | `npm run build` and `npx ng test --watch=false` (`frontend/`) |
 | Catalog scripts (registry generator, description patch) | `python -I scripts/catalog/test_generate_registry.py` and `python -I scripts/catalog/test_apply_description_patch.py` (repo root; fail if the contract is missing) |
 
@@ -115,6 +118,8 @@ All settings come from environment variables (`.env` for Compose; see `.env.exam
 | `AI_SERVICE_TOKEN` | api → ai-service | Static dev token .NET presents to Python |
 | `TOOLS_SERVICE_TOKEN` | ai-service → api | Static dev token Python presents to .NET internal tools |
 | `AI_PROVIDER` | ai-service | **Required**: `gemini` or `fake`. No default, no silent fallback (see below) |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ANTHROPIC_EFFORT` | ai-service | Only with `LLM_PROVIDER=anthropic` (defaults: `claude-sonnet-5-5`, `low`); strict tool use on the search tools (`ANTHROPIC_STRICT_TOOLS`). Set the key with `scripts/set-anthropic-key.ps1` (hidden input) |
+| `LLM_PROVIDER`, `EMBEDDING_PROVIDER` | ai-service | Optional per-role overrides (default: `AI_PROVIDER`). Changing only the LLM never changes the embedding space, so it never requires a reindex |
 | `GEMINI_API_KEY1` … `GEMINI_API_KEY5` | ai-service | Key 1 = primary, 2–5 = backups (one Google Cloud project each) |
 | `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS` | ai-service | Model IDs (defaults: `gemini-3.5-flash-lite`, `gemini-embedding-2`, 768) |
 | `GEMINI_TIMEOUT_SECONDS`, `GEMINI_MAX_ATTEMPTS`, `GEMINI_RETRY_BUDGET_SECONDS` | ai-service | Per-attempt timeout (15 s), attempts per key (3), total retry budget (20 s) |

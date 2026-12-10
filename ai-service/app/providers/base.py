@@ -44,9 +44,25 @@ class ToolResult:
 
 
 @dataclass(frozen=True)
+class LlmUsage:
+    """Token counts as reported by the provider for one call (None when the provider does not report one)."""
+
+    prompt_tokens: int | None = None
+    output_tokens: int | None = None
+    thought_tokens: int | None = None
+    total_tokens: int | None = None
+    # Part of prompt_tokens served from / written to the provider's prompt cache (priced differently).
+    cache_read_tokens: int | None = None
+    cache_write_tokens: int | None = None
+
+
+@dataclass(frozen=True)
 class LlmTurn:
     text: str | None
     tool_calls: list[ToolCall] = field(default_factory=list)
+    usage: LlmUsage | None = None
+    # Provider's stop reason (e.g. STOP, MALFORMED_FUNCTION_CALL). An empty turn is a failure, not an answer.
+    finish_reason: str | None = None
 
 
 class LlmConversation(Protocol):

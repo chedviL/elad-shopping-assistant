@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _REPO_ROOT_ENV = Path(__file__).resolve().parents[3] / ".env"
@@ -12,6 +12,8 @@ _REPO_ROOT_ENV = Path(__file__).resolve().parents[3] / ".env"
 # Providers this build knows. Adding one = implement the Protocols in app/providers/base.py,
 # register a builder in app/providers/factory.py, and extend this Literal. No business logic changes.
 AiProviderName = Literal["gemini", "fake"]
+# Chat-only providers (no embedding model): valid for LLM_PROVIDER, never for embeddings.
+LlmProviderName = Literal["gemini", "anthropic", "fake"]
 
 MAX_GEMINI_KEYS = 5
 
@@ -33,6 +35,10 @@ class Settings(BaseSettings):
 
     # --- Model provider: chosen EXPLICITLY. No default and no silent fallback to Fake. ---
     ai_provider: AiProviderName
+    # Optional per-role overrides (default: AI_PROVIDER). The chat model and the embedding model are separate
+    # choices: switching the LLM must never change the embedding space, so it never forces a reindex.
+    llm_provider: LlmProviderName | None = None
+    embedding_provider: AiProviderName | None = None
 
     # Gemini keys in priority order: KEY1 is the primary, KEY2..KEY5 are backups (one per Google Cloud
     # project). A backup is used only when a key/project is REJECTED (invalid, revoked, disabled) —
@@ -45,6 +51,22 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_embedding_model: str = "gemini-embedding-2"
     embedding_dimensions: int = 768  # must match the .NET skeleton table: vector(768)
+    # Function Calling mode: "auto" (provider default) or "validated" (calls constrained to the declared
+    # schema; free text still allowed). Measured in the G0 contract experiment (docs/PROGRESS.md, Phase 4).
+    gemini_function_calling_mode: Literal["auto", "validated"] = "auto"
+
+    # --- Anthropic (LLM only; embeddings stay with EMBEDDING_PROVIDER). One key; never logged. ---
+    anthropic_api_key: SecretStr = SecretStr("")
+    anthropic_model: str = "claude-sonnet-5-5"
+    # Thinking stays adaptive; effort trades depth for latency/cost (low suits short chat-style turns).
+    anthropic_effort: Literal["low", "medium", "high"] = "low"
+    anthropic_max_tokens: int = Field(default=4096, ge=256, le=16000)
+    anthropic_timeout_seconds: float = Field(default=30.0, gt=0, le=120)  # one HTTP attempt
+    anthropic_max_retries: int = Field(default=2, ge=0, le=3)  # SDK retries: 429 honours retry-after
+    # Strict tool use (arguments constrained to the schema): "all", "none" or comma-separated tool names.
+    # The API caps the combined grammar size of strict tools: all three search tools together exceed it
+    # (measured in G0), so the two tools that carry hard constraints are strict.
+    anthropic_strict_tools: str = "search_products,refine_search"
 
     # --- Gemini call limits (per operation: one generate_content or one embed_content) ---
     gemini_timeout_seconds: float = Field(default=15.0, gt=0, le=60)  # one HTTP attempt
@@ -58,6 +80,20 @@ class Settings(BaseSettings):
     max_tool_rounds: int = Field(default=2, ge=1, le=6)
     max_tool_calls_per_round: int = Field(default=3, ge=1, le=6)
 
+    @field_validator("llm_provider", "embedding_provider", mode="before")
+    @classmethod
+    def _blank_means_unset(cls, value: object) -> object:
+        # `LLM_PROVIDER=` (empty, as in .env.example) means "use AI_PROVIDER", not an invalid name.
+        return None if isinstance(value, str) and not value.strip() else value
+
+    @property
+    def effective_llm_provider(self) -> LlmProviderName:
+        return self.llm_provider or self.ai_provider
+
+    @property
+    def effective_embedding_provider(self) -> AiProviderName:
+        return self.embedding_provider or self.ai_provider
+
     def gemini_keys(self) -> list[tuple[str, str]]:
         """Configured keys as (logical label, secret value), in priority order. Gaps are allowed."""
         keys = []
@@ -70,8 +106,14 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def _provider_is_usable(self) -> "Settings":
         # Fail at startup, not on the first user request, and never fall back to Fake silently.
-        if self.ai_provider == "gemini" and not self.gemini_keys():
-            raise ValueError("AI_PROVIDER=gemini requires at least GEMINI_API_KEY1")
+        anthropic_key = self.anthropic_api_key.get_secret_value().strip()
+        if self.effective_llm_provider == "anthropic" and not anthropic_key:
+            raise ValueError("LLM_PROVIDER=anthropic requires ANTHROPIC_API_KEY")
+        uses_gemini = "gemini" in (self.effective_llm_provider, self.effective_embedding_provider)
+        if uses_gemini and not self.gemini_keys():
+            raise ValueError(
+                "a gemini provider (AI/LLM/EMBEDDING_PROVIDER) requires at least GEMINI_API_KEY1"
+            )
         return self
 
 

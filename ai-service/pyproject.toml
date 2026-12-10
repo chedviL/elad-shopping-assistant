@@ -12,6 +12,7 @@ dependencies = [
     "google-genai==3.8.0",
     # Uses the OS trust store for TLS (needed behind TLS-inspecting proxies/antivirus; harmless elsewhere).
     "truststore==0.10.5",
+    "anthropic==2.19.0",
 ]
 
 [dependency-groups]
@@ -44,6 +45,12 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+# Experiment harness: case tables read better unwrapped. Application code keeps the 110-column limit.
+"evals/**" = ["E501"]
+"tests/test_g0_contract.py" = ["E501"]
+"tests/test_anthropic_provider.py" = ["E501"]
 
 [tool.ruff.lint.flake8-bugbear]
 # FastAPI's dependency-injection idiom (`x = Depends(...)`) is intentional, not a mutable default.

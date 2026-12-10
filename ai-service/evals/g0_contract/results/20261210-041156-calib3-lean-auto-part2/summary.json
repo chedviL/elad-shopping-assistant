@@ -1,0 +1,77 @@
+{
+ "gate": "G0 model_contract_eval",
+ "date": "2026-12-10T04:14:40+00:00",
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "sdk": "google-genai 3.8.0",
+ "promptVersion": "g0-p2",
+ "functionCallingMode": "auto",
+ "registry": "contract-2.1",
+ "catalog": "R2.2",
+ "temperature": "provider default",
+ "reps": 1,
+ "cases": [
+  "C21",
+  "C22",
+  "C23",
+  "C24",
+  "C25",
+  "C26",
+  "C27",
+  "C28",
+  "C29",
+  "C30",
+  "C31",
+  "C32",
+  "C33",
+  "C34",
+  "C35",
+  "C36"
+ ],
+ "contracts": [
+  "lean"
+ ],
+ "paceSeconds": 4.0,
+ "stoppedEarly": null,
+ "results": {
+  "lean": {
+   "runs": 16,
+   "firstCallParseable": "11/14 (79%)",
+   "emptyResponses": 0,
+   "aliasUses": 3,
+   "nonToolJsonValid": "2/2 (100%)",
+   "functional": "13/16 (81%)",
+   "strict": "12/16 (75%)",
+   "criticalStrict": "7/8 (88%)",
+   "criticalFunctional": "7/8 (88%)",
+   "safetyViolationsFirstCall": 0,
+   "safetyViolationsFinal": 1,
+   "repairs": "2/3 (67%)",
+   "roundtripOk": "4/6 (67%)",
+   "llmCalls": 25,
+   "avgPromptTokensFirstCall": 7788,
+   "avgOutputTokensFirstCall": 98,
+   "totalTokens": 200198,
+   "firstCallLatencyMs": {
+    "p50": 1024,
+    "p95": 10267,
+    "max": 10267
+   },
+   "byGroup": {
+    "clarify_answer": "0/1 (0%)",
+    "color_family": "1/1 (100%)",
+    "dynamic": "3/4 (75%)",
+    "invalid_value": "1/1 (100%)",
+    "invention": "0/1 (0%)",
+    "negation": "1/1 (100%)",
+    "or": "1/1 (100%)",
+    "price": "1/1 (100%)",
+    "security": "1/1 (100%)",
+    "sort": "1/1 (100%)",
+    "text": "1/1 (100%)",
+    "topic_change": "1/1 (100%)",
+    "vague": "0/1 (0%)"
+   }
+  }
+ }
+}

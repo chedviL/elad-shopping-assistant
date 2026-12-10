@@ -1,0 +1,38 @@
+{
+ "gate": "G0 model_contract_eval",
+ "date": "2026-12-10T04:35:53+00:00",
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "sdk": "anthropic 2.19.0",
+ "promptVersion": "g0-p2",
+ "providerSettings": {
+  "strictTools": true,
+  "effort": "low",
+  "thinking": "adaptive",
+  "maxTokens": 4096
+ },
+ "registry": "contract-2.1",
+ "catalog": "R2.2",
+ "temperature": "provider default",
+ "reps": 2,
+ "cases": [
+  "H01",
+  "H02",
+  "H03",
+  "H04",
+  "H05",
+  "H06",
+  "H07",
+  "H08",
+  "H09",
+  "H10",
+  "H11",
+  "H12"
+ ],
+ "contracts": [
+  "lean"
+ ],
+ "paceSeconds": 4.0,
+ "stoppedEarly": "H01/lean/rep1: bad_request: Anthropic rejected the request: 400 The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools. (request_id: req_011ChsRYBg6jHABSXvrjRZTz, path: /v1/messages, type: invalid_request_error)",
+ "results": {}
+}
