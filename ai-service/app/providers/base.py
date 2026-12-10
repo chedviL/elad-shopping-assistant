@@ -76,7 +76,17 @@ class LlmProvider(Protocol):
     name: str
     model: str
 
-    def start(self, *, system: str, user_message: str, tools: list[ToolSpec]) -> LlmConversation: ...
+    def start(
+        self,
+        *,
+        system: str,
+        user_message: str,
+        tools: list[ToolSpec],
+        response_schema: dict[str, Any] | None = None,
+    ) -> LlmConversation:
+        """`response_schema`: JSON Schema of the final non-tool reply. A provider that can enforce it next to
+        tools does so; the others rely on the prompt. Callers validate the reply either way."""
+        ...
 
 
 class EmbeddingProvider(Protocol):

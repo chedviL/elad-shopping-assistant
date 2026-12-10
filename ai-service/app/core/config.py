@@ -64,9 +64,10 @@ class Settings(BaseSettings):
     anthropic_timeout_seconds: float = Field(default=30.0, gt=0, le=120)  # one HTTP attempt
     anthropic_max_retries: int = Field(default=2, ge=0, le=3)  # SDK retries: 429 honours retry-after
     # Strict tool use (arguments constrained to the schema): "all", "none" or comma-separated tool names.
-    # The API caps the combined grammar size of strict tools: all three search tools together exceed it
-    # (measured in G0), so the two tools that carry hard constraints are strict.
-    anthropic_strict_tools: str = "search_products,refine_search"
+    # The API caps the combined grammar of strict tools + the structured reply schema. Measured: all three
+    # tools exceed it; two strict tools + the reply schema exceed it; search_products + reply schema fit.
+    # Reply guarantee kept (roundtrip was the failing G0 metric); refine_search is validated server-side.
+    anthropic_strict_tools: str = "search_products"
 
     # --- Gemini call limits (per operation: one generate_content or one embed_content) ---
     gemini_timeout_seconds: float = Field(default=15.0, gt=0, le=60)  # one HTTP attempt
@@ -78,6 +79,8 @@ class Settings(BaseSettings):
 
     # --- Orchestration budget (per request) ---
     max_tool_rounds: int = Field(default=2, ge=1, le=6)
+    max_llm_calls: int = Field(default=4, ge=1, le=8)  # whole request (spec §18.2)
+    max_tool_calls: int = Field(default=4, ge=1, le=12)  # executed tool calls, whole request
     max_tool_calls_per_round: int = Field(default=3, ge=1, le=6)
 
     @field_validator("llm_provider", "embedding_provider", mode="before")

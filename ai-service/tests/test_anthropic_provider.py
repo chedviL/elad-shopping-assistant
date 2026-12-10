@@ -72,7 +72,7 @@ async def test_request_uses_strict_tools_adaptive_thinking_and_caches_the_stable
 
     request = client.requests[0]
     assert request["tools"][0]["strict"] is True and request["tools"][0]["input_schema"]["additionalProperties"] is False
-    assert request["tool_choice"] == {"type": "auto"}  # forced tool use is not available on current models
+    assert request["tool_choice"]["type"] == "auto"  # forced tool use is not available on current models
     assert request["thinking"] == {"type": "adaptive"} and request["output_config"] == {"effort": "low"}
     assert request["system"][0]["cache_control"] == {"type": "ephemeral"}
     assert turn.text and not turn.tool_calls and turn.finish_reason == "end_turn"

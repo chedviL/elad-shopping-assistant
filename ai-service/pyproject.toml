@@ -51,6 +51,7 @@ select = ["E", "F", "I", "B", "UP", "ASYNC"]
 "evals/**" = ["E501"]
 "tests/test_g0_contract.py" = ["E501"]
 "tests/test_anthropic_provider.py" = ["E501"]
+"tests/test_call_guard_and_reply.py" = ["E501"]
 
 [tool.ruff.lint.flake8-bugbear]
 # FastAPI's dependency-injection idiom (`x = Depends(...)`) is intentional, not a mutable default.

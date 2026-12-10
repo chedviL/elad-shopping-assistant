@@ -19,7 +19,9 @@ class FakeLlm:
     name = "fake"
     model = "fake-llm"
 
-    def start(self, *, system: str, user_message: str, tools: list[ToolSpec]) -> "FakeConversation":
+    def start(
+        self, *, system: str, user_message: str, tools: list[ToolSpec], response_schema: dict | None = None
+    ) -> "FakeConversation":
         return FakeConversation(user_message, tools)
 
 

@@ -23,7 +23,11 @@ class GeminiLlm:
         # constrained to the schema (text answers are still allowed). Chosen by configuration, see G0 results.
         self._mode = types.FunctionCallingConfigMode(function_calling_mode.upper())
 
-    def start(self, *, system: str, user_message: str, tools: list[ToolSpec]) -> "GeminiConversation":
+    def start(
+        self, *, system: str, user_message: str, tools: list[ToolSpec], response_schema: dict | None = None
+    ) -> "GeminiConversation":
+        # response_schema is not sent: this API rejects a JSON response schema together with tools (HTTP 400,
+        # measured in G0). The prompt asks for the shape and the caller validates it.
         return GeminiConversation(self._pool, self.model, system, user_message, tools, self._mode)
 
 

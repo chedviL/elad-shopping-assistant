@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 from app.clients.dotnet_client import DotnetToolError, DotnetToolsClient
 from app.core.config import Settings
+from app.orchestration.call_guard import CallGuard
 from app.providers.base import EmbeddingProvider, LlmProvider, ProviderError, ToolResult
 from app.schemas.skeleton import IndexResponse, NearestOutcome, RunResponse, Step, ToolCallRecord
 from app.tools.registry import ALLOWED_TOOLS, execute_tool
@@ -48,6 +49,7 @@ async def run_skeleton(message: str, correlation_id: str, deps: Deps) -> RunResp
     steps: list[Step] = []
     records: list[ToolCallRecord] = []
     llm_calls = 0
+    guard = CallGuard(deps.settings.max_llm_calls, deps.settings.max_tool_calls)
 
     conversation = deps.llm.start(
         system=SYSTEM_PROMPT, user_message=message, tools=list(ALLOWED_TOOLS.values())
@@ -56,6 +58,7 @@ async def run_skeleton(message: str, correlation_id: str, deps: Deps) -> RunResp
     async def call_llm(tool_results: list[ToolResult] | None = None):
         nonlocal llm_calls
         started = time.perf_counter()
+        guard.before_llm_call()  # raises BudgetExceededError: never more model calls than the budget
         llm_calls += 1
         try:
             turn = await conversation.next(tool_results)
@@ -70,10 +73,19 @@ async def run_skeleton(message: str, correlation_id: str, deps: Deps) -> RunResp
 
     turn = await call_llm()
     rounds = 0
-    while turn.tool_calls and rounds < deps.settings.max_tool_rounds:
+    while (
+        turn.tool_calls and rounds < deps.settings.max_tool_rounds and guard.llm_calls < guard.max_llm_calls
+    ):
         rounds += 1
         results: list[ToolResult] = []
         for call in turn.tool_calls[: deps.settings.max_tool_calls_per_round]:
+            refused = guard.admit_tool_call(call)
+            if refused is not None:  # repeated call or tool budget spent: not executed, the model is told
+                steps.append(
+                    Step(name=f"tool.{call.name}", status="error", duration_ms=0, detail=refused["status"])
+                )
+                results.append(ToolResult(call=call, response=refused))
+                continue
             started = time.perf_counter()
             record, response = await execute_tool(call, deps.dotnet, correlation_id)
             records.append(record)

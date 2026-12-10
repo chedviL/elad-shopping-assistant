@@ -81,7 +81,9 @@ class AnthropicLlm:
         # "all" | "none" | comma-separated tool names
         self._strict = strict_tools.strip()
 
-    def start(self, *, system: str, user_message: str, tools: list[ToolSpec]) -> "AnthropicConversation":
+    def start(
+        self, *, system: str, user_message: str, tools: list[ToolSpec], response_schema: dict | None = None
+    ) -> "AnthropicConversation":
         names = {n.strip() for n in self._strict.split(",") if n.strip()}
         strict = {t.name for t in tools if self._strict == "all" or t.name in names}
         tool_params = [
@@ -99,8 +101,22 @@ class AnthropicLlm:
             # Cache breakpoint on the system prompt caches tools + system (render order tools -> system).
             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             "thinking": {"type": "adaptive"},
-            "output_config": {"effort": self._effort},
-            **({"tools": tool_params, "tool_choice": {"type": "auto"}} if tools else {}),
+            "output_config": {
+                "effort": self._effort,
+                # Structured output frames only the final text reply; tool calls are unaffected, and free
+                # string fields (the Hebrew text) keep their wording free.
+                **(
+                    {"format": {"type": "json_schema", "schema": strict_schema(response_schema)}}
+                    if response_schema
+                    else {}
+                ),
+            },
+            # At most one tool call per model turn: the orchestrator decides step by step.
+            **(
+                {"tools": tool_params, "tool_choice": {"type": "auto", "disable_parallel_tool_use": True}}
+                if tools
+                else {}
+            ),
         }
         return AnthropicConversation(self._client, request, user_message)
 

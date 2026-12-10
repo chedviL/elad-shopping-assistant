@@ -118,7 +118,7 @@ All settings come from environment variables (`.env` for Compose; see `.env.exam
 | `AI_SERVICE_TOKEN` | api → ai-service | Static dev token .NET presents to Python |
 | `TOOLS_SERVICE_TOKEN` | ai-service → api | Static dev token Python presents to .NET internal tools |
 | `AI_PROVIDER` | ai-service | **Required**: `gemini` or `fake`. No default, no silent fallback (see below) |
-| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ANTHROPIC_EFFORT` | ai-service | Only with `LLM_PROVIDER=anthropic` (defaults: `claude-sonnet-5-5`, `low`); strict tool use on the search tools (`ANTHROPIC_STRICT_TOOLS`). Set the key with `scripts/set-anthropic-key.ps1` (hidden input) |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ANTHROPIC_EFFORT` | ai-service | Only with `LLM_PROVIDER=anthropic` (defaults: `claude-sonnet-5-5`, `low`); strict tool use on `search_products` + structured final reply (`ANTHROPIC_STRICT_TOOLS`). Set the key with `scripts/set-anthropic-key.ps1` (hidden input) |
 | `LLM_PROVIDER`, `EMBEDDING_PROVIDER` | ai-service | Optional per-role overrides (default: `AI_PROVIDER`). Changing only the LLM never changes the embedding space, so it never requires a reindex |
 | `GEMINI_API_KEY1` … `GEMINI_API_KEY5` | ai-service | Key 1 = primary, 2–5 = backups (one Google Cloud project each) |
 | `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS` | ai-service | Model IDs (defaults: `gemini-3.5-flash-lite`, `gemini-embedding-2`, 768) |
