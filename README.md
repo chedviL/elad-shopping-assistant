@@ -98,6 +98,7 @@ On a memory-constrained machine wrap each command with the guard (hard timeout, 
 | Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run python -m pytest -m gemini` (includes a real failover check) |
 | Angular | `npm run build` and `npx ng test --watch=false` (`frontend/`) |
 | Catalog scripts (registry generator, description patch) | `python -I scripts/catalog/test_generate_registry.py` and `python -I scripts/catalog/test_apply_description_patch.py` (repo root; fail if the contract is missing) |
+| Image validation ([docs/IMAGES.md](docs/IMAGES.md)) | `python -I scripts/images/test_check_images.py` (synthetic data, stdlib only) |
 
 **Why `scripts/dotnet.ps1`?** It runs `dotnet` inside the official .NET 10 SDK Linux container. On machines where Windows
 Smart App Control blocks locally built DLLs, `dotnet run/test/ef` cannot run on the host. Elsewhere, plain `dotnet` in
