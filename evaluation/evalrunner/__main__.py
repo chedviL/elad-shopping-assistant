@@ -36,7 +36,13 @@ SUITES = {
     "llm": {"stages": ["G0", "G4", "G5"]},
     "e2e": {"stages": ["G6"], "layers": ["ui-acceptance"]},
     "performance": {"layers": ["performance"]},
+    "embeddings": {},
 }
+EMB_PLAN = EVAL_ROOT / "experiments" / "EMB-01-embedding-comparison.md"
+EMB_QUERIES = EVAL_ROOT / "experiments" / "emb-01-queries.draft.json"
+EMB_CONFIGS = ["A gemini-embedding-2/768/task-prefix-v1 (production)", "B1 gemini/1536", "B2 gemini/3072", "B3 gemini/768 no prefix",
+               "B4 gemini/768 alt instruction", "C1 text-embedding-3-large/native", "C2 text-embedding-3-large/768",
+               "D1 voyage-4-large/default", "D2 voyage-4-large/768"]
 NOT_RUNNABLE = {
     "llm": "Real-LLM cases (G0 intent/tool, G4 resilience, G5 grounding/conversation) need adapters to the chat flow that "
            "does not exist yet. When it does: --provider gemini|anthropic --allow-paid --max-calls N, with a call estimate first.",
@@ -127,7 +133,21 @@ def build_report(pkg: Package, run_id: str, args, cases, selection, records, exe
     }
 
 
+def embeddings_plan(args) -> int:
+    """EMB-01 is documented, not implemented: print the plan and the call volume; never call a provider."""
+    queries = [q for q in json.loads(EMB_QUERIES.read_text(encoding="utf-8"))["queries"] if q["slice"] != "excluded"]
+    docs, n = 300, len(queries)
+    print(f"EMB-01 embedding comparison is planned, not runnable yet. Plan: {EMB_PLAN}")
+    print(f"Configurations ({len(EMB_CONFIGS)}): " + "; ".join(EMB_CONFIGS))
+    print(f"Per configuration: {docs} document embeddings + {n} queries x {args.reps} reps = {n * args.reps} query calls (+5 warm-up).")
+    print(f"Total: {docs * len(EMB_CONFIGS)} document embeddings, {(n * args.reps + 5) * len(EMB_CONFIGS)} query calls. "
+          "Cost = provider-reported tokens x documented rate on the run date. No call was made; the active index is untouched.")
+    return 0
+
+
 def cmd_run(args) -> int:
+    if args.suite == "embeddings":
+        return embeddings_plan(args)
     if args.suite in NOT_RUNNABLE and not args.id:
         print(f"Suite '{args.suite}' is not runnable yet: {NOT_RUNNABLE[args.suite]}")
         if args.suite == "llm":

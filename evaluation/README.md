@@ -17,6 +17,7 @@ evaluation/
   CONTRACT-MAPPING.md   package format ↔ real tool contracts, semantics compared, known gaps
   triage.json           human classification of failures (overrides automatic rules; with rationale)
   findings/             bug reports for the development session
+  experiments/          planned experiments: EMB-01 embedding comparison (plan + draft query set; not run)
   suites/regression.txt case ids of the regression suite
   reports/<run-id>/     results.json (structured, comparable) + report.md (readable)
   runs/<run-id>/        raw requests/responses (git-ignored)
@@ -48,6 +49,7 @@ equals `catalog-data/releases/r2.2/catalog-products-r2.2.json` byte-for-byte aft
 | Regression | `... run --suite regression` |
 | Full (all 613; non-runnable layers get SKIPPED / NOT_IMPLEMENTED with reasons) | `... run --suite full` |
 | Real LLM / end-to-end / performance | `... run --suite llm\|e2e\|performance` — not runnable yet; prints why (and a call estimate for LLM) and makes no call |
+| Embedding model comparison EMB-01 (planned; prints plan and call volume, makes no call) | `... run --suite embeddings` |
 | Fast mode (one request per case, counts + visible subset only) | add `--depth counts` |
 | Re-score after triage | `uv run python -m evalrunner score --run <run-id>` |
 | Compare two runs | `uv run python -m evalrunner compare <run-a> <run-b>` (exit 1 on a PASS → non-PASS regression) |
