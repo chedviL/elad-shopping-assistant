@@ -67,7 +67,16 @@ public sealed record SearchToolRequest(
     RefineArguments? Refine,
     SearchArguments? ActiveSearch,
     int? Limit = null,
-    IReadOnlyList<QueryEmbedding>? QueryEmbeddings = null);
+    IReadOnlyList<QueryEmbedding>? QueryEmbeddings = null,
+    IReadOnlyList<ContextMessage>? ContextMessages = null);
+
+/// <summary>
+/// An earlier CUSTOMER message of the same conversation, from the trusted context (spec §5.2: a quote is checked against the
+/// message or the trusted context). Lets a turn such as the answer to a clarifying question restate conditions the customer
+/// gave one message earlier. A condition quoted from here keeps that message id and origin <c>context</c>.
+/// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record ContextMessage(string MessageId, string Text);
 
 /// <summary>
 /// A query vector computed by Python for a semantic query that <c>search/prepare</c> returned (spec §6.5). Model, dimensions
@@ -302,7 +311,10 @@ public sealed record SearchToolResult(
     SearchCoverage Coverage,
     IReadOnlyList<string> Warnings,
     NormalizedIntent NormalizedIntent,
-    IReadOnlyList<SearchCandidate> Candidates);
+    IReadOnlyList<SearchCandidate> Candidates,
+    // The effective lean arguments of this search (after a refine: the active search with the changes applied). The caller
+    // keeps them as the next activeSearch; they are re-validated by .NET on every use and never trusted as authority.
+    SearchArguments EffectiveArguments);
 
 // ------------------------------------------------------------------------------------------- get_products
 

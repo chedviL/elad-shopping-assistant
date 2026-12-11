@@ -127,7 +127,9 @@ class AnthropicConversation:
         self._request = request
         self._messages: list[dict[str, Any]] = [{"role": "user", "content": user_message}]
 
-    async def next(self, tool_results: list[ToolResult] | None = None) -> LlmTurn:
+    async def next(
+        self, tool_results: list[ToolResult] | None = None, *, allow_tools: bool = True
+    ) -> LlmTurn:
         if tool_results:
             self._messages.append(
                 {
@@ -143,7 +145,11 @@ class AnthropicConversation:
                 }
             )
         try:
-            response = await self._client.messages.create(**self._request, messages=self._messages)
+            request = self._request
+            if not allow_tools and "tools" in request:
+                # Tools stay declared (the history has tool_use blocks); the model must answer now.
+                request = {**request, "tool_choice": {"type": "none"}}
+            response = await self._client.messages.create(**request, messages=self._messages)
         except anthropic.APIError as ex:
             raise _error(ex) from ex
 

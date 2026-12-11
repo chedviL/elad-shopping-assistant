@@ -1,0 +1,19 @@
+{
+ "turns": 9,
+ "intent": "7/8",
+ "search": "6/8",
+ "reply": "6/9",
+ "roundtrip": "7/8",
+ "factsTransferred": "9/9",
+ "llmCallsPerTurn": 2.0,
+ "latencyMs": {
+  "turnP50": 2082.1,
+  "turnP95": 7475.3,
+  "llmCallP50": 985.2,
+  "llmCallP95": 4843.4,
+  "toolP50": 72.5
+ },
+ "costUsd": 0,
+ "llm": "gemini/gemini-3.5-flash-lite",
+ "maxCostUsd": 2.0
+}

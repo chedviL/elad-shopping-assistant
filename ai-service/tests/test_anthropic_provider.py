@@ -151,3 +151,14 @@ def test_anthropic_is_an_llm_only_choice_and_needs_its_own_key(monkeypatch):
         settings(ai_provider="gemini", gemini_api_key1="g", llm_provider="anthropic", anthropic_api_key="a")
     )
     assert isinstance(llm_, AnthropicLlm) and isinstance(embedder, GeminiEmbedder)
+
+
+async def test_answer_only_call_keeps_the_tools_declared_but_disallows_calling_them():
+    call = block("tool_use", id="toolu_1", name="search_products", input={"branches": []})
+    client = FakeClient(message([call], stop_reason="tool_use"), message([block("text", text="{}")]))
+    conversation = llm(client).start(system="S", user_message="תיק", tools=[ToolSpec("search_products", "d", SCHEMA)])
+    first = await conversation.next()
+    await conversation.next([ToolResult(call=first.tool_calls[0], response={"status": "success"})], allow_tools=False)
+    assert client.requests[0]["tool_choice"]["type"] == "auto"
+    assert client.requests[1]["tool_choice"] == {"type": "none"} and client.requests[1]["tools"]
+    assert client.requests[1]["system"] == client.requests[0]["system"]  # the cached prefix is unchanged

@@ -3,6 +3,8 @@ import logging
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 
+from app.chat.orchestrator import ChatOrchestrator
+from app.chat.schemas import ChatRequest, ChatResponse
 from app.clients.dotnet_client import DotnetToolError
 from app.core.security import correlation_id, require_service_token
 from app.orchestration.skeleton_flow import Deps, LlmUnavailableError, index_skeleton, run_skeleton
@@ -45,6 +47,28 @@ async def status(deps: Deps = Depends(_deps)) -> StatusResponse:
         embedding_model=deps.embedder.model,
         embedding_dimensions=deps.embedder.dimensions,
     )
+
+
+@internal.post("/ai/chat", response_model=ChatResponse, response_model_by_alias=True)
+async def chat(body: ChatRequest, request: Request, cid: str = Depends(correlation_id)) -> ChatResponse:
+    """One chat turn (G4): native tools over the real .NET search tools. The answer is preliminary."""
+    orchestrator: ChatOrchestrator = request.app.state.chat
+    result = await orchestrator.handle(body, cid)
+    # One structured summary line per turn; never the user's message or the model's answer.
+    trace = result.trace
+    logger.info(
+        "chat.turn correlation=%s llm=%s/%s kind=%s stop=%s llm_calls=%s tools=%s total_ms=%.0f cost_usd=%s",
+        cid,
+        trace.llm_provider,
+        trace.llm_model,
+        result.reply_kind,
+        trace.stop_reason,
+        ",".join(c.outcome for c in trace.llm_calls) or "none",
+        ",".join(f"{t.name}:{t.status}:{t.result_status or '-'}" for t in trace.tool_calls) or "none",
+        trace.total_ms,
+        trace.cost_usd,
+    )
+    return result
 
 
 @internal.post("/skeleton/run", response_model=RunResponse)

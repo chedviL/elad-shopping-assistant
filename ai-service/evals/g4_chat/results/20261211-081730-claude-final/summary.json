@@ -1,0 +1,19 @@
+{
+ "turns": 22,
+ "intent": "17/19",
+ "search": "17/19",
+ "reply": "21/22",
+ "roundtrip": "19/19",
+ "factsTransferred": "22/22",
+ "llmCallsPerTurn": 1.84,
+ "latencyMs": {
+  "turnP50": 4488.2,
+  "turnP95": 8040.1,
+  "llmCallP50": 2281.5,
+  "llmCallP95": 4044.2,
+  "toolP50": 94.7
+ },
+ "costUsd": 0.3247,
+ "llm": "anthropic/claude-sonnet-5-5",
+ "maxCostUsd": 1.0
+}

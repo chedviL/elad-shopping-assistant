@@ -1,0 +1,566 @@
+"""One chat turn (search spec §18.1): finite logic owned by code, not an autonomous agent.
+
+    model (native tools, live Registry in the prompt)
+      -> a tool call is only a proposal: allowlist + strict shape (Pydantic)
+      -> .NET prepare/search or get-products
+         (.NET validates again against the live Registry, the original message and the active search)
+      -> the model gets a compact projection of the REAL result (request-local refs) and answers
+      -> the reply frame {action, text} is validated; anything else ends in a safe fallback, never a guess.
+
+Budgets: a hard cap on model calls and tool executions per turn (CallGuard), a cap on tool rounds, and a
+turn deadline; every operation gets min(its own cap, the time left). A provider failure is a technical
+answer, never an invented one; a tool failure is never presented as "no results". The answer is
+PRELIMINARY (not verified): the natural response contract and claim verification are G0B/G5.
+"""
+
+import asyncio
+import time
+import uuid
+from collections.abc import Awaitable
+from dataclasses import dataclass, field
+from typing import Any, TypeVar
+
+from pydantic import ValidationError
+
+from app.chat import contract
+from app.chat.catalog import CatalogContext, CatalogSchemaCache
+from app.chat.costs import llm_cost_usd
+from app.chat.projection import RefBook, project_products, project_search, tool_error
+from app.chat.prompt import PROMPT_VERSION, system_prompt, turn_message
+from app.chat.schemas import (
+    ChatRequest,
+    ChatResponse,
+    LlmCallTrace,
+    ProductCard,
+    ReplyKind,
+    ToolTrace,
+    TurnTrace,
+)
+from app.clients.dotnet_client import DotnetToolError, DotnetToolsClient
+from app.core.config import Settings
+from app.orchestration.call_guard import BudgetExceededError, CallGuard
+from app.orchestration.reply import REPLY_SCHEMA, parse_reply
+from app.providers.base import EmbeddingProvider, LlmProvider, LlmTurn, ProviderError, ToolCall, ToolResult
+from app.search.semantic import search_with_semantics
+
+CONTRACT_VERSION = "1.0"
+_MIN_TIME_FOR_LLM_CALL = 1.0  # seconds; no model call is started with less time left
+
+TECHNICAL_TEXT = "מצטער, יש כרגע תקלה טכנית ולא הצלחתי לבדוק את הקטלוג. אפשר לנסות שוב בעוד רגע."
+FALLBACK_TEXT = "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע."
+
+T = TypeVar("T")
+
+
+class _Terminal(Exception):  # noqa: N818 - control flow: the turn ends with a technical answer
+    def __init__(self, code: str) -> None:
+        super().__init__(code)
+        self.code = code
+
+
+class _TimedEmbedder:
+    """The configured embedder with the turn's time limit.
+
+    A timeout is a provider failure: the search then runs without the vector.
+    """
+
+    def __init__(self, inner: EmbeddingProvider, seconds: float) -> None:
+        self.name, self.model, self.dimensions, self.profile = (
+            inner.name,
+            inner.model,
+            inner.dimensions,
+            inner.profile,
+        )
+        self._inner, self._seconds = inner, seconds
+
+    async def embed_query(self, text: str) -> list[float]:
+        try:
+            return await asyncio.wait_for(self._inner.embed_query(text), self._seconds)
+        except TimeoutError as ex:
+            raise ProviderError("embedding timed out", code="unavailable") from ex
+
+    async def embed_document(self, text: str) -> list[float]:  # not used in a chat turn
+        return await self._inner.embed_document(text)
+
+
+@dataclass
+class _Turn:
+    request: ChatRequest
+    request_id: str
+    correlation_id: str
+    deadline: float
+    catalog: CatalogContext
+    refs: RefBook
+    trace: TurnTrace
+    active_search: dict[str, Any] | None
+    search_ran: bool = False
+    last_search_view: dict[str, Any] | None = None
+    cards: list[ProductCard] = field(default_factory=list)
+    result_status: str | None = None
+    schema_refreshed: bool = False
+    tool_counter: int = 0
+
+    def remaining(self) -> float:
+        return self.deadline - time.perf_counter()
+
+
+class ChatOrchestrator:
+    def __init__(
+        self,
+        settings: Settings,
+        llm: LlmProvider,
+        embedder: EmbeddingProvider,
+        dotnet: DotnetToolsClient,
+        catalog: CatalogSchemaCache,
+    ) -> None:
+        self._s = settings
+        self._llm = llm
+        self._embedder = embedder
+        self._dotnet = dotnet
+        self._catalog = catalog
+
+    async def handle(self, request: ChatRequest, correlation_id: str) -> ChatResponse:
+        started = time.perf_counter()
+        trace = TurnTrace(
+            llm_provider=self._llm.name,
+            llm_model=self._llm.model,
+            embedding_model=f"{self._embedder.model}/{self._embedder.dimensions}/{self._embedder.profile}",
+            prompt_version=PROMPT_VERSION,
+        )
+        request_id = request.request_id or f"req-{uuid.uuid4().hex[:12]}"
+        deadline = started + self._s.chat_deadline_seconds
+
+        try:
+            catalog = await self._bounded(
+                self._catalog.get(correlation_id), self._s.chat_tool_timeout_seconds, deadline
+            )
+        except (DotnetToolError, TimeoutError):
+            trace.stop_reason = "catalog_unavailable"
+            return self._finish(request_id, "technical_error", TECHNICAL_TEXT, None, trace, started)
+        trace.schema_version = catalog.schema_version
+        trace.catalog_ms = _ms(started)
+
+        turn = _Turn(
+            request=request,
+            request_id=request_id,
+            correlation_id=correlation_id,
+            deadline=deadline,
+            catalog=catalog,
+            refs=RefBook(request.displayed_products),
+            trace=trace,
+            active_search=request.active_search,
+        )
+        try:
+            kind, text = await self._loop(turn)
+        except _Terminal as ex:
+            trace.stop_reason = ex.code
+            turn.cards, turn.result_status = [], None  # a failed turn shows no products
+            kind, text = "technical_error", TECHNICAL_TEXT
+        response = self._finish(request_id, kind, text, turn, trace, started)
+        return response
+
+    # ---------------------------------------------------------------------------------------------- the loop
+
+    async def _loop(self, turn: _Turn) -> tuple[ReplyKind, str]:
+        conversation = self._llm.start(
+            system=system_prompt(turn.catalog.text),
+            user_message=turn_message(turn.request.message, self._model_context(turn)),
+            tools=contract.TOOLS,
+            response_schema=REPLY_SCHEMA,
+        )
+        guard = CallGuard(self._s.max_llm_calls, self._s.max_tool_calls)
+        tool_results: list[ToolResult] | None = None
+        rounds = 0
+        while True:
+            if turn.remaining() < _MIN_TIME_FOR_LLM_CALL:
+                return self._fallback(turn, "deadline")
+            try:
+                guard.before_llm_call()
+            except BudgetExceededError:
+                return self._fallback(turn, "llm_budget")
+            turn_out = await self._call_llm(turn, conversation, tool_results, len(turn.trace.llm_calls) + 1)
+            if turn_out is None:  # provider failure or timeout (already traced)
+                if not turn.search_ran and len(turn.trace.llm_calls) == 1:
+                    raise _Terminal(turn.trace.llm_calls[-1].outcome.replace("error:", "llm_"))
+                return self._fallback(turn, "llm_failed_after_tool")
+
+            if not turn_out.tool_calls:
+                reply = parse_reply(turn_out.text)
+                if reply is None:
+                    return self._fallback(turn, "invalid_reply" if turn_out.text else "empty_turn")
+                turn.trace.stop_reason = "final"
+                return reply.action, reply.text
+
+            rounds += 1
+            if rounds > self._s.max_tool_rounds:
+                return self._fallback(turn, "tool_round_limit")
+            tool_results = []
+            for i, call in enumerate(turn_out.tool_calls):
+                if i >= self._s.max_tool_calls_per_round:
+                    refused = tool_error(
+                        "not_executed", "One tool call per turn; this call was not run.", recoverable=False
+                    )
+                    self._trace_tool(turn, call, "refused", refused)
+                    tool_results.append(ToolResult(call=call, response=refused))
+                    continue
+                refused = guard.admit_tool_call(call)
+                if refused is not None:  # a repeated call or the tool budget: not executed, the model is told
+                    self._trace_tool(turn, call, "refused", refused)
+                    tool_results.append(ToolResult(call=call, response=refused))
+                    continue
+                tool_results.append(ToolResult(call=call, response=await self._execute(turn, call)))
+
+    async def _call_llm(self, turn: _Turn, conversation: Any, results: list[ToolResult] | None, index: int):
+        started = time.perf_counter()
+        try:
+            out: LlmTurn = await self._bounded(
+                conversation.next(results, allow_tools=_may_call_again(results)),
+                self._s.chat_llm_timeout_seconds,
+                turn.deadline,
+            )
+        except ProviderError as ex:
+            turn.trace.llm_calls.append(
+                LlmCallTrace(index=index, duration_ms=_ms(started), outcome=f"error:{ex.code}")
+            )
+            return None
+        except TimeoutError:
+            turn.trace.llm_calls.append(
+                LlmCallTrace(index=index, duration_ms=_ms(started), outcome="error:timeout")
+            )
+            return None
+        usage = out.usage
+        outcome = (
+            f"tool_call:{out.tool_calls[0].name}" if out.tool_calls else ("final" if out.text else "empty")
+        )
+        turn.trace.llm_calls.append(
+            LlmCallTrace(
+                index=index,
+                duration_ms=_ms(started),
+                outcome=outcome,
+                finish_reason=out.finish_reason,
+                prompt_tokens=usage.prompt_tokens if usage else None,
+                output_tokens=usage.output_tokens if usage else None,
+                cache_read_tokens=usage.cache_read_tokens if usage else None,
+                cache_write_tokens=usage.cache_write_tokens if usage else None,
+            )
+        )
+        return out
+
+    # ------------------------------------------------------------------------------------------------ tools
+
+    async def _execute(self, turn: _Turn, call: ToolCall) -> dict[str, Any]:
+        shape = contract.SHAPES.get(call.name)
+        if shape is None:
+            error = tool_error("unknown_tool", f"There is no tool named {call.name!r}.")
+            self._trace_tool(turn, call, "rejected", error)
+            return error
+        try:
+            args = shape.model_validate(call.args)
+        except ValidationError as ex:
+            problems = "; ".join(
+                f"{'.'.join(str(p) for p in e['loc']) or '(root)'}: {e['msg']}" for e in ex.errors()[:5]
+            )
+            error = tool_error("invalid_arguments", problems)
+            self._trace_tool(turn, call, "rejected", error)
+            return error
+
+        turn.tool_counter += 1
+        tool_call_id = call.id or f"tc-{turn.tool_counter}"
+        if call.name == contract.GET_PRODUCTS:
+            return await self._get_products(turn, call, args, tool_call_id)  # type: ignore[arg-type]
+        return await self._search(turn, call, args, tool_call_id)
+
+    def _envelope(self, turn: _Turn, tool_call_id: str) -> dict[str, Any]:
+        return {
+            "contractVersion": CONTRACT_VERSION,
+            "requestId": turn.request_id,
+            "toolCallId": tool_call_id,
+            "originalMessageId": turn.request.original_message_id,
+            "originalMessage": turn.request.message,
+            "schemaVersion": turn.catalog.schema_version,
+        }
+
+    @staticmethod
+    def _context_messages(turn: _Turn) -> list[dict[str, str]]:
+        """Earlier CUSTOMER messages (never the assistant's): .NET may accept a quote from one of them, e.g.
+        when the answer to a clarifying question restates the conditions given one message earlier."""
+        return [
+            {"messageId": m.message_id or f"recent-{i}", "text": m.text}
+            for i, m in enumerate(turn.request.recent_messages, start=1)
+            if m.role == "user"
+        ]
+
+    async def _search(self, turn: _Turn, call: ToolCall, args: Any, tool_call_id: str) -> dict[str, Any]:
+        body: dict[str, Any] = {**self._envelope(turn, tool_call_id), "limit": self._s.chat_result_limit}
+        if call.name == contract.REFINE_SEARCH:
+            if turn.active_search is None:
+                error = tool_error(
+                    "no_active_search",
+                    "There is no active search to change; start a new search with search_products.",
+                )
+                self._trace_tool(turn, call, "rejected", error)
+                return error
+            body |= {"refine": contract.wire(args), "activeSearch": turn.active_search}
+        else:
+            body["search"] = contract.wire(args)
+        if context_messages := self._context_messages(turn):
+            body["contextMessages"] = context_messages
+
+        embedder = _TimedEmbedder(
+            self._embedder, min(self._s.chat_embedding_timeout_seconds, turn.remaining())
+        )
+        cap = (
+            self._s.chat_tool_timeout_seconds * 2 + self._s.chat_embedding_timeout_seconds
+        )  # prepare+embed+search
+        try:
+            outcome = await self._with_schema_retry(
+                turn,
+                body,
+                lambda b: search_with_semantics(self._dotnet, embedder, b, turn.correlation_id),
+                cap,
+            )
+        except _ToolRejected as ex:
+            self._trace_tool(turn, call, "rejected", ex.error)
+            return ex.error
+        except _Terminal as ex:
+            self._trace_tool(turn, call, "error", tool_error(ex.code, "technical failure", recoverable=False))
+            raise
+
+        result = outcome.result
+        view, cards = project_search(result, turn.refs)
+        turn.search_ran = True
+        turn.last_search_view = view
+        turn.cards, turn.result_status = cards, result["status"]
+        turn.active_search = _strip_nulls(result["effectiveArguments"])
+        self._trace_tool(
+            turn,
+            call,
+            "ok",
+            None,
+            view=view,
+            mode=result["retrievalMode"],
+            result_status=result["status"],
+            semantic_error=outcome.semantic_error,
+            timings=outcome.timings_ms,
+        )
+        turn.trace.tool_calls[-1].ranking = [
+            {"name": c["nameHe"], "category": c["primaryCategoryCode"], "matchClass": c["matchClass"]}
+            | c["ranking"]
+            for c in result["candidates"]
+        ]
+        return view
+
+    async def _get_products(self, turn: _Turn, call: ToolCall, args: contract.GetArgs, tool_call_id: str):
+        resolved = []
+        for reference in args.references:
+            bound = turn.refs.resolve(reference.kind, reference.value)
+            if bound is None:
+                error = tool_error(
+                    "ambiguous_reference",
+                    f"{reference.kind}={reference.value!r} does not match a product shown to the customer. "
+                    "Ask the "
+                    "customer which product they mean; do not guess.",
+                    recoverable=False,
+                )
+                self._trace_tool(turn, call, "rejected", error)
+                return error
+            resolved.append(
+                {
+                    "productId": bound.product_id,
+                    "variantId": bound.variant_id,
+                    "sourceMessageId": bound.source_message_id,
+                    "position": bound.position,
+                    "origin": bound.origin,
+                }
+            )
+        body = {
+            **self._envelope(turn, tool_call_id),
+            "resolvedReferences": resolved,
+            "questionKind": args.questionKind,
+        }
+        if args.variantConstraints:
+            body["variantConstraints"] = [
+                c.model_dump(mode="json", exclude_none=True) for c in args.variantConstraints
+            ]
+        try:
+            result = await self._with_schema_retry(
+                turn,
+                body,
+                lambda b: self._dotnet.get_products(b, turn.correlation_id),
+                self._s.chat_tool_timeout_seconds,
+            )
+        except _ToolRejected as ex:
+            self._trace_tool(turn, call, "rejected", ex.error)
+            return ex.error
+        except _Terminal as ex:
+            self._trace_tool(turn, call, "error", tool_error(ex.code, "technical failure", recoverable=False))
+            raise
+        view, cards = project_products(result, turn.refs)
+        turn.cards, turn.result_status = cards, result["status"]
+        self._trace_tool(turn, call, "ok", None, view=view, result_status=result["status"])
+        return view
+
+    async def _with_schema_retry(self, turn: _Turn, body: dict[str, Any], run, cap: float):
+        """Business validation errors go back to the model (one repair under the budget); a stale schema
+        refreshes
+        the cached Registry once; anything technical ends the turn (never reported as an empty result)."""
+        for _ in range(2):
+            try:
+                return await self._bounded(run(body), cap, turn.deadline)
+            except TimeoutError as ex:
+                raise _Terminal("tool_timeout") from ex
+            except DotnetToolError as ex:
+                if ex.status_code == 409 and ex.code == "schema_mismatch" and not turn.schema_refreshed:
+                    turn.schema_refreshed = True
+                    try:
+                        turn.catalog = await self._catalog.get(turn.correlation_id, refresh=True)
+                    except DotnetToolError as inner:
+                        raise _Terminal("catalog_unavailable") from inner
+                    body["schemaVersion"] = turn.catalog.schema_version
+                    continue
+                if ex.status_code in (400, 422):
+                    message = ex.title or "invalid request"
+                    if ex.errors:  # shape errors: name the offending paths so the model can repair them
+                        message += " " + "; ".join(
+                            f"{p}: {' '.join(m)}" for p, m in list(ex.errors.items())[:5]
+                        )
+                    raise _ToolRejected(
+                        tool_error(ex.code or "invalid_request", message, path=ex.path)
+                    ) from ex
+                raise _Terminal(ex.code or "tool_unavailable") from ex
+        raise _Terminal("schema_mismatch")
+
+    # ------------------------------------------------------------------------------------------------ helpers
+
+    def _model_context(self, turn: _Turn) -> dict[str, Any] | None:
+        request = turn.request
+        context: dict[str, Any] = {}
+        if request.active_search:
+            context["activeSearch"] = request.active_search
+        if request.recent_messages:
+            context["recentMessages"] = [m.model_dump() for m in request.recent_messages]
+        if request.displayed_products:
+            context["displayedProducts"] = [
+                {
+                    k: v
+                    for k, v in {
+                        "position": d.position,
+                        "ref": d.ref,
+                        "nameHe": d.name_he,
+                        "color": d.color_code,
+                        "effectivePrice": d.effective_price,
+                    }.items()
+                    if v is not None
+                }
+                for d in sorted(request.displayed_products, key=lambda d: d.position)
+            ]
+        return context or None
+
+    def _fallback(self, turn: _Turn, reason: str) -> tuple[ReplyKind, str]:
+        """Spec §18.3: only structured results of an accepted search, labelled as such, and only when no hard
+        text
+        requirement is pending. Otherwise a safe message without products."""
+        turn.trace.stop_reason = reason
+        view = turn.last_search_view
+        if (
+            view
+            and view["status"] == "success"
+            and view["coverage"]["textRequirementsChecked"]
+            and view["products"]
+        ):
+            lines = [
+                "לא הצלחתי להשלים את התשובה המלאה. "
+                f"לפי התנאים שזוהו נמצאו {view['coverage']['eligibleProducts']} "
+                "מוצרים מתאימים, למשל:"
+            ]
+            lines += [f"• {p['name']} – {p['price']} ₪" for p in view["products"][:3] if p.get("price")]
+            turn.result_status = "incomplete_search"
+            return "fallback", "\n".join(lines)
+        turn.cards, turn.result_status = [], None
+        return "fallback", FALLBACK_TEXT
+
+    def _trace_tool(
+        self,
+        turn: _Turn,
+        call: ToolCall,
+        status: str,
+        error: dict[str, Any] | None,
+        *,
+        view: dict[str, Any] | None = None,
+        mode: str | None = None,
+        result_status: str | None = None,
+        semantic_error: str | None = None,
+        timings: dict[str, float] | None = None,
+    ) -> None:
+        turn.trace.tool_calls.append(
+            ToolTrace(
+                name=call.name,
+                tool_call_id=call.id,
+                arguments=call.args,
+                status=status,  # type: ignore[arg-type]
+                error=error.get("error") if error else None,
+                retrieval_mode=mode,
+                result_status=result_status,
+                semantic_error=semantic_error,
+                timings_ms=timings or {},
+                model_view=view if view is not None else error,
+            )
+        )
+
+    def _finish(
+        self,
+        request_id: str,
+        kind: ReplyKind,
+        text: str,
+        turn: _Turn | None,
+        trace: TurnTrace,
+        started: float,
+    ) -> ChatResponse:
+        trace.total_ms = _ms(started)
+        trace.cost_usd = llm_cost_usd(self._llm.model, trace.llm_calls)
+        return ChatResponse(
+            request_id=request_id,
+            reply_kind=kind,
+            text=text,
+            products=turn.cards if turn else [],
+            result_status=turn.result_status if turn else None,
+            active_search=turn.active_search if turn else None,
+            trace=trace,
+        )
+
+    @staticmethod
+    async def _bounded(awaitable: Awaitable[T], cap: float, deadline: float) -> T:
+        """min(cap, time left); never starts with no time left."""
+        seconds = min(cap, deadline - time.perf_counter())
+        if seconds <= 0:
+            if asyncio.iscoroutine(awaitable):
+                awaitable.close()
+            raise TimeoutError
+        return await asyncio.wait_for(awaitable, seconds)
+
+
+class _ToolRejected(Exception):  # noqa: N818 - control flow: a typed error returned to the model
+    def __init__(self, error: dict[str, Any]) -> None:
+        super().__init__(error["error"]["code"])
+        self.error = error
+
+
+def _may_call_again(results: list[ToolResult] | None) -> bool:
+    """After a round of tool results, the model may call a tool again only to repair a call rejected as
+    invalid (recoverable). A successful result must be answered: searching again on its own to relax or change
+    the customer's requirements is not allowed (spec §18.1; seen in G0 and in the first G4 run)."""
+    if not results:
+        return True
+    return any(r.response.get("status") == "validation_error" for r in results)
+
+
+def _strip_nulls(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _strip_nulls(v) for k, v in value.items() if v is not None}
+    if isinstance(value, list):
+        return [_strip_nulls(v) for v in value]
+    return value
+
+
+def _ms(started: float) -> float:
+    return round((time.perf_counter() - started) * 1000, 1)

@@ -1,0 +1,463 @@
+"""Chat turn orchestration (G4), offline: a scripted model and a stubbed .NET client.
+
+The real model and the real .NET tools are exercised by evals/g4_chat (live); these tests pin the control logic:
+validation before any call, typed errors back to the model, budgets, deadline, fallbacks and reference resolution.
+"""
+
+import asyncio
+from typing import Any
+
+import pytest
+
+from app.chat.catalog import CatalogSchemaCache, render
+from app.chat.orchestrator import FALLBACK_TEXT, TECHNICAL_TEXT, ChatOrchestrator
+from app.chat.schemas import ChatRequest, DisplayedProduct
+from app.clients.dotnet_client import DotnetToolError
+from app.core.config import Settings
+from app.providers.base import LlmTurn, LlmUsage, ProviderError, ToolCall, ToolResult
+
+SNAPSHOT = {
+    "schemaVersion": "schema-1",
+    "categories": [
+        {"code": "shoes", "parentCode": None, "nameHe": "נעליים", "sizeSystems": ["footwear_eu"], "attributeKeys": ["brand"]},
+        {"code": "sneakers", "parentCode": "shoes", "nameHe": "סניקרס", "sizeSystems": ["footwear_eu"],
+         "attributeKeys": ["brand", "cushioning"]},
+    ],
+    "colors": [{"code": "white", "nameHe": "לבן", "family": "white"}],
+    "sizeSystems": [{"system": "footwear_eu", "labels": ["38", "39"]}],
+    "attributes": [{"key": "cushioning", "labelHe": "ריפוד", "dataType": "enum", "unit": None,
+                    "allowedValues": [{"value": "high", "labelHe": "גבוה"}], "synonyms": [], "filterable": True}],
+    "capabilities": [],
+}  # fmt: skip
+
+SEARCH_ARGS = {
+    "branches": [{"must": [
+        {"field": "category", "operator": "in", "values": ["sneakers"], "sourceText": "סניקרס"},
+        {"field": "effective_price", "operator": "lte", "values": ["300"], "sourceText": "עד 300"},
+    ]}]
+}  # fmt: skip
+REPLY = '{"action": "respond", "text": "מצאתי סניקרס לבן ב-279.90 ₪."}'
+
+
+def search_result(
+    status: str = "success", *, text_pending: bool = False, effective: dict | None = None
+) -> dict:
+    req = {
+        "requirementId": "r1", "scope": "product", "key": "category", "operator": "in",
+        "value": {"kind": "codes", "value": ["sneakers"]}, "importance": "must",
+        "source": {"messageId": "m-current", "quote": "סניקרס", "origin": "user"}, "evidencePolicy": "structured",
+    }  # fmt: skip
+    candidate = {
+        "productId": "11", "productSlug": "court-sneaker", "nameHe": "סניקרס מגרש", "primaryCategoryCode": "sneakers",
+        "matchClass": "text_pending" if text_pending else "structured_pass", "productVersion": "p1",
+        "matchingVariantCount": 1, "matchingVariantsTruncated": False,
+        "matchingVariants": [{"variantId": "101", "sku": "SNK-WHT-38", "colorCode": "white", "colorNameHe": "לבן",
+                              "size": {"system": "footwear_eu", "label": "38"}, "price": "359.90",
+                              "salePrice": "279.90", "effectivePrice": "279.90", "stockQuantity": 3, "isActive": True,
+                              "availability": "available", "matchedBranchIds": ["b1"], "variantVersion": "v1"}],
+        "representativeVariantId": "101",
+        "requirementMatches": [{"branchId": "b1", "requirementId": "r1", "productId": "11", "variantId": "101",
+                                "status": "verified", "reason": "category"}],
+        "facts": [], "rank": 1, "preferencesMatched": 0,
+        "ranking": {"basis": "structured", "semanticStatus": "not_requested", "semanticDistance": None,
+                    "semanticComponent": None, "preferenceComponent": None, "score": None},
+    }  # fmt: skip
+    candidates = [] if status == "no_matches" else [candidate]
+    return {
+        "status": status,
+        "retrievalMode": "structured",
+        "coverage": {
+            "structuredEligibleProducts": len(candidates), "semanticRequested": False, "semanticAvailable": False,
+            "retrievedEligibleProducts": len(candidates), "hasMoreEligibleCandidates": False,
+            "textAssessmentComplete": not text_pending,
+        },
+        "warnings": ["text_requirements_not_assessed"] if text_pending else [],
+        "normalizedIntent": {"branches": [{"branchId": "b1", "requirements": [req]}], "preferences": [],
+                             "semanticQuery": None},
+        "candidates": candidates,
+        "effectiveArguments": effective or {**SEARCH_ARGS, "preferences": None, "semanticQuery": None},
+    }  # fmt: skip
+
+
+class StubDotnet:
+    """Records every call; responses are queued per method (an Exception in the queue is raised)."""
+
+    def __init__(self, **responses: list[Any]) -> None:
+        self.responses = {k: list(v) for k, v in responses.items()}
+        self.calls: list[tuple[str, dict]] = []
+        self.schema_calls = 0
+
+    async def catalog_schema(self, cid: str) -> dict:
+        self.schema_calls += 1
+        return {**SNAPSHOT, "schemaVersion": f"schema-{self.schema_calls}"}
+
+    async def _next(self, name: str, body: dict) -> dict:
+        self.calls.append((name, body))
+        item = self.responses[name].pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    async def prepare_search(self, body: dict, cid: str) -> dict:
+        self.calls.append(("prepare", body))
+        return {"semanticQueries": [], "embeddingSpace": {"model": "m", "dimensions": 8, "profile": "p"}}
+
+    async def search(self, body: dict, cid: str) -> dict:
+        return await self._next("search", body)
+
+    async def get_products(self, body: dict, cid: str) -> dict:
+        return await self._next("get", body)
+
+
+class ScriptedLlm:
+    """Each entry: an LlmTurn, a ProviderError to raise, or a float = sleep seconds (to test the deadline)."""
+
+    name, model = "scripted", "scripted-1"
+
+    def __init__(self, *script: Any) -> None:
+        self.script = list(script)
+        self.received: list[list[ToolResult] | None] = []
+        self.started: dict | None = None
+
+    def start(self, *, system: str, user_message: str, tools, response_schema=None):
+        self.started = {"system": system, "user": user_message, "tools": [t.name for t in tools]}
+        return self
+
+    async def next(self, tool_results=None, *, allow_tools: bool = True) -> LlmTurn:
+        self.received.append(tool_results)
+        item = self.script.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        if isinstance(item, float):
+            await asyncio.sleep(item)
+            return LlmTurn(text=REPLY)
+        return item
+
+
+class Embedder:
+    name, model, dimensions, profile = "fake", "m", 8, "p"
+
+    async def embed_query(self, text: str) -> list[float]:
+        return [0.1] * 8
+
+
+def call(name: str, args: dict, cid: str = "tu_1") -> LlmTurn:
+    return LlmTurn(text=None, tool_calls=[ToolCall(name=name, args=args, id=cid)],
+                   usage=LlmUsage(prompt_tokens=1000, output_tokens=100, cache_read_tokens=800, cache_write_tokens=0))  # fmt: skip
+
+
+def final(text: str = REPLY) -> LlmTurn:
+    return LlmTurn(text=text, usage=LlmUsage(prompt_tokens=1200, output_tokens=50))
+
+
+def make(llm: ScriptedLlm, dotnet: StubDotnet, **overrides: Any) -> ChatOrchestrator:
+    settings = Settings(ai_provider="fake", **overrides)  # type: ignore[call-arg]
+    return ChatOrchestrator(settings, llm, Embedder(), dotnet, CatalogSchemaCache(dotnet))  # type: ignore[arg-type]
+
+
+async def turn(orchestrator: ChatOrchestrator, message: str = "סניקרס עד 300", **kw: Any):
+    return await orchestrator.handle(ChatRequest(message=message, **kw), "corr-1")
+
+
+# ------------------------------------------------------------------------------------------------ happy path
+
+
+async def test_search_then_answer_uses_the_real_result_and_returns_the_new_active_search() -> None:
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS), final())
+    response = await turn(make(llm, dotnet))
+
+    assert response.reply_kind == "respond" and response.verification == "not_verified"
+    assert llm.started["tools"] == ["search_products", "refine_search", "get_products"]
+    assert "sneakers: סניקרס" in llm.started["system"]  # the live Registry is in the prompt
+    sent = dotnet.calls[-1][1]
+    assert sent["search"] == SEARCH_ARGS and sent["schemaVersion"] == "schema-1" and sent["limit"] == 5
+    assert sent["originalMessage"] == "סניקרס עד 300" and sent["toolCallId"] == "tu_1"
+    view = llm.received[1][0].response  # what the model got back: compact facts with request-local refs
+    assert view["products"][0] == {
+        "ref": "c1", "name": "סניקרס מגרש", "category": "sneakers", "matchClass": "structured_pass",
+        "price": "279.90", "regularPrice": "359.90", "matchingVariantCount": 1,
+        "matchingVariants": [{"color": "לבן", "size": "38", "price": "279.90", "regularPrice": "359.90", "stock": 3}],
+    }  # fmt: skip
+    assert "11" not in str(view["products"])  # no raw database ids for the model
+    assert response.products[0].product_id == "11" and response.products[0].effective_price == "279.90"
+    assert (
+        response.active_search == SEARCH_ARGS
+    )  # nulls stripped, kept by the caller as the next activeSearch
+    assert response.trace.stop_reason == "final" and len(response.trace.llm_calls) == 2
+
+
+async def test_greeting_needs_no_tool_and_no_database_call() -> None:
+    dotnet = StubDotnet()
+    response = await turn(make(ScriptedLlm(final('{"action": "respond", "text": "שלום!"}')), dotnet), "שלום")
+    assert response.reply_kind == "respond" and dotnet.calls == [] and response.products == []
+
+
+# ------------------------------------------------------------------------------------------------ validation
+
+
+async def test_invalid_arguments_never_reach_dotnet_and_the_model_gets_one_typed_error() -> None:
+    bad = {"branches": [{"must": [{"field": "color", "operator": "eq", "values": ["white"]}]}], "sql": "x"}
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(call("search_products", bad), call("search_products", SEARCH_ARGS, "tu_2"), final())
+    response = await turn(make(llm, dotnet))
+
+    error = llm.received[1][0].response
+    assert error["status"] == "validation_error" and error["error"]["code"] == "invalid_arguments"
+    assert "sourceText" in error["error"]["message"] and "sql" in error["error"]["message"]
+    assert [c[0] for c in dotnet.calls] == ["prepare", "search"]  # only the corrected call ran
+    assert [t.status for t in response.trace.tool_calls] == ["rejected", "ok"]
+
+
+async def test_business_validation_error_from_dotnet_goes_back_to_the_model_with_code_and_path() -> None:
+    rejected = DotnetToolError(
+        "422", 422, "unknown_code", "search.branches[0].must[0].values[0]", "Unknown category"
+    )
+    dotnet = StubDotnet(search=[rejected, search_result()])
+    llm = ScriptedLlm(
+        call("search_products", SEARCH_ARGS), call("search_products", SEARCH_ARGS, "tu_2"), final()
+    )
+    await turn(make(llm, dotnet))
+    error = llm.received[1][0].response["error"]
+    assert error == {"code": "unknown_code", "message": "Unknown category", "recoverable": True,
+                     "path": "search.branches[0].must[0].values[0]"}  # fmt: skip
+
+
+async def test_unknown_tool_is_rejected_without_execution() -> None:
+    dotnet = StubDotnet()
+    llm = ScriptedLlm(call("run_sql", {"q": "select 1"}), final())
+    await turn(make(llm, dotnet))
+    assert llm.received[1][0].response["error"]["code"] == "unknown_tool" and dotnet.calls == []
+
+
+# ------------------------------------------------------------------------------------------------ failures
+
+
+async def test_dotnet_technical_failure_ends_the_turn_without_products_and_without_another_model_call() -> (
+    None
+):
+    dotnet = StubDotnet(search=[DotnetToolError(".NET unreachable")])
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS), final())
+    response = await turn(make(llm, dotnet))
+    assert response.reply_kind == "technical_error" and response.text == TECHNICAL_TEXT
+    assert response.products == [] and response.result_status is None
+    assert len(llm.received) == 1  # never "no results": the model is not asked to explain a failure
+
+
+async def test_provider_failure_on_the_first_call_is_a_technical_answer() -> None:
+    llm = ScriptedLlm(ProviderError("quota", code="quota_exceeded"))
+    response = await turn(make(llm, StubDotnet()))
+    assert response.reply_kind == "technical_error" and response.trace.stop_reason == "llm_quota_exceeded"
+
+
+async def test_provider_failure_after_a_verified_search_returns_labelled_structured_results() -> None:
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
+    response = await turn(make(llm, dotnet))
+    assert response.reply_kind == "fallback" and response.result_status == "incomplete_search"
+    assert "לפי התנאים שזוהו" in response.text and "279.90" in response.text
+    assert response.products[0].product_id == "11"
+
+
+async def test_fallback_never_shows_products_when_a_text_requirement_is_pending() -> None:
+    dotnet = StubDotnet(search=[search_result(text_pending=True)])
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
+    response = await turn(make(llm, dotnet))
+    assert response.text == FALLBACK_TEXT and response.products == []
+
+
+async def test_a_reply_outside_the_frame_is_never_shown_as_an_answer() -> None:
+    response = await turn(make(ScriptedLlm(final("סתם טקסט חופשי")), StubDotnet()))
+    assert response.reply_kind == "fallback" and response.trace.stop_reason == "invalid_reply"
+
+
+async def test_empty_turn_from_the_provider_is_a_fallback() -> None:
+    response = await turn(make(ScriptedLlm(LlmTurn(text=None, finish_reason="refusal")), StubDotnet()))
+    assert response.reply_kind == "fallback" and response.trace.stop_reason == "empty_turn"
+
+
+async def test_embedding_failure_keeps_the_structured_search() -> None:
+    class Down(Embedder):
+        async def embed_query(self, text: str) -> list[float]:
+            raise ProviderError("down", code="unavailable")
+
+    class SemanticDotnet(StubDotnet):
+        async def prepare_search(self, body: dict, cid: str) -> dict:
+            return {"semanticQueries": [{"queryKey": "q-1", "text": "נוחות"}],
+                    "embeddingSpace": {"model": "m", "dimensions": 8, "profile": "p"}}  # fmt: skip
+
+    dotnet = SemanticDotnet(search=[search_result()])
+    settings = Settings(ai_provider="fake")  # type: ignore[call-arg]
+    orchestrator = ChatOrchestrator(settings, ScriptedLlm(call("search_products", SEARCH_ARGS), final()), Down(),
+                                    dotnet, CatalogSchemaCache(dotnet))  # type: ignore[arg-type]  # fmt: skip
+    response = await turn(orchestrator)
+    assert response.trace.tool_calls[0].semantic_error == "unavailable"
+    assert "queryEmbeddings" not in dotnet.calls[-1][1]  # searched without a vector, never with a guessed one
+
+
+async def test_stale_schema_refreshes_the_registry_once_and_retries() -> None:
+    dotnet = StubDotnet(search=[DotnetToolError("409", 409, "schema_mismatch"), search_result()])
+    response = await turn(make(ScriptedLlm(call("search_products", SEARCH_ARGS), final()), dotnet))
+    assert response.reply_kind == "respond" and dotnet.schema_calls == 2
+    assert dotnet.calls[-1][1]["schemaVersion"] == "schema-2"
+
+
+# ------------------------------------------------------------------------------------------------ budgets
+
+
+async def test_a_repeated_identical_call_is_not_executed_again() -> None:
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(
+        call("search_products", SEARCH_ARGS), call("search_products", SEARCH_ARGS, "tu_2"), final()
+    )
+    await turn(make(llm, dotnet))
+    assert llm.received[2][0].response["status"] == "duplicate_call"
+    assert [c[0] for c in dotnet.calls].count("search") == 1
+
+
+async def test_a_model_that_keeps_calling_tools_is_stopped_by_the_round_limit() -> None:
+    other = {
+        "branches": [
+            {"must": [{"field": "category", "operator": "in", "values": ["shoes"], "sourceText": "x"}]}
+        ]
+    }
+    third = {"branches": [{"must": []}]}
+    dotnet = StubDotnet(search=[search_result(), search_result()])
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS), call("search_products", other, "b"),
+                      call("search_products", third, "c"), final())  # fmt: skip
+    response = await turn(make(llm, dotnet))
+    assert response.trace.stop_reason == "tool_round_limit" and response.reply_kind == "fallback"
+    assert len(llm.received) == 3 and [c[0] for c in dotnet.calls].count("search") == 2
+
+
+async def test_deadline_stops_a_slow_model_call() -> None:
+    llm = ScriptedLlm(0.5)
+    response = await turn(make(llm, StubDotnet(), chat_deadline_seconds=1.2, chat_llm_timeout_seconds=0.2))
+    assert response.reply_kind == "technical_error" and response.trace.llm_calls[0].outcome == "error:timeout"
+
+
+# ------------------------------------------------------------------------------------------------ refine / get
+
+
+DISPLAYED = [
+    DisplayedProduct(position=1, ref="d1", product_id="11", variant_id="101", name_he="סניקרס מגרש"),
+    DisplayedProduct(position=2, ref="d2", product_id="12", variant_id="201", name_he="סניקרס רשת"),
+]
+
+
+async def test_refine_without_an_active_search_is_rejected_and_with_one_sends_it() -> None:
+    refine = {"changes": [{"operation": "replace", "field": "effective_price", "sourceText": "עד 250",
+                           "clauses": [{"field": "effective_price", "operator": "lte", "values": ["250"],
+                                        "sourceText": "עד 250"}]}]}  # fmt: skip
+    llm = ScriptedLlm(call("refine_search", refine), final())
+    await turn(make(llm, StubDotnet()), "בעצם עד 250")
+    assert llm.received[1][0].response["error"]["code"] == "no_active_search"
+
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(call("refine_search", refine), final())
+    await turn(make(llm, dotnet), "בעצם עד 250", active_search=SEARCH_ARGS)
+    sent = dotnet.calls[-1][1]
+    assert sent["activeSearch"] == SEARCH_ARGS and sent["refine"] == refine and "search" not in sent
+    assert '"activeSearch"' in llm.started["user"]  # the model sees the active search as trusted context
+
+
+async def test_get_products_resolves_a_position_from_the_trusted_displayed_list() -> None:
+    item = {"productId": "12", "productSlug": "mesh", "nameHe": "סניקרס רשת", "descriptionHe": "ד", "primaryCategoryCode":
+            "sneakers", "availability": "available", "variantCount": 0, "variantsTruncated": False, "variants": [],
+            "facts": []}  # fmt: skip
+    dotnet = StubDotnet(get=[{"status": "success", "items": [item], "warnings": []}])
+    llm = ScriptedLlm(call("get_products", {"references": [{"kind": "position", "value": "2"}],
+                                            "questionKind": "details"}), final())  # fmt: skip
+    response = await turn(make(llm, dotnet), "ספר לי על השני", displayed_products=DISPLAYED)
+    sent = dotnet.calls[-1][1]
+    assert sent["resolvedReferences"] == [{"productId": "12", "variantId": "201", "sourceMessageId": None,
+                                           "position": 2, "origin": "presented"}]  # fmt: skip
+    assert "productId" not in llm.started["user"]  # the model sees positions and refs, not ids
+    assert response.products[0].product_id == "12"
+
+
+async def test_a_reference_that_matches_nothing_shown_is_not_guessed() -> None:
+    dotnet = StubDotnet()
+    llm = ScriptedLlm(call("get_products", {"references": [{"kind": "position", "value": "7"}],
+                                            "questionKind": "details"}), final())  # fmt: skip
+    await turn(make(llm, dotnet), "השביעי", displayed_products=DISPLAYED)
+    assert llm.received[1][0].response["error"]["code"] == "ambiguous_reference" and dotnet.calls == []
+
+
+@pytest.mark.parametrize(
+    ("kind", "value", "expected"), [("previous_ref", "d1", "11"), ("previous_ref", "zz", None)]
+)
+async def test_previous_ref_resolves_only_refs_issued_by_the_server(
+    kind: str, value: str, expected: str | None
+):
+    from app.chat.projection import RefBook
+
+    bound = RefBook(DISPLAYED).resolve(kind, value)
+    assert (bound.product_id if bound else None) == expected
+
+
+def test_catalog_context_lists_only_own_attributes_of_a_sub_category() -> None:
+    text = render(SNAPSHOT)
+    assert "- shoes: נעליים  [sizes: footwear_eu; attributes: brand]" in text
+    assert "  - sneakers: סניקרס  [attributes: cushioning]" in text
+
+
+async def test_after_a_successful_result_the_model_must_answer_and_after_an_error_it_may_repair() -> None:
+    class Recording(ScriptedLlm):
+        def __init__(self, *script: Any) -> None:
+            super().__init__(*script)
+            self.allow: list[bool] = []
+
+        async def next(self, tool_results=None, *, allow_tools: bool = True) -> LlmTurn:
+            self.allow.append(allow_tools)
+            return await super().next(tool_results)
+
+    bad = {"branches": [{"must": [{"field": "color", "operator": "eq", "values": ["white"]}]}]}
+    llm = Recording(call("search_products", bad), call("search_products", SEARCH_ARGS, "tu_2"), final())
+    await turn(make(llm, StubDotnet(search=[search_result()])))
+    assert llm.allow == [
+        True,
+        True,
+        False,
+    ]  # first call; repair allowed after the error; answer after success
+
+
+async def test_earlier_customer_messages_go_to_dotnet_as_context_for_the_source_check() -> None:
+    from app.chat.schemas import RecentMessage
+
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS), final())
+    recent = [RecentMessage(role="user", text="סניקרס עד 300", message_id="m1"),
+              RecentMessage(role="assistant", text="בצבע לבן או לבנות?")]  # fmt: skip
+    await turn(make(llm, dotnet), "התכוונתי לצבע לבן", recent_messages=recent)
+    assert dotnet.calls[-1][1]["contextMessages"] == [
+        {"messageId": "m1", "text": "סניקרס עד 300"}
+    ]  # user only
+
+
+async def test_a_technical_tool_failure_is_traced() -> None:
+    dotnet = StubDotnet(search=[DotnetToolError(".NET unreachable")])
+    response = await turn(make(ScriptedLlm(call("search_products", SEARCH_ARGS)), dotnet))
+    assert [(t.name, t.status) for t in response.trace.tool_calls] == [("search_products", "error")]
+
+
+async def test_lower_higher_preference_without_values_is_sent_with_the_empty_list_it_means() -> None:
+    args = {
+        **SEARCH_ARGS,
+        "preferences": [{"field": "attribute.cushioning", "operator": "higher", "sourceText": "נוח"}],
+    }
+    dotnet = StubDotnet(search=[search_result()])
+    await turn(make(ScriptedLlm(call("search_products", args), final()), dotnet))
+    assert dotnet.calls[-1][1]["search"]["preferences"][0]["values"] == []
+
+
+async def test_a_shape_error_names_the_offending_path_for_the_repair() -> None:
+    shape = DotnetToolError("400", 400, None, None, "One or more validation errors occurred.",
+                            {"$.search.branches[0].must[0].values": ["The values field is required."]})  # fmt: skip
+    dotnet = StubDotnet(search=[shape, search_result()])
+    llm = ScriptedLlm(
+        call("search_products", SEARCH_ARGS), call("search_products", SEARCH_ARGS, "tu_2"), final()
+    )
+    await turn(make(llm, dotnet))
+    message = llm.received[1][0].response["error"]["message"]
+    assert "$.search.branches[0].must[0].values: The values field is required." in message

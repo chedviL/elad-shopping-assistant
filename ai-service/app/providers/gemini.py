@@ -65,7 +65,9 @@ class GeminiConversation:
             else None,
         )
 
-    async def next(self, tool_results: list[ToolResult] | None = None) -> LlmTurn:
+    async def next(
+        self, tool_results: list[ToolResult] | None = None, *, allow_tools: bool = True
+    ) -> LlmTurn:
         if tool_results:
             self._contents.append(
                 types.Content(
@@ -77,11 +79,23 @@ class GeminiConversation:
                 )
             )
 
+        config = self._config
+        if not allow_tools and config.tools:
+            # Declarations stay (the history has function calls); the model must answer now.
+            config = config.model_copy(
+                update={
+                    "tool_config": types.ToolConfig(
+                        function_calling_config=types.FunctionCallingConfig(
+                            mode=types.FunctionCallingConfigMode.NONE
+                        )
+                    )
+                }
+            )
         # The whole history is resent on every call, so a key failover mid-conversation is possible.
         response = await self._pool.call(
             "generate_content",
             lambda client: client.aio.models.generate_content(
-                model=self._model, contents=self._contents, config=self._config
+                model=self._model, contents=self._contents, config=config
             ),
         )
 

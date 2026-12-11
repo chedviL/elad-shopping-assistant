@@ -147,6 +147,14 @@ public sealed class SearchToolsApiTests(PostgresFixture postgres) : IAsyncLifeti
         Assert.All(json["candidates"]!.AsArray(), c => Assert.All(c!["matchingVariants"]!.AsArray(), v => Assert.Equal("navy", (string)v!["colorCode"]!)));
         var expected = SearchOracle.Expect(_oracle, [[new("category", "eq", ["backpacks"], "x"), new("color", "eq", ["navy"], "x")]]);
         Assert.Equal(expected.Products, (int)json["coverage"]!["structuredEligibleProducts"]!);
+
+        // The effective arguments (active search with the change applied) come back for the caller to keep as the next
+        // activeSearch: category kept, color replaced; sending them back as a new search gives the same intent.
+        var effective = json["effectiveArguments"]!;
+        var clauses = effective["branches"]![0]!["must"]!.AsArray();
+        Assert.Equal(["category:backpacks", "color:navy"], clauses.Select(c => $"{c!["field"]}:{c["values"]![0]}"));
+        var again = await Json(await Post("/internal/tools/search", Envelope(search: effective, message: "תיק גב שחור ואם יש בכחול כהה?")), HttpStatusCode.OK);
+        Assert.Equal((int)json["coverage"]!["structuredEligibleProducts"]!, (int)again["coverage"]!["structuredEligibleProducts"]!);
     }
 
     // ------------------------------------------------------------------------------------------------ get_products

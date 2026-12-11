@@ -69,7 +69,13 @@ class LlmConversation(Protocol):
     """One request's exchange with the model. Keeps provider-specific history (e.g. Gemini
     thought signatures) internally; the orchestrator owns the loop and the budget."""
 
-    async def next(self, tool_results: list[ToolResult] | None = None) -> LlmTurn: ...
+    async def next(
+        self, tool_results: list[ToolResult] | None = None, *, allow_tools: bool = True
+    ) -> LlmTurn:
+        """`allow_tools=False`: this call must answer (the tools stay declared because the history refers to
+        them, but the provider is told not to call one). Code decides this, e.g. after a successful
+        tool result."""
+        ...
 
 
 class LlmProvider(Protocol):

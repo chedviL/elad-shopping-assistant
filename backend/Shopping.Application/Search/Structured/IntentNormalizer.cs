@@ -33,15 +33,18 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
     private readonly HashSet<string> _capabilities = CatalogSchema.AvailableCapabilities(catalog).Select(c => c.Key).ToHashSet(StringComparer.Ordinal);
 
     /// <param name="inherited">Clauses carried over from the active search: their quotes come from earlier messages.</param>
+    /// <param name="contextMessages">Earlier customer messages from the trusted context; a quote not in the current message
+    /// may come from one of them (origin <c>context</c>).</param>
     public NormalizedIntent Normalize(SearchArguments arguments, string? messageId, string? originalMessage,
-        IReadOnlySet<WireClause>? inherited = null, string pathPrefix = "search")
+        IReadOnlySet<WireClause>? inherited = null, string pathPrefix = "search", IReadOnlyList<ContextMessage>? contextMessages = null)
     {
         if (arguments.Branches is null)
             throw new RequestValidationException("invalid_shape", $"{pathPrefix}.branches is required.");
         if (arguments.Branches.Count is 0 or > MaxBranches)
             throw new UnprocessableRequestException("invalid_branches", $"{pathPrefix}.branches", $"1..{MaxBranches} branches are allowed.");
 
-        var context = new ClauseContext(messageId, originalMessage is null ? null : NormalizeForQuote(originalMessage), inherited);
+        var context = new ClauseContext(messageId, originalMessage is null ? null : NormalizeForQuote(originalMessage), inherited,
+            ContextQuotes(contextMessages));
         var branches = new List<IntentBranch>();
         for (var b = 0; b < arguments.Branches.Count; b++)
         {
@@ -111,7 +114,29 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
 
     // ------------------------------------------------------------------------------------------------ one clause
 
-    private sealed record ClauseContext(string? MessageId, string? NormalizedMessage, IReadOnlySet<WireClause>? Inherited);
+    private sealed record ClauseContext(
+        string? MessageId, string? NormalizedMessage, IReadOnlySet<WireClause>? Inherited,
+        IReadOnlyList<(string MessageId, string Text)>? ContextMessages = null);
+
+    private const int MaxContextMessages = 8;
+    private const int MaxContextMessageLength = 2000;
+
+    private static List<(string, string)>? ContextQuotes(IReadOnlyList<ContextMessage>? messages)
+    {
+        if (messages is null || messages.Count == 0) return null;
+        if (messages.Count > MaxContextMessages)
+            throw new UnprocessableRequestException("too_many_context_messages", "contextMessages", $"At most {MaxContextMessages} messages.");
+        var list = new List<(string, string)>();
+        for (var i = 0; i < messages.Count; i++)
+        {
+            var m = messages[i] ?? throw new RequestValidationException("invalid_shape", $"contextMessages[{i}] must be an object.");
+            if (string.IsNullOrWhiteSpace(m.MessageId) || m.Text is null || m.Text.Length > MaxContextMessageLength)
+                throw new UnprocessableRequestException("invalid_value", $"contextMessages[{i}]",
+                    $"messageId and text (at most {MaxContextMessageLength} characters) are required.");
+            list.Add((m.MessageId.Trim(), NormalizeForQuote(m.Text)));
+        }
+        return list;
+    }
 
     private Requirement NormalizeClause(WireClause? clause, string path, bool preference, string id, ClauseContext context)
     {
@@ -126,9 +151,22 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
         if (source.Length > MaxSourceLength)
             throw new UnprocessableRequestException("invalid_value", path + ".sourceText", $"At most {MaxSourceLength} characters.");
         var isInherited = context.Inherited?.Contains(clause) == true;
-        if (!isInherited && context.NormalizedMessage is not null && !context.NormalizedMessage.Contains(NormalizeForQuote(source), StringComparison.Ordinal))
-            throw new UnprocessableRequestException("source_not_found", path + ".sourceText",
-                "The quoted words do not appear in the customer's message; a condition must come from the customer.");
+        var sourceMessageId = context.MessageId;
+        var fromContext = false;
+        if (!isInherited && context.NormalizedMessage is not null)
+        {
+            var quote = NormalizeForQuote(source);
+            if (!context.NormalizedMessage.Contains(quote, StringComparison.Ordinal))
+            {
+                // Nullable projection: FirstOrDefault over value tuples would return a default tuple, never null.
+                var earlier = context.ContextMessages?.Where(m => m.Text.Contains(quote, StringComparison.Ordinal))
+                    .Select(m => ((string MessageId, string Text)?)m).FirstOrDefault();
+                if (earlier is not { } found)
+                    throw new UnprocessableRequestException("source_not_found", path + ".sourceText",
+                        "The quoted words do not appear in the customer's message; a condition must come from the customer.");
+                (sourceMessageId, fromContext) = (found.MessageId, true);
+            }
+        }
 
         var field = clause.Field.Trim();
         var op = clause.Operator.Trim();
@@ -147,9 +185,9 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
             throw new UnprocessableRequestException("invalid_operator", path + ".operator", $"'{op}' is not a preference operator.");
 
         var (scope, key, canonicalOp, value) = Resolve(field, op, values, clause.Unit, path);
-        var origin = isInherited ? "inherited" : "explicit";
+        var origin = isInherited ? "inherited" : fromContext ? "context" : "explicit";
         return new Requirement(id, scope, key, canonicalOp, value, preference ? "prefer" : "must",
-            new RequirementSource(context.MessageId, source, origin), isText ? "explicit_catalog_text" : "structured_only");
+            new RequirementSource(sourceMessageId, source, origin), isText ? "explicit_catalog_text" : "structured_only");
     }
 
     private (string Scope, string Key, string Op, TypedValue Value) Resolve(string field, string op, List<string> values, string? unit, string path)

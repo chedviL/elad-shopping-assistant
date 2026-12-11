@@ -30,7 +30,9 @@ class FakeConversation:
         self._message = user_message
         self._tools = tools
 
-    async def next(self, tool_results: list[ToolResult] | None = None) -> LlmTurn:
+    async def next(
+        self, tool_results: list[ToolResult] | None = None, *, allow_tools: bool = True
+    ) -> LlmTurn:
         if tool_results:
             return LlmTurn(text=_template_answer(tool_results[0].response))
         match = _SKU.search(self._message)

@@ -152,6 +152,27 @@ public sealed class IntentNormalizerTests
     }
 
     [Fact]
+    public void A_quote_may_come_from_an_earlier_customer_message_of_the_trusted_context_and_keeps_its_id()
+    {
+        var normalizer = Normalizer();
+        var restated = new SearchArguments([new WireBranch([
+            new WireClause("category", "eq", ["bags"], "תיק"),
+            new WireClause("color", "eq", ["black"], "צבע שחור")])]);
+        var context = new[] { new ContextMessage("m1", "אני מחפשת תיק עד 300") };
+
+        var intent = normalizer.Normalize(restated, "m2", "התכוונתי לצבע שחור", contextMessages: context);
+        var sources = intent.Branches[0].Requirements.Select(r => (r.Source.MessageId, r.Source.Origin)).ToList();
+        Assert.Equal([("m1", "context"), ("m2", "explicit")], sources);
+
+        // A quote in neither message is still rejected; without context the earlier words are not accepted.
+        var invented = new SearchArguments([new WireBranch([new WireClause("attribute.material", "eq", ["leather"], "מעור")])]);
+        Rejects("source_not_found", () => normalizer.Normalize(invented, "m2", "התכוונתי לצבע שחור", contextMessages: context));
+        Rejects("source_not_found", () => normalizer.Normalize(restated, "m2", "התכוונתי לצבע שחור"));
+        Rejects("too_many_context_messages", () => normalizer.Normalize(restated, "m2", "התכוונתי לצבע שחור",
+            contextMessages: Enumerable.Range(0, 9).Select(i => new ContextMessage($"m{i}", "תיק")).ToList()));
+    }
+
+    [Fact]
     public void Every_condition_must_quote_the_customer_unless_inherited()
     {
         var normalizer = Normalizer();

@@ -12,6 +12,8 @@ import truststore
 from fastapi import FastAPI
 
 from app.api.routes import internal, public
+from app.chat.catalog import CatalogSchemaCache
+from app.chat.orchestrator import ChatOrchestrator
 from app.clients.dotnet_client import DotnetToolsClient, create_http_client
 from app.core.config import Settings, get_settings
 from app.orchestration.skeleton_flow import Deps
@@ -42,7 +44,9 @@ def create_app(
             settings.tools_service_token.get_secret_value(),
             settings.dotnet_timeout_seconds,
         )
-        app.state.deps = Deps(settings=settings, llm=llm, embedder=embedder, dotnet=DotnetToolsClient(http))
+        dotnet = DotnetToolsClient(http)
+        app.state.deps = Deps(settings=settings, llm=llm, embedder=embedder, dotnet=dotnet)
+        app.state.chat = ChatOrchestrator(settings, llm, embedder, dotnet, CatalogSchemaCache(dotnet))
         logging.getLogger(__name__).info(
             "AI service ready: llm=%s/%s embedding=%s/%s", llm.name, llm.model, embedder.name, embedder.model
         )

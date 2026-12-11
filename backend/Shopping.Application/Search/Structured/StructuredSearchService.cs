@@ -98,13 +98,15 @@ public sealed class StructuredSearchService(
             LimitApplied: limit);
 
         return new SearchToolResult(SearchFields.ContractVersion, request.RequestId, request.ToolCallId, "s-" + Guid.NewGuid().ToString("N")[..12],
-            prepared.Schema.SchemaVersion, intent.Fingerprint, snapshotAt, status, mode, coverage, warnings, intent, candidates);
+            prepared.Schema.SchemaVersion, intent.Fingerprint, snapshotAt, status, mode, coverage, warnings, intent, candidates,
+            prepared.Arguments);
     }
 
     // ------------------------------------------------------------------------------------------------ preparation
 
     private sealed record Prepared(
-        CatalogSchemaSnapshot Schema, NormalizedIntent Intent, SearchPlan Plan, List<string> Warnings, SemanticQueryText? Semantic, string Mode, int Limit);
+        CatalogSchemaSnapshot Schema, NormalizedIntent Intent, SearchPlan Plan, List<string> Warnings, SemanticQueryText? Semantic, string Mode, int Limit,
+        SearchArguments Arguments);
 
     private async Task<Prepared> PrepareCoreAsync(SearchToolRequest request, CancellationToken ct)
     {
@@ -144,12 +146,12 @@ public sealed class StructuredSearchService(
         }
 
         var intent = new IntentNormalizer(catalog, schema.SchemaVersion)
-            .Normalize(arguments, request.OriginalMessageId, request.OriginalMessage, inherited, pathPrefix);
+            .Normalize(arguments, request.OriginalMessageId, request.OriginalMessage, inherited, pathPrefix, request.ContextMessages);
         var plan = SearchPlan.Create(intent, catalog);
         var semantic = SemanticNeed.Derive(intent);
         var hasStructuredHard = intent.Branches.Any(b => b.Requirements.Any(r => r.Scope != RequirementScopes.Text));
         var mode = semantic is null ? RetrievalModes.Structured : hasStructuredHard ? RetrievalModes.Hybrid : RetrievalModes.Semantic;
-        return new Prepared(schema, intent, plan, warnings, semantic, mode, limit);
+        return new Prepared(schema, intent, plan, warnings, semantic, mode, limit, arguments);
     }
 
     /// <summary>

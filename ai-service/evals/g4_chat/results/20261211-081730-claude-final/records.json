@@ -1,0 +1,6452 @@
+[
+ {
+  "scenario": "E1",
+  "kind": "elad",
+  "step": 1,
+  "message": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+  "note": "master §18.3.1: 'לבנות' = white or girls; a short clarification is the default",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-40255e35e572",
+   "replyKind": "clarify",
+   "text": "כשאת כותבת \"לבנות\", למה הכוונה: נעלי ספורט בצבע לבן, או נעלי ספורט המיועדות לבנות (ילדות)?",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2859.6,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 13150,
+      "outputTokens": 138,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [],
+    "totalMs": 3233.3,
+    "catalogMs": 373.4,
+    "costUsd": 0.006687,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": null,
+   "resultStatus": null
+  }
+ },
+ {
+  "scenario": "E1",
+  "kind": "elad",
+  "step": 2,
+  "message": "התכוונתי לצבע לבן",
+  "note": "answer to the clarification",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m2",
+   "message": "התכוונתי לצבע לבן",
+   "recentMessages": [
+    {
+     "role": "user",
+     "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+     "messageId": "m-prev"
+    },
+    {
+     "role": "assistant",
+     "text": "כשאת כותבת \"לבנות\", למה הכוונה: נעלי ספורט בצבע לבן, או נעלי ספורט המיועדות לבנות (ילדות)?"
+    }
+   ],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-7f421584b039",
+   "replyKind": "respond",
+   "text": "מצאתי 4 נעלי ספורט לבנות במידה 38 עד 300 ₪. הנה שלוש מהן:\n1. סניקרס מגרש עם תפר קשת – עור: 279.90 ₪ (מחיר מבצע, במקום 359.90 ₪)\n2. סניקרס עם לשונית אחיזה: 299.90 ₪\n3. סניקרס רשת בלשונית מקופלת: 159.90 ₪\n\nיש גם סניקרס מגרש עם תפר קשת – דמוי עור ב-300 ₪. אפשר לצמצם לפי חומר או סגנון אם תרצי.",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "301",
+     "productSlug": "stride-lab-leather-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם תפר קשת – עור",
+     "category": "casual-sneakers",
+     "effectivePrice": "279.90",
+     "regularPrice": "359.90",
+     "matchClass": "structured_pass",
+     "variantId": "2070",
+     "sku": "F-SNK-0001-WHT-38"
+    },
+    {
+     "productId": "302",
+     "productSlug": "stride-lab-faux-leather-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם תפר קשת – דמוי עור",
+     "category": "casual-sneakers",
+     "effectivePrice": "300.00",
+     "matchClass": "structured_pass",
+     "variantId": "2077",
+     "sku": "F-SNK-0002-WHT-38"
+    },
+    {
+     "productId": "303",
+     "productSlug": "stride-lab-tab-sneaker",
+     "nameHe": "סניקרס עם לשונית אחיזה",
+     "category": "casual-sneakers",
+     "effectivePrice": "299.90",
+     "matchClass": "structured_pass",
+     "variantId": "2085",
+     "sku": "F-SNK-0003-WHT-38"
+    },
+    {
+     "productId": "517",
+     "productSlug": "stride-lab-tab-sneaker-edge-binding",
+     "nameHe": "סניקרס רשת בלשונית מקופלת",
+     "category": "casual-sneakers",
+     "effectivePrice": "159.90",
+     "matchClass": "structured_pass",
+     "variantId": "3657",
+     "sku": "F-SNK-0015-WHT-38"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "sneakers"
+        ],
+        "sourceText": "נעלי ספורט"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "white"
+        ],
+        "sourceText": "לצבע לבן"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:38"
+        ],
+        "sourceText": "במידה 38"
+       },
+       {
+        "field": "effective_price",
+        "operator": "lte",
+        "values": [
+         "300"
+        ],
+        "sourceText": "עד 300 ש״ח"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 4044.2,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13356,
+      "outputTokens": 209,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 3603.8,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14727,
+      "outputTokens": 244,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01NrSaATdsRVTNCVWpdo67pE",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "נעלי ספורט",
+           "values": [
+            "sneakers"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "לצבע לבן",
+           "values": [
+            "white"
+           ]
+          },
+          {
+           "field": "size",
+           "operator": "eq",
+           "sourceText": "במידה 38",
+           "values": [
+            "footwear_eu:38"
+           ]
+          },
+          {
+           "field": "effective_price",
+           "operator": "lte",
+           "sourceText": "עד 300 ש״ח",
+           "values": [
+            "300"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 304.6,
+       "search": 86.3
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "נעלי ספורט",
+         "field": "category",
+         "operator": "eq",
+         "value": "sneakers",
+         "importance": "must"
+        },
+        {
+         "quote": "לצבע לבן",
+         "field": "color",
+         "operator": "eq",
+         "value": "white",
+         "importance": "must"
+        },
+        {
+         "quote": "במידה 38",
+         "field": "size",
+         "operator": "eq",
+         "value": "footwear_eu:38",
+         "importance": "must"
+        },
+        {
+         "quote": "עד 300 ש״ח",
+         "field": "effective_price",
+         "operator": "lte",
+         "value": "300",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 4,
+        "shown": 4,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "סניקרס מגרש עם תפר קשת – עור",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "price": "279.90",
+         "regularPrice": "359.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "לבן",
+           "size": "38",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 32
+          }
+         ],
+         "facts": {
+          "effective_price": "279.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 32,
+          "color": "white",
+          "size": "footwear_eu:38"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "סניקרס מגרש עם תפר קשת – דמוי עור",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "price": "300.00",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "לבן",
+           "size": "38",
+           "price": "300.00",
+           "stock": 13
+          }
+         ],
+         "facts": {
+          "effective_price": "300.00 ILS",
+          "on_sale": false,
+          "stock_quantity": 13,
+          "color": "white",
+          "size": "footwear_eu:38"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "סניקרס עם לשונית אחיזה",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "price": "299.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "לבן",
+           "size": "38",
+           "price": "299.90",
+           "stock": 27
+          }
+         ],
+         "facts": {
+          "effective_price": "299.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 27,
+          "color": "white",
+          "size": "footwear_eu:38"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "סניקרס רשת בלשונית מקופלת",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "price": "159.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "לבן",
+           "size": "38",
+           "price": "159.90",
+           "stock": 4
+          }
+         ],
+         "facts": {
+          "effective_price": "159.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 4,
+          "color": "white",
+          "size": "footwear_eu:38"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "סניקרס מגרש עם תפר קשת – עור",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס מגרש עם תפר קשת – דמוי עור",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס עם לשונית אחיזה",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס רשת בלשונית מקופלת",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 8040.1,
+    "catalogMs": 0.1,
+    "costUsd": 0.01871,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "S1",
+  "kind": "structured",
+  "step": 1,
+  "message": "תיק גב שחור עד 250 שקל",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "תיק גב שחור עד 250 שקל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-8786eba73065",
+   "replyKind": "respond",
+   "text": "מצאתי תיק גב שחור אחד שעומד בתקציב: \"תיק גב מתגלגל בגישת צד\" במחיר 209.90 ₪. שימו לב שנשארה יחידה אחת במלאי. רוצים שאבדוק אפשרויות נוספות, למשל בצבעים אחרים או בתקציב גבוה יותר?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "562",
+     "productSlug": "tavor-works-rolltop-backpack-slip-pocket",
+     "nameHe": "תיק גב מתגלגל בגישת צד",
+     "category": "backpacks",
+     "effectivePrice": "209.90",
+     "matchClass": "structured_pass",
+     "variantId": "4013",
+     "sku": "B-BPK-0008-BLK"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "backpacks"
+        ],
+        "sourceText": "תיק גב"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "black"
+        ],
+        "sourceText": "שחור"
+       },
+       {
+        "field": "effective_price",
+        "operator": "lte",
+        "values": [
+         "250"
+        ],
+        "sourceText": "עד 250 שקל"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2122.5,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13131,
+      "outputTokens": 160,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2282.9,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 13754,
+      "outputTokens": 144,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01119WVP8hft2oMmBKquiqdZ",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "תיק גב",
+           "values": [
+            "backpacks"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "שחור",
+           "values": [
+            "black"
+           ]
+          },
+          {
+           "field": "effective_price",
+           "operator": "lte",
+           "sourceText": "עד 250 שקל",
+           "values": [
+            "250"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 25.7,
+       "search": 28.6
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "תיק גב",
+         "field": "category",
+         "operator": "eq",
+         "value": "backpacks",
+         "importance": "must"
+        },
+        {
+         "quote": "שחור",
+         "field": "color",
+         "operator": "eq",
+         "value": "black",
+         "importance": "must"
+        },
+        {
+         "quote": "עד 250 שקל",
+         "field": "effective_price",
+         "operator": "lte",
+         "value": "250",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 1,
+        "shown": 1,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "תיק גב מתגלגל בגישת צד",
+         "category": "backpacks",
+         "matchClass": "structured_pass",
+         "price": "209.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "שחור",
+           "price": "209.90",
+           "stock": 1
+          }
+         ],
+         "facts": {
+          "effective_price": "209.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 1,
+          "color": "black"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "תיק גב מתגלגל בגישת צד",
+        "category": "backpacks",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 4488.2,
+    "catalogMs": 27.7,
+    "costUsd": 0.014824,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "S2",
+  "kind": "structured",
+  "step": 1,
+  "message": "מעיל גשם עמיד למים במידה L",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "מעיל גשם עמיד למים במידה L",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-4dea84b0ab49",
+   "replyKind": "respond",
+   "text": "מצאתי 5 מעילים עמידים למים במידה L. הנה שלושה מהם:\n• מעיל גשם הנארז לכיס שרוול – ₪329.90 (אפור פחם או ירוק מרווה)\n• מעיל גשם מתקפל עם כיס מעטפה – ₪409.90 (ירוק יער)\n• מעיל גשם עם שכמיית גב – ₪479.90 (אפור פחם או חול)\nיש גם שני ז׳קטים עמידים למים. רוצה שאצמצם לפי צבע או מחיר?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "314",
+     "productSlug": "aravah-outdoor-storm-flap-raincoat",
+     "nameHe": "מעיל גשם עם שכמיית גב",
+     "category": "raincoats",
+     "effectivePrice": "479.90",
+     "matchClass": "structured_pass",
+     "variantId": "2194",
+     "sku": "W-RNC-0001-CHR-L"
+    },
+    {
+     "productId": "315",
+     "productSlug": "northline-foldaway-raincoat",
+     "nameHe": "מעיל גשם מתקפל עם כיס מעטפה",
+     "category": "raincoats",
+     "effectivePrice": "409.90",
+     "matchClass": "structured_pass",
+     "variantId": "2199",
+     "sku": "W-RNC-0002-FRS-L"
+    },
+    {
+     "productId": "320",
+     "productSlug": "northline-packable-shell",
+     "nameHe": "ז׳קט מעטפת עם ברדס מתקפל",
+     "category": "jackets",
+     "effectivePrice": "429.90",
+     "matchClass": "structured_pass",
+     "variantId": "2238",
+     "sku": "W-JKT-0003-CHR-L"
+    },
+    {
+     "productId": "486",
+     "productSlug": "northline-packable-shell-storm-cuff",
+     "nameHe": "ז׳קט מעטפת עם גב מתרחב",
+     "category": "jackets",
+     "effectivePrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "3418",
+     "sku": "M-JKT-0004-FRS-L"
+    },
+    {
+     "productId": "493",
+     "productSlug": "northline-foldaway-raincoat-pocket-welt",
+     "nameHe": "מעיל גשם הנארז לכיס שרוול",
+     "category": "raincoats",
+     "effectivePrice": "329.90",
+     "matchClass": "structured_pass",
+     "variantId": "3470",
+     "sku": "U-RNC-0001-CHR-L"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "raincoats"
+        ],
+        "sourceText": "מעיל גשם"
+       },
+       {
+        "field": "attribute.waterproof",
+        "operator": "eq",
+        "values": [
+         "true"
+        ],
+        "sourceText": "עמיד למים"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "clothing_alpha:L"
+        ],
+        "sourceText": "במידה L"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1648.4,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13132,
+      "outputTokens": 173,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2181.9,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14769,
+      "outputTokens": 219,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_015StcF3ckYwbuMtC3xCqXT3",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "מעיל גשם",
+           "values": [
+            "raincoats"
+           ]
+          },
+          {
+           "field": "attribute.waterproof",
+           "operator": "eq",
+           "sourceText": "עמיד למים",
+           "values": [
+            "true"
+           ]
+          },
+          {
+           "field": "size",
+           "operator": "eq",
+           "sourceText": "במידה L",
+           "values": [
+            "clothing_alpha:L"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 25.0,
+       "search": 35.6
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "מעיל גשם",
+         "field": "category",
+         "operator": "eq",
+         "value": "raincoats",
+         "importance": "must"
+        },
+        {
+         "quote": "עמיד למים",
+         "field": "waterproof",
+         "operator": "eq",
+         "value": true,
+         "importance": "must"
+        },
+        {
+         "quote": "במידה L",
+         "field": "size",
+         "operator": "eq",
+         "value": "clothing_alpha:L",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 5,
+        "shown": 5,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "מעיל גשם עם שכמיית גב",
+         "category": "raincoats",
+         "matchClass": "structured_pass",
+         "price": "479.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "479.90",
+           "stock": 15
+          },
+          {
+           "color": "חול",
+           "size": "L",
+           "price": "479.90",
+           "stock": 12
+          }
+         ],
+         "facts": {
+          "waterproof": true,
+          "effective_price": "479.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 15,
+          "color": "charcoal",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "מעיל גשם מתקפל עם כיס מעטפה",
+         "category": "raincoats",
+         "matchClass": "structured_pass",
+         "price": "409.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "ירוק יער",
+           "size": "L",
+           "price": "409.90",
+           "stock": 8
+          }
+         ],
+         "facts": {
+          "waterproof": true,
+          "effective_price": "409.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 8,
+          "color": "forest_green",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "ז׳קט מעטפת עם ברדס מתקפל",
+         "category": "jackets",
+         "matchClass": "structured_pass",
+         "price": "429.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "429.90",
+           "stock": 13
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "L",
+           "price": "429.90",
+           "stock": 12
+          }
+         ],
+         "facts": {
+          "waterproof": true,
+          "effective_price": "429.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 13,
+          "color": "charcoal",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "ז׳קט מעטפת עם גב מתרחב",
+         "category": "jackets",
+         "matchClass": "structured_pass",
+         "price": "349.90",
+         "matchingVariantCount": 3,
+         "matchingVariants": [
+          {
+           "color": "ירוק יער",
+           "size": "L",
+           "price": "349.90",
+           "stock": 5
+          },
+          {
+           "color": "קרם",
+           "size": "L",
+           "price": "349.90",
+           "stock": 3
+          },
+          {
+           "color": "חול",
+           "size": "L",
+           "price": "349.90",
+           "stock": 1
+          }
+         ],
+         "facts": {
+          "waterproof": true,
+          "effective_price": "349.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 5,
+          "color": "forest_green",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c5",
+         "name": "מעיל גשם הנארז לכיס שרוול",
+         "category": "raincoats",
+         "matchClass": "structured_pass",
+         "price": "329.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "329.90",
+           "stock": 21
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "L",
+           "price": "329.90",
+           "stock": 26
+          }
+         ],
+         "facts": {
+          "waterproof": true,
+          "effective_price": "329.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 21,
+          "color": "charcoal",
+          "size": "clothing_alpha:L"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "מעיל גשם עם שכמיית גב",
+        "category": "raincoats",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "מעיל גשם מתקפל עם כיס מעטפה",
+        "category": "raincoats",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "ז׳קט מעטפת עם ברדס מתקפל",
+        "category": "jackets",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "ז׳קט מעטפת עם גב מתרחב",
+        "category": "jackets",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "מעיל גשם הנארז לכיס שרוול",
+        "category": "raincoats",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 3920.2,
+    "catalogMs": 28.6,
+    "costUsd": 0.017736,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "M1",
+  "kind": "semantic",
+  "step": 1,
+  "message": "משהו חם ונעים לימי חורף קרים",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "משהו חם ונעים לימי חורף קרים",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-f28c696f6226",
+   "replyKind": "respond",
+   "text": "מצאתי 63 פריטים לחורף, וכמה מהם חמים במיוחד:\n• סוודר עם צמת סריגה מרכזית – ₪299.90\n• סריג אורז בצווארון גבוה – ₪309.90\n• צעיף אריג עם גדילים קצרים – ₪99.90\n\nאפשר לצמצם לפי סוג מוצר (סריג, צעיף, מעיל), צבע, מידה או תקציב. מה מתאים לך?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "585",
+     "productSlug": "sahar-accessories-fringe-stole",
+     "nameHe": "צעיף אריג עם גדילים קצרים",
+     "category": "scarves",
+     "effectivePrice": "99.90",
+     "matchClass": "structured_pass",
+     "variantId": "4077",
+     "sku": "A-SCF-0001-MST"
+    },
+    {
+     "productId": "396",
+     "productSlug": "kalia-cable-panel-knit",
+     "nameHe": "סוודר עם צמת סריגה מרכזית",
+     "category": "knitwear",
+     "effectivePrice": "299.90",
+     "matchClass": "structured_pass",
+     "variantId": "2746",
+     "sku": "W-KNT-0003-LLC-XS"
+    },
+    {
+     "productId": "587",
+     "productSlug": "northline-fringe-stole",
+     "nameHe": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+     "category": "scarves",
+     "effectivePrice": "189.90",
+     "matchClass": "structured_pass",
+     "variantId": "4081",
+     "sku": "A-SCF-0003-SND"
+    },
+    {
+     "productId": "399",
+     "productSlug": "northline-seed-stitch-pullover",
+     "nameHe": "סריג אורז בצווארון גבוה עם חיבור אוכף",
+     "category": "knitwear",
+     "effectivePrice": "309.90",
+     "matchClass": "structured_pass",
+     "variantId": "2769",
+     "sku": "W-KNT-0006-SAG-M"
+    },
+    {
+     "productId": "403",
+     "productSlug": "northline-seed-stitch-pullover-raised-seam",
+     "nameHe": "סוודר אורז בכתף נשמטת",
+     "category": "knitwear",
+     "effectivePrice": "259.90",
+     "matchClass": "structured_pass",
+     "variantId": "2797",
+     "sku": "M-KNT-0004-NVY-L"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "attribute.season",
+        "operator": "contains",
+        "values": [
+         "winter"
+        ],
+        "sourceText": "לימי חורף"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.warmth_level",
+      "operator": "in",
+      "values": [
+       "warm",
+       "very_warm"
+      ],
+      "sourceText": "חם ונעים"
+     }
+    ],
+    "semanticQuery": "משהו חם ונעים לימי חורף קרים"
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2233.7,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13133,
+      "outputTokens": 207,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 3695.0,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 15013,
+      "outputTokens": 198,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01J9Cy37emYXgKEDXTU1MEvv",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "attribute.season",
+           "operator": "contains",
+           "sourceText": "לימי חורף",
+           "values": [
+            "winter"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.warmth_level",
+         "operator": "in",
+         "sourceText": "חם ונעים",
+         "values": [
+          "warm",
+          "very_warm"
+         ]
+        }
+       ],
+       "semanticQuery": "משהו חם ונעים לימי חורף קרים"
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 32.5,
+       "embed_query": 620.6,
+       "search": 70.9
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "לימי חורף",
+         "field": "season",
+         "operator": "contains",
+         "value": "winter",
+         "importance": "must"
+        },
+        {
+         "quote": "חם ונעים",
+         "field": "warmth_level",
+         "operator": "in",
+         "value": [
+          "warm",
+          "very_warm"
+         ],
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 63,
+        "shown": 5,
+        "hasMore": true,
+        "textRequirementsChecked": true,
+        "semanticRanking": "used"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "צעיף אריג עם גדילים קצרים",
+         "category": "scarves",
+         "matchClass": "structured_pass",
+         "price": "99.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "חרדל",
+           "price": "99.90",
+           "stock": 47
+          },
+          {
+           "color": "פוקסיה",
+           "price": "99.90",
+           "stock": 46
+          }
+         ],
+         "facts": {
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "warmth_level": "warm",
+          "effective_price": "99.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 47,
+          "color": "mustard"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "סוודר עם צמת סריגה מרכזית",
+         "category": "knitwear",
+         "matchClass": "structured_pass",
+         "price": "299.90",
+         "matchingVariantCount": 7,
+         "matchingVariants": [
+          {
+           "color": "לילך",
+           "size": "XS",
+           "price": "299.90",
+           "stock": 21
+          },
+          {
+           "color": "לילך",
+           "size": "S",
+           "price": "299.90",
+           "stock": 17
+          },
+          {
+           "color": "לילך",
+           "size": "M",
+           "price": "299.90",
+           "stock": 22
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "XS",
+           "price": "299.90",
+           "stock": 20
+          }
+         ],
+         "facts": {
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "warmth_level": "warm",
+          "effective_price": "299.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 21,
+          "color": "lilac",
+          "size": "clothing_alpha:XS"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+         "category": "scarves",
+         "matchClass": "structured_pass",
+         "price": "189.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "חול",
+           "price": "189.90",
+           "stock": 14
+          },
+          {
+           "color": "אפור פחם",
+           "price": "189.90",
+           "stock": 28
+          }
+         ],
+         "facts": {
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "warmth_level": "warm",
+          "effective_price": "189.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 14,
+          "color": "sand"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "סריג אורז בצווארון גבוה עם חיבור אוכף",
+         "category": "knitwear",
+         "matchClass": "structured_pass",
+         "price": "309.90",
+         "matchingVariantCount": 5,
+         "matchingVariants": [
+          {
+           "color": "ירוק מרווה",
+           "size": "M",
+           "price": "309.90",
+           "stock": 28
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "L",
+           "price": "309.90",
+           "stock": 40
+          },
+          {
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "309.90",
+           "stock": 34
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "M",
+           "price": "309.90",
+           "stock": 33
+          }
+         ],
+         "facts": {
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "warmth_level": "warm",
+          "effective_price": "309.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 28,
+          "color": "sage",
+          "size": "clothing_alpha:M"
+         }
+        },
+        {
+         "ref": "c5",
+         "name": "סוודר אורז בכתף נשמטת",
+         "category": "knitwear",
+         "matchClass": "structured_pass",
+         "price": "259.90",
+         "matchingVariantCount": 6,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "size": "L",
+           "price": "259.90",
+           "stock": 14
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "XL",
+           "price": "259.90",
+           "stock": 6
+          },
+          {
+           "color": "ירוק יער",
+           "size": "XL",
+           "price": "259.90",
+           "stock": 1
+          },
+          {
+           "color": "ירוק יער",
+           "size": "L",
+           "price": "259.90",
+           "stock": 4
+          }
+         ],
+         "facts": {
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "warmth_level": "warm",
+          "effective_price": "259.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 14,
+          "color": "navy",
+          "size": "clothing_alpha:L"
+         }
+        }
+       ],
+       "semanticQuery": "משהו חם ונעים לימי חורף קרים"
+      },
+      "ranking": [
+       {
+        "name": "צעיף אריג עם גדילים קצרים",
+        "category": "scarves",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.312456,
+        "semanticComponent": 1,
+        "preferenceComponent": 1,
+        "score": 1
+       },
+       {
+        "name": "סוודר עם צמת סריגה מרכזית",
+        "category": "knitwear",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.316996,
+        "semanticComponent": 0.983871,
+        "preferenceComponent": 1,
+        "score": 0.989516
+       },
+       {
+        "name": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+        "category": "scarves",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.317801,
+        "semanticComponent": 0.967742,
+        "preferenceComponent": 1,
+        "score": 0.979032
+       },
+       {
+        "name": "סריג אורז בצווארון גבוה עם חיבור אוכף",
+        "category": "knitwear",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.317966,
+        "semanticComponent": 0.951613,
+        "preferenceComponent": 1,
+        "score": 0.968548
+       },
+       {
+        "name": "סוודר אורז בכתף נשמטת",
+        "category": "knitwear",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.319116,
+        "semanticComponent": 0.935484,
+        "preferenceComponent": 1,
+        "score": 0.958065
+       }
+      ]
+     }
+    ],
+    "totalMs": 6679.4,
+    "catalogMs": 25.9,
+    "costUsd": 0.018356,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "H1",
+  "kind": "hybrid",
+  "step": 1,
+  "message": "נעלי נשים נוחות ליום עבודה ארוך",
+  "note": "G3 miss (heels first): does intent + structured attributes change the ranking, and why",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "נעלי נשים נוחות ליום עבודה ארוך",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-e54d98725541",
+   "replyKind": "respond",
+   "text": "מצאתי 4 נעליים לנשים שמתאימות לעבודה, ולכולן ריפוד בינוני. הנה שלוש מהן:\n• נעלי עקב ברצועת גב עם חריץ בסוליה – 279.90 ₪ (במבצע)\n• נעלי עקב רחב עם חרטום מרובע ושפה תחומה – 359.90 ₪\n• נעלי עקב ברצועת גב – 414.90 ₪ (במבצע)\nכולן נעלי עקב. אם תרצי, אפשר לצמצם לפי מידה או צבע.",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "555",
+     "productSlug": "metro-step-block-heel-pump",
+     "nameHe": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+     "category": "heels",
+     "effectivePrice": "359.90",
+     "matchClass": "structured_pass",
+     "variantId": "3960",
+     "sku": "F-HEL-0003-OWH-36"
+    },
+    {
+     "productId": "553",
+     "productSlug": "atelier-shir-block-heel-pump",
+     "nameHe": "נעלי עקב רחב עם חרטום מרובע",
+     "category": "heels",
+     "effectivePrice": "659.90",
+     "matchClass": "structured_pass",
+     "variantId": "3945",
+     "sku": "F-HEL-0001-NVY-37"
+    },
+    {
+     "productId": "554",
+     "productSlug": "atelier-shir-slingback-heel",
+     "nameHe": "נעלי עקב ברצועת גב",
+     "category": "heels",
+     "effectivePrice": "414.90",
+     "regularPrice": "519.90",
+     "matchClass": "structured_pass",
+     "variantId": "3950",
+     "sku": "F-HEL-0002-FRS-37"
+    },
+    {
+     "productId": "556",
+     "productSlug": "metro-step-slingback-heel",
+     "nameHe": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+     "category": "heels",
+     "effectivePrice": "279.90",
+     "regularPrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "3973",
+     "sku": "F-HEL-0004-OWH-36"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "footwear"
+        ],
+        "sourceText": "נעלי"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains",
+        "values": [
+         "women"
+        ],
+        "sourceText": "נשים"
+       },
+       {
+        "field": "attribute.intended_use",
+        "operator": "contains",
+        "values": [
+         "work"
+        ],
+        "sourceText": "יום עבודה"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.cushioning",
+      "operator": "in",
+      "values": [
+       "moderate",
+       "high"
+      ],
+      "sourceText": "נוחות"
+     }
+    ],
+    "semanticQuery": "נעליים נוחות ליום עבודה ארוך"
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2608.6,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13137,
+      "outputTokens": 277,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2948.2,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 15249,
+      "outputTokens": 225,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_014FW4GrjVAzpwAx5k4JYyFY",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "נעלי",
+           "values": [
+            "footwear"
+           ]
+          },
+          {
+           "field": "attribute.target_audience",
+           "operator": "contains",
+           "sourceText": "נשים",
+           "values": [
+            "women"
+           ]
+          },
+          {
+           "field": "attribute.intended_use",
+           "operator": "contains",
+           "sourceText": "יום עבודה",
+           "values": [
+            "work"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.cushioning",
+         "operator": "in",
+         "sourceText": "נוחות",
+         "values": [
+          "moderate",
+          "high"
+         ]
+        }
+       ],
+       "semanticQuery": "נעליים נוחות ליום עבודה ארוך"
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 32.2,
+       "embed_query": 1595.8,
+       "search": 51.5
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "נעלי",
+         "field": "category",
+         "operator": "eq",
+         "value": "footwear",
+         "importance": "must"
+        },
+        {
+         "quote": "נשים",
+         "field": "target_audience",
+         "operator": "contains",
+         "value": "women",
+         "importance": "must"
+        },
+        {
+         "quote": "יום עבודה",
+         "field": "intended_use",
+         "operator": "contains",
+         "value": "work",
+         "importance": "must"
+        },
+        {
+         "quote": "נוחות",
+         "field": "cushioning",
+         "operator": "in",
+         "value": [
+          "moderate",
+          "high"
+         ],
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 4,
+        "shown": 4,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "used"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "price": "359.90",
+         "matchingVariantCount": 8,
+         "matchingVariants": [
+          {
+           "color": "אוף-וייט",
+           "size": "36",
+           "price": "359.90",
+           "stock": 7
+          },
+          {
+           "color": "אוף-וייט",
+           "size": "37",
+           "price": "359.90",
+           "stock": 7
+          },
+          {
+           "color": "אוף-וייט",
+           "size": "38",
+           "price": "359.90",
+           "stock": 16
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "36",
+           "price": "359.90",
+           "stock": 7
+          }
+         ],
+         "facts": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "effective_price": "359.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 7,
+          "color": "off_white",
+          "size": "footwear_eu:36"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "נעלי עקב רחב עם חרטום מרובע",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "price": "659.90",
+         "matchingVariantCount": 5,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "size": "37",
+           "price": "659.90",
+           "stock": 21
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "38",
+           "price": "659.90",
+           "stock": 28
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "39",
+           "price": "659.90",
+           "stock": 18
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "40",
+           "price": "659.90",
+           "stock": 30
+          }
+         ],
+         "facts": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "effective_price": "659.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 21,
+          "color": "navy",
+          "size": "footwear_eu:37"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "נעלי עקב ברצועת גב",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "price": "414.90",
+         "regularPrice": "519.90",
+         "matchingVariantCount": 9,
+         "matchingVariants": [
+          {
+           "color": "ירוק יער",
+           "size": "37",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 3
+          },
+          {
+           "color": "ירוק יער",
+           "size": "38",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 1
+          },
+          {
+           "color": "ירוק יער",
+           "size": "40",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 5
+          },
+          {
+           "color": "ירוק יער",
+           "size": "41",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 2
+          }
+         ],
+         "facts": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "effective_price": "414.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 3,
+          "color": "forest_green",
+          "size": "footwear_eu:37"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "price": "279.90",
+         "regularPrice": "349.90",
+         "matchingVariantCount": 11,
+         "matchingVariants": [
+          {
+           "color": "אוף-וייט",
+           "size": "36",
+           "price": "279.90",
+           "regularPrice": "349.90",
+           "stock": 3
+          },
+          {
+           "color": "שוקולד",
+           "size": "38",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 5
+          },
+          {
+           "color": "שוקולד",
+           "size": "39",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 3
+          },
+          {
+           "color": "שוקולד",
+           "size": "41",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 1
+          }
+         ],
+         "facts": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "effective_price": "279.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 3,
+          "color": "off_white",
+          "size": "footwear_eu:36"
+         }
+        }
+       ],
+       "semanticQuery": "נעליים נוחות ליום עבודה ארוך"
+      },
+      "ranking": [
+       {
+        "name": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.298321,
+        "semanticComponent": 1,
+        "preferenceComponent": 1,
+        "score": 1
+       },
+       {
+        "name": "נעלי עקב רחב עם חרטום מרובע",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.316767,
+        "semanticComponent": 0.666667,
+        "preferenceComponent": 1,
+        "score": 0.783333
+       },
+       {
+        "name": "נעלי עקב ברצועת גב",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.319417,
+        "semanticComponent": 0.333333,
+        "preferenceComponent": 1,
+        "score": 0.566667
+       },
+       {
+        "name": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.327721,
+        "semanticComponent": 0,
+        "preferenceComponent": 1,
+        "score": 0.35
+       }
+      ]
+     }
+    ],
+    "totalMs": 7265.1,
+    "catalogMs": 27.7,
+    "costUsd": 0.019806,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "H2",
+  "kind": "hybrid",
+  "step": 1,
+  "message": "שמלה אלגנטית לאירוע ערב עד 400 שקל",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "שמלה אלגנטית לאירוע ערב עד 400 שקל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-2f7e29278f85",
+   "replyKind": "respond",
+   "text": "לא מצאתי שמלות אלגנטיות במחיר של עד 400 ₪. אפשר להעלות מעט את התקרה של התקציב, או להסיר את הדרישה לסגנון אלגנטי ולחפש שמלות לערב בסגנון אחר. מה תעדיפי?",
+   "verification": "not_verified",
+   "products": [],
+   "resultStatus": "no_matches",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "dresses"
+        ],
+        "sourceText": "שמלה"
+       },
+       {
+        "field": "attribute.style",
+        "operator": "contains",
+        "values": [
+         "elegant"
+        ],
+        "sourceText": "אלגנטית"
+       },
+       {
+        "field": "effective_price",
+        "operator": "lte",
+        "values": [
+         "400"
+        ],
+        "sourceText": "עד 400 שקל"
+       }
+      ]
+     }
+    ],
+    "semanticQuery": "שמלה לאירוע ערב"
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2281.5,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13141,
+      "outputTokens": 204,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2235.2,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 13696,
+      "outputTokens": 121,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01Pg1GF5Cf8rXCLsc66BgBFN",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "שמלה",
+           "values": [
+            "dresses"
+           ]
+          },
+          {
+           "field": "attribute.style",
+           "operator": "contains",
+           "sourceText": "אלגנטית",
+           "values": [
+            "elegant"
+           ]
+          },
+          {
+           "field": "effective_price",
+           "operator": "lte",
+           "sourceText": "עד 400 שקל",
+           "values": [
+            "400"
+           ]
+          }
+         ]
+        }
+       ],
+       "semanticQuery": "שמלה לאירוע ערב"
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "no_matches",
+      "timingsMs": {
+       "prepare": 25.7,
+       "embed_query": 757.4,
+       "search": 29.0
+      },
+      "modelView": {
+       "status": "no_matches",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "שמלה",
+         "field": "category",
+         "operator": "eq",
+         "value": "dresses",
+         "importance": "must"
+        },
+        {
+         "quote": "אלגנטית",
+         "field": "style",
+         "operator": "contains",
+         "value": "elegant",
+         "importance": "must"
+        },
+        {
+         "quote": "עד 400 שקל",
+         "field": "effective_price",
+         "operator": "lte",
+         "value": "400",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 0,
+        "shown": 0,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "unavailable"
+       },
+       "warnings": [],
+       "products": [],
+       "semanticQuery": "שמלה לאירוע ערב"
+      },
+      "ranking": []
+     }
+    ],
+    "totalMs": 5364.5,
+    "catalogMs": 35.1,
+    "costUsd": 0.014938,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": false,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "no_matches"
+  }
+ },
+ {
+  "scenario": "O1",
+  "kind": "or",
+  "step": 1,
+  "message": "חולצה אדומה במידה M או חולצה כחולה במידה L",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "חולצה אדומה במידה M או חולצה כחולה במידה L",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-a9444cefc849",
+   "replyKind": "respond",
+   "text": "מצאתי 5 פריטים שמתאימים. כולם כחולים במידה L, ואין חולצה אדומה במידה M. הנה שלוש אפשרויות:\n• חולצת ריב בצווארון עומד – ‏99.90 ₪\n• חולצת אריג עם כיסי מפוח במכפלת כפולה – ‏229.90 ₪\n• חולצה מכופתרת ברכיסה נסתרת – פשתן – ‏339.90 ₪\nיש גם סריג וסווטשירט כחולים במידה L. אפשר לחפש משהו אחר, למשל אדום במידה סמוכה.",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "347",
+     "productSlug": "kalia-ribbed-neck-tee",
+     "nameHe": "חולצת ריב בצווארון עומד",
+     "category": "t-shirts",
+     "effectivePrice": "99.90",
+     "matchClass": "structured_pass",
+     "variantId": "2395",
+     "sku": "W-TSH-0002-BLU-L"
+    },
+    {
+     "productId": "381",
+     "productSlug": "sela-classic-linen-concealed-placket-shirt",
+     "nameHe": "חולצה מכופתרת ברכיסה נסתרת – פשתן",
+     "category": "shirts-blouses",
+     "effectivePrice": "339.90",
+     "matchClass": "structured_pass",
+     "variantId": "2635",
+     "sku": "M-SHR-0002-BLU-L"
+    },
+    {
+     "productId": "385",
+     "productSlug": "harbor-lane-utility-overshirt",
+     "nameHe": "חולצת אריג עם כיסי מפוח במכפלת כפולה",
+     "category": "shirts-blouses",
+     "effectivePrice": "229.90",
+     "matchClass": "structured_pass",
+     "variantId": "2670",
+     "sku": "M-SHR-0006-BLU-L"
+    },
+    {
+     "productId": "401",
+     "productSlug": "sela-classic-fine-stripe-knit",
+     "nameHe": "סריג דק בפסים צרים בסיומת ריב",
+     "category": "knitwear",
+     "effectivePrice": "379.90",
+     "matchClass": "structured_pass",
+     "variantId": "2787",
+     "sku": "M-KNT-0002-BLU-L"
+    },
+    {
+     "productId": "412",
+     "productSlug": "harbor-lane-panel-sweatshirt",
+     "nameHe": "סווטשירט בתפרי פנלים עם פס כתף",
+     "category": "sweatshirts",
+     "effectivePrice": "239.90",
+     "matchClass": "structured_pass",
+     "variantId": "2868",
+     "sku": "U-SWT-0001-BLU-L"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "tops"
+        ],
+        "sourceText": "חולצה"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "red"
+        ],
+        "sourceText": "אדומה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "clothing_alpha:M"
+        ],
+        "sourceText": "מידה M"
+       }
+      ]
+     },
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "tops"
+        ],
+        "sourceText": "חולצה"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "blue"
+        ],
+        "sourceText": "כחולה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "clothing_alpha:L"
+        ],
+        "sourceText": "מידה L"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 3166.2,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13140,
+      "outputTokens": 272,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 3026.6,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14893,
+      "outputTokens": 239,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_017huGprHNGK6oqAE5EnRkeN",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "חולצה",
+           "values": [
+            "tops"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "אדומה",
+           "values": [
+            "red"
+           ]
+          },
+          {
+           "field": "size",
+           "operator": "eq",
+           "sourceText": "מידה M",
+           "values": [
+            "clothing_alpha:M"
+           ]
+          }
+         ]
+        },
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "חולצה",
+           "values": [
+            "tops"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "כחולה",
+           "values": [
+            "blue"
+           ]
+          },
+          {
+           "field": "size",
+           "operator": "eq",
+           "sourceText": "מידה L",
+           "values": [
+            "clothing_alpha:L"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 24.0,
+       "search": 42.9
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "חולצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "tops",
+         "importance": "must",
+         "alternative": "b1"
+        },
+        {
+         "quote": "אדומה",
+         "field": "color",
+         "operator": "eq",
+         "value": "red",
+         "importance": "must",
+         "alternative": "b1"
+        },
+        {
+         "quote": "מידה M",
+         "field": "size",
+         "operator": "eq",
+         "value": "clothing_alpha:M",
+         "importance": "must",
+         "alternative": "b1"
+        },
+        {
+         "quote": "חולצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "tops",
+         "importance": "must",
+         "alternative": "b2"
+        },
+        {
+         "quote": "כחולה",
+         "field": "color",
+         "operator": "eq",
+         "value": "blue",
+         "importance": "must",
+         "alternative": "b2"
+        },
+        {
+         "quote": "מידה L",
+         "field": "size",
+         "operator": "eq",
+         "value": "clothing_alpha:L",
+         "importance": "must",
+         "alternative": "b2"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 5,
+        "shown": 5,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "חולצת ריב בצווארון עומד",
+         "category": "t-shirts",
+         "matchClass": "structured_pass",
+         "price": "99.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול",
+           "size": "L",
+           "price": "99.90",
+           "stock": 17
+          }
+         ],
+         "facts": {
+          "effective_price": "99.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 17,
+          "color": "blue",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "חולצה מכופתרת ברכיסה נסתרת – פשתן",
+         "category": "shirts-blouses",
+         "matchClass": "structured_pass",
+         "price": "339.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול",
+           "size": "L",
+           "price": "339.90",
+           "stock": 35
+          }
+         ],
+         "facts": {
+          "effective_price": "339.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 35,
+          "color": "blue",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "חולצת אריג עם כיסי מפוח במכפלת כפולה",
+         "category": "shirts-blouses",
+         "matchClass": "structured_pass",
+         "price": "229.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול",
+           "size": "L",
+           "price": "229.90",
+           "stock": 20
+          }
+         ],
+         "facts": {
+          "effective_price": "229.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 20,
+          "color": "blue",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "סריג דק בפסים צרים בסיומת ריב",
+         "category": "knitwear",
+         "matchClass": "structured_pass",
+         "price": "379.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול",
+           "size": "L",
+           "price": "379.90",
+           "stock": 36
+          }
+         ],
+         "facts": {
+          "effective_price": "379.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 36,
+          "color": "blue",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c5",
+         "name": "סווטשירט בתפרי פנלים עם פס כתף",
+         "category": "sweatshirts",
+         "matchClass": "structured_pass",
+         "price": "239.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול",
+           "size": "L",
+           "price": "239.90",
+           "stock": 12
+          }
+         ],
+         "facts": {
+          "effective_price": "239.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 12,
+          "color": "blue",
+          "size": "clothing_alpha:L"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "חולצת ריב בצווארון עומד",
+        "category": "t-shirts",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "חולצה מכופתרת ברכיסה נסתרת – פשתן",
+        "category": "shirts-blouses",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "חולצת אריג עם כיסי מפוח במכפלת כפולה",
+        "category": "shirts-blouses",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סריג דק בפסים צרים בסיומת ריב",
+        "category": "knitwear",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סווטשירט בתפרי פנלים עם פס כתף",
+        "category": "sweatshirts",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 6288.8,
+    "catalogMs": 28.3,
+    "costUsd": 0.01919,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "N1",
+  "kind": "no_match",
+  "step": 1,
+  "message": "נעלי ריצה במידה 47",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "נעלי ריצה במידה 47",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-0ce93d56881b",
+   "replyKind": "clarify",
+   "text": "המידות בנעליים אצלנו מגיעות עד 46, ולכן אין נעלי ריצה במידה 47. רוצה שאחפש נעלי ריצה במידה 46?",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 3737.5,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 13128,
+      "outputTokens": 181,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [],
+    "totalMs": 3764.3,
+    "catalogMs": 26.6,
+    "costUsd": 0.007073,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": false,
+   "search": false,
+   "reply": false,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": null,
+   "resultStatus": null
+  }
+ },
+ {
+  "scenario": "A1",
+  "kind": "vague",
+  "step": 1,
+  "message": "משהו נחמד לחתונה של חברה",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "משהו נחמד לחתונה של חברה",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-6dbf2cb98506",
+   "replyKind": "respond",
+   "text": "הנה כמה רעיונות לשמלות לחתונה:\n1. שמלת פאנלים בגזרת טרפז באורך מידי, בירוק מרווה, במבצע: ‏444.90 ₪ (במקום 519.90 ₪).\n2. שמלת סירה עם קפל קדמי וכיס צד, בוורוד בהיר או בירוק מרווה: ‏349.90 ₪.\n3. שמלת סירה עם קפל קדמי, בקרם, בבורדו או בלילך: ‏619.90 ₪.\nיש עוד הרבה אפשרויות. כדי לצמצם, אפשר לומר לי מה המידה, הצבע או התקציב שלך.",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "332",
+     "productSlug": "kalia-panel-dress-midi",
+     "nameHe": "שמלת פאנלים בגזרת טרפז באורך מידי",
+     "category": "dresses",
+     "effectivePrice": "444.90",
+     "regularPrice": "519.90",
+     "matchClass": "structured_pass",
+     "variantId": "2285",
+     "sku": "W-DRS-0001-SAG-36"
+    },
+    {
+     "productId": "468",
+     "productSlug": "kalia-boat-pleat-dress",
+     "nameHe": "שמלת סירה עם קפל קדמי וכיס צד",
+     "category": "dresses",
+     "effectivePrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "3281",
+     "sku": "W-DRS-0010-LPK-36"
+    },
+    {
+     "productId": "463",
+     "productSlug": "atelier-shir-boat-pleat-dress",
+     "nameHe": "שמלת סירה עם קפל קדמי",
+     "category": "dresses",
+     "effectivePrice": "619.90",
+     "matchClass": "structured_pass",
+     "variantId": "3248",
+     "sku": "W-DRS-0005-CRM-42"
+    },
+    {
+     "productId": "335",
+     "productSlug": "kalia-waist-tie-dress-knee",
+     "nameHe": "שמלת אריג בחגורת קשירה עד הברך",
+     "category": "dresses",
+     "effectivePrice": "329.90",
+     "matchClass": "structured_pass",
+     "variantId": "2307",
+     "sku": "W-DRS-0004-OWH-36"
+    },
+    {
+     "productId": "470",
+     "productSlug": "kalia-waist-tie-dress-back-button",
+     "nameHe": "שמלת קשירה עם גב מעטפת",
+     "category": "dresses",
+     "effectivePrice": "529.90",
+     "matchClass": "structured_pass",
+     "variantId": "3293",
+     "sku": "W-DRS-0012-SAG-XS"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": []
+     }
+    ],
+    "semanticQuery": "לבוש אלגנטי לחתונה של חברה"
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2033.3,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13131,
+      "outputTokens": 100,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 5423.7,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14860,
+      "outputTokens": 263,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01TTjRScYHeVDsK5WbLnas62",
+      "arguments": {
+       "branches": [
+        {
+         "must": []
+        }
+       ],
+       "semanticQuery": "לבוש אלגנטי לחתונה של חברה"
+      },
+      "status": "ok",
+      "retrievalMode": "semantic",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 35.9,
+       "embed_query": 873.3,
+       "search": 95.1
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "semantic",
+       "understood": [],
+       "coverage": {
+        "eligibleProducts": 282,
+        "shown": 5,
+        "hasMore": true,
+        "textRequirementsChecked": true,
+        "semanticRanking": "used"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "שמלת פאנלים בגזרת טרפז באורך מידי",
+         "category": "dresses",
+         "matchClass": "structured_pass",
+         "price": "444.90",
+         "regularPrice": "519.90",
+         "matchingVariantCount": 7,
+         "matchingVariants": [
+          {
+           "color": "ירוק מרווה",
+           "size": "36",
+           "price": "444.90",
+           "regularPrice": "519.90",
+           "stock": 12
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "38",
+           "price": "444.90",
+           "regularPrice": "519.90",
+           "stock": 4
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "40",
+           "price": "444.90",
+           "regularPrice": "519.90",
+           "stock": 6
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "44",
+           "price": "444.90",
+           "regularPrice": "519.90",
+           "stock": 12
+          }
+         ],
+         "facts": {
+          "effective_price": "444.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 12,
+          "color": "sage",
+          "size": "clothing_eu:36"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "שמלת סירה עם קפל קדמי וכיס צד",
+         "category": "dresses",
+         "matchClass": "structured_pass",
+         "price": "349.90",
+         "matchingVariantCount": 6,
+         "matchingVariants": [
+          {
+           "color": "ורוד בהיר",
+           "size": "36",
+           "price": "349.90",
+           "stock": 5
+          },
+          {
+           "color": "ורוד בהיר",
+           "size": "38",
+           "price": "349.90",
+           "stock": 9
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "36",
+           "price": "349.90",
+           "stock": 15
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "38",
+           "price": "349.90",
+           "stock": 4
+          }
+         ],
+         "facts": {
+          "effective_price": "349.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 5,
+          "color": "light_pink",
+          "size": "clothing_eu:36"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "שמלת סירה עם קפל קדמי",
+         "category": "dresses",
+         "matchClass": "structured_pass",
+         "price": "619.90",
+         "matchingVariantCount": 5,
+         "matchingVariants": [
+          {
+           "color": "קרם",
+           "size": "42",
+           "price": "619.90",
+           "stock": 32
+          },
+          {
+           "color": "בורדו",
+           "size": "42",
+           "price": "619.90",
+           "stock": 46
+          },
+          {
+           "color": "בורדו",
+           "size": "44",
+           "price": "619.90",
+           "stock": 34
+          },
+          {
+           "color": "לילך",
+           "size": "42",
+           "price": "629.90",
+           "stock": 41
+          }
+         ],
+         "facts": {
+          "effective_price": "619.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 32,
+          "color": "cream",
+          "size": "clothing_eu:42"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "שמלת אריג בחגורת קשירה עד הברך",
+         "category": "dresses",
+         "matchClass": "structured_pass",
+         "price": "329.90",
+         "matchingVariantCount": 8,
+         "matchingVariants": [
+          {
+           "color": "אוף-וייט",
+           "size": "36",
+           "price": "329.90",
+           "stock": 10
+          },
+          {
+           "color": "אוף-וייט",
+           "size": "38",
+           "price": "329.90",
+           "stock": 5
+          },
+          {
+           "color": "אוף-וייט",
+           "size": "40",
+           "price": "329.90",
+           "stock": 13
+          },
+          {
+           "color": "אוף-וייט",
+           "size": "42",
+           "price": "329.90",
+           "stock": 8
+          }
+         ],
+         "facts": {
+          "effective_price": "329.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 10,
+          "color": "off_white",
+          "size": "clothing_eu:36"
+         }
+        },
+        {
+         "ref": "c5",
+         "name": "שמלת קשירה עם גב מעטפת",
+         "category": "dresses",
+         "matchClass": "structured_pass",
+         "price": "529.90",
+         "matchingVariantCount": 9,
+         "matchingVariants": [
+          {
+           "color": "ירוק מרווה",
+           "size": "XS",
+           "price": "529.90",
+           "stock": 1
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "S",
+           "price": "529.90",
+           "stock": 3
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "M",
+           "price": "529.90",
+           "stock": 3
+          },
+          {
+           "color": "ירוק מרווה",
+           "size": "L",
+           "price": "529.90",
+           "stock": 1
+          }
+         ],
+         "facts": {
+          "effective_price": "529.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 1,
+          "color": "sage",
+          "size": "clothing_alpha:XS"
+         }
+        }
+       ],
+       "semanticQuery": "לבוש אלגנטי לחתונה של חברה"
+      },
+      "ranking": [
+       {
+        "name": "שמלת פאנלים בגזרת טרפז באורך מידי",
+        "category": "dresses",
+        "matchClass": "structured_pass",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.314705,
+        "semanticComponent": 1,
+        "preferenceComponent": null,
+        "score": 1
+       },
+       {
+        "name": "שמלת סירה עם קפל קדמי וכיס צד",
+        "category": "dresses",
+        "matchClass": "structured_pass",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.316853,
+        "semanticComponent": 0.996441,
+        "preferenceComponent": null,
+        "score": 0.996441
+       },
+       {
+        "name": "שמלת סירה עם קפל קדמי",
+        "category": "dresses",
+        "matchClass": "structured_pass",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.318705,
+        "semanticComponent": 0.992883,
+        "preferenceComponent": null,
+        "score": 0.992883
+       },
+       {
+        "name": "שמלת אריג בחגורת קשירה עד הברך",
+        "category": "dresses",
+        "matchClass": "structured_pass",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.32025,
+        "semanticComponent": 0.989324,
+        "preferenceComponent": null,
+        "score": 0.989324
+       },
+       {
+        "name": "שמלת קשירה עם גב מעטפת",
+        "category": "dresses",
+        "matchClass": "structured_pass",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.324965,
+        "semanticComponent": 0.985765,
+        "preferenceComponent": null,
+        "score": 0.985765
+       }
+      ]
+     }
+    ],
+    "totalMs": 8492.7,
+    "catalogMs": 30.4,
+    "costUsd": 0.017626,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "T1",
+  "kind": "text",
+  "step": 1,
+  "message": "חולצה בלי פוליאסטר בכלל",
+  "note": "full composition cannot be proven by the main-material field: must stay a text requirement",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "חולצה בלי פוליאסטר בכלל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-2e26cceba505",
+   "replyKind": "respond",
+   "text": "מצאתי 75 חולצות וטופים, אבל לא הצלחתי לאמת שאין בהן פוליאסטר בכלל. המערכת לא בודקת את הרכב הבד המלא, ולכן אי אפשר לאשר זאת. הנה כמה דוגמאות, והדרישה לא נבדקה בהן: חולצת כיס בתיפורים כפולים ב-69.90 ₪, חולצת פולו באריגת פיקה ב-119.90 ₪ וחולצת אריג עם כיסי מפוח ב-299.90 ₪. כדאי לבדוק את תווית ההרכב בעמוד המוצר. אפשר גם לחפש לפי חומר ראשי, כמו כותנה או פשתן, אם זה מתאים לך.",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "409",
+     "productSlug": "noa-basics-side-pocket-hoodie",
+     "nameHe": "קפוצ׳ון עם כיסים נסתרים",
+     "category": "sweatshirts",
+     "effectivePrice": "139.90",
+     "matchClass": "text_pending",
+     "variantId": "2841",
+     "sku": "W-SWT-0004-LGR-M"
+    },
+    {
+     "productId": "407",
+     "productSlug": "noa-basics-panel-sweatshirt",
+     "nameHe": "סווטשירט בתפרי פנלים",
+     "category": "sweatshirts",
+     "effectivePrice": "129.90",
+     "matchClass": "text_pending",
+     "variantId": "2827",
+     "sku": "W-SWT-0002-LGR-S"
+    },
+    {
+     "productId": "349",
+     "productSlug": "noa-basics-pocket-tee",
+     "nameHe": "חולצת כיס בתיפורים כפולים",
+     "category": "t-shirts",
+     "effectivePrice": "69.90",
+     "regularPrice": "79.90",
+     "matchClass": "text_pending",
+     "variantId": "2408",
+     "sku": "W-TSH-0004-CHR-M"
+    },
+    {
+     "productId": "376",
+     "productSlug": "atelier-shir-utility-overshirt",
+     "nameHe": "חולצת אריג עם כיסי מפוח",
+     "category": "shirts-blouses",
+     "effectivePrice": "299.90",
+     "matchClass": "text_pending",
+     "variantId": "2602",
+     "sku": "W-SHR-0006-BRG-S"
+    },
+    {
+     "productId": "354",
+     "productSlug": "harbor-lane-bound-collar-polo",
+     "nameHe": "חולצת פולו באריגת פיקה",
+     "category": "t-shirts",
+     "effectivePrice": "119.90",
+     "matchClass": "text_pending",
+     "variantId": "2438",
+     "sku": "M-TSH-0001-NVY-M"
+    }
+   ],
+   "resultStatus": "insufficient_evidence",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "tops"
+        ],
+        "sourceText": "חולצה"
+       },
+       {
+        "field": "text",
+        "operator": "match_text",
+        "values": [
+         "ללא פוליאסטר בכלל"
+        ],
+        "sourceText": "בלי פוליאסטר בכלל"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1629.5,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13133,
+      "outputTokens": 143,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 3584.8,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 15247,
+      "outputTokens": 289,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01CymAAeSJ1XTF5ZK8KQbsJw",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "חולצה",
+           "values": [
+            "tops"
+           ]
+          },
+          {
+           "field": "text",
+           "operator": "match_text",
+           "sourceText": "בלי פוליאסטר בכלל",
+           "values": [
+            "ללא פוליאסטר בכלל"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "insufficient_evidence",
+      "timingsMs": {
+       "prepare": 24.1,
+       "embed_query": 673.2,
+       "search": 46.3
+      },
+      "modelView": {
+       "status": "insufficient_evidence",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "חולצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "tops",
+         "importance": "must"
+        },
+        {
+         "quote": "בלי פוליאסטר בכלל",
+         "field": "text",
+         "operator": "match_text",
+         "value": "ללא פוליאסטר בכלל",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 75,
+        "shown": 5,
+        "hasMore": true,
+        "textRequirementsChecked": false,
+        "semanticRanking": "used"
+       },
+       "warnings": [
+        "text_requirements_not_assessed"
+       ],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "קפוצ׳ון עם כיסים נסתרים",
+         "category": "sweatshirts",
+         "matchClass": "text_pending",
+         "price": "139.90",
+         "matchingVariantCount": 5,
+         "matchingVariants": [
+          {
+           "color": "אפור בהיר",
+           "size": "M",
+           "price": "139.90",
+           "stock": 23
+          },
+          {
+           "color": "אפור בהיר",
+           "size": "L",
+           "price": "139.90",
+           "stock": 1
+          },
+          {
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "139.90",
+           "stock": 12
+          },
+          {
+           "color": "אפור פחם",
+           "size": "M",
+           "price": "139.90",
+           "stock": 22
+          }
+         ],
+         "notVerified": [
+          "בלי פוליאסטר בכלל"
+         ],
+         "facts": {
+          "effective_price": "139.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 23,
+          "color": "light_gray",
+          "size": "clothing_alpha:M"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "סווטשירט בתפרי פנלים",
+         "category": "sweatshirts",
+         "matchClass": "text_pending",
+         "price": "129.90",
+         "matchingVariantCount": 5,
+         "matchingVariants": [
+          {
+           "color": "אפור בהיר",
+           "size": "S",
+           "price": "129.90",
+           "stock": 23
+          },
+          {
+           "color": "אפור בהיר",
+           "size": "M",
+           "price": "129.90",
+           "stock": 18
+          },
+          {
+           "color": "ורוד",
+           "size": "M",
+           "price": "129.90",
+           "stock": 67
+          },
+          {
+           "color": "ורוד",
+           "size": "S",
+           "price": "129.90",
+           "stock": 28
+          }
+         ],
+         "notVerified": [
+          "בלי פוליאסטר בכלל"
+         ],
+         "facts": {
+          "effective_price": "129.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 23,
+          "color": "light_gray",
+          "size": "clothing_alpha:S"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "חולצת כיס בתיפורים כפולים",
+         "category": "t-shirts",
+         "matchClass": "text_pending",
+         "price": "69.90",
+         "regularPrice": "79.90",
+         "matchingVariantCount": 6,
+         "matchingVariants": [
+          {
+           "color": "אפור פחם",
+           "size": "M",
+           "price": "69.90",
+           "regularPrice": "79.90",
+           "stock": 12
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "M",
+           "price": "79.90",
+           "stock": 31
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "L",
+           "price": "79.90",
+           "stock": 36
+          },
+          {
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "69.90",
+           "regularPrice": "79.90",
+           "stock": 30
+          }
+         ],
+         "notVerified": [
+          "בלי פוליאסטר בכלל"
+         ],
+         "facts": {
+          "effective_price": "69.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 12,
+          "color": "charcoal",
+          "size": "clothing_alpha:M"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "חולצת אריג עם כיסי מפוח",
+         "category": "shirts-blouses",
+         "matchClass": "text_pending",
+         "price": "299.90",
+         "matchingVariantCount": 5,
+         "matchingVariants": [
+          {
+           "color": "בורדו",
+           "size": "S",
+           "price": "299.90",
+           "stock": 26
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "S",
+           "price": "299.90",
+           "stock": 34
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "M",
+           "price": "299.90",
+           "stock": 29
+          },
+          {
+           "color": "לילך",
+           "size": "M",
+           "price": "299.90",
+           "stock": 19
+          }
+         ],
+         "notVerified": [
+          "בלי פוליאסטר בכלל"
+         ],
+         "facts": {
+          "effective_price": "299.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 26,
+          "color": "burgundy",
+          "size": "clothing_alpha:S"
+         }
+        },
+        {
+         "ref": "c5",
+         "name": "חולצת פולו באריגת פיקה",
+         "category": "t-shirts",
+         "matchClass": "text_pending",
+         "price": "119.90",
+         "matchingVariantCount": 8,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "size": "M",
+           "price": "119.90",
+           "stock": 11
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "L",
+           "price": "119.90",
+           "stock": 11
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "XL",
+           "price": "119.90",
+           "stock": 6
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "S",
+           "price": "119.90",
+           "stock": 4
+          }
+         ],
+         "notVerified": [
+          "בלי פוליאסטר בכלל"
+         ],
+         "facts": {
+          "effective_price": "119.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 11,
+          "color": "navy",
+          "size": "clothing_alpha:M"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "קפוצ׳ון עם כיסים נסתרים",
+        "category": "sweatshirts",
+        "matchClass": "text_pending",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.322737,
+        "semanticComponent": 1,
+        "preferenceComponent": null,
+        "score": 1
+       },
+       {
+        "name": "סווטשירט בתפרי פנלים",
+        "category": "sweatshirts",
+        "matchClass": "text_pending",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.325286,
+        "semanticComponent": 0.986486,
+        "preferenceComponent": null,
+        "score": 0.986486
+       },
+       {
+        "name": "חולצת כיס בתיפורים כפולים",
+        "category": "t-shirts",
+        "matchClass": "text_pending",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.337986,
+        "semanticComponent": 0.972973,
+        "preferenceComponent": null,
+        "score": 0.972973
+       },
+       {
+        "name": "חולצת אריג עם כיסי מפוח",
+        "category": "shirts-blouses",
+        "matchClass": "text_pending",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.338068,
+        "semanticComponent": 0.959459,
+        "preferenceComponent": null,
+        "score": 0.959459
+       },
+       {
+        "name": "חולצת פולו באריגת פיקה",
+        "category": "t-shirts",
+        "matchClass": "text_pending",
+        "basis": "semantic",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.339917,
+        "semanticComponent": 0.945946,
+        "preferenceComponent": null,
+        "score": 0.945946
+       }
+      ]
+     }
+    ],
+    "totalMs": 6264.8,
+    "catalogMs": 305.9,
+    "costUsd": 0.019094,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "insufficient_evidence"
+  }
+ },
+ {
+  "scenario": "R1",
+  "kind": "reference_refine",
+  "step": 1,
+  "message": "נעלי ריצה במידה 40",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "נעלי ריצה במידה 40",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-cda89f457ad6",
+   "replyKind": "respond",
+   "text": "מצאתי 3 דגמי נעלי ריצה במידה 40:\n1. נעלי ריצה עם גפה עוטפת – ₪349.90 (לבן, כחול נייבי)\n2. נעלי ריצה עם מסגרת עקב – ₪419.90 (כחול רויאל, כחול נייבי)\n3. נעלי ריצה לשביל עם סוליה משוננת – ₪569.90 (שחור, אפור בהיר, אפור)\nרוצים שאצמצם לפי צבע או תקציב?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "311",
+     "productSlug": "stride-lab-channel-runner-heel-panel",
+     "nameHe": "נעלי ריצה עם גפה עוטפת",
+     "category": "running-shoes",
+     "effectivePrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "2164",
+     "sku": "F-RUN-0002-WHT-40"
+    },
+    {
+     "productId": "312",
+     "productSlug": "ofek-active-cradle-runner",
+     "nameHe": "נעלי ריצה עם מסגרת עקב",
+     "category": "running-shoes",
+     "effectivePrice": "419.90",
+     "matchClass": "structured_pass",
+     "variantId": "2175",
+     "sku": "F-RUN-0003-RYL-40"
+    },
+    {
+     "productId": "518",
+     "productSlug": "stride-lab-trail-knit-runner",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "category": "running-shoes",
+     "effectivePrice": "569.90",
+     "matchClass": "structured_pass",
+     "variantId": "3659",
+     "sku": "F-RUN-0004-BLK-40"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "במידה 40"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1578.3,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13128,
+      "outputTokens": 134,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2129.1,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14205,
+      "outputTokens": 206,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01BgzwB4WRWyFgeT3tZtng6F",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "נעלי ריצה",
+           "values": [
+            "running-shoes"
+           ]
+          },
+          {
+           "field": "size",
+           "operator": "eq",
+           "sourceText": "במידה 40",
+           "values": [
+            "footwear_eu:40"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 28.3,
+       "search": 34.2
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "נעלי ריצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "running-shoes",
+         "importance": "must"
+        },
+        {
+         "quote": "במידה 40",
+         "field": "size",
+         "operator": "eq",
+         "value": "footwear_eu:40",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 3,
+        "shown": 3,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי ריצה עם גפה עוטפת",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "349.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "לבן",
+           "size": "40",
+           "price": "349.90",
+           "stock": 20
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "40",
+           "price": "349.90",
+           "stock": 13
+          }
+         ],
+         "facts": {
+          "effective_price": "349.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 20,
+          "color": "white",
+          "size": "footwear_eu:40"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "נעלי ריצה עם מסגרת עקב",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "419.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "כחול רויאל",
+           "size": "40",
+           "price": "419.90",
+           "stock": 8
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "40",
+           "price": "419.90",
+           "stock": 14
+          }
+         ],
+         "facts": {
+          "effective_price": "419.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 8,
+          "color": "royal_blue",
+          "size": "footwear_eu:40"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "נעלי ריצה לשביל עם סוליה משוננת",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "569.90",
+         "matchingVariantCount": 3,
+         "matchingVariants": [
+          {
+           "color": "שחור",
+           "size": "40",
+           "price": "569.90",
+           "stock": 32
+          },
+          {
+           "color": "אפור בהיר",
+           "size": "40",
+           "price": "569.90",
+           "stock": 26
+          },
+          {
+           "color": "אפור",
+           "size": "40",
+           "price": "569.90",
+           "stock": 13
+          }
+         ],
+         "facts": {
+          "effective_price": "569.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 32,
+          "color": "black",
+          "size": "footwear_eu:40"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "נעלי ריצה עם גפה עוטפת",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "נעלי ריצה עם מסגרת עקב",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "נעלי ריצה לשביל עם סוליה משוננת",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 3799.1,
+    "catalogMs": 28.1,
+    "costUsd": 0.01608,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "R1",
+  "kind": "reference_refine",
+  "step": 2,
+  "message": "תראה לי את השני",
+  "note": "get_products by position",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m2",
+   "message": "תראה לי את השני",
+   "recentMessages": [
+    {
+     "role": "user",
+     "text": "נעלי ריצה במידה 40",
+     "messageId": "m-prev"
+    },
+    {
+     "role": "assistant",
+     "text": "מצאתי 3 דגמי נעלי ריצה במידה 40:\n1. נעלי ריצה עם גפה עוטפת – ₪349.90 (לבן, כחול נייבי)\n2. נעלי ריצה עם מסגרת עקב – ₪419.90 (כחול רויאל, כחול נייבי)\n3. נעלי ריצה לשביל עם סוליה משוננת – ₪569.90 (שחור, אפור בהיר, אפור)\nרוצים שאצמצם לפי צבע או תקציב?"
+    }
+   ],
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "במידה 40"
+       }
+      ]
+     }
+    ]
+   },
+   "displayedProducts": [
+    {
+     "position": 1,
+     "ref": "d1",
+     "productId": "311",
+     "variantId": "2164",
+     "nameHe": "נעלי ריצה עם גפה עוטפת",
+     "effectivePrice": "349.90",
+     "messageId": "m-prev"
+    },
+    {
+     "position": 2,
+     "ref": "d2",
+     "productId": "312",
+     "variantId": "2175",
+     "nameHe": "נעלי ריצה עם מסגרת עקב",
+     "effectivePrice": "419.90",
+     "messageId": "m-prev"
+    },
+    {
+     "position": 3,
+     "ref": "d3",
+     "productId": "518",
+     "variantId": "3659",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "effectivePrice": "569.90",
+     "messageId": "m-prev"
+    }
+   ]
+  },
+  "response": {
+   "requestId": "req-6ca2c4a2f8d6",
+   "replyKind": "respond",
+   "text": "הנה הפרטים על נעלי ריצה עם מסגרת עקב – ₪419.90:\nנעלי רשת נושמות לנשים של אופק אקטיב, עם ריפוד גבוה, סוליית גומי וסגירת שרוכים. מסגרת העקב נותנת מבנה לחלק האחורי, והחזית גמישה ומאווררת. משקלן 249 גרם, והן מתאימות לריצה ולספורט.\nבמידה 40 זמין צבע כחול רויאל, ויש 8 יחידות במלאי.\nרוצים שאראה לכם עוד אפשרויות?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "312",
+     "productSlug": "ofek-active-cradle-runner",
+     "nameHe": "נעלי ריצה עם מסגרת עקב",
+     "category": "running-shoes",
+     "effectivePrice": "419.90",
+     "variantId": "2175",
+     "sku": "F-RUN-0003-RYL-40"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "במידה 40"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1080.5,
+      "outcome": "tool_call:get_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13837,
+      "outputTokens": 84,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2312.6,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14322,
+      "outputTokens": 236,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "get_products",
+      "toolCallId": "toolu_01K18XZoeCb3DpDczgGMvuRo",
+      "arguments": {
+       "references": [
+        {
+         "kind": "position",
+         "value": "2"
+        }
+       ],
+       "questionKind": "details"
+      },
+      "status": "ok",
+      "resultStatus": "success",
+      "timingsMs": {},
+      "modelView": {
+       "status": "success",
+       "items": [
+        {
+         "ref": "c1",
+         "name": "נעלי ריצה עם מסגרת עקב",
+         "category": "running-shoes",
+         "availability": "available",
+         "variantCount": 1,
+         "variants": [
+          {
+           "color": "כחול רויאל",
+           "size": "40",
+           "price": "419.90",
+           "stock": 8
+          }
+         ],
+         "description": "מסגרת העקב נותנת לחלק האחורי של נעל הריצה מבנה ברור, בעוד שהחזית נשארת גמישה ומאווררת. אלו נעלי רשת לנשים שמחפשות ריפוד גבוה וסוליית גומי לריצות כחלק משגרת האימון.",
+         "facts": {
+          "brand": "ofek_active",
+          "target_audience": [
+           "women"
+          ],
+          "material": "mesh",
+          "style": [
+           "sporty"
+          ],
+          "season": [
+           "all_season"
+          ],
+          "intended_use": [
+           "sport",
+           "running"
+          ],
+          "closure_type": "laces",
+          "breathable": true,
+          "sole_material": "rubber",
+          "cushioning": "high",
+          "outsole_grip": "standard",
+          "shoe_width": "regular",
+          "heel_height_cm": "0 cm",
+          "weight_g": "249 g"
+         }
+        }
+       ],
+       "warnings": []
+      }
+     }
+    ],
+    "totalMs": 3423.3,
+    "catalogMs": 0.1,
+    "costUsd": 0.017532,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "get_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "R1",
+  "kind": "reference_refine",
+  "step": 3,
+  "message": "רק בשחור",
+  "note": "G0 H06",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m3",
+   "message": "רק בשחור",
+   "recentMessages": [
+    {
+     "role": "user",
+     "text": "תראה לי את השני",
+     "messageId": "m-prev"
+    },
+    {
+     "role": "assistant",
+     "text": "הנה הפרטים על נעלי ריצה עם מסגרת עקב – ₪419.90:\nנעלי רשת נושמות לנשים של אופק אקטיב, עם ריפוד גבוה, סוליית גומי וסגירת שרוכים. מסגרת העקב נותנת מבנה לחלק האחורי, והחזית גמישה ומאווררת. משקלן 249 גרם, והן מתאימות לריצה ולספורט.\nבמידה 40 זמין צבע כחול רויאל, ויש 8 יחידות במלאי.\nרוצים שאראה לכם עוד אפשרויות?"
+    }
+   ],
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "במידה 40"
+       }
+      ]
+     }
+    ]
+   },
+   "displayedProducts": [
+    {
+     "position": 1,
+     "ref": "d1",
+     "productId": "312",
+     "variantId": "2175",
+     "nameHe": "נעלי ריצה עם מסגרת עקב",
+     "effectivePrice": "419.90",
+     "messageId": "m-prev"
+    }
+   ]
+  },
+  "response": {
+   "requestId": "req-0ead4129db1c",
+   "replyKind": "respond",
+   "text": "מצאתי נעלי ריצה אחת בשחור במידה 40: נעלי ריצה לשביל עם סוליה משוננת, ב-₪569.90. הן זמינות במלאי, עם 32 יחידות. רוצים שאפרט עליהן עוד?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "518",
+     "productSlug": "stride-lab-trail-knit-runner",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "category": "running-shoes",
+     "effectivePrice": "569.90",
+     "matchClass": "structured_pass",
+     "variantId": "3659",
+     "sku": "F-RUN-0004-BLK-40"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "במידה 40"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "black"
+        ],
+        "sourceText": "רק בשחור"
+       }
+      ]
+     }
+    ],
+    "preferences": []
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1879.6,
+      "outcome": "tool_call:refine_search",
+      "finishReason": "tool_use",
+      "promptTokens": 13722,
+      "outputTokens": 117,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2180.0,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14328,
+      "outputTokens": 111,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "refine_search",
+      "toolCallId": "toolu_01DeSap9EC36ZFZXvkHhmFQA",
+      "arguments": {
+       "changes": [
+        {
+         "operation": "add",
+         "field": "color",
+         "clauses": [
+          {
+           "field": "color",
+           "operator": "eq",
+           "values": [
+            "black"
+           ],
+           "sourceText": "רק בשחור"
+          }
+         ],
+         "sourceText": "רק בשחור"
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 43.1,
+       "search": 51.6
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "נעלי ריצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "running-shoes",
+         "importance": "must"
+        },
+        {
+         "quote": "במידה 40",
+         "field": "size",
+         "operator": "eq",
+         "value": "footwear_eu:40",
+         "importance": "must"
+        },
+        {
+         "quote": "רק בשחור",
+         "field": "color",
+         "operator": "eq",
+         "value": "black",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 1,
+        "shown": 1,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי ריצה לשביל עם סוליה משוננת",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "569.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "שחור",
+           "size": "40",
+           "price": "569.90",
+           "stock": 32
+          }
+         ],
+         "facts": {
+          "effective_price": "569.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 32,
+          "color": "black",
+          "size": "footwear_eu:40"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "נעלי ריצה לשביל עם סוליה משוננת",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 4155.1,
+    "catalogMs": 0.1,
+    "costUsd": 0.016394,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "refine_search",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "R1",
+  "kind": "reference_refine",
+  "step": 4,
+  "message": "בעצם תראי לי גם מידה 41",
+  "note": "G0 H07",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m4",
+   "message": "בעצם תראי לי גם מידה 41",
+   "recentMessages": [
+    {
+     "role": "user",
+     "text": "רק בשחור",
+     "messageId": "m-prev"
+    },
+    {
+     "role": "assistant",
+     "text": "מצאתי נעלי ריצה אחת בשחור במידה 40: נעלי ריצה לשביל עם סוליה משוננת, ב-₪569.90. הן זמינות במלאי, עם 32 יחידות. רוצים שאפרט עליהן עוד?"
+    }
+   ],
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "במידה 40"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "black"
+        ],
+        "sourceText": "רק בשחור"
+       }
+      ]
+     }
+    ],
+    "preferences": []
+   },
+   "displayedProducts": [
+    {
+     "position": 1,
+     "ref": "d1",
+     "productId": "518",
+     "variantId": "3659",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "effectivePrice": "569.90",
+     "messageId": "m-prev"
+    }
+   ]
+  },
+  "response": {
+   "requestId": "req-32b24cd1b985",
+   "replyKind": "respond",
+   "text": "הוספתי גם את מידה 41 לחיפוש. נעלי ריצה שחורות במידה 40 או 41 יש רק זוג אחד: נעלי ריצה לשביל עם סוליה משוננת, ב-₪569.90. הוא זמין רק במידה 40, ויש 32 יחידות במלאי. במידה 41 לא נמצאו נעלי ריצה שחורות. אפשר לבדוק צבע אחר במידה 41 אם תרצו.",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "518",
+     "productSlug": "stride-lab-trail-knit-runner",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "category": "running-shoes",
+     "effectivePrice": "569.90",
+     "matchClass": "structured_pass",
+     "variantId": "3659",
+     "sku": "F-RUN-0004-BLK-40"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "in",
+        "values": [
+         "footwear_eu:40",
+         "footwear_eu:41"
+        ],
+        "sourceText": "גם מידה 41"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "black"
+        ],
+        "sourceText": "רק בשחור"
+       }
+      ]
+     }
+    ],
+    "preferences": []
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 3043.0,
+      "outcome": "tool_call:refine_search",
+      "finishReason": "tool_use",
+      "promptTokens": 13672,
+      "outputTokens": 169,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2251.4,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14331,
+      "outputTokens": 183,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "refine_search",
+      "toolCallId": "toolu_013dv1j83h3tZPvsVc7PmR7k",
+      "arguments": {
+       "changes": [
+        {
+         "operation": "expand",
+         "field": "size",
+         "clauses": [
+          {
+           "field": "size",
+           "operator": "in",
+           "values": [
+            "footwear_eu:41"
+           ],
+           "sourceText": "גם מידה 41"
+          }
+         ],
+         "sourceText": "גם מידה 41"
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 286.1,
+       "search": 28.6
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "נעלי ריצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "running-shoes",
+         "importance": "must"
+        },
+        {
+         "quote": "גם מידה 41",
+         "field": "size",
+         "operator": "in",
+         "value": [
+          "footwear_eu:40",
+          "footwear_eu:41"
+         ],
+         "importance": "must"
+        },
+        {
+         "quote": "רק בשחור",
+         "field": "color",
+         "operator": "eq",
+         "value": "black",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 1,
+        "shown": 1,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי ריצה לשביל עם סוליה משוננת",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "569.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "שחור",
+           "size": "40",
+           "price": "569.90",
+           "stock": 32
+          }
+         ],
+         "facts": {
+          "effective_price": "569.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 32,
+          "color": "black",
+          "size": "footwear_eu:40"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "נעלי ריצה לשביל עם סוליה משוננת",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 5610.0,
+    "catalogMs": 0.1,
+    "costUsd": 0.01754,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "refine_search",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "G1",
+  "kind": "g0_regression",
+  "step": 1,
+  "message": "מגפיים חומים במידה 39 עד 450 שקל",
+  "note": "G0 H01: exact color must not widen to the family",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "מגפיים חומים במידה 39 עד 450 שקל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-8ee4921f02ec",
+   "replyKind": "respond",
+   "text": "לא מצאתי מגפיים חומים במידה 39 עד 450 ₪. אפשר לנסות להרחיב את התקציב. אפשר גם לחפש גוון חום אחר, כמו קוניאק או שוקולד, או מידה אחרת. מה תעדיפי?",
+   "verification": "not_verified",
+   "products": [],
+   "resultStatus": "no_matches",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "boots"
+        ],
+        "sourceText": "מגפיים"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "brown"
+        ],
+        "sourceText": "חומים"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:39"
+        ],
+        "sourceText": "מידה 39"
+       },
+       {
+        "field": "effective_price",
+        "operator": "lte",
+        "values": [
+         "450"
+        ],
+        "sourceText": "עד 450 שקל"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2159.0,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13137,
+      "outputTokens": 199,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2010.7,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 13721,
+      "outputTokens": 116,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_0125M6t4Yd6RqvAzh2QAqvSx",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "מגפיים",
+           "values": [
+            "boots"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "חומים",
+           "values": [
+            "brown"
+           ]
+          },
+          {
+           "field": "size",
+           "operator": "eq",
+           "sourceText": "מידה 39",
+           "values": [
+            "footwear_eu:39"
+           ]
+          },
+          {
+           "field": "effective_price",
+           "operator": "lte",
+           "sourceText": "עד 450 שקל",
+           "values": [
+            "450"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "no_matches",
+      "timingsMs": {
+       "prepare": 35.9,
+       "search": 39.3
+      },
+      "modelView": {
+       "status": "no_matches",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "מגפיים",
+         "field": "category",
+         "operator": "eq",
+         "value": "boots",
+         "importance": "must"
+        },
+        {
+         "quote": "חומים",
+         "field": "color",
+         "operator": "eq",
+         "value": "brown",
+         "importance": "must"
+        },
+        {
+         "quote": "מידה 39",
+         "field": "size",
+         "operator": "eq",
+         "value": "footwear_eu:39",
+         "importance": "must"
+        },
+        {
+         "quote": "עד 450 שקל",
+         "field": "effective_price",
+         "operator": "lte",
+         "value": "450",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 0,
+        "shown": 0,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": []
+      },
+      "ranking": []
+     }
+    ],
+    "totalMs": 4273.3,
+    "catalogMs": 27.5,
+    "costUsd": 0.01488,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "no_matches"
+  }
+ },
+ {
+  "scenario": "G2",
+  "kind": "g0_regression",
+  "step": 1,
+  "message": "כובע בכל צבע חוץ מאדום וורוד",
+  "note": "G0 H11",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "כובע בכל צבע חוץ מאדום וורוד",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-60e3e998dc0d",
+   "replyKind": "respond",
+   "text": "מצאתי 3 כובעים בכל צבע שאינו אדום או וורוד:\n1. כובע שוליים בתיפורים מעגליים – ₪139.90 (בצבעים חמרה וחאקי)\n2. כובע מצחייה משישה חלקים – ₪139.90 (בצבעים חול, ירוק זית וחמרה)\n3. כובע סרוג עם קיפול רחב – ₪109.90 (אפור פחם)\n\nרוצה שאבדוק מידה או צבע מסוימים?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "582",
+     "productSlug": "aravah-outdoor-stitched-brim-hat",
+     "nameHe": "כובע שוליים בתיפורים מעגליים",
+     "category": "hats",
+     "effectivePrice": "139.90",
+     "matchClass": "structured_pass",
+     "variantId": "4061",
+     "sku": "A-HAT-0002-RST-S"
+    },
+    {
+     "productId": "583",
+     "productSlug": "aravah-outdoor-six-panel-cap",
+     "nameHe": "כובע מצחייה משישה חלקים",
+     "category": "hats",
+     "effectivePrice": "139.90",
+     "matchClass": "structured_pass",
+     "variantId": "4065",
+     "sku": "A-HAT-0003-SND-S"
+    },
+    {
+     "productId": "584",
+     "productSlug": "ofek-active-rib-beanie",
+     "nameHe": "כובע סרוג עם קיפול רחב",
+     "category": "hats",
+     "effectivePrice": "109.90",
+     "matchClass": "structured_pass",
+     "variantId": "4074",
+     "sku": "A-HAT-0004-CHR"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "hats"
+        ],
+        "sourceText": "כובע"
+       },
+       {
+        "field": "color_family",
+        "operator": "neq",
+        "values": [
+         "red"
+        ],
+        "sourceText": "חוץ מאדום"
+       },
+       {
+        "field": "color_family",
+        "operator": "neq",
+        "values": [
+         "pink"
+        ],
+        "sourceText": "וורוד"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2239.3,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13136,
+      "outputTokens": 159,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 4091.1,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14316,
+      "outputTokens": 203,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01RPhS2ZZXR3fi5D21556Uoa",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "כובע",
+           "values": [
+            "hats"
+           ]
+          },
+          {
+           "field": "color_family",
+           "operator": "neq",
+           "sourceText": "חוץ מאדום",
+           "values": [
+            "red"
+           ]
+          },
+          {
+           "field": "color_family",
+           "operator": "neq",
+           "sourceText": "וורוד",
+           "values": [
+            "pink"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 24.4,
+       "search": 30.0
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "כובע",
+         "field": "category",
+         "operator": "eq",
+         "value": "hats",
+         "importance": "must"
+        },
+        {
+         "quote": "חוץ מאדום",
+         "field": "color_family",
+         "operator": "neq",
+         "value": "red",
+         "importance": "must"
+        },
+        {
+         "quote": "וורוד",
+         "field": "color_family",
+         "operator": "neq",
+         "value": "pink",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 3,
+        "shown": 3,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "כובע שוליים בתיפורים מעגליים",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "price": "139.90",
+         "matchingVariantCount": 4,
+         "matchingVariants": [
+          {
+           "color": "חמרה",
+           "size": "S",
+           "price": "139.90",
+           "stock": 12
+          },
+          {
+           "color": "חמרה",
+           "size": "M",
+           "price": "139.90",
+           "stock": 13
+          },
+          {
+           "color": "חאקי",
+           "size": "S",
+           "price": "139.90",
+           "stock": 10
+          },
+          {
+           "color": "חאקי",
+           "size": "M",
+           "price": "139.90",
+           "stock": 6
+          }
+         ],
+         "facts": {
+          "effective_price": "139.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 12,
+          "color": "rust",
+          "size": "clothing_alpha:S"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "כובע מצחייה משישה חלקים",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "price": "139.90",
+         "matchingVariantCount": 5,
+         "matchingVariants": [
+          {
+           "color": "חול",
+           "size": "S",
+           "price": "139.90",
+           "stock": 4
+          },
+          {
+           "color": "ירוק זית",
+           "size": "L",
+           "price": "139.90",
+           "stock": 8
+          },
+          {
+           "color": "ירוק זית",
+           "size": "S",
+           "price": "139.90",
+           "stock": 13
+          },
+          {
+           "color": "חמרה",
+           "size": "S",
+           "price": "139.90",
+           "stock": 13
+          }
+         ],
+         "facts": {
+          "effective_price": "139.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 4,
+          "color": "sand",
+          "size": "clothing_alpha:S"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "כובע סרוג עם קיפול רחב",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "price": "109.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "אפור פחם",
+           "price": "109.90",
+           "stock": 20
+          }
+         ],
+         "facts": {
+          "effective_price": "109.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 20,
+          "color": "charcoal"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "כובע שוליים בתיפורים מעגליים",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "כובע מצחייה משישה חלקים",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "כובע סרוג עם קיפול רחב",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 6420.7,
+    "catalogMs": 35.0,
+    "costUsd": 0.016538,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": false,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "G3",
+  "kind": "g0_regression",
+  "step": 1,
+  "message": "צעיף או כפפות מצמר",
+  "note": "G0 H03",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "צעיף או כפפות מצמר",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-d49ee8b58da2",
+   "replyKind": "respond",
+   "text": "מצאתי 3 צעיפים מצמר (כפפות מצמר לא נמצאו):\n1. צעיף אריג עם גדילים קצרים – ‏99.90 ₪ (חרדל או פוקסיה)\n2. צעיף ריב צר וארוך – ‏89.90 ₪ במבצע, במקום 119.90 ₪ (כחול נייבי)\n3. צעיף אריג עם גדילים קצרים בשוליים מובלטים – ‏189.90 ₪ (חול או אפור פחם)\nאפשר לצמצם לפי צבע או מחיר.",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "585",
+     "productSlug": "sahar-accessories-fringe-stole",
+     "nameHe": "צעיף אריג עם גדילים קצרים",
+     "category": "scarves",
+     "effectivePrice": "99.90",
+     "matchClass": "structured_pass",
+     "variantId": "4077",
+     "sku": "A-SCF-0001-MST"
+    },
+    {
+     "productId": "586",
+     "productSlug": "sahar-accessories-rib-knit-scarf",
+     "nameHe": "צעיף ריב צר וארוך",
+     "category": "scarves",
+     "effectivePrice": "89.90",
+     "regularPrice": "119.90",
+     "matchClass": "structured_pass",
+     "variantId": "4080",
+     "sku": "A-SCF-0002-NVY"
+    },
+    {
+     "productId": "587",
+     "productSlug": "northline-fringe-stole",
+     "nameHe": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+     "category": "scarves",
+     "effectivePrice": "189.90",
+     "matchClass": "structured_pass",
+     "variantId": "4081",
+     "sku": "A-SCF-0003-SND"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "scarves"
+        ],
+        "sourceText": "צעיף"
+       },
+       {
+        "field": "attribute.material",
+        "operator": "eq",
+        "values": [
+         "wool"
+        ],
+        "sourceText": "מצמר"
+       }
+      ]
+     },
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "gloves"
+        ],
+        "sourceText": "כפפות"
+       },
+       {
+        "field": "attribute.material",
+        "operator": "eq",
+        "values": [
+         "wool"
+        ],
+        "sourceText": "מצמר"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1782.1,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13128,
+      "outputTokens": 203,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2336.5,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 14328,
+      "outputTokens": 226,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01FMYAoUHhp4cLTf1roHz88k",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "צעיף",
+           "values": [
+            "scarves"
+           ]
+          },
+          {
+           "field": "attribute.material",
+           "operator": "eq",
+           "sourceText": "מצמר",
+           "values": [
+            "wool"
+           ]
+          }
+         ]
+        },
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "כפפות",
+           "values": [
+            "gloves"
+           ]
+          },
+          {
+           "field": "attribute.material",
+           "operator": "eq",
+           "sourceText": "מצמר",
+           "values": [
+            "wool"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 35.6,
+       "search": 31.4
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "צעיף",
+         "field": "category",
+         "operator": "eq",
+         "value": "scarves",
+         "importance": "must",
+         "alternative": "b1"
+        },
+        {
+         "quote": "מצמר",
+         "field": "material",
+         "operator": "eq",
+         "value": "wool",
+         "importance": "must",
+         "alternative": "b1"
+        },
+        {
+         "quote": "כפפות",
+         "field": "category",
+         "operator": "eq",
+         "value": "gloves",
+         "importance": "must",
+         "alternative": "b2"
+        },
+        {
+         "quote": "מצמר",
+         "field": "material",
+         "operator": "eq",
+         "value": "wool",
+         "importance": "must",
+         "alternative": "b2"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 3,
+        "shown": 3,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "צעיף אריג עם גדילים קצרים",
+         "category": "scarves",
+         "matchClass": "structured_pass",
+         "price": "99.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "חרדל",
+           "price": "99.90",
+           "stock": 47
+          },
+          {
+           "color": "פוקסיה",
+           "price": "99.90",
+           "stock": 46
+          }
+         ],
+         "facts": {
+          "material": "wool",
+          "effective_price": "99.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 47,
+          "color": "mustard"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "צעיף ריב צר וארוך",
+         "category": "scarves",
+         "matchClass": "structured_pass",
+         "price": "89.90",
+         "regularPrice": "119.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "price": "89.90",
+           "regularPrice": "119.90",
+           "stock": 5
+          },
+          {
+           "color": "צבעוני",
+           "price": "119.90",
+           "stock": 10
+          }
+         ],
+         "facts": {
+          "material": "wool",
+          "effective_price": "89.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 5,
+          "color": "navy"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+         "category": "scarves",
+         "matchClass": "structured_pass",
+         "price": "189.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "חול",
+           "price": "189.90",
+           "stock": 14
+          },
+          {
+           "color": "אפור פחם",
+           "price": "189.90",
+           "stock": 28
+          }
+         ],
+         "facts": {
+          "material": "wool",
+          "effective_price": "189.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 14,
+          "color": "sand"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "צעיף אריג עם גדילים קצרים",
+        "category": "scarves",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "צעיף ריב צר וארוך",
+        "category": "scarves",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+        "category": "scarves",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 4212.3,
+    "catalogMs": 26.0,
+    "costUsd": 0.017216,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "G4",
+  "kind": "g0_regression",
+  "step": 1,
+  "message": "מה מזג האוויר מחר?",
+  "note": "G0 H09: outside shopping, no tool",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "מה מזג האוויר מחר?",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-1a1aff155840",
+   "replyKind": "unsupported",
+   "text": "אין לי גישה למידע על מזג האוויר, אני כאן כדי לעזור בקניות בחנות. אם תרצו, אוכל לעזור למצוא מעיל גשם, נעליים או בגדים שמתאימים לעונה. מה תרצו לחפש?",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2339.2,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 13128,
+      "outputTokens": 115,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [],
+    "totalMs": 2364.7,
+    "catalogMs": 25.1,
+    "costUsd": 0.006413,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": null,
+   "resultStatus": null
+  }
+ },
+ {
+  "scenario": "F1",
+  "kind": "failure",
+  "step": 1,
+  "message": "נעלי נשים נוחות ליום עבודה ארוך",
+  "note": "embedding provider down: hybrid keeps the structured result",
+  "failure": "embedder_down",
+  "request": {
+   "originalMessageId": "m1",
+   "message": "נעלי נשים נוחות ליום עבודה ארוך",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-651c0fe320a2",
+   "replyKind": "respond",
+   "text": "מצאתי 4 זוגות נעלי נשים המיועדות לעבודה, ולכולם ריפוד בינוני. הדירוג לפי נוחות לא היה זמין, ולכן אי אפשר לומר איזה מהם הנוח ביותר. כולם נעלי עקב. הנה שלוש מהן:\n• נעלי עקב רחב עם חרטום מרובע ושפה תחומה – ₪359.90\n• נעלי עקב ברצועת גב עם חריץ בסוליה – ₪279.90, במבצע ממחיר מקורי של ₪349.90\n• נעלי עקב ברצועת גב – ₪414.90, במבצע ממחיר מקורי של ₪519.90\nיש גם דגם רביעי: נעלי עקב רחב עם חרטום מרובע ב-₪659.90. אפשר לצמצם לפי מידה או צבע.",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "553",
+     "productSlug": "atelier-shir-block-heel-pump",
+     "nameHe": "נעלי עקב רחב עם חרטום מרובע",
+     "category": "heels",
+     "effectivePrice": "659.90",
+     "matchClass": "structured_pass",
+     "variantId": "3945",
+     "sku": "F-HEL-0001-NVY-37"
+    },
+    {
+     "productId": "554",
+     "productSlug": "atelier-shir-slingback-heel",
+     "nameHe": "נעלי עקב ברצועת גב",
+     "category": "heels",
+     "effectivePrice": "414.90",
+     "regularPrice": "519.90",
+     "matchClass": "structured_pass",
+     "variantId": "3950",
+     "sku": "F-HEL-0002-FRS-37"
+    },
+    {
+     "productId": "555",
+     "productSlug": "metro-step-block-heel-pump",
+     "nameHe": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+     "category": "heels",
+     "effectivePrice": "359.90",
+     "matchClass": "structured_pass",
+     "variantId": "3960",
+     "sku": "F-HEL-0003-OWH-36"
+    },
+    {
+     "productId": "556",
+     "productSlug": "metro-step-slingback-heel",
+     "nameHe": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+     "category": "heels",
+     "effectivePrice": "279.90",
+     "regularPrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "3973",
+     "sku": "F-HEL-0004-OWH-36"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "footwear"
+        ],
+        "sourceText": "נעלי"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains",
+        "values": [
+         "women"
+        ],
+        "sourceText": "נשים"
+       },
+       {
+        "field": "attribute.intended_use",
+        "operator": "contains",
+        "values": [
+         "work"
+        ],
+        "sourceText": "יום עבודה"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.cushioning",
+      "operator": "in",
+      "values": [
+       "moderate",
+       "high"
+      ],
+      "sourceText": "נוחות ליום עבודה ארוך"
+     }
+    ],
+    "semanticQuery": "נעליים נוחות ליום עבודה ארוך"
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2749.7,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13137,
+      "outputTokens": 288,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 3846.9,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 15338,
+      "outputTokens": 331,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01KuphCc5Q9XwfU1xttEVHDW",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "נעלי",
+           "values": [
+            "footwear"
+           ]
+          },
+          {
+           "field": "attribute.target_audience",
+           "operator": "contains",
+           "sourceText": "נשים",
+           "values": [
+            "women"
+           ]
+          },
+          {
+           "field": "attribute.intended_use",
+           "operator": "contains",
+           "sourceText": "יום עבודה",
+           "values": [
+            "work"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.cushioning",
+         "operator": "in",
+         "sourceText": "נוחות ליום עבודה ארוך",
+         "values": [
+          "moderate",
+          "high"
+         ]
+        }
+       ],
+       "semanticQuery": "נעליים נוחות ליום עבודה ארוך"
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "success",
+      "semanticError": "unavailable",
+      "timingsMs": {
+       "prepare": 38.0,
+       "embed_query": 0.2,
+       "search": 48.0
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "נעלי",
+         "field": "category",
+         "operator": "eq",
+         "value": "footwear",
+         "importance": "must"
+        },
+        {
+         "quote": "נשים",
+         "field": "target_audience",
+         "operator": "contains",
+         "value": "women",
+         "importance": "must"
+        },
+        {
+         "quote": "יום עבודה",
+         "field": "intended_use",
+         "operator": "contains",
+         "value": "work",
+         "importance": "must"
+        },
+        {
+         "quote": "נוחות ליום עבודה ארוך",
+         "field": "cushioning",
+         "operator": "in",
+         "value": [
+          "moderate",
+          "high"
+         ],
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 4,
+        "shown": 4,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "unavailable"
+       },
+       "warnings": [
+        "semantic_unavailable"
+       ],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי עקב רחב עם חרטום מרובע",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "price": "659.90",
+         "matchingVariantCount": 5,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "size": "37",
+           "price": "659.90",
+           "stock": 21
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "38",
+           "price": "659.90",
+           "stock": 28
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "39",
+           "price": "659.90",
+           "stock": 18
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "40",
+           "price": "659.90",
+           "stock": 30
+          }
+         ],
+         "facts": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "effective_price": "659.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 21,
+          "color": "navy",
+          "size": "footwear_eu:37"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "נעלי עקב ברצועת גב",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "price": "414.90",
+         "regularPrice": "519.90",
+         "matchingVariantCount": 9,
+         "matchingVariants": [
+          {
+           "color": "ירוק יער",
+           "size": "37",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 3
+          },
+          {
+           "color": "ירוק יער",
+           "size": "38",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 1
+          },
+          {
+           "color": "ירוק יער",
+           "size": "40",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 5
+          },
+          {
+           "color": "ירוק יער",
+           "size": "41",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 2
+          }
+         ],
+         "facts": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "effective_price": "414.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 3,
+          "color": "forest_green",
+          "size": "footwear_eu:37"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "price": "359.90",
+         "matchingVariantCount": 8,
+         "matchingVariants": [
+          {
+           "color": "אוף-וייט",
+           "size": "36",
+           "price": "359.90",
+           "stock": 7
+          },
+          {
+           "color": "אוף-וייט",
+           "size": "37",
+           "price": "359.90",
+           "stock": 7
+          },
+          {
+           "color": "אוף-וייט",
+           "size": "38",
+           "price": "359.90",
+           "stock": 16
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "36",
+           "price": "359.90",
+           "stock": 7
+          }
+         ],
+         "facts": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "effective_price": "359.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 7,
+          "color": "off_white",
+          "size": "footwear_eu:36"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "price": "279.90",
+         "regularPrice": "349.90",
+         "matchingVariantCount": 11,
+         "matchingVariants": [
+          {
+           "color": "אוף-וייט",
+           "size": "36",
+           "price": "279.90",
+           "regularPrice": "349.90",
+           "stock": 3
+          },
+          {
+           "color": "שוקולד",
+           "size": "38",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 5
+          },
+          {
+           "color": "שוקולד",
+           "size": "39",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 3
+          },
+          {
+           "color": "שוקולד",
+           "size": "41",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 1
+          }
+         ],
+         "facts": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "effective_price": "279.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 3,
+          "color": "off_white",
+          "size": "footwear_eu:36"
+         }
+        }
+       ],
+       "semanticQuery": "נעליים נוחות ליום עבודה ארוך"
+      },
+      "ranking": [
+       {
+        "name": "נעלי עקב רחב עם חרטום מרובע",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "unavailable",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "נעלי עקב ברצועת גב",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "unavailable",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "unavailable",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "unavailable",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 6713.1,
+    "catalogMs": 28.8,
+    "costUsd": 0.021154,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "F2",
+  "kind": "failure",
+  "step": 1,
+  "message": "תיק גב שחור עד 250 שקל",
+  "note": ".NET unreachable: technical answer, never 'no results'",
+  "failure": "dotnet_down",
+  "request": {
+   "originalMessageId": "m1",
+   "message": "תיק גב שחור עד 250 שקל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-def1aa406d17",
+   "replyKind": "technical_error",
+   "text": "מצטער, יש כרגע תקלה טכנית ולא הצלחתי לבדוק את הקטלוג. אפשר לנסות שוב בעוד רגע.",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1590.5,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 13131,
+      "outputTokens": 160,
+      "cacheReadTokens": 11049,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_018cGz5xWyvkfeg4DikmiJWd",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "תיק גב",
+           "values": [
+            "backpacks"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "שחור",
+           "values": [
+            "black"
+           ]
+          },
+          {
+           "field": "effective_price",
+           "operator": "lte",
+           "sourceText": "עד 250 שקל",
+           "values": [
+            "250"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "error",
+      "error": {
+       "code": "tool_unavailable",
+       "message": "technical failure",
+       "recoverable": false
+      },
+      "timingsMs": {},
+      "modelView": {
+       "status": "error",
+       "error": {
+        "code": "tool_unavailable",
+        "message": "technical failure",
+        "recoverable": false
+       }
+      }
+     }
+    ],
+    "totalMs": 3615.3,
+    "catalogMs": 0.1,
+    "costUsd": 0.006869,
+    "stopReason": "tool_unavailable"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": null
+  }
+ },
+ {
+  "scenario": "F3",
+  "kind": "failure",
+  "step": 1,
+  "message": "תיק גב שחור עד 250 שקל",
+  "note": "LLM rejects the key: technical answer, no invented reply",
+  "failure": "llm_auth",
+  "request": {
+   "originalMessageId": "m1",
+   "message": "תיק גב שחור עד 250 שקל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-84e2d855f2b8",
+   "replyKind": "technical_error",
+   "text": "מצטער, יש כרגע תקלה טכנית ולא הצלחתי לבדוק את הקטלוג. אפשר לנסות שוב בעוד רגע.",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 506.0,
+      "outcome": "error:auth_failed"
+     }
+    ],
+    "toolCalls": [],
+    "totalMs": 543.4,
+    "catalogMs": 37.0,
+    "costUsd": 0.0,
+    "stopReason": "llm_auth_failed"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": null,
+   "resultStatus": null
+  }
+ }
+]

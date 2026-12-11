@@ -10,10 +10,21 @@ from app.schemas.skeleton import IndexDocuments, NearestItem
 class DotnetToolError(Exception):
     """A .NET tool call failed. Distinct from 'no results' — a failure is never an empty answer."""
 
-    def __init__(self, message: str, status_code: int | None = None, code: str | None = None) -> None:
+    def __init__(
+        self,
+        message: str,
+        status_code: int | None = None,
+        code: str | None = None,
+        path: str | None = None,
+        title: str | None = None,
+        errors: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.code = code
+        self.path = path  # JSON path of the offending argument (422), when .NET reports one
+        self.title = title  # the business validation message written by .NET (never a stack trace)
+        self.errors = errors  # ASP.NET shape errors: JSON path -> messages (400 without a business code)
 
 
 def create_http_client(base_url: str, tools_token: str, timeout_seconds: float) -> httpx.AsyncClient:
@@ -98,6 +109,12 @@ class DotnetToolsClient:
     async def search(self, envelope: dict[str, Any], correlation_id: str) -> dict[str, Any]:
         return await self._send("POST", "/internal/tools/search", correlation_id, json=envelope)
 
+    async def get_products(self, envelope: dict[str, Any], correlation_id: str) -> dict[str, Any]:
+        return await self._send("POST", "/internal/tools/get-products", correlation_id, json=envelope)
+
+    async def catalog_schema(self, correlation_id: str) -> dict[str, Any]:
+        return await self._send("GET", "/internal/catalog/schema", correlation_id)
+
     async def _send(self, method: str, path: str, correlation_id: str, **kwargs: Any) -> Any:
         try:
             response = await self._http.request(
@@ -109,11 +126,16 @@ class DotnetToolsClient:
             raise DotnetToolError(f".NET unreachable: {path}") from ex
 
         if response.status_code >= 400:
-            code = None
+            problem: dict[str, Any] = {}
             if response.headers.get("content-type", "").startswith("application/problem+json"):
-                code = response.json().get("code")
+                problem = response.json()
             raise DotnetToolError(
-                f".NET returned {response.status_code} for {path}", response.status_code, code
+                f".NET returned {response.status_code} for {path}",
+                response.status_code,
+                problem.get("code"),
+                problem.get("path"),
+                problem.get("title"),
+                problem.get("errors") if isinstance(problem.get("errors"), dict) else None,
             )
 
         return response.json() if response.content else None

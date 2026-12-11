@@ -83,6 +83,15 @@ class Settings(BaseSettings):
     max_tool_calls: int = Field(default=4, ge=1, le=12)  # executed tool calls, whole request
     max_tool_calls_per_round: int = Field(default=3, ge=1, le=6)
 
+    # --- Chat turn deadline (spec §18.2; initial values, measured in G4). Each operation gets
+    # min(its cap, time left before the deadline); no new model call starts after the deadline. ---
+    chat_deadline_seconds: float = Field(default=25.0, gt=0, le=120)
+    chat_llm_timeout_seconds: float = Field(default=15.0, gt=0, le=60)
+    chat_embedding_timeout_seconds: float = Field(default=4.0, gt=0, le=30)
+    chat_tool_timeout_seconds: float = Field(default=5.0, gt=0, le=30)
+    # Candidates per search shown to the model (spec: 5 displayed items per group).
+    chat_result_limit: int = Field(default=5, ge=1, le=20)
+
     @field_validator("llm_provider", "embedding_provider", mode="before")
     @classmethod
     def _blank_means_unset(cls, value: object) -> object:

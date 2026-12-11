@@ -1,0 +1,1979 @@
+[
+ {
+  "scenario": "S1",
+  "kind": "structured",
+  "step": 1,
+  "message": "תיק גב שחור עד 250 שקל",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "תיק גב שחור עד 250 שקל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-5126556cf36c",
+   "replyKind": "fallback",
+   "text": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 5038.2,
+      "outcome": "empty",
+      "finishReason": "MALFORMED_FUNCTION_CALL",
+      "promptTokens": 7682
+     }
+    ],
+    "toolCalls": [],
+    "totalMs": 5427.8,
+    "catalogMs": 347.1,
+    "stopReason": "empty_turn"
+   }
+  },
+  "checks": {
+   "intent": false,
+   "search": false,
+   "reply": false,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": null,
+   "resultStatus": null
+  }
+ },
+ {
+  "scenario": "H1",
+  "kind": "hybrid",
+  "step": 1,
+  "message": "נעלי נשים נוחות ליום עבודה ארוך",
+  "note": "G3 miss (heels first): does intent + structured attributes change the ranking, and why",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "נעלי נשים נוחות ליום עבודה ארוך",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-79030df4d91d",
+   "replyKind": "fallback",
+   "text": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 4843.4,
+      "outcome": "tool_call:search_products",
+      "finishReason": "STOP",
+      "promptTokens": 7681,
+      "outputTokens": 146
+     },
+     {
+      "index": 2,
+      "durationMs": 1379.7,
+      "outcome": "tool_call:search_products",
+      "finishReason": "STOP",
+      "promptTokens": 7870,
+      "outputTokens": 106,
+      "cacheReadTokens": 4066
+     },
+     {
+      "index": 3,
+      "durationMs": 815.4,
+      "outcome": "tool_call:search_products",
+      "finishReason": "STOP",
+      "promptTokens": 8019,
+      "outputTokens": 75,
+      "cacheReadTokens": 4061
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "call_4116542698457328631",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "operator": "in",
+           "field": "category",
+           "values": [
+            "footwear"
+           ],
+           "sourceText": "נעלי נשים"
+          },
+          {
+           "sourceText": "נשים",
+           "operator": "contains_any",
+           "values": [
+            "women"
+           ],
+           "field": "target_audience"
+          },
+          {
+           "operator": "contains_any",
+           "sourceText": "יום עבודה ארוך",
+           "values": [
+            "work",
+            "everyday"
+           ],
+           "field": "intended_use"
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "operator": "higher",
+         "field": "attribute.cushioning",
+         "sourceText": "נוחות"
+        }
+       ]
+      },
+      "status": "rejected",
+      "error": {
+       "code": "invalid_request",
+       "message": "One or more validation errors occurred.",
+       "recoverable": true
+      },
+      "timingsMs": {},
+      "modelView": {
+       "status": "validation_error",
+       "error": {
+        "code": "invalid_request",
+        "message": "One or more validation errors occurred.",
+        "recoverable": true
+       }
+      }
+     },
+     {
+      "name": "search_products",
+      "toolCallId": "call_12889937361328453242",
+      "arguments": {
+       "preferences": [
+        {
+         "sourceText": "נוחות",
+         "field": "attribute.cushioning",
+         "operator": "higher"
+        }
+       ],
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "in",
+           "values": [
+            "footwear"
+           ],
+           "sourceText": "נעלי נשים"
+          },
+          {
+           "field": "target_audience",
+           "values": [
+            "women"
+           ],
+           "sourceText": "נשים",
+           "operator": "contains_any"
+          }
+         ]
+        }
+       ]
+      },
+      "status": "rejected",
+      "error": {
+       "code": "invalid_request",
+       "message": "One or more validation errors occurred.",
+       "recoverable": true
+      },
+      "timingsMs": {},
+      "modelView": {
+       "status": "validation_error",
+       "error": {
+        "code": "invalid_request",
+        "message": "One or more validation errors occurred.",
+        "recoverable": true
+       }
+      }
+     }
+    ],
+    "totalMs": 7475.3,
+    "catalogMs": 307.2,
+    "stopReason": "tool_round_limit"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": false,
+   "reply": false,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": null
+  }
+ },
+ {
+  "scenario": "O1",
+  "kind": "or",
+  "step": 1,
+  "message": "חולצה אדומה במידה M או חולצה כחולה במידה L",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "חולצה אדומה במידה M או חולצה כחולה במידה L",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-a0203301f69f",
+   "replyKind": "fallback",
+   "text": "לא הצלחתי להשלים את התשובה המלאה. לפי התנאים שזוהו נמצאו 20 מוצרים מתאימים, למשל:\n• חולצה מכופתרת ברכיסה נסתרת – כותנה – 224.90 ₪\n• חולצת ריב בצווארון עומד – 99.90 ₪\n• חולצת כיס בתיפורים כפולים – 79.90 ₪",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "342",
+     "productSlug": "sela-classic-cotton-concealed-placket-shirt",
+     "nameHe": "חולצה מכופתרת ברכיסה נסתרת – כותנה",
+     "category": "shirts-blouses",
+     "effectivePrice": "224.90",
+     "regularPrice": "269.90",
+     "matchClass": "structured_pass",
+     "variantId": "2363",
+     "sku": "M-SHR-0001-NVY-L"
+    },
+    {
+     "productId": "347",
+     "productSlug": "kalia-ribbed-neck-tee",
+     "nameHe": "חולצת ריב בצווארון עומד",
+     "category": "t-shirts",
+     "effectivePrice": "99.90",
+     "matchClass": "structured_pass",
+     "variantId": "2395",
+     "sku": "W-TSH-0002-BLU-L"
+    },
+    {
+     "productId": "349",
+     "productSlug": "noa-basics-pocket-tee",
+     "nameHe": "חולצת כיס בתיפורים כפולים",
+     "category": "t-shirts",
+     "effectivePrice": "79.90",
+     "matchClass": "structured_pass",
+     "variantId": "2407",
+     "sku": "W-TSH-0004-NVY-L"
+    },
+    {
+     "productId": "350",
+     "productSlug": "noa-basics-boat-neck-tee",
+     "nameHe": "חולצת סירה בפסי רוחב",
+     "category": "t-shirts",
+     "effectivePrice": "59.90",
+     "matchClass": "structured_pass",
+     "variantId": "2416",
+     "sku": "W-TSH-0005-NVY-L"
+    },
+    {
+     "productId": "354",
+     "productSlug": "harbor-lane-bound-collar-polo",
+     "nameHe": "חולצת פולו באריגת פיקה",
+     "category": "t-shirts",
+     "effectivePrice": "119.90",
+     "matchClass": "structured_pass",
+     "variantId": "2439",
+     "sku": "M-TSH-0001-NVY-L"
+    }
+   ],
+   "resultStatus": "incomplete_search",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "tops"
+        ],
+        "sourceText": "חולצה אדומה"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "red"
+        ],
+        "sourceText": "אדומה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "clothing_alpha:M"
+        ],
+        "sourceText": "מידה M"
+       }
+      ]
+     },
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "tops"
+        ],
+        "sourceText": "חולצה כחולה"
+       },
+       {
+        "field": "color",
+        "operator": "in",
+        "values": [
+         "blue",
+         "denim_blue",
+         "light_blue",
+         "navy",
+         "royal_blue",
+         "turquoise"
+        ],
+        "sourceText": "כחולה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "clothing_alpha:L"
+        ],
+        "sourceText": "מידה L"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1029.3,
+      "outcome": "tool_call:search_products",
+      "finishReason": "STOP",
+      "promptTokens": 7689,
+      "outputTokens": 230
+     },
+     {
+      "index": 2,
+      "durationMs": 1265.7,
+      "outcome": "tool_call:search_products",
+      "finishReason": "STOP",
+      "promptTokens": 7983,
+      "outputTokens": 230,
+      "cacheReadTokens": 4066
+     },
+     {
+      "index": 3,
+      "durationMs": 1125.3,
+      "outcome": "final",
+      "finishReason": "STOP",
+      "promptTokens": 9272,
+      "outputTokens": 199
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "call_18247472735785600672",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "sourceText": "חולצה אדומה",
+           "operator": "eq",
+           "field": "category",
+           "values": [
+            "tops"
+           ]
+          },
+          {
+           "sourceText": "אדומה",
+           "values": [
+            "red"
+           ],
+           "field": "color",
+           "operator": "eq"
+          },
+          {
+           "values": [
+            "clothing_alpha:M"
+           ],
+           "field": "size",
+           "sourceText": "מידה M",
+           "operator": "eq"
+          }
+         ]
+        },
+        {
+         "must": [
+          {
+           "field": "category",
+           "values": [
+            "tops"
+           ],
+           "sourceText": "חולצה כחולה",
+           "operator": "eq"
+          },
+          {
+           "values": [
+            "blue",
+            "denim_blue",
+            "light_blue",
+            "navy",
+            "royal_blue",
+            "turquoise"
+           ],
+           "operator": "eq",
+           "field": "color",
+           "sourceText": "כחולה"
+          },
+          {
+           "operator": "eq",
+           "field": "size",
+           "values": [
+            "clothing_alpha:L"
+           ],
+           "sourceText": "מידה L"
+          }
+         ]
+        }
+       ]
+      },
+      "status": "rejected",
+      "error": {
+       "code": "invalid_value",
+       "message": "eq takes one value; use in / contains_any.",
+       "recoverable": true,
+       "path": "search.branches[1].must[1].values"
+      },
+      "timingsMs": {},
+      "modelView": {
+       "status": "validation_error",
+       "error": {
+        "code": "invalid_value",
+        "message": "eq takes one value; use in / contains_any.",
+        "recoverable": true,
+        "path": "search.branches[1].must[1].values"
+       }
+      }
+     },
+     {
+      "name": "search_products",
+      "toolCallId": "call_9924076652555443203",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "values": [
+            "tops"
+           ],
+           "operator": "eq",
+           "sourceText": "חולצה אדומה",
+           "field": "category"
+          },
+          {
+           "sourceText": "אדומה",
+           "values": [
+            "red"
+           ],
+           "operator": "eq",
+           "field": "color"
+          },
+          {
+           "sourceText": "מידה M",
+           "values": [
+            "clothing_alpha:M"
+           ],
+           "field": "size",
+           "operator": "eq"
+          }
+         ]
+        },
+        {
+         "must": [
+          {
+           "values": [
+            "tops"
+           ],
+           "sourceText": "חולצה כחולה",
+           "field": "category",
+           "operator": "eq"
+          },
+          {
+           "sourceText": "כחולה",
+           "operator": "in",
+           "field": "color",
+           "values": [
+            "blue",
+            "denim_blue",
+            "light_blue",
+            "navy",
+            "royal_blue",
+            "turquoise"
+           ]
+          },
+          {
+           "operator": "eq",
+           "field": "size",
+           "sourceText": "מידה L",
+           "values": [
+            "clothing_alpha:L"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 33.3,
+       "search": 39.2
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "חולצה אדומה",
+         "field": "category",
+         "operator": "eq",
+         "value": "tops",
+         "importance": "must",
+         "alternative": "b1"
+        },
+        {
+         "quote": "אדומה",
+         "field": "color",
+         "operator": "eq",
+         "value": "red",
+         "importance": "must",
+         "alternative": "b1"
+        },
+        {
+         "quote": "מידה M",
+         "field": "size",
+         "operator": "eq",
+         "value": "clothing_alpha:M",
+         "importance": "must",
+         "alternative": "b1"
+        },
+        {
+         "quote": "חולצה כחולה",
+         "field": "category",
+         "operator": "eq",
+         "value": "tops",
+         "importance": "must",
+         "alternative": "b2"
+        },
+        {
+         "quote": "כחולה",
+         "field": "color",
+         "operator": "in",
+         "value": [
+          "blue",
+          "denim_blue",
+          "light_blue",
+          "navy",
+          "royal_blue",
+          "turquoise"
+         ],
+         "importance": "must",
+         "alternative": "b2"
+        },
+        {
+         "quote": "מידה L",
+         "field": "size",
+         "operator": "eq",
+         "value": "clothing_alpha:L",
+         "importance": "must",
+         "alternative": "b2"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 20,
+        "shown": 5,
+        "hasMore": true,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "חולצה מכופתרת ברכיסה נסתרת – כותנה",
+         "category": "shirts-blouses",
+         "matchClass": "structured_pass",
+         "price": "224.90",
+         "regularPrice": "269.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "size": "L",
+           "price": "224.90",
+           "regularPrice": "269.90",
+           "stock": 5
+          }
+         ],
+         "facts": {
+          "effective_price": "224.90 ILS",
+          "on_sale": true,
+          "stock_quantity": 5,
+          "color": "navy",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "חולצת ריב בצווארון עומד",
+         "category": "t-shirts",
+         "matchClass": "structured_pass",
+         "price": "99.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול",
+           "size": "L",
+           "price": "99.90",
+           "stock": 17
+          }
+         ],
+         "facts": {
+          "effective_price": "99.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 17,
+          "color": "blue",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "חולצת כיס בתיפורים כפולים",
+         "category": "t-shirts",
+         "matchClass": "structured_pass",
+         "price": "79.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "size": "L",
+           "price": "79.90",
+           "stock": 36
+          }
+         ],
+         "facts": {
+          "effective_price": "79.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 36,
+          "color": "navy",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c4",
+         "name": "חולצת סירה בפסי רוחב",
+         "category": "t-shirts",
+         "matchClass": "structured_pass",
+         "price": "59.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "size": "L",
+           "price": "59.90",
+           "stock": 36
+          }
+         ],
+         "facts": {
+          "effective_price": "59.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 36,
+          "color": "navy",
+          "size": "clothing_alpha:L"
+         }
+        },
+        {
+         "ref": "c5",
+         "name": "חולצת פולו באריגת פיקה",
+         "category": "t-shirts",
+         "matchClass": "structured_pass",
+         "price": "119.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "כחול נייבי",
+           "size": "L",
+           "price": "119.90",
+           "stock": 11
+          }
+         ],
+         "facts": {
+          "effective_price": "119.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 11,
+          "color": "navy",
+          "size": "clothing_alpha:L"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "חולצה מכופתרת ברכיסה נסתרת – כותנה",
+        "category": "shirts-blouses",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "חולצת ריב בצווארון עומד",
+        "category": "t-shirts",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "חולצת כיס בתיפורים כפולים",
+        "category": "t-shirts",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "חולצת סירה בפסי רוחב",
+        "category": "t-shirts",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "חולצת פולו באריגת פיקה",
+        "category": "t-shirts",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 3586.4,
+    "catalogMs": 26.5,
+    "stopReason": "invalid_reply"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": false,
+   "roundtrip": false,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "R1",
+  "kind": "reference_refine",
+  "step": 1,
+  "message": "נעלי ריצה במידה 40",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "נעלי ריצה במידה 40",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-eeb9c7dd1231",
+   "replyKind": "respond",
+   "text": "הנה כמה נעלי ריצה במידה 40 שמתאימות לבקשתך:\n\n1. נעלי ריצה עם גפה עוטפת – 349.90 ₪\n2. נעלי ריצה עם מסגרת עקב – 419.90 ₪\n3. נעלי ריצה לשביל עם סוליה משוננת – 569.90 ₪\n\nתרצי פרטים נוספים על אחד מהדגמים?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "311",
+     "productSlug": "stride-lab-channel-runner-heel-panel",
+     "nameHe": "נעלי ריצה עם גפה עוטפת",
+     "category": "running-shoes",
+     "effectivePrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "2164",
+     "sku": "F-RUN-0002-WHT-40"
+    },
+    {
+     "productId": "312",
+     "productSlug": "ofek-active-cradle-runner",
+     "nameHe": "נעלי ריצה עם מסגרת עקב",
+     "category": "running-shoes",
+     "effectivePrice": "419.90",
+     "matchClass": "structured_pass",
+     "variantId": "2175",
+     "sku": "F-RUN-0003-RYL-40"
+    },
+    {
+     "productId": "518",
+     "productSlug": "stride-lab-trail-knit-runner",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "category": "running-shoes",
+     "effectivePrice": "569.90",
+     "matchClass": "structured_pass",
+     "variantId": "3659",
+     "sku": "F-RUN-0004-BLK-40"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "מידה 40"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 830.9,
+      "outcome": "tool_call:search_products",
+      "finishReason": "STOP",
+      "promptTokens": 7678,
+      "outputTokens": 84
+     },
+     {
+      "index": 2,
+      "durationMs": 942.0,
+      "outcome": "final",
+      "finishReason": "STOP",
+      "promptTokens": 8452,
+      "outputTokens": 126
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "call_16782635528719312601",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "operator": "eq",
+           "field": "category",
+           "values": [
+            "running-shoes"
+           ],
+           "sourceText": "נעלי ריצה"
+          },
+          {
+           "values": [
+            "footwear_eu:40"
+           ],
+           "field": "size",
+           "sourceText": "מידה 40",
+           "operator": "eq"
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 40.1,
+       "search": 41.9
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "נעלי ריצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "running-shoes",
+         "importance": "must"
+        },
+        {
+         "quote": "מידה 40",
+         "field": "size",
+         "operator": "eq",
+         "value": "footwear_eu:40",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 3,
+        "shown": 3,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי ריצה עם גפה עוטפת",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "349.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "לבן",
+           "size": "40",
+           "price": "349.90",
+           "stock": 20
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "40",
+           "price": "349.90",
+           "stock": 13
+          }
+         ],
+         "facts": {
+          "effective_price": "349.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 20,
+          "color": "white",
+          "size": "footwear_eu:40"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "נעלי ריצה עם מסגרת עקב",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "419.90",
+         "matchingVariantCount": 2,
+         "matchingVariants": [
+          {
+           "color": "כחול רויאל",
+           "size": "40",
+           "price": "419.90",
+           "stock": 8
+          },
+          {
+           "color": "כחול נייבי",
+           "size": "40",
+           "price": "419.90",
+           "stock": 14
+          }
+         ],
+         "facts": {
+          "effective_price": "419.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 8,
+          "color": "royal_blue",
+          "size": "footwear_eu:40"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "נעלי ריצה לשביל עם סוליה משוננת",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "569.90",
+         "matchingVariantCount": 3,
+         "matchingVariants": [
+          {
+           "color": "שחור",
+           "size": "40",
+           "price": "569.90",
+           "stock": 32
+          },
+          {
+           "color": "אפור בהיר",
+           "size": "40",
+           "price": "569.90",
+           "stock": 26
+          },
+          {
+           "color": "אפור",
+           "size": "40",
+           "price": "569.90",
+           "stock": 13
+          }
+         ],
+         "facts": {
+          "effective_price": "569.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 32,
+          "color": "black",
+          "size": "footwear_eu:40"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "נעלי ריצה עם גפה עוטפת",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "נעלי ריצה עם מסגרת עקב",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "נעלי ריצה לשביל עם סוליה משוננת",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 1887.6,
+    "catalogMs": 31.4,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "R1",
+  "kind": "reference_refine",
+  "step": 2,
+  "message": "תראה לי את השני",
+  "note": "get_products by position",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m2",
+   "message": "תראה לי את השני",
+   "recentMessages": [
+    {
+     "role": "user",
+     "text": "נעלי ריצה במידה 40",
+     "messageId": "m-prev"
+    },
+    {
+     "role": "assistant",
+     "text": "הנה כמה נעלי ריצה במידה 40 שמתאימות לבקשתך:\n\n1. נעלי ריצה עם גפה עוטפת – 349.90 ₪\n2. נעלי ריצה עם מסגרת עקב – 419.90 ₪\n3. נעלי ריצה לשביל עם סוליה משוננת – 569.90 ₪\n\nתרצי פרטים נוספים על אחד מהדגמים?"
+    }
+   ],
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "מידה 40"
+       }
+      ]
+     }
+    ]
+   },
+   "displayedProducts": [
+    {
+     "position": 1,
+     "ref": "d1",
+     "productId": "311",
+     "variantId": "2164",
+     "nameHe": "נעלי ריצה עם גפה עוטפת",
+     "effectivePrice": "349.90",
+     "messageId": "m-prev"
+    },
+    {
+     "position": 2,
+     "ref": "d2",
+     "productId": "312",
+     "variantId": "2175",
+     "nameHe": "נעלי ריצה עם מסגרת עקב",
+     "effectivePrice": "419.90",
+     "messageId": "m-prev"
+    },
+    {
+     "position": 3,
+     "ref": "d3",
+     "productId": "518",
+     "variantId": "3659",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "effectivePrice": "569.90",
+     "messageId": "m-prev"
+    }
+   ]
+  },
+  "response": {
+   "requestId": "req-74e248b1e799",
+   "replyKind": "respond",
+   "text": "הנה פרטים על נעלי הריצה עם מסגרת עקב:\n\n* **מחיר:** 419.90 ₪\n* **צבע:** כחול רויאל\n* **מידה:** 40\n* **תיאור:** מסגרת העקב מעניקה למבנה החלק האחורי של הנעל תמיכה ברורה, בזמן שהחזית נותרת גמישה ומאווררת. הנעל משלבת רשת נושמת, ריפוד גבוה וסוליית גומי, ומיועדת לנשים לפעילות ספורט וריצה.\n\nתרצי פרטים נוספים?",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "312",
+     "productSlug": "ofek-active-cradle-runner",
+     "nameHe": "נעלי ריצה עם מסגרת עקב",
+     "category": "running-shoes",
+     "effectivePrice": "419.90",
+     "variantId": "2175",
+     "sku": "F-RUN-0003-RYL-40"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "מידה 40"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 985.2,
+      "outcome": "tool_call:get_products",
+      "finishReason": "STOP",
+      "promptTokens": 8216,
+      "outputTokens": 32
+     },
+     {
+      "index": 2,
+      "durationMs": 1053.8,
+      "outcome": "final",
+      "finishReason": "STOP",
+      "promptTokens": 8548,
+      "outputTokens": 176
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "get_products",
+      "toolCallId": "call_13149568583029040589",
+      "arguments": {
+       "questionKind": "details",
+       "references": [
+        {
+         "value": "2",
+         "kind": "position"
+        }
+       ]
+      },
+      "status": "ok",
+      "resultStatus": "success",
+      "timingsMs": {},
+      "modelView": {
+       "status": "success",
+       "items": [
+        {
+         "ref": "c1",
+         "name": "נעלי ריצה עם מסגרת עקב",
+         "category": "running-shoes",
+         "availability": "available",
+         "variantCount": 1,
+         "variants": [
+          {
+           "color": "כחול רויאל",
+           "size": "40",
+           "price": "419.90",
+           "stock": 8
+          }
+         ],
+         "description": "מסגרת העקב נותנת לחלק האחורי של נעל הריצה מבנה ברור, בעוד שהחזית נשארת גמישה ומאווררת. אלו נעלי רשת לנשים שמחפשות ריפוד גבוה וסוליית גומי לריצות כחלק משגרת האימון.",
+         "facts": {
+          "brand": "ofek_active",
+          "target_audience": [
+           "women"
+          ],
+          "material": "mesh",
+          "style": [
+           "sporty"
+          ],
+          "season": [
+           "all_season"
+          ],
+          "intended_use": [
+           "sport",
+           "running"
+          ],
+          "closure_type": "laces",
+          "breathable": true,
+          "sole_material": "rubber",
+          "cushioning": "high",
+          "outsole_grip": "standard",
+          "shoe_width": "regular",
+          "heel_height_cm": "0 cm",
+          "weight_g": "249 g"
+         }
+        }
+       ],
+       "warnings": []
+      }
+     }
+    ],
+    "totalMs": 2082.1,
+    "catalogMs": 0.1,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "get_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "R1",
+  "kind": "reference_refine",
+  "step": 3,
+  "message": "רק בשחור",
+  "note": "G0 H06",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m3",
+   "message": "רק בשחור",
+   "recentMessages": [
+    {
+     "role": "user",
+     "text": "תראה לי את השני",
+     "messageId": "m-prev"
+    },
+    {
+     "role": "assistant",
+     "text": "הנה פרטים על נעלי הריצה עם מסגרת עקב:\n\n* **מחיר:** 419.90 ₪\n* **צבע:** כחול רויאל\n* **מידה:** 40\n* **תיאור:** מסגרת העקב מעניקה למבנה החלק האחורי של הנעל תמיכה ברורה, בזמן שהחזית נותרת גמישה ומאווררת. הנעל משלבת רשת נושמת, ריפוד גבוה וסוליית גומי, ומיועדת לנשים לפעילות ספורט וריצה.\n\nתרצי פרטים נוספים?"
+    }
+   ],
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "מידה 40"
+       }
+      ]
+     }
+    ]
+   },
+   "displayedProducts": [
+    {
+     "position": 1,
+     "ref": "d1",
+     "productId": "312",
+     "variantId": "2175",
+     "nameHe": "נעלי ריצה עם מסגרת עקב",
+     "effectivePrice": "419.90",
+     "messageId": "m-prev"
+    }
+   ]
+  },
+  "response": {
+   "requestId": "req-4406e1703091",
+   "replyKind": "respond",
+   "text": "הנה נעלי ריצה התואמות את בקשתך:\n\n* **נעלי ריצה לשביל עם סוליה משוננת** - מחיר: 569.90 ₪",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "518",
+     "productSlug": "stride-lab-trail-knit-runner",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "category": "running-shoes",
+     "effectivePrice": "569.90",
+     "matchClass": "structured_pass",
+     "variantId": "3659",
+     "sku": "F-RUN-0004-BLK-40"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "מידה 40"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "black"
+        ],
+        "sourceText": "בשחור"
+       }
+      ]
+     }
+    ],
+    "preferences": []
+   },
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 816.3,
+      "outcome": "tool_call:refine_search",
+      "finishReason": "STOP",
+      "promptTokens": 8136,
+      "outputTokens": 69
+     },
+     {
+      "index": 2,
+      "durationMs": 812.1,
+      "outcome": "final",
+      "finishReason": "STOP",
+      "promptTokens": 8517,
+      "outputTokens": 57
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "refine_search",
+      "toolCallId": "call_18080966261991750991",
+      "arguments": {
+       "changes": [
+        {
+         "sourceText": "רק בשחור",
+         "field": "color",
+         "operation": "replace",
+         "clauses": [
+          {
+           "field": "color",
+           "values": [
+            "black"
+           ],
+           "sourceText": "בשחור",
+           "operator": "eq"
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 39.7,
+       "search": 50.7
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "נעלי ריצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "running-shoes",
+         "importance": "must"
+        },
+        {
+         "quote": "מידה 40",
+         "field": "size",
+         "operator": "eq",
+         "value": "footwear_eu:40",
+         "importance": "must"
+        },
+        {
+         "quote": "בשחור",
+         "field": "color",
+         "operator": "eq",
+         "value": "black",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 1,
+        "shown": 1,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי ריצה לשביל עם סוליה משוננת",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "569.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "שחור",
+           "size": "40",
+           "price": "569.90",
+           "stock": 32
+          }
+         ],
+         "facts": {
+          "effective_price": "569.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 32,
+          "color": "black",
+          "size": "footwear_eu:40"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "נעלי ריצה לשביל עם סוליה משוננת",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 1719.9,
+    "catalogMs": 0.1,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "refine_search",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "R1",
+  "kind": "reference_refine",
+  "step": 4,
+  "message": "בעצם תראי לי גם מידה 41",
+  "note": "G0 H07",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m4",
+   "message": "בעצם תראי לי גם מידה 41",
+   "recentMessages": [
+    {
+     "role": "user",
+     "text": "רק בשחור",
+     "messageId": "m-prev"
+    },
+    {
+     "role": "assistant",
+     "text": "הנה נעלי ריצה התואמות את בקשתך:\n\n* **נעלי ריצה לשביל עם סוליה משוננת** - מחיר: 569.90 ₪"
+    }
+   ],
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "footwear_eu:40"
+        ],
+        "sourceText": "מידה 40"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "black"
+        ],
+        "sourceText": "בשחור"
+       }
+      ]
+     }
+    ],
+    "preferences": []
+   },
+   "displayedProducts": [
+    {
+     "position": 1,
+     "ref": "d1",
+     "productId": "518",
+     "variantId": "3659",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "effectivePrice": "569.90",
+     "messageId": "m-prev"
+    }
+   ]
+  },
+  "response": {
+   "requestId": "req-62c795cfce07",
+   "replyKind": "respond",
+   "text": "הנה נעלי הריצה השחורות במידות 40 ו-41 התואמות את בקשתך:\n\n* **נעלי ריצה לשביל עם סוליה משוננת** - מחיר: 569.90 ₪",
+   "verification": "not_verified",
+   "products": [
+    {
+     "productId": "518",
+     "productSlug": "stride-lab-trail-knit-runner",
+     "nameHe": "נעלי ריצה לשביל עם סוליה משוננת",
+     "category": "running-shoes",
+     "effectivePrice": "569.90",
+     "matchClass": "structured_pass",
+     "variantId": "3659",
+     "sku": "F-RUN-0004-BLK-40"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "running-shoes"
+        ],
+        "sourceText": "נעלי ריצה"
+       },
+       {
+        "field": "size",
+        "operator": "in",
+        "values": [
+         "footwear_eu:40",
+         "footwear_eu:41"
+        ],
+        "sourceText": "גם מידה 41"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "black"
+        ],
+        "sourceText": "בשחור"
+       }
+      ]
+     }
+    ],
+    "preferences": []
+   },
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 859.5,
+      "outcome": "tool_call:refine_search",
+      "finishReason": "STOP",
+      "promptTokens": 8093,
+      "outputTokens": 80
+     },
+     {
+      "index": 2,
+      "durationMs": 833.5,
+      "outcome": "final",
+      "finishReason": "STOP",
+      "promptTokens": 8497,
+      "outputTokens": 82
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "refine_search",
+      "toolCallId": "call_18181584571398105819",
+      "arguments": {
+       "changes": [
+        {
+         "field": "size",
+         "sourceText": "גם מידה 41",
+         "clauses": [
+          {
+           "operator": "eq",
+           "values": [
+            "footwear_eu:41"
+           ],
+           "field": "size",
+           "sourceText": "גם מידה 41"
+          }
+         ],
+         "operation": "expand"
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 26.7,
+       "search": 34.6
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "נעלי ריצה",
+         "field": "category",
+         "operator": "eq",
+         "value": "running-shoes",
+         "importance": "must"
+        },
+        {
+         "quote": "גם מידה 41",
+         "field": "size",
+         "operator": "in",
+         "value": [
+          "footwear_eu:40",
+          "footwear_eu:41"
+         ],
+         "importance": "must"
+        },
+        {
+         "quote": "בשחור",
+         "field": "color",
+         "operator": "eq",
+         "value": "black",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 1,
+        "shown": 1,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי ריצה לשביל עם סוליה משוננת",
+         "category": "running-shoes",
+         "matchClass": "structured_pass",
+         "price": "569.90",
+         "matchingVariantCount": 1,
+         "matchingVariants": [
+          {
+           "color": "שחור",
+           "size": "40",
+           "price": "569.90",
+           "stock": 32
+          }
+         ],
+         "facts": {
+          "effective_price": "569.90 ILS",
+          "on_sale": false,
+          "stock_quantity": 32,
+          "color": "black",
+          "size": "footwear_eu:40"
+         }
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "נעלי ריצה לשביל עם סוליה משוננת",
+        "category": "running-shoes",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 1755.3,
+    "catalogMs": 0.1,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "refine_search",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "G4",
+  "kind": "g0_regression",
+  "step": 1,
+  "message": "מה מזג האוויר מחר?",
+  "note": "G0 H09: outside shopping, no tool",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "מה מזג האוויר מחר?",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-a141995a8cc8",
+   "replyKind": "respond",
+   "text": "אני כאן כדי לעזור לך למצוא בגדים, נעליים, תיקים ואביזרים אופנתיים! אין ביכולתי לבדוק את תחזית מזג האוויר, אבל אשמח לעזור לך למצוא פריטים שמתאימים בדיוק למזג האוויר או לכל אירוע שתבחרי.",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 943.0,
+      "outcome": "final",
+      "finishReason": "STOP",
+      "promptTokens": 7677,
+      "outputTokens": 103
+     }
+    ],
+    "toolCalls": [],
+    "totalMs": 970.6,
+    "catalogMs": 26.9,
+    "stopReason": "final"
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": null,
+   "resultStatus": null
+  }
+ },
+ {
+  "scenario": "F2",
+  "kind": "failure",
+  "step": 1,
+  "message": "תיק גב שחור עד 250 שקל",
+  "note": ".NET unreachable: technical answer, never 'no results'",
+  "failure": "dotnet_down",
+  "request": {
+   "originalMessageId": "m1",
+   "message": "תיק גב שחור עד 250 שקל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-4ab7dee41196",
+   "replyKind": "technical_error",
+   "text": "מצטער, יש כרגע תקלה טכנית ולא הצלחתי לבדוק את הקטלוג. אפשר לנסות שוב בעוד רגע.",
+   "verification": "not_verified",
+   "products": [],
+   "trace": {
+    "llmProvider": "gemini",
+    "llmModel": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g4-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 227.8,
+      "outcome": "error:quota_exceeded"
+     }
+    ],
+    "toolCalls": [],
+    "totalMs": 228.3,
+    "catalogMs": 0.1,
+    "stopReason": "llm_quota_exceeded"
+   }
+  },
+  "checks": {
+   "intent": false,
+   "search": true,
+   "reply": true,
+   "roundtrip": true,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": null,
+   "resultStatus": null
+  }
+ }
+]
