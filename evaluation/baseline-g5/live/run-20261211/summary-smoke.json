@@ -1,0 +1,10 @@
+{
+ "phase": "smoke",
+ "turnsRun": 5,
+ "stop": null,
+ "phaseSpentUsd": 0.19238,
+ "ledgerSpentUsd": 0.19238,
+ "refused": 0,
+ "finishedAt": "2026-12-11T13:16:13+00:00",
+ "minutes": 0.75
+}

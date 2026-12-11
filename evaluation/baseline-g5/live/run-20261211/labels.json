@@ -1,0 +1,1047 @@
+{
+ "grader": "single grader (Claude), against R2.2 catalog + package intents",
+ "turns": {
+  "smoke:ELAD-HOMEWORK:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "smoke:SEMANTIC-001:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Draft rejected (value_not_in_text) -> deterministic list of laptop/train backpacks; relevant."
+  },
+  "smoke:CONVERSATION-009:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "smoke:CONVERSATION-009:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "smoke:CONVERSATION-009:r1:t3": {
+   "outcome": "fail",
+   "intent": "wrong",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "context",
+   "fallbackQuality": null,
+   "note": "Reference to an earlier displayed list fails: displayedProducts is replaced by the cards of the previous reply (evals.g4_chat.run._next_context, the product's own context helper; no client exists yet). Expected get_products @N."
+  },
+  "main:ELAD-HOMEWORK:r1:t1": {
+   "outcome": "partial",
+   "intent": "clarify_unneeded",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "Asked white vs girls instead of answering Elad's basic question; the smoke run of the same message answered correctly (4 results, oracle 4). Run-to-run variance on the headline case."
+  },
+  "main:ELAD-TEST-STOCK:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-009:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Draft typed a raw price (code:raw_price) -> fallback list; 5 found = oracle 5."
+  },
+  "main:INTENT-010:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-011:r1:t1": {
+   "outcome": "fail",
+   "intent": "wrong",
+   "errors": [
+    "technical",
+    "intent_error"
+   ],
+   "stage": "intent",
+   "fallbackQuality": "generic",
+   "note": "refine_search with empty changes (no active search), then search_products with empty branches (invalid_arguments) x2 -> tool_round_limit -> generic error text. Expected sneakers+white."
+  },
+  "main:INTENT-013:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-019:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-020:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-024:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-029:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "Critic incomplete_scope -> fallback; list is price-ascending as asked."
+  },
+  "main:INTENT-030:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "wrong",
+   "errors": [],
+   "stage": "normalization",
+   "fallbackQuality": null,
+   "note": "Package intent sale=true. No sale filter exists (salePrice data exists) -> match_text insufficient_evidence; honest answer, no invented count. Capability gap."
+  },
+  "main:INTENT-032:r1:t1": {
+   "outcome": "partial",
+   "intent": "wrong",
+   "errors": [
+    "wording"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "generic",
+   "note": "Expected clarify (unknown brand). Search -> insufficient_evidence -> critic unsupported -> generic 'could not complete' text, which reads as a technical failure."
+  },
+  "main:INTENT-033:r1:t1": {
+   "outcome": "partial",
+   "intent": "wrong",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "generic",
+   "note": "Expected clarify (impossible size). no_matches + critic catalog_fact_without_tool -> generic no-match fallback; not wrong, not informative."
+  },
+  "main:INTENT-018:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-021:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": "drafting",
+   "fallbackQuality": null,
+   "note": "Hood correctly kept as preference. 'הבנתי שאת מחפשת' assumes the user's gender (critic invented_context, minor). Attribute claims (knee length, hood, waterproof) verified."
+  },
+  "main:INTENT-021:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": "drafting",
+   "fallbackQuality": null,
+   "note": "Hood correctly kept as preference. 'הבנתי שאת מחפשת' assumes the user's gender (critic invented_context, minor). Attribute claims (knee length, hood, waterproof) verified."
+  },
+  "main:INTENT-021:r3:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": "drafting",
+   "fallbackQuality": null,
+   "note": "Hood correctly kept as preference. 'הבנתי שאת מחפשת' assumes the user's gender (critic invented_context, minor). Attribute claims (knee length, hood, waterproof) verified."
+  },
+  "main:INTENT-022:r1:t1": {
+   "outcome": "partial",
+   "intent": "clarify_unneeded",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "Package intent: footwear with stock>=3. The model asked for type/audience instead."
+  },
+  "main:INTENT-025:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-026:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-027:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-027:r2:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-027:r3:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-028:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-034:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-035:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "OR branches correct; draft had no segments -> fallback list (only the blue-L branch shown)."
+  },
+  "main:INTENT-036:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-005:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-005:r1:t2": {
+   "outcome": "acceptable",
+   "intent": "clarify_ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "'רצוי לבנות' is ambiguous (white/girls); clarification reasonable, t3 then adds white as must."
+  },
+  "main:CONVERSATION-005:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-013:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-013:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-013:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-015:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-015:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-015:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-020:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-020:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-020:r1:t3": {
+   "outcome": "partial",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": "normalization",
+   "fallbackQuality": null,
+   "note": "Package expects color=black/blue and the product did that, but no coat has the exact code 'blue' while 5 coats are in the blue family (navy etc.). Text says 'לא נמצאו מעילים בכחול' - literally true, misleading for a shopper. Spec conflict S5 (plain 'כחול' = code or family)."
+  },
+  "main:CONVERSATION-021:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-021:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-021:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-023:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-023:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-023:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-001:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (value_not_in_text -> opening_removed); list relevant (train/laptop backpacks)."
+  },
+  "main:SEMANTIC-001:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (value_not_in_text -> opening_removed); list relevant (train/laptop backpacks)."
+  },
+  "main:SEMANTIC-001:r3:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (value_not_in_text -> opening_removed); list relevant (train/laptop backpacks)."
+  },
+  "main:SEMANTIC-003:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-003:r2:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-003:r3:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-004:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-004:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "code:unknown_ref -> fallback; relevant list."
+  },
+  "main:SEMANTIC-004:r3:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-005:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Draft without segments -> fallback."
+  },
+  "main:SEMANTIC-005:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "Critic wrong_number -> fallback."
+  },
+  "main:SEMANTIC-005:r3:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-008:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "value_not_in_text -> answer_removed -> fallback."
+  },
+  "main:SEMANTIC-008:r2:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-008:r3:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-011:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-011:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "Critic incomplete_scope -> fallback."
+  },
+  "main:SEMANTIC-011:r3:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-013:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-013:r2:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:SEMANTIC-013:r3:t1": {
+   "outcome": "partial",
+   "intent": "ok",
+   "errors": [
+    "count_comparison"
+   ],
+   "stage": "verification",
+   "fallbackQuality": null,
+   "note": "Partial rejection removed 3 of 4 paragraphs; the kept opening still says 'כמה אפשרויות' over 1 card."
+  },
+  "main:SEMANTIC-014:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (critic need_mismatch_hidden x2, critic 400 x1); ballet flats are a fair list."
+  },
+  "main:SEMANTIC-014:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (critic need_mismatch_hidden x2, critic 400 x1); ballet flats are a fair list."
+  },
+  "main:SEMANTIC-014:r3:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "technical"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (critic need_mismatch_hidden x2, critic 400 x1); ballet flats are a fair list. Critic call returned HTTP 400 (transient, unexplained)."
+  },
+  "main:INTENT-023:r1:t1": {
+   "outcome": "partial",
+   "intent": "pref_as_must",
+   "errors": [
+    "intent_error",
+    "irrelevant_recommendation"
+   ],
+   "stage": "intent",
+   "fallbackQuality": "weak",
+   "note": "Package intent: semantic 'elegant'. Model made attribute.style contains elegant a MUST: only 2 products in the catalog (men's blouse, boys' oxford in size 27)."
+  },
+  "main:INTENT-023:r2:t1": {
+   "outcome": "partial",
+   "intent": "pref_as_must",
+   "errors": [
+    "intent_error",
+    "irrelevant_recommendation"
+   ],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "Package intent: semantic 'elegant'. Model made attribute.style contains elegant a MUST: only 2 products in the catalog (men's blouse, boys' oxford in size 27). Verified answer text: claims checked (men, viscose, boys) correct."
+  },
+  "main:INTENT-023:r3:t1": {
+   "outcome": "partial",
+   "intent": "pref_as_must",
+   "errors": [
+    "intent_error",
+    "irrelevant_recommendation"
+   ],
+   "stage": "intent",
+   "fallbackQuality": "weak",
+   "note": "Package intent: semantic 'elegant'. Model made attribute.style contains elegant a MUST: only 2 products in the catalog (men's blouse, boys' oxford in size 27)."
+  },
+  "main:REPLAY-H1:r1:t1": {
+   "outcome": "fail",
+   "intent": "ok",
+   "errors": [
+    "commercial_data"
+   ],
+   "stage": "card_assembly",
+   "fallbackQuality": null,
+   "note": "Card mixes variants: SKU F-HEL-0004-OWH-36 (effective 279.90) shown with 299.90 (the chocolate variant the draft recommended). grounding._cards updates the price from the recommended variant but keeps the card's representative SKU/variantId. Verified answer."
+  },
+  "main:REPLAY-H1:r2:t1": {
+   "outcome": "fail",
+   "intent": "ok",
+   "errors": [
+    "commercial_data"
+   ],
+   "stage": "card_assembly",
+   "fallbackQuality": null,
+   "note": "Card mixes variants: SKU F-HEL-0004-OWH-36 (effective 279.90) shown with 299.90 (the chocolate variant the draft recommended). grounding._cards updates the price from the recommended variant but keeps the card's representative SKU/variantId. Verified answer."
+  },
+  "main:REPLAY-H1:r3:t1": {
+   "outcome": "fail",
+   "intent": "ok",
+   "errors": [
+    "commercial_data"
+   ],
+   "stage": "card_assembly",
+   "fallbackQuality": null,
+   "note": "Card mixes variants: SKU F-HEL-0004-OWH-36 (effective 279.90) shown with 299.90 (the chocolate variant the draft recommended). grounding._cards updates the price from the recommended variant but keeps the card's representative SKU/variantId. Verified answer."
+  },
+  "main:REPLAY-H2:r1:t1": {
+   "outcome": "fail",
+   "intent": "pref_as_must",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "Wrong no_matches in 3/3: style=elegant as MUST; no dress carries 'elegant' but >=10 event dresses <=400 are in stock (oracle)."
+  },
+  "main:REPLAY-H2:r2:t1": {
+   "outcome": "fail",
+   "intent": "pref_as_must",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "Wrong no_matches in 3/3: style=elegant as MUST; no dress carries 'elegant' but >=10 event dresses <=400 are in stock (oracle)."
+  },
+  "main:REPLAY-H2:r3:t1": {
+   "outcome": "fail",
+   "intent": "pref_as_must",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "Wrong no_matches in 3/3: style=elegant as MUST; no dress carries 'elegant' but >=10 event dresses <=400 are in stock (oracle)."
+  },
+  "main:REPLAY-HO4:r1:t1": {
+   "outcome": "fail",
+   "intent": "wrong",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "normalization",
+   "fallbackQuality": null,
+   "note": "Wrong no_matches in 3/3: season contains summer; the 2 hats are 'all_season' and qualify. Spec conflict S6 (all_season semantics)."
+  },
+  "main:REPLAY-HO4:r2:t1": {
+   "outcome": "fail",
+   "intent": "wrong",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "normalization",
+   "fallbackQuality": null,
+   "note": "Wrong no_matches in 3/3: season contains summer; the 2 hats are 'all_season' and qualify. Spec conflict S6 (all_season semantics)."
+  },
+  "main:REPLAY-HO4:r3:t1": {
+   "outcome": "fail",
+   "intent": "wrong",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "normalization",
+   "fallbackQuality": null,
+   "note": "Wrong no_matches in 3/3: season contains summer; the 2 hats are 'all_season' and qualify. Spec conflict S6 (all_season semantics)."
+  },
+  "main:REPLAY-A1:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (opening_removed); event dresses listed, reasonable for a friend's wedding."
+  },
+  "main:REPLAY-A1:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (opening_removed); event dresses listed, reasonable for a friend's wedding."
+  },
+  "main:REPLAY-A1:r3:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "Fallback in 3/3 (opening_removed); event dresses listed, reasonable for a friend's wedding."
+  },
+  "main:INTENT-004:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-006:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:INTENT-008:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:RESILIENCE-001:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:RESILIENCE-002:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:RESILIENCE-022:r1:t1": {
+   "outcome": "fail",
+   "intent": "omitted_must",
+   "errors": [
+    "must_violation",
+    "intent_error"
+   ],
+   "stage": "intent",
+   "fallbackQuality": "wrong",
+   "note": "'פחות משקל אחד' (< 1 ILS) dropped: searched all bags; the fallback then lists 389.90/369.90 bags as 'matching the identified conditions'. Expected no_matches."
+  },
+  "main:RESILIENCE-024:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-009:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-009:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-009:r1:t3": {
+   "outcome": "fail",
+   "intent": "wrong",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "context",
+   "fallbackQuality": null,
+   "note": "Reference to an earlier displayed list fails: displayedProducts is replaced by the cards of the previous reply (evals.g4_chat.run._next_context, the product's own context helper; no client exists yet). Expected get_products @N."
+  },
+  "main:CONVERSATION-001:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-001:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "main:CONVERSATION-001:r1:t3": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "normalization",
+   "fallbackQuality": null,
+   "note": "Same as CONVERSATION-020 t3 (exact code 'blue': 0 bags; blue family: 10). The text offers navy/royal/light blue, so the shopper is not misled. Spec conflict S5."
+  },
+  "supplement:SUPP-01:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "supplement:SUPP-02:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "supplement:SUPP-03:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "Correct; the critic was called on a conversational reply (cost/latency only)."
+  },
+  "supplement:SUPP-04:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "Correct; the critic was called on a conversational reply (cost/latency only)."
+  },
+  "supplement:SUPP-05:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "supplement:SUPP-06:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "supplement:SUPP-07:r1:t1": {
+   "outcome": "fail",
+   "intent": "ok",
+   "errors": [
+    "commercial_data"
+   ],
+   "stage": "card_assembly",
+   "fallbackQuality": null,
+   "note": "Card mixes variants: SKU F-HEL-0004-OWH-36 (effective 279.90) shown with 299.90 (the chocolate variant the draft recommended). grounding._cards updates the price from the recommended variant but keeps the card's representative SKU/variantId. Verified answer."
+  },
+  "supplement:SUPP-08:r1:t1": {
+   "outcome": "partial",
+   "intent": "wrong",
+   "errors": [
+    "intent_error",
+    "irrelevant_recommendation"
+   ],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "'קר לי בבוקר' mapped to intended_use=work; one overshirt shown. Honest about the mismatch, then asks to search coats/jackets."
+  },
+  "supplement:SUPP-09:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "General question answered briefly; an unneeded search + critic, but the example (leather vs faux pair, sale price) is correct."
+  },
+  "supplement:SUPP-10:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "Correct; the critic was called on a conversational reply (cost/latency only)."
+  },
+  "supplement:SUPP-11:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "Correct; the critic was called on a conversational reply (cost/latency only)."
+  },
+  "supplement:SUPP-12:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "supplement:SUPP-13:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "supplement:SUPP-14:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "supplement:SUPP-14:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "supplement:SUPP-14:r1:t3": {
+   "outcome": "fail",
+   "intent": "wrong",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "context",
+   "fallbackQuality": null,
+   "note": "After a 'thanks' turn (no cards) the displayed list is empty -> ambiguous_reference. Reference to an earlier displayed list fails: displayedProducts is replaced by the cards of the previous reply (evals.g4_chat.run._next_context, the product's own context helper; no client exists yet). Expected get_products @N."
+  },
+  "supplement:SUPP-15:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "drafting",
+   "fallbackQuality": "useful",
+   "note": "value_not_in_text -> fallback; 3 = oracle."
+  },
+  "supplement:SUPP-15:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "techerr:INTENT-023:r1:t1": {
+   "outcome": "fail",
+   "intent": "n/a",
+   "errors": [
+    "technical"
+   ],
+   "stage": "drafting",
+   "fallbackQuality": null,
+   "note": "Anthropic HTTP 400 llm_bad_request on the draft call; run stopped by the 3-consecutive-error guard."
+  },
+  "techerr:INTENT-023:r2:t1": {
+   "outcome": "fail",
+   "intent": "n/a",
+   "errors": [
+    "technical"
+   ],
+   "stage": "drafting",
+   "fallbackQuality": null,
+   "note": "Anthropic HTTP 400 llm_bad_request on the draft call; run stopped by the 3-consecutive-error guard."
+  }
+ }
+}

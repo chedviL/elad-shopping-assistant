@@ -54,6 +54,12 @@ if (Test-Path $catalogDir) { $catalogMount = @('-v', "${catalogDir}:/src/catalog
 # the G3 real-embedding tests must run (a missing or broken file fails them instead of skipping).
 if (Test-Path "${catalogDir}\embeddings\r2.2-documents.gemini-embedding-2.768.task-prefix-v1.json") { $catalogMount += @('-e', 'REQUIRE_R22_EMBEDDINGS=1') }
 if ($env:ELAD_EVAL_IO_DIR) { $catalogMount += @('-v', "$($env:ELAD_EVAL_IO_DIR):/src/eval-io", '-e', 'EVAL_IO_DIR=/src/eval-io') }
+# ELAD_EVAL_LIVE_PORT  live evaluation host only: publishes this port on 127.0.0.1 (never on other interfaces) and passes
+#                      it as EVAL_LIVE_PORT (backend/Shopping.Tests.Integration/Evaluation/EvaluationLiveHost.cs).
+if ($env:ELAD_EVAL_LIVE_PORT) {
+    if ($env:ELAD_EVAL_LIVE_PORT -notmatch '^[0-9]{4,5}$') { Write-Host "Refusing live port '$($env:ELAD_EVAL_LIVE_PORT)'"; exit 126 }
+    $catalogMount += @('-p', "127.0.0.1:$($env:ELAD_EVAL_LIVE_PORT):$($env:ELAD_EVAL_LIVE_PORT)", '-e', "EVAL_LIVE_PORT=$($env:ELAD_EVAL_LIVE_PORT)")
+}
 
 docker run --rm @catalogMount `
     --memory 2g --memory-swap 2g `

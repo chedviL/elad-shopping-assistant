@@ -1,0 +1,10 @@
+{
+ "phase": "supplement",
+ "turnsRun": 18,
+ "stop": null,
+ "phaseSpentUsd": 0.354052,
+ "ledgerSpentUsd": 3.85402,
+ "refused": 0,
+ "finishedAt": "2026-12-11T13:38:25+00:00",
+ "minutes": 1.8
+}

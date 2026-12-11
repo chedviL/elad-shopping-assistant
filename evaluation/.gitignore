@@ -1,3 +1,6 @@
 runs/
 package/catalog.json
 .venv/
+# Local run logs and live-host runtime state (local paths, PIDs; not evidence)
+*.log
+live-runs/

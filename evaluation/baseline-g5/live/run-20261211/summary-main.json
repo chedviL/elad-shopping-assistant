@@ -1,0 +1,10 @@
+{
+ "phase": "main",
+ "turnsRun": 28,
+ "stop": null,
+ "phaseSpentUsd": 0.743059,
+ "ledgerSpentUsd": 3.499967,
+ "refused": 0,
+ "finishedAt": "2026-12-11T13:36:20+00:00",
+ "minutes": 3.56
+}
