@@ -1,9 +1,8 @@
 """Wire contracts of one chat turn: `POST /internal/ai/chat` (search spec §4.2, P0 subset).
 
 Python is stateless between turns: the caller (.NET, later) owns the conversation state and sends the trusted
-context; the response returns the new active search for the caller to keep. The answer text is PRELIMINARY
-(`verification = not_verified`): the natural response contract and claim verification come after G0B
-(spec §17).
+context; the response returns the new active search for the caller to keep. The answer text is natural prose
+checked before release (spec §17): `verification` says how (verified / repaired / not_required / fallback).
 """
 
 from typing import Any, Literal
@@ -45,7 +44,11 @@ class ChatRequest(_Camel):
     displayed_products: list[DisplayedProduct] = Field(default_factory=list, max_length=20)
 
 
-ReplyKind = Literal["respond", "clarify", "unsupported", "fallback", "technical_error"]
+ReplyKind = Literal["answer", "respond", "clarify", "unsupported", "fallback", "technical_error"]
+# verified = natural text, every check passed; repaired = flagged paragraphs deleted, the rest passed;
+# not_required = conversational text without store facts (no audit); fallback = deterministic server text;
+# not_verified = technical error (no text to verify).
+Verification = Literal["verified", "repaired", "not_required", "fallback", "not_verified"]
 
 
 class ProductCard(_Camel):
@@ -60,6 +63,7 @@ class ProductCard(_Camel):
     match_class: str | None = None
     variant_id: str | None = None
     sku: str | None = None
+    ref: str | None = None  # request-local ref (c1...) the answer used for it
 
 
 class ToolTrace(_Camel):
@@ -99,14 +103,19 @@ class TurnTrace(_Camel):
     total_ms: float = 0.0
     catalog_ms: float | None = None  # Registry snapshot (cached after the first turn)
     cost_usd: float | None = None
+    finalize_ms: list[float] = Field(default_factory=list)  # live .NET rechecks of the answer
     stop_reason: str | None = None  # why the loop ended (final, budget, deadline, provider_error, ...)
+    audit_prompt_version: str | None = None
+    # Draft, deterministic/live/audit findings, removed paragraphs and the route
+    # (spec §17.5 verificationReport).
+    grounding: dict[str, Any] | None = None
 
 
 class ChatResponse(_Camel):
     request_id: str
     reply_kind: ReplyKind
     text: str
-    verification: Literal["not_verified"] = "not_verified"
+    verification: Verification = "not_verified"
     products: list[ProductCard] = Field(default_factory=list)
     result_status: str | None = None
     active_search: dict[str, Any] | None = None

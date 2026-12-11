@@ -8,15 +8,17 @@ code comments point to it. Decisions taken and verified results are recorded in 
 > catalog release against contract v2.1 and imports it, insert-only and idempotent, into a separate local demo
 > database (`shopping_demo`); a description-only release (R2.2) is applied with `update-descriptions`. Schema: [docs/DATABASE.md](docs/DATABASE.md); import format and tool:
 > [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md). Images, embeddings and search are not part of this phase.
-> **Phase 4 (search) in progress — G0, G1/G2 and G3 (semantic + combined search) approved; G4 (LLM connected to the real search tools) done, awaiting review**: typed
+> **Phase 4 (search) in progress — G0, G1/G2 and G3 (semantic + combined search) approved; G4 (LLM connected to the real search tools) approved; G0B + G5 (verified natural answer) done, under independent engineering review**: typed
 > contracts and normalization against the live Registry, and a structured search engine on PostgreSQL (same-SKU
 > matching, three-valued missing values, exact counts), exposed as internal tools `GET /internal/catalog/schema`,
 > `POST /internal/tools/search`, `POST /internal/tools/get-products`. G3 adds `POST /internal/tools/search/prepare`, exact
 > cosine ranking (pgvector, filter first, no approximate index) over a Gemini index of the whole catalog, and the indexing
 > endpoints `/internal/index/*` used by `python -m app.indexing`. G4 adds the AI orchestrator (`ai-service/app/chat`,
 > `POST /internal/ai/chat`, stateless, service token): native tool calling with the G0 `lean` contract against the real
-> tools, call/time budgets, typed tool errors. Its reply is a basic draft marked `not_verified`; the verified answer flow
-> comes after G0B. No public chat endpoint or UI yet.
+> tools, call/time budgets, typed tool errors. G5 turns the reply into a verified natural answer: the model writes a
+> structured draft with price/stock placeholders, Python checks it, .NET re-checks the exact SKUs on live rows
+> (`POST /internal/tools/finalize`), one Claude audit reviews the whole text, and unsupported paragraphs are deleted or a
+> deterministic fallback is shown (`verification`: verified / repaired / not_required / fallback). No public chat endpoint or UI yet.
 > Contract experiment: `ai-service/evals/g0_contract/`; results and decisions in docs/PROGRESS.md.
 > The Phase 1 diagnostics page, `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table
 > are still temporary and are enabled only in Development.
@@ -109,10 +111,10 @@ uv run python -m evals.g3_semantic.run --base-url http://localhost:5081   # retr
 The exported vector files (local, git-ignored) let the .NET tests replay the real index offline; each vector is bound to
 its product slug, content hash and builder version and is rejected if the document changed.
 
-## Chat orchestrator (G4)
+## Chat orchestrator (G4) and verified answer (G5)
 
 `POST /internal/ai/chat` on the AI service (internal, service token) runs one bounded turn: LLM → real .NET tool(s) →
-basic draft answer, with a full trace (tool arguments, model view of the results, timings, token cost). Set
+draft → checks → `finalize` → audit → verified answer, with a full trace (tool arguments, model view of the results, timings, token cost). Set
 `LLM_PROVIDER=anthropic` (primary) or `gemini` (fallback); embeddings stay on Gemini.
 
 ```powershell
@@ -121,6 +123,8 @@ cd ai-service
 uv run python -m evals.g4_chat.run --base-url http://localhost:5081 --llm anthropic --max-cost-usd 1   # real model, billed; [--cases E1,H1,...]
 uv run python -m evals.g4_chat.h1_variants --base-url http://localhost:5081                           # H1 variants straight to .NET (no LLM)
 uv run python -m evals.g4_chat.traces evals/g4_chat/results/<run> ../docs/results/g4/traces.md E1.1,H1.1   # readable traces of chosen turns
+uv run python -m evals.g0b_response.mutations --base-url http://localhost:5081 --max-cost-usd 0.5   # G0B: 19 broken/valid drafts on a real result, billed
+uv run python -m evals.g0b_response.live --base-url http://localhost:5081 --max-cost-usd 1.2        # G5: real questions + held-out, billed; [--cases E1,HO1,...]
 ```
 
 ## Tests

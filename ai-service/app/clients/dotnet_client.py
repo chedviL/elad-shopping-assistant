@@ -112,6 +112,9 @@ class DotnetToolsClient:
     async def get_products(self, envelope: dict[str, Any], correlation_id: str) -> dict[str, Any]:
         return await self._send("POST", "/internal/tools/get-products", correlation_id, json=envelope)
 
+    async def finalize(self, envelope: dict[str, Any], correlation_id: str) -> dict[str, Any]:
+        return await self._send("POST", "/internal/tools/finalize", correlation_id, json=envelope)
+
     async def catalog_schema(self, correlation_id: str) -> dict[str, Any]:
         return await self._send("GET", "/internal/catalog/schema", correlation_id)
 

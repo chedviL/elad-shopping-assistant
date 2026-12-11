@@ -1,0 +1,13 @@
+{
+ "auditPrompt": "g5-a2",
+ "model": "claude-sonnet-5-5",
+ "cases": 19,
+ "ok": 15,
+ "blockCases": 14,
+ "blocked": 14,
+ "publishCases": 5,
+ "publishedNatural": 1,
+ "leaks": 0,
+ "auditCalls": 17,
+ "costUsd": 0.2226
+}

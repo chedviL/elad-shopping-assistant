@@ -157,6 +157,77 @@ public sealed class SearchToolsApiTests(PostgresFixture postgres) : IAsyncLifeti
         Assert.Equal((int)json["coverage"]!["structuredEligibleProducts"]!, (int)again["coverage"]!["structuredEligibleProducts"]!);
     }
 
+    // ------------------------------------------------------------------------------------------------ finalize
+
+    private async Task<HttpResponseMessage> Finalize(object? search, object[] items, object[] values, object[] predicates) =>
+        await Post("/internal/tools/finalize", new { contractVersion = "1.0", requestId = "req-fin", schemaVersion = (string?)null,
+            search, items, values, predicates });
+
+    private static string Id(long id) => id.ToString(CultureInfo.InvariantCulture);
+
+    [Fact]
+    public async Task Finalize_rechecks_the_exact_skus_on_live_rows_and_formats_and_compares_values_in_dotnet()
+    {
+        // Spec §21.1: WHT-38 regular 359.90 sale 279.90 stock 32; BEI-38 349.90 stock 25; NVY-40 349.90 stock 0.
+        var product = await ProductId("stride-lab-leather-court-seam-sneaker");
+        var (white, beige, navy) = (await VariantId("F-SNK-0001-WHT-38"), await VariantId("F-SNK-0001-BEI-38"), await VariantId("F-SNK-0001-NVY-40"));
+        var search = new { branches = new[] { new { must = new[]
+        {
+            Clause("category", "eq", ["casual-sneakers"], "סניקרס"),
+            Clause("size", "eq", ["footwear_eu:38"], "במידה 38"),
+            Clause("effective_price", "lte", ["300"], "עד 300"),
+        } } } };
+        object Item(string reference, long variant) => new { @ref = reference, productId = Id(product), variantId = Id(variant) };
+        object Value(string reference, long variant, string field, string? expected) =>
+            new { @ref = reference, productId = Id(product), variantId = Id(variant), field, expected };
+
+        var json = await Json(await Finalize(search,
+            [Item("c1", white), Item("c2", beige), Item("c3", navy)],
+            [Value("c1.v1.price", white, "effective_price", "279.90"), Value("c1.v1.regularPrice", white, "regular_price", "359.90"),
+             Value("c1.v1.stock", white, "stock_quantity", "32"), Value("c2.v1.price", beige, "effective_price", "300.00")],
+            [new { id = "cl1", op = "lt", operands = new[] { "c1.v1.price", "c2.v1.price" } },
+             new { id = "cl2", op = "gt", operands = new[] { "c1.v1.price", "c2.v1.price" } },
+             new { id = "cl3", op = "value", operands = new[] { "c1.v1.price" } }]), HttpStatusCode.OK);
+
+        var items = json["items"]!.AsArray().ToDictionary(i => (string)i!["ref"]!, i => (string)i!["status"]!);
+        Assert.Equal("eligible", items["c1"]);     // every hard requirement holds on the live SKU
+        Assert.Equal("ineligible", items["c2"]);   // 349.90 > 300: the same evaluator as the search says no
+        Assert.Equal("unavailable", items["c3"]);  // stock 0 is never recommended
+        var values = json["values"]!.AsArray().ToDictionary(v => (string)v!["ref"]!, v => v!);
+        Assert.Equal("279.90 ₪", (string)values["c1.v1.price"]["displayValue"]!);
+        Assert.Equal("current", (string)values["c1.v1.price"]["status"]!);
+        Assert.Equal("359.90 ₪", (string)values["c1.v1.regularPrice"]["displayValue"]!);
+        Assert.Equal("32", (string)values["c1.v1.stock"]["displayValue"]!);
+        Assert.Equal("changed", (string)values["c2.v1.price"]["status"]!);  // the model saw 300.00; live is 349.90
+        Assert.Equal("349.90", (string)values["c2.v1.price"]["value"]!);
+        var verdicts = json["predicates"]!.AsArray().ToDictionary(p => (string)p!["id"]!, p => (string)p!["verdict"]!);
+        Assert.Equal(("verified", "failed", "verified"), (verdicts["cl1"], verdicts["cl2"], verdicts["cl3"]));
+    }
+
+    [Fact]
+    public async Task Finalize_rejects_unknown_operations_refs_and_fields_and_search_candidates_carry_the_description()
+    {
+        var product = await ProductId("stride-lab-leather-court-seam-sneaker");
+        var white = await VariantId("F-SNK-0001-WHT-38");
+        object[] values = [new { @ref = "a", productId = Id(product), variantId = Id(white), field = "effective_price", expected = (string?)null }];
+        var unknownOp = await Json(await Finalize(null, [], values, [new { id = "p", op = "divide", operands = new[] { "a", "a" } }]),
+            HttpStatusCode.UnprocessableEntity);
+        Assert.Equal("unsupported_operation", (string)unknownOp["code"]!);
+        var unknownRef = await Json(await Finalize(null, [], values, [new { id = "p", op = "lt", operands = new[] { "a", "zz" } }]),
+            HttpStatusCode.UnprocessableEntity);
+        Assert.Equal("unknown_ref", (string)unknownRef["code"]!);
+        object[] badField = [new { @ref = "a", productId = Id(product), variantId = Id(white), field = "cost_price", expected = (string?)null }];
+        Assert.Equal("invalid_value", (string)(await Json(await Finalize(null, [], badField, []), HttpStatusCode.UnprocessableEntity))["code"]!);
+
+        // The answer may describe products only from the facts it was given: candidates carry the description and the
+        // product's other attributes, not only the requested fields.
+        var search = await Json(await Post("/internal/tools/search", Envelope(new { branches = new[] { new { must = new[]
+            { Clause("category", "eq", ["casual-sneakers"], "סניקרס") } } } }, message: "סניקרס")), HttpStatusCode.OK);
+        var candidate = search["candidates"]![0]!;
+        Assert.False(string.IsNullOrWhiteSpace((string?)candidate["descriptionHe"]));
+        Assert.Contains(candidate["facts"]!.AsArray(), f => (string)f!["field"]! == "material");
+    }
+
     // ------------------------------------------------------------------------------------------------ get_products
 
     private async Task<long> ProductId(string slug) =>

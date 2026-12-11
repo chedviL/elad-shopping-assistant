@@ -405,6 +405,11 @@ public sealed class StructuredSearchService(
             .Concat(plan.Intent.Sort.AttributeKey is { } sortKey ? [sortKey] : [])
             .Where(plan.Definitions.ContainsKey)
             .Distinct(StringComparer.Ordinal).ToList();
+        // Then every other attribute the product has: the answer may describe and compare products only from facts it was
+        // given (G5), so the facts carry the whole product, not only the requested fields.
+        if (p.Facts.Attributes.ValueKind == JsonValueKind.Object)
+            keys.AddRange(p.Facts.Attributes.EnumerateObject().Select(a => a.Name)
+                .Where(k => plan.Definitions.ContainsKey(k) && !keys.Contains(k)).Order(StringComparer.Ordinal));
         var facts = ResultViews.Facts(p, representative.Row.Facts, keys, plan.Definitions, productVersion);
 
         return new SearchCandidate(
@@ -412,7 +417,7 @@ public sealed class StructuredSearchService(
             product.Qualified ? MatchClasses.StructuredPass : MatchClasses.TextPending,
             productVersion, product.Eligible.Count, product.Eligible.Count > shown.Count, variants,
             representative.Row.Facts.VariantId.ToString(CultureInfo.InvariantCulture), matches, facts, rank, representative.PreferencesMatched,
-            ranked.Ranking);
+            ranked.Ranking, p.DescriptionHe);
     }
 }
 

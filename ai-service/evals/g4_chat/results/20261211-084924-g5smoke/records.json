@@ -1,0 +1,1169 @@
+[
+ {
+  "scenario": "S1",
+  "kind": "structured",
+  "step": 1,
+  "message": "תיק גב שחור עד 250 שקל",
+  "note": "",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "תיק גב שחור עד 250 שקל",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-d4dce6111c7b",
+   "replyKind": "answer",
+   "text": "מצאתי תיק גב שחור אחד שמתאים לבקשה שלך: תיק גב מתגלגל בגישת צד, במחיר 209.90 ₪ ש\"ח.\n\nהוא עשוי קנבס, כולל שני תאים ותא למחשב נייד עד 15.6 אינץ', ולפי התיאור הוא מיועד לגברים שנוסעים לעבודה. שימו לב שנשארה יחידה אחת במלאי. רוצה שאחפש גם אפשרויות בצבעים אחרים?",
+   "verification": "verified",
+   "products": [
+    {
+     "productId": "562",
+     "productSlug": "tavor-works-rolltop-backpack-slip-pocket",
+     "nameHe": "תיק גב מתגלגל בגישת צד",
+     "category": "backpacks",
+     "effectivePrice": "209.90",
+     "matchClass": "structured_pass",
+     "variantId": "4013",
+     "sku": "B-BPK-0008-BLK",
+     "ref": "c1"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "backpacks"
+        ],
+        "sourceText": "תיק גב"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "black"
+        ],
+        "sourceText": "שחור"
+       },
+       {
+        "field": "effective_price",
+        "operator": "lte",
+        "values": [
+         "250"
+        ],
+        "sourceText": "עד 250 שקל"
+       }
+      ]
+     }
+    ]
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g5-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 6849.9,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 15240,
+      "outputTokens": 160,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 13158
+     },
+     {
+      "index": 2,
+      "durationMs": 7210.6,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 16164,
+      "outputTokens": 644,
+      "cacheReadTokens": 13158,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 1808.0,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 4758,
+      "outputTokens": 39,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 1546
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01VLop8MomwgT5UJFVxXU44h",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "תיק גב",
+           "values": [
+            "backpacks"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "שחור",
+           "values": [
+            "black"
+           ]
+          },
+          {
+           "field": "effective_price",
+           "operator": "lte",
+           "sourceText": "עד 250 שקל",
+           "values": [
+            "250"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 678.7,
+       "search": 298.0
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "תיק גב",
+         "field": "category",
+         "operator": "eq",
+         "value": "backpacks",
+         "importance": "must"
+        },
+        {
+         "quote": "שחור",
+         "field": "color",
+         "operator": "eq",
+         "value": "black",
+         "importance": "must"
+        },
+        {
+         "quote": "עד 250 שקל",
+         "field": "effective_price",
+         "operator": "lte",
+         "value": "250",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 1,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 1,
+        "allEligibleShown": true,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "תיק גב מתגלגל בגישת צד",
+         "category": "backpacks",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 1,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "שחור",
+           "price": "209.90",
+           "stock": 1
+          }
+         ],
+         "attributes": {
+          "adjustable_straps": true,
+          "brand": "tavor_works",
+          "capacity_liters": "20.7 l",
+          "closure_type": "buckle",
+          "compartments": 2,
+          "depth_cm": "19 cm",
+          "height_cm": "45 cm",
+          "intended_use": [
+           "work",
+           "travel"
+          ],
+          "laptop_compartment": true,
+          "material": "canvas",
+          "max_laptop_inches": "15.6 in",
+          "pattern": "solid",
+          "style": [
+           "casual",
+           "minimalist"
+          ],
+          "target_audience": [
+           "men"
+          ],
+          "weight_g": "562 g",
+          "width_cm": "31 cm"
+         },
+         "description": "תיק גב מקנבס לגברים שנוסעים לעבודה עם מחשב. הפתח העליון מתגלגל ונסגר באבזם, וגישת הצד חוסכת פתיחה של כל הגלילה כשצריך לשלוף ציוד. בפנים מחכים שני תאים לסידור החפצים."
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "תיק גב מתגלגל בגישת צד",
+        "category": "backpacks",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 20992.8,
+    "catalogMs": 3714.8,
+    "costUsd": 0.063106,
+    "finalizeMs": [
+     397.9
+    ],
+    "stopReason": "final",
+    "auditPromptVersion": "g5-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "pass",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2"
+      ],
+      "findings": []
+     },
+     "draft": {
+      "action": "answer",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "מצאתי תיק גב שחור אחד שמתאים לבקשה שלך: תיק גב מתגלגל בגישת צד, במחיר {{c1.v1.price}} ש\"ח."
+       },
+       {
+        "id": "s2",
+        "text": "הוא עשוי קנבס, כולל שני תאים ותא למחשב נייד עד 15.6 אינץ', ולפי התיאור הוא מיועד לגברים שנוסעים לעבודה. שימו לב שנשארה יחידה אחת במלאי. רוצה שאחפש גם אפשרויות בצבעים אחרים?"
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s1",
+        "surface": "{{c1.v1.price}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1.price"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c1.v1.price"
+        ],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s1",
+        "surface": "שחור",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s2",
+        "surface": "תא למחשב נייד עד 15.6 אינץ'",
+        "kind": "direct_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.laptop_compartment",
+         "c1.max_laptop_inches"
+        ],
+        "evidence": [
+         "c1.description"
+        ],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s2",
+        "surface": "שני תאים",
+        "kind": "direct_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.capacity_liters"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       }
+      ]
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-d4dce6111c7b",
+      "schemaVersion": "schema-74690de72017af26",
+      "snapshotAt": "2026-12-11T06:49:06.2762374+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v1.price",
+        "status": "current",
+        "value": "209.90",
+        "displayValue": "209.90 ₪"
+       }
+      ],
+      "predicates": []
+     }
+    }
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": false,
+   "roundtrip": false,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ },
+ {
+  "scenario": "H1",
+  "kind": "hybrid",
+  "step": 1,
+  "message": "נעלי נשים נוחות ליום עבודה ארוך",
+  "note": "G3 miss (heels first): does intent + structured attributes change the ranking, and why",
+  "failure": null,
+  "request": {
+   "originalMessageId": "m1",
+   "message": "נעלי נשים נוחות ליום עבודה ארוך",
+   "recentMessages": [],
+   "displayedProducts": []
+  },
+  "response": {
+   "requestId": "req-204cf2b0c512",
+   "replyKind": "fallback",
+   "text": "לפי התנאים שזוהו מצאתי 4 מוצרים מתאימים. הנה כמה מהם:\n• נעלי עקב רחב עם חרטום מרובע ושפה תחומה – 359.90 ₪\n• נעלי עקב רחב עם חרטום מרובע – 659.90 ₪\n• נעלי עקב ברצועת גב – 414.90 ₪",
+   "verification": "fallback",
+   "products": [
+    {
+     "productId": "555",
+     "productSlug": "metro-step-block-heel-pump",
+     "nameHe": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+     "category": "heels",
+     "effectivePrice": "359.90",
+     "matchClass": "structured_pass",
+     "variantId": "3960",
+     "sku": "F-HEL-0003-OWH-36",
+     "ref": "c1"
+    },
+    {
+     "productId": "553",
+     "productSlug": "atelier-shir-block-heel-pump",
+     "nameHe": "נעלי עקב רחב עם חרטום מרובע",
+     "category": "heels",
+     "effectivePrice": "659.90",
+     "matchClass": "structured_pass",
+     "variantId": "3945",
+     "sku": "F-HEL-0001-NVY-37",
+     "ref": "c2"
+    },
+    {
+     "productId": "554",
+     "productSlug": "atelier-shir-slingback-heel",
+     "nameHe": "נעלי עקב ברצועת גב",
+     "category": "heels",
+     "effectivePrice": "414.90",
+     "regularPrice": "519.90",
+     "matchClass": "structured_pass",
+     "variantId": "3950",
+     "sku": "F-HEL-0002-FRS-37",
+     "ref": "c3"
+    }
+   ],
+   "resultStatus": "incomplete_search",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "footwear"
+        ],
+        "sourceText": "נעלי"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains",
+        "values": [
+         "women"
+        ],
+        "sourceText": "נשים"
+       },
+       {
+        "field": "attribute.intended_use",
+        "operator": "contains",
+        "values": [
+         "work"
+        ],
+        "sourceText": "יום עבודה"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.cushioning",
+      "operator": "in",
+      "values": [
+       "high",
+       "moderate"
+      ],
+      "sourceText": "נוחות ליום עבודה ארוך"
+     }
+    ],
+    "semanticQuery": "נעליים נוחות לעמידה והליכה ליום עבודה ארוך"
+   },
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g5-p1",
+    "schemaVersion": "schema-74690de72017af26",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2842.9,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 15246,
+      "outputTokens": 297,
+      "cacheReadTokens": 13158,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 8170.4,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 18469,
+      "outputTokens": 1013,
+      "cacheReadTokens": 13158,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 4096.2,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 7484,
+      "outputTokens": 328,
+      "cacheReadTokens": 1546,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01EJCDJUqnZ2b3YG2cXbMUaQ",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "נעלי",
+           "values": [
+            "footwear"
+           ]
+          },
+          {
+           "field": "attribute.target_audience",
+           "operator": "contains",
+           "sourceText": "נשים",
+           "values": [
+            "women"
+           ]
+          },
+          {
+           "field": "attribute.intended_use",
+           "operator": "contains",
+           "sourceText": "יום עבודה",
+           "values": [
+            "work"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.cushioning",
+         "operator": "in",
+         "sourceText": "נוחות ליום עבודה ארוך",
+         "values": [
+          "high",
+          "moderate"
+         ]
+        }
+       ],
+       "semanticQuery": "נעליים נוחות לעמידה והליכה ליום עבודה ארוך"
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 48.3,
+       "embed_query": 664.3,
+       "search": 178.9
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "נעלי",
+         "field": "category",
+         "operator": "eq",
+         "value": "footwear",
+         "importance": "must"
+        },
+        {
+         "quote": "נשים",
+         "field": "target_audience",
+         "operator": "contains",
+         "value": "women",
+         "importance": "must"
+        },
+        {
+         "quote": "יום עבודה",
+         "field": "intended_use",
+         "operator": "contains",
+         "value": "work",
+         "importance": "must"
+        },
+        {
+         "quote": "נוחות ליום עבודה ארוך",
+         "field": "cushioning",
+         "operator": "in",
+         "value": [
+          "high",
+          "moderate"
+         ],
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 4,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 4,
+        "allEligibleShown": true,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "used"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 8,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "אוף-וייט",
+           "size": "36",
+           "price": "359.90",
+           "stock": 7
+          },
+          {
+           "ref": "c1.v2",
+           "color": "אוף-וייט",
+           "size": "37",
+           "price": "359.90",
+           "stock": 7
+          },
+          {
+           "ref": "c1.v3",
+           "color": "אוף-וייט",
+           "size": "38",
+           "price": "359.90",
+           "stock": 16
+          },
+          {
+           "ref": "c1.v4",
+           "color": "כחול נייבי",
+           "size": "36",
+           "price": "359.90",
+           "stock": 7
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "brand": "metro_step",
+          "care_instructions": "לנקות במטלית רכה ולחה קלות ולהניח לייבוש בצל.",
+          "closure_type": "slip_on",
+          "heel_height_cm": "7 cm",
+          "material": "leather",
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "wide",
+          "sole_material": "synthetic",
+          "style": [
+           "classic"
+          ],
+          "weight_g": "233 g"
+         },
+         "description": "לראיון עבודה, נעלי עקב רחב מעור לנשים שמחפשות מקום בקדמת הנעל. החרטום המרובע והשפה התחומה יוצרים קו קלאסי עם מכנסיים מחויטים, והנעילה בהחלקה חוסכת התעסקות באבזמים."
+        },
+        {
+         "ref": "c2",
+         "name": "נעלי עקב רחב עם חרטום מרובע",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 5,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "כחול נייבי",
+           "size": "37",
+           "price": "659.90",
+           "stock": 21
+          },
+          {
+           "ref": "c2.v2",
+           "color": "כחול נייבי",
+           "size": "38",
+           "price": "659.90",
+           "stock": 28
+          },
+          {
+           "ref": "c2.v3",
+           "color": "כחול נייבי",
+           "size": "39",
+           "price": "659.90",
+           "stock": 18
+          },
+          {
+           "ref": "c2.v4",
+           "color": "כחול נייבי",
+           "size": "40",
+           "price": "659.90",
+           "stock": 30
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "brand": "atelier_shir",
+          "care_instructions": "לנקות במטלית רכה ולחה קלות ולהניח לייבוש בצל.",
+          "closure_type": "slip_on",
+          "heel_height_cm": "5.5 cm",
+          "material": "leather",
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "synthetic",
+          "style": [
+           "classic"
+          ],
+          "water_resistant": false,
+          "waterproof": false,
+          "weight_g": "215 g"
+         },
+         "description": "לאירוע בקיץ, נעלי עור עם עקב רחב וחרטום מרובע נותנות לשמלה פשוטה מראה חגיגי. נועלים אותן בהחלקה, והריפוד הבינוני מתאים למי שרוצה נעל מרופדת גם כשהיא בוחרת בעקב."
+        },
+        {
+         "ref": "c3",
+         "name": "נעלי עקב ברצועת גב",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 9,
+         "variants": [
+          {
+           "ref": "c3.v1",
+           "color": "ירוק יער",
+           "size": "37",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 3
+          },
+          {
+           "ref": "c3.v2",
+           "color": "ירוק יער",
+           "size": "38",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 1
+          },
+          {
+           "ref": "c3.v3",
+           "color": "ירוק יער",
+           "size": "40",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 5
+          },
+          {
+           "ref": "c3.v4",
+           "color": "ירוק יער",
+           "size": "41",
+           "price": "414.90",
+           "regularPrice": "519.90",
+           "stock": 2
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "brand": "atelier_shir",
+          "care_instructions": "להבריש בעדינות במברשת זמש יבשה.",
+          "closure_type": "buckle",
+          "heel_height_cm": "6 cm",
+          "material": "suede",
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "synthetic",
+          "style": [
+           "classic"
+          ],
+          "weight_g": "224 g"
+         },
+         "description": "נעלי עקב מזמש עם רצועה מאחור, לשילוב עם מכנסיים מחויטים במשרד או שמלה לאירוע. האבזם מאפשר לכוון את הרצועה סביב העקב, ומרקם הזמש מוסיף עומק גם למערכת לבוש חלקה."
+        },
+        {
+         "ref": "c4",
+         "name": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+         "category": "heels",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 11,
+         "variants": [
+          {
+           "ref": "c4.v1",
+           "color": "אוף-וייט",
+           "size": "36",
+           "price": "279.90",
+           "regularPrice": "349.90",
+           "stock": 3
+          },
+          {
+           "ref": "c4.v2",
+           "color": "שוקולד",
+           "size": "38",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 5
+          },
+          {
+           "ref": "c4.v3",
+           "color": "שוקולד",
+           "size": "39",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 3
+          },
+          {
+           "ref": "c4.v4",
+           "color": "שוקולד",
+           "size": "41",
+           "price": "299.90",
+           "regularPrice": "349.90",
+           "stock": 1
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "intended_use": [
+           "work",
+           "events"
+          ],
+          "cushioning": "moderate",
+          "brand": "metro_step",
+          "care_instructions": "להבריש בעדינות במברשת זמש יבשה.",
+          "closure_type": "buckle",
+          "heel_height_cm": "4.5 cm",
+          "material": "suede",
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "synthetic",
+          "style": [
+           "classic"
+          ],
+          "water_resistant": false,
+          "waterproof": false,
+          "weight_g": "242 g"
+         },
+         "description": "זוג עקבים מזמש ליום עבודה שממשיך לארוחה חגיגית. רצועת הגב נסגרת באבזם ואפשר לכוון אותה לפני היציאה. חריץ דק בסוליה מוסיף פרט מאופק לנעל עם ריפוד בינוני ומראה קלאסי."
+        }
+       ],
+       "semanticQuery": "נעליים נוחות לעמידה והליכה ליום עבודה ארוך"
+      },
+      "ranking": [
+       {
+        "name": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.311073,
+        "semanticComponent": 1,
+        "preferenceComponent": 1,
+        "score": 1
+       },
+       {
+        "name": "נעלי עקב רחב עם חרטום מרובע",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.327879,
+        "semanticComponent": 0.666667,
+        "preferenceComponent": 1,
+        "score": 0.783333
+       },
+       {
+        "name": "נעלי עקב ברצועת גב",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.334132,
+        "semanticComponent": 0.333333,
+        "preferenceComponent": 1,
+        "score": 0.566667
+       },
+       {
+        "name": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+        "category": "heels",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.337967,
+        "semanticComponent": 0,
+        "preferenceComponent": 1,
+        "score": 0.35
+       }
+      ]
+     }
+    ],
+    "totalMs": 16441.3,
+    "catalogMs": 64.3,
+    "costUsd": 0.04584,
+    "finalizeMs": [
+     324.9,
+     48.2
+    ],
+    "stopReason": "fallback:finding_not_removable",
+    "auditPromptVersion": "g5-a1",
+    "grounding": {
+     "route": "fallback",
+     "findings": [
+      {
+       "segment": "s1",
+       "code": "incomplete_scope",
+       "detail": "אלה האפשרויות הקרובות ביותר | The claim that none of the four is flat or athletic holds, since all are heels. But \"אלה האפשרויות הקרובות ביותר\" claims these two are the closest of the four, with no data to rank them on comfort. It is mild and presented as an opinion.",
+       "source": "audit"
+      },
+      {
+       "segment": "s2",
+       "code": "wrong_number",
+       "detail": "המחיר 299.90 ₪ | c4 has two prices, 279.90 for off-white and 299.90 for chocolate. The draft states only 299.90 with no color. This is acceptable but incomplete, because the off-white size 36 costs 279.90.",
+       "source": "audit"
+      }
+     ],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "repair_required",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "findings": [
+       {
+        "segmentId": "s1",
+        "surfaceText": "אלה האפשרויות הקרובות ביותר",
+        "issueType": "incomplete_scope",
+        "reason": "The claim that none of the four is flat or athletic holds, since all are heels. But \"אלה האפשרויות הקרובות ביותר\" claims these two are the closest of the four, with no data to rank them on comfort. It is mild and presented as an opinion.",
+        "segmentRemovable": false
+       },
+       {
+        "segmentId": "s2",
+        "surfaceText": "המחיר 299.90 ₪",
+        "issueType": "wrong_number",
+        "reason": "c4 has two prices, 279.90 for off-white and 299.90 for chocolate. The draft states only 299.90 with no color. This is acceptable but incomplete, because the off-white size 36 costs 279.90.",
+        "segmentRemovable": false
+       }
+      ]
+     },
+     "draft": {
+      "action": "answer",
+      "recommendations": [
+       {
+        "product": "c4",
+        "variant": "c4.v2"
+       },
+       {
+        "product": "c2",
+        "variant": "c2.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "מצאתי {{count.eligible}} נעלי נשים לעבודה, אבל כולן נעלי עקב, ואין ביניהן נעל שטוחה או ספורטיבית. אז אם הכי חשובה לך נוחות ליום ארוך, אלה האפשרויות הקרובות ביותר."
+       },
+       {
+        "id": "s2",
+        "text": "נעלי עקב ברצועת גב עם חריץ בסוליה, מזמש: העקב הנמוך מביניהן, 4.5 ס\"מ, וריפוד בינוני. המחיר {{c4.v2.price}}."
+       },
+       {
+        "id": "s3",
+        "text": "נעלי עקב רחב עם חרטום מרובע: עקב רחב בגובה 5.5 ס\"מ, ריפוד בינוני ועור. המחיר {{c2.v1.price}}."
+       },
+       {
+        "id": "s4",
+        "text": "אם תרצי, אפשר לחפש נעליים שטוחות או בלרינות לעבודה. מה את מעדיפה?"
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s1",
+        "surface": "כולן נעלי עקב",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1.price"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s2",
+        "surface": "העקב הנמוך מביניהן, 4.5 ס\"מ, וריפוד בינוני",
+        "kind": "direct_fact",
+        "subjects": [
+         "c4"
+        ],
+        "facts": [
+         "c4.heel_height_cm",
+         "c4.cushioning"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s2",
+        "surface": "{{c4.v2.price}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c4"
+        ],
+        "facts": [
+         "c4.v2.price"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c4.v2.price"
+        ],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "עקב רחב בגובה 5.5 ס\"מ, ריפוד בינוני ועור",
+        "kind": "direct_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.heel_height_cm",
+         "c2.cushioning",
+         "c2.material"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "{{c2.v1.price}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.v1.price"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c2.v1.price"
+        ],
+        "scope": "explicit_items"
+       }
+      ]
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-204cf2b0c512",
+      "schemaVersion": "schema-74690de72017af26",
+      "snapshotAt": "2026-12-11T06:49:20.3872911+00:00",
+      "items": [
+       {
+        "ref": "c4",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       },
+       {
+        "ref": "c2",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c4.v2.price",
+        "status": "current",
+        "value": "299.90",
+        "displayValue": "299.90 ₪"
+       },
+       {
+        "ref": "c2.v1.price",
+        "status": "current",
+        "value": "659.90",
+        "displayValue": "659.90 ₪"
+       },
+       {
+        "ref": "c4.v2.regularPrice",
+        "status": "current",
+        "value": "349.90",
+        "displayValue": "349.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "fallbackReason": "finding_not_removable"
+    }
+   }
+  },
+  "checks": {
+   "intent": true,
+   "search": true,
+   "reply": false,
+   "roundtrip": false,
+   "factsTransferred": true,
+   "inventedPrices": [],
+   "firstTool": "search_products",
+   "resultStatus": "success"
+  }
+ }
+]

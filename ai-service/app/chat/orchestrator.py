@@ -4,13 +4,14 @@
       -> a tool call is only a proposal: allowlist + strict shape (Pydantic)
       -> .NET prepare/search or get-products
          (.NET validates again against the live Registry, the original message and the active search)
-      -> the model gets a compact projection of the REAL result (request-local refs) and answers
-      -> the reply frame {action, text} is validated; anything else ends in a safe fallback, never a guess.
+      -> the model gets a compact projection of the REAL result (request-local refs), writes a natural draft
+      -> the draft is checked (code, live .NET recheck, batch audit) before release (grounding.py); anything
+         that cannot be checked ends in a safe deterministic fallback, never a guess.
 
 Budgets: a hard cap on model calls and tool executions per turn (CallGuard), a cap on tool rounds, and a
 turn deadline; every operation gets min(its own cap, the time left). A provider failure is a technical
-answer, never an invented one; a tool failure is never presented as "no results". The answer is
-PRELIMINARY (not verified): the natural response contract and claim verification are G0B/G5.
+answer, never an invented one; a tool failure is never presented as "no results". The audit call shares the
+same model-call budget and deadline.
 """
 
 import asyncio
@@ -23,8 +24,12 @@ from typing import Any, TypeVar
 from pydantic import ValidationError
 
 from app.chat import contract
+from app.chat.audit import AUDIT_PROMPT_VERSION, AUDIT_SCHEMA, AUDIT_SYSTEM
 from app.chat.catalog import CatalogContext, CatalogSchemaCache
 from app.chat.costs import llm_cost_usd
+from app.chat.draft import DRAFT_SCHEMA
+from app.chat.facts import FactBook
+from app.chat.grounding import FALLBACK_TEXT, Grounder, GroundingInput  # noqa: F401 - re-exported
 from app.chat.projection import RefBook, project_products, project_search, tool_error
 from app.chat.prompt import PROMPT_VERSION, system_prompt, turn_message
 from app.chat.schemas import (
@@ -39,15 +44,14 @@ from app.chat.schemas import (
 from app.clients.dotnet_client import DotnetToolError, DotnetToolsClient
 from app.core.config import Settings
 from app.orchestration.call_guard import BudgetExceededError, CallGuard
-from app.orchestration.reply import REPLY_SCHEMA, parse_reply
 from app.providers.base import EmbeddingProvider, LlmProvider, LlmTurn, ProviderError, ToolCall, ToolResult
 from app.search.semantic import search_with_semantics
 
 CONTRACT_VERSION = "1.0"
 _MIN_TIME_FOR_LLM_CALL = 1.0  # seconds; no model call is started with less time left
+_FINALIZE_RESERVE = 1.5  # seconds kept for the live .NET recheck after the audit (spec §18.2 final reserve)
 
 TECHNICAL_TEXT = "מצטער, יש כרגע תקלה טכנית ולא הצלחתי לבדוק את הקטלוג. אפשר לנסות שוב בעוד רגע."
-FALLBACK_TEXT = "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע."
 
 T = TypeVar("T")
 
@@ -97,6 +101,11 @@ class _Turn:
     last_search_view: dict[str, Any] | None = None
     cards: list[ProductCard] = field(default_factory=list)
     result_status: str | None = None
+    book: FactBook = field(default_factory=FactBook)
+    tool_views: list[dict[str, Any]] = field(default_factory=list)
+    cards_by_ref: dict[str, ProductCard] = field(default_factory=dict)
+    verification: str = "not_verified"
+    guard: CallGuard | None = None
     schema_refreshed: bool = False
     tool_counter: int = 0
 
@@ -126,6 +135,7 @@ class ChatOrchestrator:
             llm_model=self._llm.model,
             embedding_model=f"{self._embedder.model}/{self._embedder.dimensions}/{self._embedder.profile}",
             prompt_version=PROMPT_VERSION,
+            audit_prompt_version=AUDIT_PROMPT_VERSION,
         )
         request_id = request.request_id or f"req-{uuid.uuid4().hex[:12]}"
         deadline = started + self._s.chat_deadline_seconds
@@ -166,34 +176,32 @@ class ChatOrchestrator:
             system=system_prompt(turn.catalog.text),
             user_message=turn_message(turn.request.message, self._model_context(turn)),
             tools=contract.TOOLS,
-            response_schema=REPLY_SCHEMA,
+            response_schema=DRAFT_SCHEMA,
         )
         guard = CallGuard(self._s.max_llm_calls, self._s.max_tool_calls)
+        turn.guard = guard
         tool_results: list[ToolResult] | None = None
         rounds = 0
         while True:
             if turn.remaining() < _MIN_TIME_FOR_LLM_CALL:
-                return self._fallback(turn, "deadline")
+                return await self._fallback(turn, "deadline")
             try:
                 guard.before_llm_call()
             except BudgetExceededError:
-                return self._fallback(turn, "llm_budget")
+                return await self._fallback(turn, "llm_budget")
             turn_out = await self._call_llm(turn, conversation, tool_results, len(turn.trace.llm_calls) + 1)
             if turn_out is None:  # provider failure or timeout (already traced)
                 if not turn.search_ran and len(turn.trace.llm_calls) == 1:
                     raise _Terminal(turn.trace.llm_calls[-1].outcome.replace("error:", "llm_"))
-                return self._fallback(turn, "llm_failed_after_tool")
+                return await self._fallback(turn, "llm_failed_after_tool")
 
             if not turn_out.tool_calls:
-                reply = parse_reply(turn_out.text)
-                if reply is None:
-                    return self._fallback(turn, "invalid_reply" if turn_out.text else "empty_turn")
                 turn.trace.stop_reason = "final"
-                return reply.action, reply.text
+                return await self._ground(turn, turn_out.text)
 
             rounds += 1
             if rounds > self._s.max_tool_rounds:
-                return self._fallback(turn, "tool_round_limit")
+                return await self._fallback(turn, "tool_round_limit")
             tool_results = []
             for i, call in enumerate(turn_out.tool_calls):
                 if i >= self._s.max_tool_calls_per_round:
@@ -327,10 +335,12 @@ class ChatOrchestrator:
             raise
 
         result = outcome.result
-        view, cards = project_search(result, turn.refs)
+        view, cards = project_search(result, turn.refs, turn.book)
         turn.search_ran = True
         turn.last_search_view = view
-        turn.cards, turn.result_status = cards, result["status"]
+        turn.tool_views.append(view)
+        turn.cards_by_ref |= {c.ref: c for c in cards if c.ref}
+        turn.result_status = result["status"]
         turn.active_search = _strip_nulls(result["effectiveArguments"])
         self._trace_tool(
             turn,
@@ -395,8 +405,10 @@ class ChatOrchestrator:
         except _Terminal as ex:
             self._trace_tool(turn, call, "error", tool_error(ex.code, "technical failure", recoverable=False))
             raise
-        view, cards = project_products(result, turn.refs)
-        turn.cards, turn.result_status = cards, result["status"]
+        view, cards = project_products(result, turn.refs, turn.book)
+        turn.tool_views.append(view)
+        turn.cards_by_ref |= {c.ref: c for c in cards if c.ref}
+        turn.result_status = result["status"]
         self._trace_tool(turn, call, "ok", None, view=view, result_status=result["status"])
         return view
 
@@ -456,28 +468,104 @@ class ChatOrchestrator:
             ]
         return context or None
 
-    def _fallback(self, turn: _Turn, reason: str) -> tuple[ReplyKind, str]:
-        """Spec §18.3: only structured results of an accepted search, labelled as such, and only when no hard
-        text
-        requirement is pending. Otherwise a safe message without products."""
-        turn.trace.stop_reason = reason
-        view = turn.last_search_view
-        if (
-            view
-            and view["status"] == "success"
-            and view["coverage"]["textRequirementsChecked"]
-            and view["products"]
-        ):
-            lines = [
-                "לא הצלחתי להשלים את התשובה המלאה. "
-                f"לפי התנאים שזוהו נמצאו {view['coverage']['eligibleProducts']} "
-                "מוצרים מתאימים, למשל:"
-            ]
-            lines += [f"• {p['name']} – {p['price']} ₪" for p in view["products"][:3] if p.get("price")]
-            turn.result_status = "incomplete_search"
-            return "fallback", "\n".join(lines)
-        turn.cards, turn.result_status = [], None
-        return "fallback", FALLBACK_TEXT
+    # ------------------------------------------------------------------------------------------------ answer
+
+    def _grounder(self, turn: _Turn) -> Grounder:
+        async def audit(message: str) -> str | None:
+            """One batch audit call under the same budget and deadline; None = it could not run."""
+            if turn.remaining() < _MIN_TIME_FOR_LLM_CALL + _FINALIZE_RESERVE:
+                return None
+            try:
+                if turn.guard is not None:
+                    turn.guard.before_llm_call()
+            except BudgetExceededError:
+                return None
+            index = len(turn.trace.llm_calls) + 1
+            started = time.perf_counter()
+            conversation = self._llm.start(
+                system=AUDIT_SYSTEM, user_message=message, tools=[], response_schema=AUDIT_SCHEMA
+            )
+            try:
+                out: LlmTurn = await self._bounded(
+                    conversation.next(),
+                    self._s.chat_llm_timeout_seconds,
+                    turn.deadline - _FINALIZE_RESERVE,
+                )
+            except (ProviderError, TimeoutError) as ex:
+                code = ex.code if isinstance(ex, ProviderError) else "timeout"
+                turn.trace.llm_calls.append(
+                    LlmCallTrace(index=index, duration_ms=_ms(started), outcome=f"audit_error:{code}")
+                )
+                return None
+            usage = out.usage
+            turn.trace.llm_calls.append(
+                LlmCallTrace(
+                    index=index,
+                    duration_ms=_ms(started),
+                    outcome="audit",
+                    finish_reason=out.finish_reason,
+                    prompt_tokens=usage.prompt_tokens if usage else None,
+                    output_tokens=usage.output_tokens if usage else None,
+                    cache_read_tokens=usage.cache_read_tokens if usage else None,
+                    cache_write_tokens=usage.cache_write_tokens if usage else None,
+                )
+            )
+            return out.text
+
+        async def finalize(body: dict[str, Any]) -> dict[str, Any] | None:
+            envelope = {
+                "contractVersion": CONTRACT_VERSION,
+                "requestId": turn.request_id,
+                "schemaVersion": turn.catalog.schema_version,
+                **body,
+            }
+            started = time.perf_counter()
+            try:
+                result = await self._bounded(
+                    self._dotnet.finalize(envelope, turn.correlation_id),
+                    self._s.chat_tool_timeout_seconds,
+                    turn.deadline,
+                )
+            except (DotnetToolError, TimeoutError):
+                result = None
+            turn.trace.finalize_ms.append(_ms(started))
+            return result
+
+        return Grounder(audit, finalize)
+
+    def _grounding_input(self, turn: _Turn, raw: str | None) -> GroundingInput:
+        return GroundingInput(
+            raw_draft=raw,
+            book=turn.book,
+            tool_views=turn.tool_views,
+            search_view=turn.last_search_view,
+            customer_message=turn.request.message,
+            earlier_customer_messages=[m.text for m in turn.request.recent_messages if m.role == "user"],
+            conversation=self._model_context(turn),
+            cards=turn.cards_by_ref,
+        )
+
+    def _apply(self, turn: _Turn, reply: Any) -> tuple[ReplyKind, str]:
+        turn.trace.grounding = reply.trace
+        turn.cards = reply.cards
+        turn.verification = reply.verification
+        if reply.action == "fallback":
+            turn.trace.stop_reason = f"fallback:{reply.trace.get('fallbackReason')}"
+            if reply.cards:
+                turn.result_status = "incomplete_search"
+            elif turn.result_status != "no_matches":
+                turn.result_status = None
+        return reply.action, reply.text
+
+    async def _ground(self, turn: _Turn, raw: str | None) -> tuple[ReplyKind, str]:
+        reply = await self._grounder(turn).ground(self._grounding_input(turn, raw))
+        return self._apply(turn, reply)
+
+    async def _fallback(self, turn: _Turn, reason: str) -> tuple[ReplyKind, str]:
+        """Spec §18.3: the deterministic last step of the ladder (live-rechecked structured results only)."""
+        trace: dict[str, Any] = {"route": None, "findings": [], "removedSegments": [], "audit": None}
+        reply = await self._grounder(turn).fallback(self._grounding_input(turn, None), trace, reason)
+        return self._apply(turn, reply)
 
     def _trace_tool(
         self,
@@ -523,6 +611,7 @@ class ChatOrchestrator:
             reply_kind=kind,
             text=text,
             products=turn.cards if turn else [],
+            verification=turn.verification if turn else "not_verified",
             result_status=turn.result_status if turn else None,
             active_search=turn.active_search if turn else None,
             trace=trace,

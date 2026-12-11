@@ -269,7 +269,8 @@ public sealed record SearchCandidate(
     IReadOnlyList<Fact> Facts,
     int Rank,
     int PreferencesMatched,
-    CandidateRanking Ranking);
+    CandidateRanking Ranking,
+    string DescriptionHe);
 
 /// <summary>
 /// Ranking telemetry (spec §12.1, §13.1): ordering information, not facts and never a "suitability %". Components are null when

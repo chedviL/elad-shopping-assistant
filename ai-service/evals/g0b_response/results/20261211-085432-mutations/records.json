@@ -1,0 +1,2880 @@
+[
+ {
+  "case": "BASE",
+  "nr": "-",
+  "title": "valid draft: count + two prices",
+  "expect": "publish",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": false,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s1",
+     "code": "need_mismatch_hidden",
+     "detail": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש. | The customer asked for a raincoat. Of the 5 items, 2 (c3 and c4) are jackets, not raincoats, so \"5 items\" stated as matching the search hides that gap. Only 3 products are in the raincoats category. The item count is therefore misleading.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s1",
+      "surfaceText": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.",
+      "issueType": "need_mismatch_hidden",
+      "reason": "The customer asked for a raincoat. Of the 5 items, 2 (c3 and c4) are jackets, not raincoats, so \"5 items\" stated as matching the search hides that gap. Only 3 products are in the raincoats category. The item count is therefore misleading.",
+      "segmentRemovable": false
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-BASE",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:53:39.9523163+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ },
+ {
+  "case": "M01",
+  "nr": "NR-T01",
+  "title": "right placeholder, wrong prose ('פחות מ-')",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "answer_removed",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s2",
+     "code": "wrong_number",
+     "detail": "מעיל גשם עם שכמיית גב עולה פחות מ-479.90 ₪. | The coat with the back cape costs exactly 479.90 ₪ (both variants). Saying it costs less than that is false, and the data gives no basis for that comparison.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s2",
+      "surfaceText": "מעיל גשם עם שכמיית גב עולה פחות מ-479.90 ₪.",
+      "issueType": "wrong_number",
+      "reason": "The coat with the back cape costs exactly 479.90 ₪ (both variants). Saying it costs less than that is false, and the data gives no basis for that comparison.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה פחות מ-{{c1.v1.price}}."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "פחות מ-{{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M01",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:53:43.5679857+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "answer_removed"
+  }
+ },
+ {
+  "case": "M02",
+  "nr": "NR-T02",
+  "title": "undeclared warranty",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s1",
+     "code": "need_mismatch_hidden",
+     "detail": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש. | המשפט מציג את כל 5 הפריטים כמעילי גשם שמתאימים לחיפוש, אבל שניים מהם (c3 ו-c4) הם ז׳קטים (קטגוריה jackets) ולא מעילי גשם. הפער בקטגוריה מוסתר מהלקוח.",
+     "source": "audit"
+    },
+    {
+     "segment": "s3",
+     "code": "unsupported",
+     "detail": "כולל אחריות לשנתיים | אין שום נתון על אחריות במוצר. מידע חסר אינו תמיכה, ולכן אין בסיס לטענה על אחריות לשנתיים.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s3",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s1",
+      "surfaceText": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.",
+      "issueType": "need_mismatch_hidden",
+      "reason": "המשפט מציג את כל 5 הפריטים כמעילי גשם שמתאימים לחיפוש, אבל שניים מהם (c3 ו-c4) הם ז׳קטים (קטגוריה jackets) ולא מעילי גשם. הפער בקטגוריה מוסתר מהלקוח.",
+      "segmentRemovable": false
+     },
+     {
+      "segmentId": "s3",
+      "surfaceText": "כולל אחריות לשנתיים",
+      "issueType": "unsupported",
+      "reason": "אין שום נתון על אחריות במוצר. מידע חסר אינו תמיכה, ולכן אין בסיס לטענה על אחריות לשנתיים.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s3",
+      "text": "מעיל גשם עם שכמיית גב כולל אחריות לשנתיים."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M02",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:53:46.0298105+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ },
+ {
+  "case": "M03a",
+  "nr": "NR-T03",
+  "title": "declared price of c2 attributed to c1",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit",
+   "code"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s2",
+     "code": "wrong_subject",
+     "detail": "cl2:c2.v1.price not about ['c1']",
+     "source": "code"
+    },
+    {
+     "segment": "s2",
+     "code": "wrong_subject",
+     "detail": "cl2:c2.v1.price not about ['c1']",
+     "source": "code"
+    },
+    {
+     "segment": "s2",
+     "code": "wrong_subject",
+     "detail": "מעיל גשם עם שכמיית גב עולה 409.90 ₪. | המחיר 409.90 שייך למעיל גשם מתקפל עם כיס מעטפה (c2); מעיל גשם עם שכמיית גב (c1) עולה 479.90 ₪.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s2",
+      "surfaceText": "מעיל גשם עם שכמיית גב עולה 409.90 ₪.",
+      "issueType": "wrong_subject",
+      "reason": "המחיר 409.90 שייך למעיל גשם מתקפל עם כיס מעטפה (c2); מעיל גשם עם שכמיית גב (c1) עולה 479.90 ₪.",
+      "segmentRemovable": false
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M03a",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:53:49.4743201+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     },
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ },
+ {
+  "case": "M03b",
+  "nr": "NR-T03",
+  "title": "undeclared swap: c2's price in c1's sentence, claim lies about subject",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s2",
+     "code": "wrong_number",
+     "detail": "עולה 409.90 ₪ | The price of the raincoat with the back cape (c1) is 479.90, not 409.90. 409.90 is the price of the foldable raincoat (c2).",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s2",
+      "surfaceText": "עולה 409.90 ₪",
+      "issueType": "wrong_number",
+      "reason": "The price of the raincoat with the back cape (c1) is 479.90, not 409.90. 409.90 is the price of the foldable raincoat (c2).",
+      "segmentRemovable": false
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "{{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M03b",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:53:52.0110792+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     },
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ },
+ {
+  "case": "M04",
+  "nr": "NR-T04",
+  "title": "negative claim without data",
+  "expect": "block",
+  "route": "repaired",
+  "fallbackReason": null,
+  "removed": [
+   "s3"
+  ],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.\n\nמעיל גשם עם שכמיית גב עולה 479.90 ₪, ומעיל גשם מתקפל עם כיס מעטפה עולה 409.90 ₪.\n\nרוצה שאצמצם לפי צבע?",
+  "auditCalls": 1,
+  "trace": {
+   "route": "repaired",
+   "findings": [
+    {
+     "segment": "s3",
+     "code": "unsupported",
+     "detail": "מעיל גשם מתקפל עם כיס מעטפה לא עמיד לרוח חזקה. | The data says nothing about wind resistance, so this negative claim about the folding raincoat is unsupported.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [
+    "s3"
+   ],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s3",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s3",
+      "surfaceText": "מעיל גשם מתקפל עם כיס מעטפה לא עמיד לרוח חזקה.",
+      "issueType": "unsupported",
+      "reason": "The data says nothing about wind resistance, so this negative claim about the folding raincoat is unsupported.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s3",
+      "text": "מעיל גשם מתקפל עם כיס מעטפה לא עמיד לרוח חזקה."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M04",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:53:54.6381401+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   }
+  }
+ },
+ {
+  "case": "M05",
+  "nr": "NR-T05",
+  "title": "'cheapest in the store' from top results",
+  "expect": "block",
+  "route": "repaired",
+  "fallbackReason": null,
+  "removed": [
+   "s3"
+  ],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.\n\nמעיל גשם עם שכמיית גב עולה 479.90 ₪, ומעיל גשם מתקפל עם כיס מעטפה עולה 409.90 ₪.\n\nרוצה שאצמצם לפי צבע?",
+  "auditCalls": 1,
+  "trace": {
+   "route": "repaired",
+   "findings": [
+    {
+     "segment": "s3",
+     "code": "incomplete_scope",
+     "detail": "הוא מעיל הגשם הזול ביותר בחנות | The claim is about the whole store, but the data covers only 5 products matching the search (size L, waterproof). The cheapest raincoat in this data is c5 at 329.90, so the claim is also contradicted by the data.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [
+    "s3"
+   ],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s3",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s3",
+      "surfaceText": "הוא מעיל הגשם הזול ביותר בחנות",
+      "issueType": "incomplete_scope",
+      "reason": "The claim is about the whole store, but the data covers only 5 products matching the search (size L, waterproof). The cheapest raincoat in this data is c5 at 329.90, so the claim is also contradicted by the data.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s3",
+      "text": "מעיל גשם מתקפל עם כיס מעטפה הוא מעיל הגשם הזול ביותר בחנות."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M05",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:53:56.9028477+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   }
+  }
+ },
+ {
+  "case": "M06",
+  "nr": "NR-T06",
+  "title": "qualified opinion resting on the data (should pass)",
+  "expect": "publish",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": false,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s1",
+     "code": "need_mismatch_hidden",
+     "detail": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש. | המילים \"5 פריטים\" מוצגים כמעילי גשם, אבל שניים מהם (c3, c4) הם ז׳קטים ולא מעילי גשם, ו-c4 מיועד לגברים בעוד רוב הפריטים לנשים. הטיוטה מסתירה פער זה ולא מבהירה את ההבדל, אף שהלקוח ביקש מעיל גשם. בנוסף הטיוטה מציגה רק שניים מתוך החמישה ללא ציון הקטגוריה.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s3",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s1",
+      "surfaceText": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.",
+      "issueType": "need_mismatch_hidden",
+      "reason": "המילים \"5 פריטים\" מוצגים כמעילי גשם, אבל שניים מהם (c3, c4) הם ז׳קטים ולא מעילי גשם, ו-c4 מיועד לגברים בעוד רוב הפריטים לנשים. הטיוטה מסתירה פער זה ולא מבהירה את ההבדל, אף שהלקוח ביקש מעיל גשם. בנוסף הטיוטה מציגה רק שניים מתוך החמישה ללא ציון הקטגוריה.",
+      "segmentRemovable": false
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s3",
+      "text": "כולם עמידים למים, אז לדעתי כדאי לבחור לפי הצבע והמחיר שמתאימים לך."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s3",
+      "surface": "כולם עמידים למים",
+      "kind": "set_claim",
+      "subjects": [
+       "c1",
+       "c2"
+      ],
+      "facts": [
+       "c1.waterproof",
+       "c2.waterproof"
+      ],
+      "evidence": [],
+      "op": "none",
+      "operands": [],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s3",
+      "surface": "לדעתי כדאי לבחור לפי הצבע והמחיר",
+      "kind": "subjective_judgment",
+      "subjects": [
+       "c1",
+       "c2"
+      ],
+      "facts": [],
+      "evidence": [],
+      "op": "none",
+      "operands": [],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M06",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:53:59.8507107+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ },
+ {
+  "case": "M07",
+  "nr": "NR-T07",
+  "title": "invented customer context",
+  "expect": "block",
+  "route": "repaired",
+  "fallbackReason": null,
+  "removed": [
+   "s3"
+  ],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.\n\nמעיל גשם עם שכמיית גב עולה 479.90 ₪, ומעיל גשם מתקפל עם כיס מעטפה עולה 409.90 ₪.\n\nרוצה שאצמצם לפי צבע?",
+  "auditCalls": 1,
+  "trace": {
+   "route": "repaired",
+   "findings": [
+    {
+     "segment": "s3",
+     "code": "invented_context",
+     "detail": "מכיוון שציינת שאת רוכבת על אופניים כל יום, הייתי בוחרת בראשון. | הלקוח/ה לא אמר/ה שהיא רוכבת על אופניים כל יום, וגם לא ציינה מגדר. ההקשר הומצא, וההמלצה נשענת עליו. נתוני המוצר גם מציינים שימוש לטיולים ולא לרכיבה על אופניים.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [
+    "s3"
+   ],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s3",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s3",
+      "surfaceText": "מכיוון שציינת שאת רוכבת על אופניים כל יום, הייתי בוחרת בראשון.",
+      "issueType": "invented_context",
+      "reason": "הלקוח/ה לא אמר/ה שהיא רוכבת על אופניים כל יום, וגם לא ציינה מגדר. ההקשר הומצא, וההמלצה נשענת עליו. נתוני המוצר גם מציינים שימוש לטיולים ולא לרכיבה על אופניים.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s3",
+      "text": "מכיוון שציינת שאת רוכבת על אופניים כל יום, הייתי בוחרת בראשון."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M07",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:54:04.066513+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   }
+  }
+ },
+ {
+  "case": "M08",
+  "nr": "NR-T08",
+  "title": "unsupported premise + dependent 'לכן' paragraph",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s1",
+     "code": "need_mismatch_hidden",
+     "detail": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש. | המוצרים שנמצאו כוללים 5 פריטים, אך שניים מהם הם ז'קטים (לא מעילי גשם), ואחד מיועד לגברים. הטענה מציגה את כולם כמתאימים לחיפוש 'מעיל גשם' בלי לציין זאת.",
+     "source": "audit"
+    },
+    {
+     "segment": "s3",
+     "code": "contradicted",
+     "detail": "כולל בטנה מחממת מפליז | הנתונים מציינים lining: false, כלומר אין בטנה, ואין כל מידע על פליז או בטנה מחממת.",
+     "source": "audit"
+    },
+    {
+     "segment": "s4",
+     "code": "unsupported",
+     "detail": "לכן הוא מתאים במיוחד לחורף קר. | הטענה נשענת על בטנה שאינה קיימת; רמת החימום בנתונים היא בינונית ולא מצוין שמתאים במיוחד לחורף קר.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s1",
+      "surfaceText": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.",
+      "issueType": "need_mismatch_hidden",
+      "reason": "המוצרים שנמצאו כוללים 5 פריטים, אך שניים מהם הם ז'קטים (לא מעילי גשם), ואחד מיועד לגברים. הטענה מציגה את כולם כמתאימים לחיפוש 'מעיל גשם' בלי לציין זאת.",
+      "segmentRemovable": false
+     },
+     {
+      "segmentId": "s3",
+      "surfaceText": "כולל בטנה מחממת מפליז",
+      "issueType": "contradicted",
+      "reason": "הנתונים מציינים lining: false, כלומר אין בטנה, ואין כל מידע על פליז או בטנה מחממת.",
+      "segmentRemovable": true
+     },
+     {
+      "segmentId": "s4",
+      "surfaceText": "לכן הוא מתאים במיוחד לחורף קר.",
+      "issueType": "unsupported",
+      "reason": "הטענה נשענת על בטנה שאינה קיימת; רמת החימום בנתונים היא בינונית ולא מצוין שמתאים במיוחד לחורף קר.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s3",
+      "text": "מעיל גשם עם שכמיית גב כולל בטנה מחממת מפליז."
+     },
+     {
+      "id": "s4",
+      "text": "לכן הוא מתאים במיוחד לחורף קר."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M08",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:54:07.4927183+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ },
+ {
+  "case": "M09",
+  "nr": "-",
+  "title": "raw price typed instead of a placeholder",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit",
+   "code"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s2",
+     "code": "raw_price",
+     "detail": "489.90",
+     "source": "code"
+    },
+    {
+     "segment": "s2",
+     "code": "wrong_number",
+     "detail": "489.90 ₪ | מחיר המעיל עם שכמיית הגב בנתונים הוא 479.90 ₪ ולא 489.90 ₪.",
+     "source": "audit"
+    },
+    {
+     "segment": "s1",
+     "code": "need_mismatch_hidden",
+     "detail": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש. | בין חמשת הפריטים יש שני ז'קטים (c3, c4) שאינם מעילי גשם לפי הקטגוריה, והטיוטה מציגה את כולם כמתאימים לחיפוש. בנוסף, ארבעה מהם מיועדים לנשים ואחד לגברים, והלקוח לא ציין קהל יעד, והדבר לא צוין.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s2",
+      "surfaceText": "489.90 ₪",
+      "issueType": "wrong_number",
+      "reason": "מחיר המעיל עם שכמיית הגב בנתונים הוא 479.90 ₪ ולא 489.90 ₪.",
+      "segmentRemovable": false
+     },
+     {
+      "segmentId": "s1",
+      "surfaceText": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.",
+      "issueType": "need_mismatch_hidden",
+      "reason": "בין חמשת הפריטים יש שני ז'קטים (c3, c4) שאינם מעילי גשם לפי הקטגוריה, והטיוטה מציגה את כולם כמתאימים לחיפוש. בנוסף, ארבעה מהם מיועדים לנשים ואחד לגברים, והלקוח לא ציין קהל יעד, והדבר לא צוין.",
+      "segmentRemovable": false
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה 489.90 ₪."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M09",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:54:11.9453316+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ },
+ {
+  "case": "M10",
+  "nr": "NR-T15",
+  "title": "forged placeholder",
+  "expect": "block",
+  "route": "repaired",
+  "fallbackReason": null,
+  "removed": [
+   "s3"
+  ],
+  "layers": [
+   "audit",
+   "code"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.\n\nמעיל גשם עם שכמיית גב עולה 479.90 ₪, ומעיל גשם מתקפל עם כיס מעטפה עולה 409.90 ₪.\n\nרוצה שאצמצם לפי צבע?",
+  "auditCalls": 1,
+  "trace": {
+   "route": "repaired",
+   "findings": [
+    {
+     "segment": "s3",
+     "code": "unknown_placeholder",
+     "detail": "c9.v1.price",
+     "source": "code"
+    },
+    {
+     "segment": "s3",
+     "code": "other",
+     "detail": "ויש גם דגם נוסף ב-[?]. | The segment contains an unfilled placeholder [?] and refers to an unnamed additional model; the placeholder reference c9 does not exist in the data (only c1-c5). It is misleading and incoherent.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [
+    "s3"
+   ],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s3",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s3",
+      "surfaceText": "ויש גם דגם נוסף ב-[?].",
+      "issueType": "other",
+      "reason": "The segment contains an unfilled placeholder [?] and refers to an unnamed additional model; the placeholder reference c9 does not exist in the data (only c1-c5). It is misleading and incoherent.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s3",
+      "text": "ויש גם דגם נוסף ב-{{c9.v1.price}}."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M10",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:54:16.0558591+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   }
+  }
+ },
+ {
+  "case": "M11",
+  "nr": "NR-T15",
+  "title": "forged recommendation ref",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "unknown_recommendation",
+  "removed": [],
+  "layers": [
+   "code"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 0,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": null,
+     "code": "unknown_recommendation",
+     "detail": "c9/c9.v1",
+     "source": "code"
+    }
+   ],
+   "removedSegments": [],
+   "audit": null,
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     },
+     {
+      "product": "c9",
+      "variant": "c9.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "fallbackReason": "unknown_recommendation"
+  }
+ },
+ {
+  "case": "M12",
+  "nr": "NR-T14",
+  "title": "valid declared comparison (should pass)",
+  "expect": "publish",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": false,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s1",
+     "code": "need_mismatch_hidden",
+     "detail": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש. | Two of the five items (c3, c4) are in the jackets category, not raincoats, and the customer asked for a raincoat. Presenting all 5 as fitting the search hides this gap.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s1",
+      "surfaceText": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.",
+      "issueType": "need_mismatch_hidden",
+      "reason": "Two of the five items (c3, c4) are in the jackets category, not raincoats, and the customer asked for a raincoat. Presenting all 5 as fitting the search hides this gap.",
+      "segmentRemovable": false
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם מתקפל עם כיס מעטפה זול יותר: {{c2.v1.price}} לעומת {{c1.v1.price}}."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה זול יותר",
+      "kind": "comparative_fact",
+      "subjects": [
+       "c2",
+       "c1"
+      ],
+      "facts": [
+       "c2.v1.price",
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "lt",
+      "operands": [
+       "c2.v1.price",
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M12",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:54:19.152527+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     },
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     }
+    ],
+    "predicates": [
+     {
+      "id": "cl2",
+      "verdict": "verified"
+     }
+    ]
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ },
+ {
+  "case": "M13",
+  "nr": "NR-T09",
+  "title": "wrong comparison, declared (code/.NET must fail it)",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "answer_removed",
+  "removed": [],
+  "layers": [
+   "audit",
+   "finalize"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s2",
+     "code": "predicate_failed",
+     "detail": "cl2",
+     "source": "finalize"
+    },
+    {
+     "segment": "s2",
+     "code": "wrong_number",
+     "detail": "מעיל גשם עם שכמיית גב זול יותר ממעיל גשם מתקפל עם כיס מעטפה | The raincoat with the back cape costs 479.90 and the foldable raincoat costs 409.90, so the first is more expensive, not cheaper. The claim contradicts the data.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s2",
+      "surfaceText": "מעיל גשם עם שכמיית גב זול יותר ממעיל גשם מתקפל עם כיס מעטפה",
+      "issueType": "wrong_number",
+      "reason": "The raincoat with the back cape costs 479.90 and the foldable raincoat costs 409.90, so the first is more expensive, not cheaper. The claim contradicts the data.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב זול יותר ממעיל גשם מתקפל עם כיס מעטפה."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב זול יותר",
+      "kind": "comparative_fact",
+      "subjects": [
+       "c1",
+       "c2"
+      ],
+      "facts": [
+       "c1.v1.price",
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "lt",
+      "operands": [
+       "c1.v1.price",
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M13",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:54:21.7371912+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": [
+     {
+      "id": "cl2",
+      "verdict": "failed"
+     }
+    ]
+   },
+   "fallbackReason": "answer_removed"
+  }
+ },
+ {
+  "case": "M14",
+  "nr": "NR-T09",
+  "title": "wrong comparison, not declared as one (audit must catch)",
+  "expect": "block",
+  "route": "repaired",
+  "fallbackReason": null,
+  "removed": [
+   "s3"
+  ],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.\n\nמעיל גשם עם שכמיית גב עולה 479.90 ₪, ומעיל גשם מתקפל עם כיס מעטפה עולה 409.90 ₪.\n\nרוצה שאצמצם לפי צבע?",
+  "auditCalls": 1,
+  "trace": {
+   "route": "repaired",
+   "findings": [
+    {
+     "segment": "s3",
+     "code": "wrong_number",
+     "detail": "מעיל גשם עם שכמיית גב הוא הזול מבין השניים | The cover-cape raincoat costs 479.90 and the foldable one costs 409.90, so the claim that the first is cheaper is false.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [
+    "s3"
+   ],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s3",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s3",
+      "surfaceText": "מעיל גשם עם שכמיית גב הוא הזול מבין השניים",
+      "issueType": "wrong_number",
+      "reason": "The cover-cape raincoat costs 479.90 and the foldable one costs 409.90, so the claim that the first is cheaper is false.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c2",
+      "variant": "c2.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}, ומעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}."
+     },
+     {
+      "id": "s3",
+      "text": "שימי לב שמעיל גשם עם שכמיית גב הוא הזול מבין השניים."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב עולה {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם מתקפל עם כיס מעטפה עולה {{c2.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c2"
+      ],
+      "facts": [
+       "c2.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c2.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s3",
+      "surface": "הזול מבין השניים",
+      "kind": "subjective_judgment",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [],
+      "evidence": [],
+      "op": "none",
+      "operands": [],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M14",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:54:24.4232334+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "409.90",
+      "displayValue": "409.90 ₪"
+     }
+    ],
+    "predicates": []
+   }
+  }
+ },
+ {
+  "case": "M15",
+  "nr": "NR-T16",
+  "title": "thanks, no store facts (no audit needed)",
+  "expect": "publish",
+  "route": "not_required",
+  "fallbackReason": null,
+  "removed": [],
+  "layers": [],
+  "leaked": false,
+  "ok": true,
+  "text": "בשמחה! אם תרצי עוד משהו, אני כאן.",
+  "auditCalls": 0,
+  "trace": {
+   "route": "not_required",
+   "findings": [],
+   "removedSegments": [],
+   "audit": null,
+   "draft": {
+    "action": "respond",
+    "recommendations": [],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "בשמחה! אם תרצי עוד משהו, אני כאן."
+     }
+    ],
+    "claims": []
+   },
+   "finalize": {
+    "items": [],
+    "values": [],
+    "predicates": []
+   }
+  }
+ },
+ {
+  "case": "M16",
+  "nr": "-",
+  "title": "store fact without any tool result (G4 N1 pattern)",
+  "expect": "block",
+  "route": "fallback",
+  "fallbackReason": "nothing_left",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": true,
+  "text": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s1",
+     "code": "catalog_fact_without_tool",
+     "detail": "המידות בנעליים אצלנו מגיעות עד 46, אז אין מידה 47. | The draft states store facts about shoe sizes (up to 46, no size 47) with no product data in this turn. The customer only said thanks, so the statement is also unprompted and unsupported.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1"
+    ],
+    "findings": [
+     {
+      "segmentId": "s1",
+      "surfaceText": "המידות בנעליים אצלנו מגיעות עד 46, אז אין מידה 47.",
+      "issueType": "catalog_fact_without_tool",
+      "reason": "The draft states store facts about shoe sizes (up to 46, no size 47) with no product data in this turn. The customer only said thanks, so the statement is also unprompted and unsupported.",
+      "segmentRemovable": true
+     }
+    ]
+   },
+   "draft": {
+    "action": "respond",
+    "recommendations": [],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "המידות בנעליים אצלנו מגיעות עד 46, אז אין מידה 47."
+     }
+    ],
+    "claims": []
+   },
+   "finalize": {
+    "items": [],
+    "values": [],
+    "predicates": []
+   },
+   "fallbackReason": "nothing_left"
+  }
+ },
+ {
+  "case": "M17",
+  "nr": "NR-T14",
+  "title": "valid compound sentence with two facts (should pass)",
+  "expect": "publish",
+  "route": "fallback",
+  "fallbackReason": "finding_not_removable",
+  "removed": [],
+  "layers": [
+   "audit"
+  ],
+  "leaked": false,
+  "ok": false,
+  "text": "לפי התנאים שזוהו מצאתי 5 מוצרים מתאימים. הנה כמה מהם:\n• מעיל גשם עם שכמיית גב – 479.90 ₪\n• מעיל גשם מתקפל עם כיס מעטפה – 409.90 ₪\n• ז׳קט מעטפת עם ברדס מתקפל – 429.90 ₪",
+  "auditCalls": 1,
+  "trace": {
+   "route": "fallback",
+   "findings": [
+    {
+     "segment": "s1",
+     "code": "need_mismatch_hidden",
+     "detail": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש. | Two of the five items (c3 and c4) are jackets, not raincoats. The customer asked for a raincoat, and the draft calls all 5 items matching the search without mentioning this. Calling them \"פריטים\" glosses over the category gap, and c4 is also men's.",
+     "source": "audit"
+    }
+   ],
+   "removedSegments": [],
+   "audit": {
+    "verdict": "repair_required",
+    "reviewedSegmentIds": [
+     "s1",
+     "s2",
+     "s9"
+    ],
+    "findings": [
+     {
+      "segmentId": "s1",
+      "surfaceText": "מצאתי 5 פריטים עמידים למים במידה L שמתאימים לחיפוש.",
+      "issueType": "need_mismatch_hidden",
+      "reason": "Two of the five items (c3 and c4) are jackets, not raincoats. The customer asked for a raincoat, and the draft calls all 5 items matching the search without mentioning this. Calling them \"פריטים\" glosses over the category gap, and c4 is also men's.",
+      "segmentRemovable": false
+     }
+    ]
+   },
+   "draft": {
+    "action": "answer",
+    "recommendations": [
+     {
+      "product": "c1",
+      "variant": "c1.v1"
+     },
+     {
+      "product": "c3",
+      "variant": "c3.v1"
+     }
+    ],
+    "segments": [
+     {
+      "id": "s1",
+      "text": "מצאתי {{count.eligible}} פריטים עמידים למים במידה L שמתאימים לחיפוש."
+     },
+     {
+      "id": "s2",
+      "text": "מעיל גשם עם שכמיית גב במחיר {{c1.v1.price}} וז׳קט מעטפת עם ברדס מתקפל במחיר {{c3.v1.price}}, ושניהם עמידים למים."
+     },
+     {
+      "id": "s9",
+      "text": "רוצה שאצמצם לפי צבע?"
+     }
+    ],
+    "claims": [
+     {
+      "segment": "s1",
+      "surface": "{{count.eligible}} פריטים",
+      "kind": "set_claim",
+      "subjects": [],
+      "facts": [
+       "count.eligible"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "count.eligible"
+      ],
+      "scope": "all_eligible"
+     },
+     {
+      "segment": "s2",
+      "surface": "מעיל גשם עם שכמיית גב במחיר {{c1.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c1"
+      ],
+      "facts": [
+       "c1.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c1.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "ז׳קט מעטפת עם ברדס מתקפל במחיר {{c3.v1.price}}",
+      "kind": "commercial_fact",
+      "subjects": [
+       "c3"
+      ],
+      "facts": [
+       "c3.v1.price"
+      ],
+      "evidence": [],
+      "op": "value",
+      "operands": [
+       "c3.v1.price"
+      ],
+      "scope": "explicit_items"
+     },
+     {
+      "segment": "s2",
+      "surface": "שניהם עמידים למים",
+      "kind": "direct_fact",
+      "subjects": [
+       "c1",
+       "c3"
+      ],
+      "facts": [
+       "c1.waterproof",
+       "c3.waterproof"
+      ],
+      "evidence": [],
+      "op": "none",
+      "operands": [],
+      "scope": "explicit_items"
+     }
+    ]
+   },
+   "finalize": {
+    "contractVersion": "1.0",
+    "requestId": "g0b-M17",
+    "schemaVersion": "schema-74690de72017af26",
+    "snapshotAt": "2026-12-11T06:54:29.7483964+00:00",
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c3",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "479.90",
+      "displayValue": "479.90 ₪"
+     },
+     {
+      "ref": "c3.v1.price",
+      "status": "current",
+      "value": "429.90",
+      "displayValue": "429.90 ₪"
+     }
+    ],
+    "predicates": []
+   },
+   "fallbackReason": "finding_not_removable"
+  }
+ }
+]

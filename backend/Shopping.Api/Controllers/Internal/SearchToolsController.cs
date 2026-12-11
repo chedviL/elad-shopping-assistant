@@ -13,7 +13,7 @@ namespace Shopping.Api.Controllers.Internal;
 [ApiController]
 [Authorize(Policy = InternalServiceAuthentication.Policy)]
 [Route("internal")]
-public sealed class SearchToolsController(StructuredSearchService search, GetProductsService products) : ControllerBase
+public sealed class SearchToolsController(StructuredSearchService search, GetProductsService products, FinalizeService finalize) : ControllerBase
 {
     /// <summary>CatalogSchemaSnapshot generated from the live Registry (visible categories only).</summary>
     [HttpGet("catalog/schema")]
@@ -30,4 +30,8 @@ public sealed class SearchToolsController(StructuredSearchService search, GetPro
     /// <summary>get_products for references resolved by Python from trusted context.</summary>
     [HttpPost("tools/get-products")]
     public Task<GetProductsResult> GetProducts([FromBody] GetProductsRequest request, CancellationToken ct) => products.GetAsync(request, ct);
+
+    /// <summary>Final check of a draft answer on live rows: recommended SKUs, shown values and typed comparisons (spec §17.6).</summary>
+    [HttpPost("tools/finalize")]
+    public Task<FinalizeResult> Finalize([FromBody] FinalizeRequest request, CancellationToken ct) => finalize.FinalizeAsync(request, ct);
 }

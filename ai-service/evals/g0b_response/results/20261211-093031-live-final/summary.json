@@ -1,0 +1,24 @@
+{
+ "turns": 23,
+ "routes": {
+  "verified": 19,
+  "fallback": 3,
+  "not_required": 1
+ },
+ "ordinaryFallbackRate": 0.091,
+ "draftParseFailures": 0,
+ "draftsParsed": 22,
+ "findingsBySource": {
+  "audit-minor": 17,
+  "audit": 2,
+  "code": 1
+ },
+ "llmCallsPerTurn": 2.91,
+ "turnMsP50": 10375.5,
+ "turnMsP95": 16022.3,
+ "costUsd": 0.7571,
+ "llm": "anthropic/claude-sonnet-5-5",
+ "prompt": "g5-p1",
+ "auditPrompt": "g5-a5",
+ "maxCostUsd": 1.2
+}
