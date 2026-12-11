@@ -31,7 +31,7 @@ def partitions(pkg: Package) -> tuple[list[list[str]], dict[str, list[list[str]]
     return product_chunks, sku_chunks
 
 
-def build(pkg: Package, cases: list[Case], io_dir: Path, depth: str) -> list[dict]:
+def build(pkg: Package, cases: list[Case], io_dir: Path, depth: str, extra: list[dict] | None = None) -> list[dict]:
     calls = []
     for case in cases:
         kind = executable_kind(case)
@@ -41,6 +41,7 @@ def build(pkg: Package, cases: list[Case], io_dir: Path, depth: str) -> list[dic
         elif kind == "reject":
             calls.append({"id": case.id, "kind": kind, "path": contract.SEARCH_PATH,
                           "body": contract.input_request(case.id, case.input), "complete": False})
+    calls += extra or []
     product_chunks, sku_chunks = partitions(pkg)
     io_dir.mkdir(parents=True, exist_ok=True)
     (io_dir / "requests.json").write_text(json.dumps(

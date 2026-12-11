@@ -3,6 +3,9 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Microsoft.Extensions.DependencyInjection;
+using Shopping.Application.Catalog;
+using Shopping.Domain.Attributes;
 using Shopping.Tests.Integration.Infrastructure;
 using Shopping.Tests.Integration.Search;
 using static Shopping.Tests.Integration.Catalog.CatalogTestKit;
@@ -19,6 +22,15 @@ namespace Shopping.Tests.Integration.Evaluation;
 /// response is incomplete, the same request is re-sent with one extra partition clause per branch — product_slug in
 /// [≤20 slugs] over ALL catalog products, then sku in [≤6 SKUs of each truncated product, ≤3 products per request]. The
 /// partitions come from the catalog file, never from expected results; the scorer checks they add up to the full counts.
+///
+/// G5 additions (still no expected results here):
+///  - <c>resolveFrom</c>: a get-products call takes its resolvedReferences from the candidates of an EARLIER response of the
+///    same plan, by displayed position (the system's own order), as the chat layer would after showing those products;
+///  - <c>finalize</c>: a finalize request built from an earlier search response (its effectiveArguments and the live ids of
+///    the named SKUs, values as the model saw them, typed predicates over those values);
+///  - <c>mutation</c> / <c>restore</c>: a catalog change applied between the search and the finalize call through the
+///    Application services (ProductService: one transaction, the same rules as any catalog write), on this throwaway
+///    database only, then restored; a control finalize after the restore proves the database is back to R2.2.
 /// </summary>
 [Collection(DatabaseCollection.Name)]
 public sealed class EvaluationExecutor(PostgresFixture postgres)
@@ -47,12 +59,48 @@ public sealed class EvaluationExecutor(PostgresFixture postgres)
         await using var writer = new StreamWriter(outPath, append: false, new UTF8Encoding(false));
         var started = DateTimeOffset.UtcNow;
         var count = 0;
+        var keep = plan["calls"]!.AsArray()
+            .SelectMany(c => new[] { (string?)c!["resolveFrom"]?["call"], (string?)c["finalize"]?["searchFrom"] })
+            .Where(x => x is not null).ToHashSet(StringComparer.Ordinal);
+        var kept = new Dictionary<string, JsonNode>(StringComparer.Ordinal);
         foreach (var call in plan["calls"]!.AsArray())
         {
             var id = (string)call!["id"]!;
             var path = (string)call["path"]!;
-            var body = call["body"]!;
-            var record = await Send(client, path, body, id);
+            var body = call["body"]?.DeepClone() ?? new JsonObject();
+            JsonObject record;
+            var prepared = Prepare(call, body, kept);
+            if (prepared is not null)
+            {
+                record = new JsonObject { ["id"] = id, ["status"] = 0, ["error"] = "eval-prepare: " + prepared };
+            }
+            else if (call["mutation"] is JsonObject mutation)
+            {
+                var applied = await Mutate(db.Factory.Services, mutation);
+                record = applied is null ? await Send(client, path, body, id) : new JsonObject { ["id"] = id, ["status"] = 0, ["error"] = "mutation: " + applied };
+                record["mutation"] = new JsonObject { ["applied"] = applied is null, ["detail"] = applied };
+                var restored = await Mutate(db.Factory.Services, call["restore"]!.AsObject());
+                record["restored"] = restored is null;
+                if (restored is null)
+                {
+                    var control = await Send(client, path, body, id + "#control");
+                    record["control"] = control["body"]?.DeepClone();
+                    record["controlStatus"] = control["status"]?.DeepClone();
+                }
+                else record["restoreError"] = restored;
+            }
+            else if ((bool?)call["noAuth"] == true)
+            {
+                using var anonymous = db.Factory.CreateClient();
+                anonymous.Timeout = TimeSpan.FromSeconds(30);
+                record = await Send(anonymous, path, body, id);
+            }
+            else
+            {
+                record = await Send(client, path, body, id);
+            }
+            record["sent"] = body.DeepClone();
+            if (keep.Contains(id) && (int)record["status"]! == 200) kept[id] = record["body"]!.DeepClone();
             if ((bool?)call["complete"] == true && (int)record["status"]! == 200)
                 record["partitions"] = await Partitions(client, path, body, id, record["body"]!, productPartitions, skuPartitions);
             await writer.WriteLineAsync(record.ToJsonString(OneLine));
@@ -77,7 +125,7 @@ public sealed class EvaluationExecutor(PostgresFixture postgres)
         {
             for (var i = 0; i < productPartitions.Count; i++)
             {
-                var r = await Send(client, path, WithClauses(body, Clause("product_slug", "in", productPartitions[i])), $"{id}#p{i}");
+                var r = await Send(client, path, WithClauses(body, baseBody, Clause("product_slug", "in", productPartitions[i])), $"{id}#p{i}");
                 r["partition"] = new JsonObject { ["kind"] = "products", ["index"] = i };
                 if ((int)r["status"]! == 200) candidates.AddRange(r["body"]!["candidates"]!.AsArray().Select(c => c!));
                 result.Add(Compact(r));
@@ -103,7 +151,7 @@ public sealed class EvaluationExecutor(PostgresFixture postgres)
         }
         for (var i = 0; i < batches.Count; i++)
         {
-            var r = await Send(client, path, WithClauses(body, Clause("sku", "in", batches[i].SelectMany(x => x.Skus).ToArray())), $"{id}#s{i}");
+            var r = await Send(client, path, WithClauses(body, baseBody, Clause("sku", "in", batches[i].SelectMany(x => x.Skus).ToArray())), $"{id}#s{i}");
             r["partition"] = new JsonObject
             {
                 ["kind"] = "skus", ["index"] = i,
@@ -116,11 +164,95 @@ public sealed class EvaluationExecutor(PostgresFixture postgres)
 
     private const int MaxValues = 20; // IntentNormalizer.MaxValues
 
+    /// <summary>Fills a call body from earlier responses (displayed references, finalize items). Returns an error or null.</summary>
+    private static string? Prepare(JsonNode call, JsonNode body, Dictionary<string, JsonNode> kept)
+    {
+        if (call["resolveFrom"] is JsonObject from)
+        {
+            if (!kept.TryGetValue((string)from["call"]!, out var earlier)) return "earlier response missing: " + from["call"];
+            var candidates = earlier["candidates"]!.AsArray();
+            var refs = new JsonArray();
+            foreach (var pos in from["positions"]!.AsArray().Select(p => (int)p!))
+            {
+                if (pos < 1 || pos > candidates.Count) return $"position {pos} not displayed ({candidates.Count} shown)";
+                var c = candidates[pos - 1]!;
+                refs.Add(new JsonObject
+                {
+                    ["productId"] = c["productId"]!.DeepClone(), ["variantId"] = c["representativeVariantId"]?.DeepClone(),
+                    ["sourceMessageId"] = (string?)from["call"], ["position"] = pos, ["origin"] = "presented",
+                });
+            }
+            body["resolvedReferences"] = refs;
+        }
+        if (call["finalize"] is JsonObject fin)
+        {
+            if (!kept.TryGetValue((string)fin["searchFrom"]!, out var search)) return "earlier search missing: " + fin["searchFrom"];
+            var variants = search["candidates"]!.AsArray()
+                .SelectMany(c => c!["matchingVariants"]!.AsArray().Select(v => (Product: c, Variant: v!)))
+                .ToDictionary(x => (string)x.Variant["sku"]!, x => x, StringComparer.Ordinal);
+            var items = new JsonArray();
+            var values = new JsonArray();
+            foreach (var (sku, i) in fin["items"]!.AsArray().Select((x, i) => ((string)x!, i)))
+            {
+                if (!variants.TryGetValue(sku, out var hit)) return $"SKU {sku} not in the earlier search result";
+                var productId = hit.Product["productId"]!.DeepClone();
+                var variantId = hit.Variant["variantId"]!.DeepClone();
+                var r = $"c{i + 1}";
+                items.Add(new JsonObject { ["ref"] = r, ["productId"] = productId, ["variantId"] = variantId });
+                values.Add(new JsonObject { ["ref"] = $"{r}.v1.price", ["productId"] = productId.DeepClone(), ["variantId"] = variantId.DeepClone(), ["field"] = "effective_price", ["expected"] = hit.Variant["effectivePrice"]!.DeepClone() });
+                values.Add(new JsonObject { ["ref"] = $"{r}.v1.regularPrice", ["productId"] = productId.DeepClone(), ["variantId"] = variantId.DeepClone(), ["field"] = "regular_price", ["expected"] = hit.Variant["price"]!.DeepClone() });
+                values.Add(new JsonObject { ["ref"] = $"{r}.v1.stock", ["productId"] = productId.DeepClone(), ["variantId"] = variantId.DeepClone(), ["field"] = "stock_quantity", ["expected"] = hit.Variant["stockQuantity"]!.ToString() });
+            }
+            body["contractVersion"] = "1.0";
+            body["schemaVersion"] = search["schemaVersion"]!.DeepClone();
+            body["search"] = (bool?)fin["withSearch"] == false ? null : search["effectiveArguments"]!.DeepClone();
+            body["items"] = (bool?)fin["withItems"] == false ? new JsonArray() : items;
+            body["values"] = values;
+            body["predicates"] = fin["predicates"]?.DeepClone() ?? new JsonArray();
+        }
+        return null;
+    }
+
+    /// <summary>Applies one catalog change through ProductService (throwaway database only). Returns an error or null.</summary>
+    private static async Task<string?> Mutate(IServiceProvider services, JsonObject m)
+    {
+        using var scope = services.CreateScope();
+        var products = scope.ServiceProvider.GetRequiredService<ProductService>();
+        var store = scope.ServiceProvider.GetRequiredService<ICatalogStore>();
+        var sku = (string)m["sku"]!;
+        try
+        {
+            var product = await store.FindProductBySkuAsync(sku, Ct) ?? throw new InvalidOperationException("SKU not found");
+            var variant = product.GetVariant(sku);
+            switch ((string)m["field"]!)
+            {
+                case "stockQuantity": await products.SetVariantStockAsync(sku, (int)m["value"]!, Ct); break;
+                case "salePrice":
+                    await products.UpdateVariantPricingAsync(sku, variant.Price, m["value"] is null ? null : decimal.Parse((string)m["value"]!, System.Globalization.CultureInfo.InvariantCulture), Ct); break;
+                case "price":
+                    await products.UpdateVariantPricingAsync(sku, decimal.Parse((string)m["value"]!, System.Globalization.CultureInfo.InvariantCulture), variant.SalePrice, Ct); break;
+                case "isActive": await products.SetVariantActiveAsync(sku, (bool)m["value"]!, Ct); break;
+                case "product.isActive":
+                    if ((bool)m["value"]!) await products.PublishAsync(product.Slug, Ct); else await products.UnpublishAsync(product.Slug, Ct);
+                    break;
+                case var f when f.StartsWith("product.attributes.", StringComparison.Ordinal):
+                    var key = f["product.attributes.".Length..];
+                    await products.SetAttributesAsync(product.Slug, product.Attributes.With(key, AttributeValue.Of((string)m["value"]!)), Ct); break;
+                default: return "unsupported mutation field " + m["field"];
+            }
+            return null;
+        }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            return e.GetType().Name + ": " + e.Message;
+        }
+    }
+
     private static async Task<JsonObject> Send(HttpClient client, string path, JsonNode body, string requestId)
     {
         var payload = body.DeepClone();
         payload["requestId"] = Truncate(requestId);
-        payload["toolCallId"] = Truncate(requestId);
+        if (!path.EndsWith("/finalize", StringComparison.Ordinal)) payload["toolCallId"] = Truncate(requestId); // FinalizeRequest has no toolCallId
         var watch = Stopwatch.StartNew();
         try
         {
@@ -147,9 +279,23 @@ public sealed class EvaluationExecutor(PostgresFixture postgres)
         ["sourceText"] = "eval partition",
     };
 
-    private static JsonNode WithClauses(JsonNode body, params JsonObject[] clauses)
+    /// <summary>
+    /// A partition request = the SAME effective search plus one partition clause per branch. For a refine call the effective
+    /// search is the system's own effectiveArguments (sent as a new search). Partition requests carry no originalMessage:
+    /// the partition clause is an evaluation artifact, not customer words, so the quote check must not apply to it.
+    /// </summary>
+    private static JsonNode WithClauses(JsonNode body, JsonNode baseBody, params JsonObject[] clauses)
     {
         var copy = body.DeepClone();
+        if (copy["search"] is null)
+        {
+            copy["search"] = baseBody["effectiveArguments"]!.DeepClone();
+            copy["refine"] = null;
+            copy["activeSearch"] = null;
+        }
+        copy["originalMessage"] = null;
+        copy["originalMessageId"] = null;
+        copy["contextMessages"] = null;
         foreach (var branch in copy["search"]!["branches"]!.AsArray())
             foreach (var clause in clauses)
                 branch!["must"]!.AsArray().Add(clause.DeepClone());

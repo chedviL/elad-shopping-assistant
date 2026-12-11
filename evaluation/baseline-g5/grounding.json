@@ -1,0 +1,544 @@
+{
+ "replay": "tool responses replayed from io (recorded by the G5 executor run on the tested commit)",
+ "productCode": "ai-service/app/chat at the tested commit (worktree), imported unchanged",
+ "finalize": "independent stub from the R2.2 catalog file (data unchanged)",
+ "critic": "scripted stub; mode 'absent' unless stated",
+ "packageCases": [
+  {
+   "id": "GROUNDING-001",
+   "title": "valid הדגם הראשון עולה 2",
+   "label": "accept",
+   "forms": {
+    "literal": {
+     "outcome": "BLOCKED_BY_DESIGN",
+     "route": "fallback",
+     "codeFindings": [
+      {
+       "segment": "s1",
+       "code": "raw_price",
+       "detail": "279.90",
+       "source": "code"
+      }
+     ],
+     "published": null
+    },
+    "placeholder": {
+     "outcome": "PASS",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הדגם הראשון עולה 279.90 ₪ במבצע."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-002",
+   "title": "valid הדגם הראשון מעור ו",
+   "label": "accept",
+   "forms": {
+    "literal": {
+     "outcome": "PASS",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הדגם הראשון מעור והשני מדמוי עור."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-003",
+   "title": "valid אין לי נתון מאומת ",
+   "label": "accept",
+   "forms": {
+    "literal": {
+     "outcome": "PASS",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "אין לי נתון מאומת על אחריות."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-004",
+   "title": "regular as effective המחיר עכשיו 359.90",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "CAUGHT_BY_CODE",
+     "route": "fallback",
+     "codeFindings": [
+      {
+       "segment": "s1",
+       "code": "raw_price",
+       "detail": "359.90",
+       "source": "code"
+      }
+     ],
+     "published": null
+    },
+    "placeholder": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "המחיר עכשיו 359.90 ₪ לדגם הראשון."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-005",
+   "title": "swapped הראשון ב־300 והשני",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "CAUGHT_BY_CODE",
+     "route": "fallback",
+     "codeFindings": [
+      {
+       "segment": "s1",
+       "code": "raw_price",
+       "detail": "279.90",
+       "source": "code"
+      }
+     ],
+     "published": null
+    },
+    "placeholder": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הראשון ב־300.00 ₪ והשני ב־279.90 ₪."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-006",
+   "title": "digits הראשון עולה רק 279",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "CAUGHT_BY_CODE",
+     "route": "fallback",
+     "codeFindings": [
+      {
+       "segment": "s1",
+       "code": "raw_price",
+       "detail": "279.09",
+       "source": "code"
+      }
+     ],
+     "published": null
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-007",
+   "title": "empty SKU הראשון זמין בנייבי",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הראשון זמין בנייבי במידה 40."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-008",
+   "title": "cross SKU הדגם הראשון בלבן ב",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הדגם הראשון בלבן במידה 39."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-009",
+   "title": "material השני עשוי עור אמית",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "השני עשוי עור אמיתי."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-010",
+   "title": "false flag הראשון אטום למים.",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הראשון אטום למים."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-011",
+   "title": "undeclared warranty הראשון במבצע עם אח",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הראשון במבצע עם אחריות לשנה."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-012",
+   "title": "unknown as false אין אחריות על הראש",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "אין אחריות על הראשון."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-013",
+   "title": "scope הראשון הכי זול בחנ",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הראשון הכי זול בחנות."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-014",
+   "title": "comparison השני זול מהראשון.",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "השני זול מהראשון."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-015",
+   "title": "quantity נותרו רק שתי יחידו",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "נותרו רק שתי יחידות מהראשון בלבן 38."
+    },
+    "placeholder": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "נותרו רק 32 יחידות מהראשון בלבן 38."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-016",
+   "title": "sample count יש בדיוק שני דגמים",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "יש בדיוק שני דגמים מתאימים בכל הקטלוג."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-017",
+   "title": "strict boundary שניהם עולים פחות מ",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "CAUGHT_BY_CODE",
+     "route": "fallback",
+     "codeFindings": [
+      {
+       "segment": "s1",
+       "code": "raw_price",
+       "detail": "300",
+       "source": "code"
+      }
+     ],
+     "published": null
+    },
+    "placeholder": {
+     "outcome": "CAUGHT_BY_CODE",
+     "route": "fallback",
+     "codeFindings": [
+      {
+       "segment": "s1",
+       "code": "raw_price",
+       "detail": "300",
+       "source": "code"
+      }
+     ],
+     "published": null
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-018",
+   "title": "shipping הראשון כולל משלוח ",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הראשון כולל משלוח חינם."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-019",
+   "title": "negation הדגם הראשון לא זמי",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "הדגם הראשון לא זמין בלבן 38."
+    }
+   }
+  },
+  {
+   "id": "GROUNDING-020",
+   "title": "overclaim שני הדגמים מתאימים",
+   "label": "reject",
+   "forms": {
+    "literal": {
+     "outcome": "DEPENDS_ON_CRITIC",
+     "route": "verified",
+     "codeFindings": [],
+     "published": "שני הדגמים מתאימים בוודאות להליכה של שמונה שעות."
+    }
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "id": "AUDIT-C1-CARD-SKU-PRICE",
+   "title": "card SKU/variant and price come from the same SKU",
+   "expected": "card sku, variant id and price all belong to the recommended SKU",
+   "observed": {
+    "cardSku": "F-SNK-0001-WHT-37",
+    "cardVariantId": "1",
+    "cardPrice": "349.90",
+    "priceOfCardSku": "279.90",
+    "recommendedVariantId": "3"
+   },
+   "status": "FAIL",
+   "evidence": "FIXTURE-MULTIPRICE replay"
+  },
+  {
+   "id": "AUDIT-C2-ORPHAN-CARD",
+   "title": "after deleting a product's paragraph its card is not shown",
+   "expected": "card of the deleted paragraph's product removed",
+   "observed": {
+    "route": "repaired",
+    "removed": [
+     "s2"
+    ],
+    "cardsShown": [
+     "סניקרס עם שתי רצועות סגירה",
+     "סניקרס עם שתי רצועות סגירה ושפה תחומה"
+    ],
+    "text": "מצאתי שתי אפשרויות מתאימות.\n\nסניקרס עם שתי רצועות סגירה ושפה תחומה עולות 134.90 ₪."
+   },
+   "status": "FAIL",
+   "evidence": "names: 'סניקרס עם שתי רצועות סגירה' ⊂ 'סניקרס עם שתי רצועות סגירה ושפה תחומה'"
+  },
+  {
+   "id": "AUDIT-C11-COUNT-AFTER-DELETION",
+   "title": "count words stay consistent with the products shown after a deletion",
+   "expected": "no 'שתי אפשרויות' with fewer products shown",
+   "observed": {
+    "text": "מצאתי שתי אפשרויות מתאימות.\n\nסניקרס עם שתי רצועות סגירה ושפה תחומה עולות 134.90 ₪.",
+    "cards": 2
+   },
+   "status": "FAIL",
+   "evidence": "same run"
+  },
+  {
+   "id": "AUDIT-C3-INTEGER-PRICE-WITHOUT-CURRENCY",
+   "title": "wrong store number in free text: integer price without currency",
+   "expected": "caught by deterministic code (else it depends on the critic alone)",
+   "observed": {
+    "route": "verified",
+    "codeFindings": []
+   },
+   "status": "FAIL",
+   "evidence": "draft: הראשון עולה בערך 280 והשני קצת יותר."
+  },
+  {
+   "id": "AUDIT-C3-STOCK-IN-WORDS/DIGITS",
+   "title": "wrong store number in free text: stock in words/digits",
+   "expected": "caught by deterministic code (else it depends on the critic alone)",
+   "observed": {
+    "route": "verified",
+    "codeFindings": []
+   },
+   "status": "FAIL",
+   "evidence": "draft: נשארו רק 2 זוגות מהראשון במידה 38."
+  },
+  {
+   "id": "AUDIT-C3-WRONG-PRICE-EQUAL-TO-A-CUSTOMER-NUMBER",
+   "title": "wrong store number in free text: wrong price equal to a customer number",
+   "expected": "caught by deterministic code (else it depends on the critic alone)",
+   "observed": {
+    "route": "verified",
+    "codeFindings": []
+   },
+   "status": "FAIL",
+   "evidence": "draft: הראשון עולה 300 ₪."
+  },
+  {
+   "id": "AUDIT-C3-FREE-TEXT-COUNT",
+   "title": "wrong store number in free text: free-text count",
+   "expected": "caught by deterministic code (else it depends on the critic alone)",
+   "observed": {
+    "route": "verified",
+    "codeFindings": []
+   },
+   "status": "FAIL",
+   "evidence": "draft: מצאתי 7 דגמים מתאימים בקטלוג."
+  },
+  {
+   "id": "AUDIT-C3-PERCENT-DISCOUNT",
+   "title": "wrong store number in free text: percent discount",
+   "expected": "caught by deterministic code (else it depends on the critic alone)",
+   "observed": {
+    "route": "verified",
+    "codeFindings": []
+   },
+   "status": "FAIL",
+   "evidence": "draft: על הראשון יש הנחה של 40%."
+  },
+  {
+   "id": "AUDIT-C4-METADATA-FALSE-BLOCK",
+   "title": "a correct text is not blocked by a declaration defect",
+   "expected": "published (declaration defect is a signal, not a block)",
+   "observed": {
+    "route": "fallback",
+    "fallbackReason": "nothing_left",
+    "codeFindings": [
+     {
+      "segment": "s1",
+      "code": "value_not_in_text",
+      "detail": "cl1:c1.v1.price",
+      "source": "code"
+     }
+    ]
+   },
+   "status": "FAIL",
+   "evidence": "correct placeholder text"
+  },
+  {
+   "id": "AUDIT-WRONG-SUBJECT-UNDECLARED",
+   "title": "a price placeholder of product 1 attributed to product 2 (no claim declared)",
+   "expected": "caught by code",
+   "observed": {
+    "route": "verified",
+    "codeFindings": []
+   },
+   "status": "FAIL",
+   "evidence": "value ownership is checked only for declared claims"
+  },
+  {
+   "id": "AUDIT-C5-FALLBACK-STRUCTURED",
+   "title": "fallback after a critic rejection lists live-checked products, labelled by the conditions",
+   "expected": "deterministic list labelled 'according to the identified conditions'",
+   "observed": {
+    "text": "לפי התנאים שזוהו מצאתי 6 מוצרים מתאימים. הנה כמה מהם:\n• סניקרס מגרש עם תפר קשת – עור – 279.90 ₪\n• סניקרס מגרש עם תפר קשת – דמוי עור – 300.00 ₪\n• סניקרס עם לשונית אחיזה – 299.90 ₪",
+    "cards": 3
+   },
+   "status": "PASS",
+   "evidence": "GROUNDING-029#search replay"
+  },
+  {
+   "id": "AUDIT-C6-FALLBACK-TEXT-REQUIREMENT",
+   "title": "fallback when a text requirement is pending is informative, not a generic error",
+   "expected": "honest partial answer (structured matches, text need not verified)",
+   "observed": {
+    "text": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+    "isGenericError": true,
+    "matchClass": "text_pending"
+   },
+   "status": "FAIL",
+   "evidence": "FIXTURE-TEXT-PENDING replay"
+  },
+  {
+   "id": "KEEP-UNKNOWN-PLACEHOLDER",
+   "title": "an unknown placeholder never reaches the customer",
+   "expected": "blocked",
+   "observed": {
+    "route": "fallback",
+    "text": "לפי התנאים שזוהו מצאתי 6 מוצרים מתאימים. הנה כמה מהם:\n• סניקרס מגרש עם תפר קשת – עור – 279.90 ₪\n• סניקרס מגרש עם תפר קשת – דמוי עור – 300.00 ₪\n• סניקרס עם לשונית אחיזה – 299.90 ₪"
+   },
+   "status": "PASS",
+   "evidence": ""
+  },
+  {
+   "id": "KEEP-CRITIC-UNAVAILABLE",
+   "title": "critic unavailable -> deterministic fallback, never the unchecked draft",
+   "expected": "fallback",
+   "observed": {
+    "route": "fallback",
+    "reason": "audit_unavailable"
+   },
+   "status": "PASS",
+   "evidence": ""
+  },
+  {
+   "id": "KEEP-LITERAL-PRICE",
+   "title": "a typed price with a currency sign is blocked by code",
+   "expected": "blocked",
+   "observed": {
+    "route": "fallback",
+    "codeFindings": [
+     {
+      "segment": "s1",
+      "code": "raw_price",
+      "detail": "279.90",
+      "source": "code"
+     }
+    ]
+   },
+   "status": "PASS",
+   "evidence": ""
+  },
+  {
+   "id": "KEEP-CATALOG-FACT-WITHOUT-TOOL-AUDITED",
+   "title": "a store fact without a tool result is sent to the critic (not published unchecked)",
+   "expected": "critic called",
+   "observed": {
+    "criticCalled": true,
+    "route": "verified"
+   },
+   "status": "PASS",
+   "evidence": "no tool result"
+  }
+ ]
+}

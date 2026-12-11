@@ -8,7 +8,7 @@ Template:
 
 ```
 ## F-<n>: <one line>
-- Scenario(s): <ids>          Classification: BUG | SPEC_CONFLICT | ...     Severity: critical | major | minor
+- Scenario(s): <ids>          Classification: PRODUCT_BUG | SPEC_CONFLICT | ...     Severity: critical | major | minor
 - Component: <file / class>   Tested commit: <sha>     Run: evaluation/reports/<run-id>/
 - Reproduce: POST /internal/tools/search with <minimal body>
 - Expected: <truth + source (spec section / package truth set)>

@@ -69,13 +69,13 @@ def summarize(results: list[dict]) -> dict:
         "total": len(results),
         "byStatus": {s: sum(r["status"] == s for r in results) for s in STATUSES},
         "byLayer": by("layer"), "byStage": by("stage"), "bySeverity": by("severity"), "byPriority": by("priority"),
-        "failuresByClassification": dict(Counter(r.get("classification", "ERROR") for r in fails)),
+        "failuresByClassification": dict(Counter(r.get("classification", "INFRASTRUCTURE_ERROR") for r in fails)),
         "criticalFailures": [r["id"] for r in fails if r["severity"] == "critical"],
     }
 
 
 def release_decision(summary: dict) -> dict:
-    blocking = [c for c, n in summary["failuresByClassification"].items() if c in ("BUG", "UNTRIAGED", "ERROR", "DATA_VERSION_MISMATCH") and n]
+    blocking = [c for c, n in summary["failuresByClassification"].items() if c in ("PRODUCT_BUG", "UNTRIAGED", "INFRASTRUCTURE_ERROR", "DATA_VERSION_MISMATCH") and n]
     if blocking:
         verdict = "BLOCKED"
     elif summary["byStatus"][PASS] == 0:

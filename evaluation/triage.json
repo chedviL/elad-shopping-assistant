@@ -8,7 +8,7 @@
    "decidedBy": "evaluation session", "date": "2026-12-10"
   },
   "STRUCTURED-055": {
-   "classification": "BUG",
+   "classification": "PRODUCT_BUG",
    "rationale": "size neq footwear_eu:38 is rejected with invalid_operator ('Allowed: eq, in'). Search spec v1.1 §7.2 allows negation for colour and size in P0 when the SKU has a code ('ב-P0 צבע/מידה negation כאשר קיים קוד, לא על null'). The implementation (SearchFields.CoreFields: size eq/in) is narrower than the spec. The truth set (SKUs that have a size other than footwear_eu:38; unsized SKUs excluded) follows the spec's null rule. If the owner decides size negation is out of P0, the spec must say so and this becomes SPEC_CONFLICT. See findings/F-1-size-neq.md.",
    "evidence": "spec §7.2 line 544; backend/Shopping.Application/Search/Structured/SearchFields.cs (CoreFields, Size)",
    "decidedBy": "evaluation session", "date": "2026-12-10"

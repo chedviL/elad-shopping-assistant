@@ -150,11 +150,11 @@ class RejectionScoring(unittest.TestCase):
     def test_acceptance_of_invalid_input_is_a_bug(self):
         rec = {"id": "SMOKE-027", "status": 200, "elapsedMs": 1, "body": {"normalizedIntent": {"branches": [{"requirements": []}]}}}
         r = score("SMOKE-027", rec)
-        self.assertEqual((r["status"], r["classification"]), (FAIL, "BUG"))
+        self.assertEqual((r["status"], r["classification"]), (FAIL, "PRODUCT_BUG"))
 
     def test_server_error_on_set_case_is_a_bug(self):
         r = score("SMOKE-001", {"id": "SMOKE-001", "status": 500, "elapsedMs": 1, "body": {"code": None}})
-        self.assertEqual((r["status"], r["classification"]), (FAIL, "BUG"))
+        self.assertEqual((r["status"], r["classification"]), (FAIL, "PRODUCT_BUG"))
 
     def test_rejection_of_spec_excluded_operator_is_spec_conflict(self):
         case = next(c for c in PKG.cases if c.query and any(k in PKG.registry["types"] and o == "in"
@@ -167,8 +167,13 @@ class NotRun(unittest.TestCase):
     def test_non_deterministic_layers_are_never_pass(self):
         results = Scorer(PKG).score(PKG.cases, {}, executed=False)
         self.assertFalse([r for r in results if r["status"] == PASS])
-        self.assertEqual({r["status"] for r in results if r["stage"] == "G3"}, {NOT_IMPLEMENTED})
+        self.assertEqual({r["status"] for r in results if r["stage"] == "G6"}, {NOT_IMPLEMENTED})
         self.assertEqual({r["status"] for r in results if r["stage"] == "G0"}, {SKIPPED})
+
+    def test_failed_execution_is_infrastructure_error_not_skipped(self):
+        case = next(c for c in PKG.cases if c.stage == "G2" and c.query)
+        r = Scorer(PKG).score([case], {}, executed=False, execution_failed=True)[0]
+        self.assertEqual((r["status"], r["classification"]), ("ERROR", "INFRASTRUCTURE_ERROR"))
 
 
 class Adapter(unittest.TestCase):

@@ -21,6 +21,8 @@ from pathlib import Path
 
 from . import integrity, plan, report
 from .package import CATALOG_RELEASE, EVAL_ROOT, REPO_ROOT, Package, catalog_data_dir
+from .g5score import G5Scorer
+from . import g5plan
 from .scoring import Scorer, load_records
 
 RUNS = EVAL_ROOT / "runs"
@@ -37,6 +39,9 @@ SUITES = {
     "e2e": {"stages": ["G6"], "layers": ["ui-acceptance"]},
     "performance": {"layers": ["performance"]},
     "embeddings": {},
+    # G5 baseline: all non-paid layers in ONE executor run (structured G1/G2 + refine chains + finalize under data change
+    # + semantic eligible pools + tool-boundary probes). Everything else stays SKIPPED with its reason (live-run plan).
+    "g5": {"stages": ["G0", "G1", "G2", "G3", "G4", "G5"]},
 }
 EMB_PLAN = EVAL_ROOT / "experiments" / "EMB-01-embedding-comparison.md"
 EMB_QUERIES = EVAL_ROOT / "experiments" / "emb-01-queries.draft.json"
@@ -50,9 +55,15 @@ NOT_RUNNABLE = {
     "performance": "Load cases need an explicit, budgeted load run (G6); not part of the deterministic suite.",
 }
 KNOWN_LIMITATIONS = [
-    "Only G1/G2 (structured search tools, validation) are executed; G0, G3–G6 are reported as SKIPPED / NOT_IMPLEMENTED.",
-    "The system is driven at the tool contract (POST /internal/tools/search) with the package query fed directly, as the "
-    "evaluation plan prescribes for G2; natural-language messages (end-to-end) are not used in this run.",
+    "Suite 'deterministic' executes G1/G2 only. Suite 'g5' adds, without any LLM or embedding call: conversation refine "
+    "mechanics (ideal tool calls translated from the package's expected state), finalize under data change (catalog "
+    "mutation + restore + control), the hard-filter pool of semantic cases, and contract/security probes. G0 intent, "
+    "semantic ranking, LLM tool choice and natural-answer quality need a live (paid) run and are reported as SKIPPED; "
+    "G6 is NOT_IMPLEMENTED.",
+    "The system is driven at the tool contract (POST /internal/tools/*) with the package query fed directly; "
+    "natural-language messages (end-to-end) are not used in this run.",
+    "Conversation turns written as unresolved package templates are SKIPPED, and a conversation with any skipped turn is "
+    "SKIPPED as a whole (never PASS).",
     "Latency is measured in-process (TestServer + PostgreSQL in a container) on a developer machine: not production latency.",
     "Complete sets beyond the tool limits (24 products, 6 SKUs per product) are reconstructed with catalog-derived partition "
     "requests; partitions are verified to add up to the system's own pre-limit counts.",
@@ -108,7 +119,19 @@ def cmd_list(args) -> int:
 
 
 def build_report(pkg: Package, run_id: str, args, cases, selection, records, executed, started, execution) -> dict:
-    results = Scorer(pkg).score(cases, records, executed)
+    failed = execution.get("exitCode") not in (None, 0)
+    results = Scorer(pkg).score(cases, records, executed, execution_failed=failed)
+    probes = None
+    if args.suite == "g5":
+        if executed:
+            layered = {r["id"]: r for r in G5Scorer(pkg).score(cases, records)}
+            results = [layered.get(r["id"], r) for r in results]
+            probes = G5Scorer.probe_summary(records)
+        elif failed:
+            layered_ids = {c.id for c in cases if c.layer == "conversation" or (c.layer == "grounding" and "mutation" in c.raw)
+                           or (c.layer == "semantic-hybrid" and c.query is not None)}
+            results = [r | {"status": "ERROR", "classification": "INFRASTRUCTURE_ERROR",
+                            "reason": "system execution produced no responses"} if r["id"] in layered_ids else r for r in results]
     summary = report.summarize(results)
     root = catalog_data_dir()
     products_sha = integrity.sha256_file(root / "releases" / "r2.2" / "catalog-products-r2.2.json") if root else "unknown"
@@ -130,6 +153,7 @@ def build_report(pkg: Package, run_id: str, args, cases, selection, records, exe
                   "llmCalls": 0, "tokens": 0, "cost": "0 (no paid calls)"},
         "knownLimitations": KNOWN_LIMITATIONS,
         "cases": results,
+        "probes": probes,
     }
 
 
@@ -162,7 +186,8 @@ def cmd_run(args) -> int:
     started = datetime.now(timezone.utc)
     run_id = started.strftime("%Y%m%d-%H%M%S") + f"-{args.suite}"
     io = RUNS / run_id / "io"
-    calls = plan.build(pkg, cases, io, args.depth) if args.suite not in NOT_RUNNABLE else []
+    extra = g5plan.build(pkg, cases) if args.suite == "g5" else None
+    calls = plan.build(pkg, cases, io, args.depth, extra) if args.suite not in NOT_RUNNABLE else []
     print(f"run {run_id}: {len(cases)} selected, {len(calls)} executable against the system")
     executed = False
     execution = {"executed": False}
@@ -182,8 +207,14 @@ def cmd_run(args) -> int:
         execution = json.loads(exec_file.read_text(encoding="utf-8")) if exec_file.exists() else {}
         execution.update(executed=code == 0, exitCode=code)
         executed = (io / "responses.jsonl").exists()
+        if code == 3 and not executed:
+            # Pre-flight refusal (development containers running or not enough free memory): nothing ran, so no report
+            # is written; meta.json records the attempt.
+            save_meta()
+            print("system execution refused by the pre-flight check; no report written. Try again later.")
+            return 3
         if code != 0:
-            print(f"system execution exited with {code}; missing responses are reported as ERROR")
+            print(f"system execution exited with {code}; missing responses are reported as ERROR / INFRASTRUCTURE_ERROR")
     records = load_records(io)
     save_meta()
     rep = build_report(pkg, run_id, args, cases, selection, records, executed, started.isoformat(timespec="seconds"), execution)

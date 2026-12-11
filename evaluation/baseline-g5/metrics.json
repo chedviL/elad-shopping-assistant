@@ -1,0 +1,170 @@
+{
+ "productCommit": "cff685e48d6cc6ff58a364306c5e0969c6677029",
+ "evalCommit": "2be4f8a284bc07cbed681789a4aa074c0d4efeb4",
+ "run": "20261211-122452-g5",
+ "deterministic": {
+  "structuredCases": {
+   "value": 428,
+   "numerator": 428,
+   "denominator": 440,
+   "source": "package expected-results + independent cross-oracle",
+   "status": "measured",
+   "note": {
+    "PASS": 428,
+    "FAIL": 12
+   }
+  },
+  "exactSetCorrectness": {
+   "value": 1.0,
+   "numerator": 392,
+   "denominator": 392,
+   "source": "package truth sets (re-derived)",
+   "status": "measured",
+   "note": ""
+  },
+  "factErrorsInShownResults": {
+   "value": 0,
+   "numerator": 0,
+   "denominator": null,
+   "source": "R2.2 catalog file",
+   "status": "measured",
+   "note": "price/stock/sale facts of every shown SKU"
+  },
+  "refineTurns": {
+   "value": 0.9867,
+   "numerator": 74,
+   "denominator": 75,
+   "source": "independent cross-oracle on the expected state",
+   "status": "measured",
+   "note": "ideal tool calls; {'PASS': 74, 'NOT_IMPLEMENTED': 1, 'SKIPPED': 3}"
+  },
+  "conversationCases": {
+   "value": 23,
+   "numerator": 23,
+   "denominator": 26,
+   "source": "as above",
+   "status": "measured",
+   "note": {
+    "PASS": 23,
+    "NOT_IMPLEMENTED": 1,
+    "SKIPPED": 2
+   }
+  },
+  "finalizeUnderDataChange": {
+   "value": 9,
+   "numerator": 9,
+   "denominator": 9,
+   "source": "documented meaning of each change",
+   "status": "measured",
+   "note": {
+    "PASS": 9,
+    "SKIPPED": 1
+   }
+  },
+  "semanticEligiblePools": {
+   "value": 9,
+   "numerator": 9,
+   "denominator": 9,
+   "source": "package truth sets",
+   "status": "measured",
+   "note": "hard-filter pool only; ranking not run"
+  }
+ },
+ "answerLayerOffline": {
+  "wrongDraftsCaughtByCodeAlone": {
+   "value": 0.2381,
+   "numerator": 5,
+   "denominator": 21,
+   "source": "package grounding verdicts",
+   "status": "measured-replay",
+   "note": "critic absent: the rest depends on the LLM critic"
+  },
+  "correctDraftsFalselyBlockedByCode": {
+   "value": 0,
+   "numerator": 0,
+   "denominator": 4,
+   "source": "package grounding verdicts",
+   "status": "measured-replay",
+   "note": "literal typed prices are blocked by design and not counted here"
+  },
+  "auditPatternChecks": {
+   "value": {
+    "FAIL": 11,
+    "PASS": 5
+   },
+   "numerator": null,
+   "denominator": 16,
+   "source": "product code + catalog",
+   "status": "measured-replay",
+   "note": ""
+  }
+ },
+ "replayLabels": {
+  "turns": 23,
+  "intentCorrect": {
+   "value": 0.7391,
+   "numerator": 17,
+   "denominator": 23,
+   "source": "single grader vs catalog",
+   "status": "measured-replay",
+   "note": ""
+  },
+  "preferenceAsMustRate": {
+   "value": 0.2273,
+   "numerator": 5,
+   "denominator": 22,
+   "source": "single grader",
+   "status": "measured-replay",
+   "note": ""
+  },
+  "wrongNoMatchRate": {
+   "value": 0.2857,
+   "numerator": 2,
+   "denominator": 7,
+   "source": "independent oracle (alternatives exist under the customer's real need)",
+   "status": "measured-replay",
+   "note": ""
+  },
+  "turnsWithWrongFact": {
+   "value": 0.2174,
+   "numerator": 5,
+   "denominator": 23,
+   "source": "catalog",
+   "status": "measured-replay",
+   "note": "includes invented no-match alternatives and the card SKU/price mix"
+  },
+  "usefulCorrectRate": {
+   "value": 0.4783,
+   "numerator": 11,
+   "denominator": 23,
+   "source": "single grader",
+   "status": "measured-replay",
+   "note": ""
+  },
+  "verifiedButWrongFact": {
+   "value": 0.2632,
+   "numerator": 5,
+   "denominator": 19,
+   "source": "independent label vs the product verifier's own decision",
+   "status": "measured-replay",
+   "note": "the verifier is evaluated, not used as the truth label"
+  },
+  "fallbackRate": {
+   "value": 0.1304,
+   "numerator": 3,
+   "denominator": 23,
+   "source": "product trace",
+   "status": "measured-replay",
+   "note": ""
+  }
+ },
+ "notMeasurableWithoutLiveRun": [
+  "intent accuracy on the package G0 set",
+  "must-omission / invented-requirement rates at scale",
+  "critic catch rate and false-block rate on natural drafts",
+  "semantic P@K / NDCG@K",
+  "run-to-run variance",
+  "multi-turn quality with the real model",
+  "latency and cost under the sample (only replay p50/p95 known)"
+ ]
+}

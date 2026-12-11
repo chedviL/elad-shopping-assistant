@@ -1,0 +1,64 @@
+{
+ "baseline": "G5",
+ "productCommit": "cff685e48d6cc6ff58a364306c5e0969c6677029",
+ "productCodeChanges": [],
+ "evalCommitAtRun": "2be4f8a284bc07cbed681789a4aa074c0d4efeb4",
+ "evalBranch": "evaluation-suite",
+ "catalog": {
+  "release": "R2.2",
+  "productsSha256": "13a4fedb11babcf1db76cbf364232a3f0196fa97b625f77a64b40a2822a4279e",
+  "packageCatalogSha256": "ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672"
+ },
+ "evalSet": {
+  "version": "elad-dev@sha256:080353da40d65f8b",
+  "sourceSha256": "080353da40d65f8ba4c1d99b19eb4f94de636f85558dd8788e31be7774eede3a",
+  "cases": 613
+ },
+ "run": {
+  "id": "20261211-122452-g5",
+  "suite": "g5",
+  "depth": "full",
+  "startedAt": "2026-12-11T12:24:52+00:00",
+  "finishedAt": "2026-12-11T12:32:28+00:00",
+  "execution": {
+   "startedAt": "2026-12-11T12:25:45.1189353+00:00",
+   "finishedAt": "2026-12-11T12:28:26.9579370+00:00",
+   "calls": 564,
+   "catalog": "R2.2 via CatalogImportService into a Testcontainers database (pgvector/pgvector:1.0.0-pg17)",
+   "transport": "in-process ASP.NET Core TestServer over HTTP pipeline (WebApplicationFactory)",
+   "executed": true,
+   "exitCode": 0,
+   "scoredSeparately": true
+  },
+  "provider": {
+   "llm": "none",
+   "model": null,
+   "note": "deterministic run: no LLM and no embedding calls"
+  },
+  "memoryFloorMb": 650
+ },
+ "summary": {
+  "PASS": 469,
+  "FAIL": 12,
+  "ERROR": 0,
+  "SKIPPED": 102,
+  "NOT_IMPLEMENTED": 1
+ },
+ "releaseDecision": {
+  "verdict": "BLOCKED",
+  "blockingClasses": [
+   "PRODUCT_BUG"
+  ],
+  "note": "Only executed cases are evidence. SKIPPED / NOT_IMPLEMENTED layers give no release evidence."
+ },
+ "files": {
+  "raw/results.json": "3d8c5acd70323bc866adfc3f3e96cf84b0041b90b3e29a991d16352eef1a8887",
+  "grounding.json": "2d17331d08aded695a3716ffc975c3f2960bdbdf71b16b2c57ebf8152959543c",
+  "replay-labels.json": "75f7353a8fb023e21f6e9cb836bb5a4bffab20e580a71ecdaebfd1403399e6ba",
+  "live-run-sample.json": "c110b7cf2ec1df2141c21a98c029516e4ca4209cc842029c175a577d92aa353c",
+  "metrics.json": "401424a2f9bd59d57fd7650d3589ba91bb1ed04f3729ed5c4065c31f961afb8e"
+ },
+ "replaySource": "ai-service/evals/g0b_response/results/20261211-093031-live-final (stored real turns at the tested commit)",
+ "paidCalls": 0,
+ "filesHashNote": "sha256 of the LF-normalized bytes as stored in Git"
+}

@@ -60,7 +60,7 @@ function Invoke-Guarded([string] $arguments, [int] $timeout, [string] $logName) 
 }
 
 if (-not $SkipBuild) {
-    $code = Invoke-Guarded 'build Shopping.Tests.Integration/Shopping.Tests.Integration.csproj' $BuildTimeoutSeconds 'eval-build'
+    $code = Invoke-Guarded 'build Shopping.Tests.Integration/Shopping.Tests.Integration.csproj /m:1 /nodeReuse:false /p:UseSharedCompilation=false' $BuildTimeoutSeconds 'eval-build'
     if ($code -ne 0) { Write-Host "[eval] build failed (exit $code)"; exit $code }
 }
 $code = Invoke-Guarded 'test --project Shopping.Tests.Integration --no-build --filter-class Shopping.Tests.Integration.Evaluation.EvaluationExecutor' $TestTimeoutSeconds 'eval-exec'

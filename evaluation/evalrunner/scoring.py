@@ -1,6 +1,6 @@
 """Scoring of executed G1/G2 cases against the package truth (expected-results.json + catalog.json).
 
-Every case ends in exactly one status: PASS, FAIL, ERROR (harness could not obtain evidence), SKIPPED (deliberately not
+Every case ends in exactly one status: PASS, FAIL, ERROR (harness could not obtain evidence; classified INFRASTRUCTURE_ERROR), SKIPPED (deliberately not
 run, with the reason) or NOT_IMPLEMENTED (the component does not exist in the tested commit). A case that did not run is
 never PASS. A FAIL carries a classification: an automatic, rule-based one, or a manual triage decision from
 evaluation/triage.json (which always wins and is shown as such).
@@ -16,15 +16,19 @@ from .package import EVAL_ROOT, Case, Package
 from .plan import executable_kind
 
 PASS, FAIL, ERROR, SKIPPED, NOT_IMPLEMENTED = "PASS", "FAIL", "ERROR", "SKIPPED", "NOT_IMPLEMENTED"
-CLASSIFICATIONS = ("BUG", "TEST_DEFECT", "SPEC_CONFLICT", "NOT_IMPLEMENTED", "DATA_VERSION_MISMATCH", "UNTRIAGED")
+# Classification vocabulary (G5 baseline): every FAIL/ERROR carries one; PASS results carry "PASS".
+CLASSIFICATIONS = ("PRODUCT_BUG", "TEST_DEFECT", "SPEC_CONFLICT", "DATA_VERSION_MISMATCH", "NOT_IMPLEMENTED",
+                   "INFRASTRUCTURE_ERROR", "UNTRIAGED")
 
-# Why a case is not executed by the deterministic G1/G2 runner (stage -> status, reason).
+# Why a case is not executed by the deterministic structured runner (stage -> status, reason). Tested commit: cff685e (G5).
+# Other layers (conversation refine chains, grounding fixtures, finalize/mutations, orchestrator fault injection) are
+# scored by their own runners under evaluation/baseline-g5; these reasons apply only to this runner's view.
 NOT_RUN = {
-    "G0": (SKIPPED, "needs a real LLM call (intent/tool choice); paid/quota runs are off unless explicitly enabled"),
-    "G3": (NOT_IMPLEMENTED, "semantic/hybrid route is not in the tested commit (structured route answers semantic_route_not_available)"),
-    "G4": (NOT_IMPLEMENTED, "chat flow with real function calling, fault injection and security stimuli is not built yet"),
-    "G5": (NOT_IMPLEMENTED, "answer flow, grounding verification and conversation state are not built yet (G0B pending)"),
-    "G6": (NOT_IMPLEMENTED, "end-to-end UI, deployment and load harness are not part of this phase"),
+    "G0": (SKIPPED, "intent/tool choice needs a real LLM call; paid runs need explicit approval (live-run plan)"),
+    "G3": (SKIPPED, "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"),
+    "G4": (SKIPPED, "chat-level resilience/security: covered by the orchestrator fault-injection runner or the live-run plan"),
+    "G5": (SKIPPED, "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"),
+    "G6": (NOT_IMPLEMENTED, "public API, Angular UI, deployment and load harness are not in the tested commit"),
 }
 
 
@@ -221,12 +225,12 @@ class Scorer:
 
     def classify_rejection(self, case: Case, http: int, code: str | None) -> str:
         if http >= 500:
-            return "BUG"
+            return "PRODUCT_BUG"
         reasons = [contract.classify_operator(contract.wire_clause(*c)["field"], contract.wire_clause(*c)["operator"], self.types)
                    for b in case.query["branches"] for c in b]
         reasons = [r for r in reasons if r]
         # The spec itself refuses a clause of this case: the package expects a set for a request the contract excludes.
-        return "SPEC_CONFLICT" if reasons else "BUG"
+        return "SPEC_CONFLICT" if reasons else "PRODUCT_BUG"
 
     def score_reject(self, case: Case, record: dict | None) -> dict:
         checks: list[dict] = []
@@ -243,12 +247,12 @@ class Scorer:
         ok = _check(checks, "rejected with a client error (no retrieval, no clause dropped)", http in (400, 422), f"HTTP {http} {code}")
         res["status"] = PASS if ok else FAIL
         if not ok:
-            res["autoClassification"] = "BUG"
+            res["autoClassification"] = "PRODUCT_BUG"
         return res
 
     # ------------------------------------------------------------------------------------------ all cases
 
-    def score(self, cases: list[Case], records: dict[str, dict], executed: bool) -> list[dict]:
+    def score(self, cases: list[Case], records: dict[str, dict], executed: bool, execution_failed: bool = False) -> list[dict]:
         triage = load_triage()
         out = []
         for case in cases:
@@ -259,9 +263,16 @@ class Scorer:
                 status, reason = NOT_RUN.get(case.stage, (SKIPPED, "no deterministic adapter for this case"))
                 out.append(base | {"status": status, "reason": reason}); continue
             if not executed:
-                out.append(base | {"status": SKIPPED, "reason": "system execution not requested (--no-system)"}); continue
+                if execution_failed:
+                    out.append(base | {"status": ERROR, "classification": "INFRASTRUCTURE_ERROR",
+                                       "reason": "system execution did not produce responses (see execution.exitCode)"})
+                else:
+                    out.append(base | {"status": SKIPPED, "reason": "system execution not requested (--no-system)"})
+                continue
             res = self.score_set(case, records.get(case.id)) if kind == "set" else self.score_reject(case, records.get(case.id))
             res = base | {"kind": kind} | res
+            if res["status"] == ERROR:
+                res["classification"] = "INFRASTRUCTURE_ERROR"
             if res["status"] == FAIL:
                 t = triage.get(case.id)
                 res["classification"] = t["classification"] if t else res.get("autoClassification", "UNTRIAGED")

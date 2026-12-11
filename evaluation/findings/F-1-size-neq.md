@@ -1,6 +1,6 @@
 # F-1: `size neq` is rejected although the search specification allows size negation in P0
 
-- Scenario: STRUCTURED-055  Classification: BUG (or SPEC_CONFLICT if the owner narrows the spec)  Severity: major
+- Scenario: STRUCTURED-055  Classification: PRODUCT_BUG (or SPEC_CONFLICT if the owner narrows the spec)  Severity: major
   (package marks it critical; impact assessed as major: a supported customer request "not size 38" is refused, no wrong
   data is returned)
 - Component: `backend/Shopping.Application/Search/Structured/SearchFields.cs` — `CoreFields`, `Size` allows `eq, in`;

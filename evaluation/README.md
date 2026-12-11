@@ -47,6 +47,7 @@ equals `catalog-data/releases/r2.2/catalog-products-r2.2.json` byte-for-byte aft
 | All deterministic G1/G2 (no LLM, no cost) | `uv run python -m evalrunner run --suite deterministic` |
 | By gate / layer | `... run --stage G2` · `... run --layer attribute` |
 | Regression | `... run --suite regression` |
+| G5 baseline (G1/G2 + conversation refine, finalize under data change, semantic hard-filter pools, contract/security probes; no LLM, no cost) | `... run --suite g5`, then see [baseline-g5/README.md](baseline-g5/README.md) |
 | Full (all 613; non-runnable layers get SKIPPED / NOT_IMPLEMENTED with reasons) | `... run --suite full` |
 | Real LLM / end-to-end / performance | `... run --suite llm\|e2e\|performance` — not runnable yet; prints why (and a call estimate for LLM) and makes no call |
 | Embedding model comparison EMB-01 (planned; prints plan and call volume, makes no call) | `... run --suite embeddings` |

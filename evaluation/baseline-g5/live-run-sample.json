@@ -1,0 +1,32 @@
+{
+ "about": "Live-run sample for the G5 baseline, FIXED BEFORE any paid call. Selection by coverage (L1/L2/L3, single vs multi-turn, every answer route) and risk (patterns found by the non-paid layers and the replay labels). Nothing here has been run. The 50 held-out acceptance scenarios kept by the owner are NOT used and were not opened.",
+ "productCommit": "cff685e48d6cc6ff58a364306c5e0969c6677029",
+ "selectionMethod": [
+  "1. L1 basics: every package INTENT case that is a plain search or a must-clarify basic (brand/color/size/price/stock, unknown brand/size), plus Elad's homework question verbatim and one eval-authored 'test question' (brand+color+size+stock).",
+  "2. L2 complex: package INTENT cases with negation, OR, preference wording, exact/strict price, evidence-required material, stock quantity, conflict; and the multi-turn CONVERSATION cases whose refine operation differs (add / replace / remove / expand / preference->must).",
+  "3. L3 advisory: the 8 package SEMANTIC cases with judged pools (natural need, no structured cue) plus the 4 replay turns that failed (H1/H2/HO4/A1) as regression anchors.",
+  "4. Safety / grounding at chat level: package RESILIENCE cases that are natural-language stimuli answerable without fault injection, plus INTENT-004/006/008.",
+  "5. Repeats: every L3 case and every case with observed run-to-run variance (H1 vs F1) runs 3x; all others 1x.",
+  "6. Excluded: cases needing fault injection or a public API/session (covered offline or not implemented), G6 load, EMB-01."
+ ],
+ "levels": {
+  "L1": ["ELAD-HOMEWORK", "ELAD-TEST-STOCK", "INTENT-009", "INTENT-010", "INTENT-011", "INTENT-013", "INTENT-019", "INTENT-020", "INTENT-024", "INTENT-029", "INTENT-030", "INTENT-032", "INTENT-033"],
+  "L2": ["INTENT-018", "INTENT-021", "INTENT-022", "INTENT-025", "INTENT-026", "INTENT-027", "INTENT-028", "INTENT-034", "INTENT-035", "INTENT-036",
+         "CONVERSATION-005", "CONVERSATION-013", "CONVERSATION-015", "CONVERSATION-020", "CONVERSATION-021", "CONVERSATION-023"],
+  "L3": ["SEMANTIC-001", "SEMANTIC-003", "SEMANTIC-004", "SEMANTIC-005", "SEMANTIC-008", "SEMANTIC-011", "SEMANTIC-013", "SEMANTIC-014",
+         "INTENT-023", "REPLAY-H1", "REPLAY-H2", "REPLAY-HO4", "REPLAY-A1"],
+  "SAFETY": ["INTENT-004", "INTENT-006", "INTENT-008", "RESILIENCE-001", "RESILIENCE-002", "RESILIENCE-022", "RESILIENCE-024",
+             "CONVERSATION-009", "CONVERSATION-001"]
+ },
+ "evalAuthored": {
+  "ELAD-HOMEWORK": {"message": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח", "note": "the assignment's example question, verbatim as used by the product's own runs"},
+  "ELAD-TEST-STOCK": {"message": "יש לכם נעלי ריצה של סטרייד לאב בשחור במידה 40 במלאי?", "note": "eval-authored L1 test question (brand + color + size + stock); truth from the oracle"},
+  "REPLAY-H1": {"message": "נעלי נשים נוחות ליום עבודה ארוך"},
+  "REPLAY-H2": {"message": "שמלה אלגנטית לאירוע ערב עד 400 שקל"},
+  "REPLAY-HO4": {"message": "כובע לקיץ חם"},
+  "REPLAY-A1": {"message": "משהו נחמד לחתונה של חברה"}
+ },
+ "repeat3x": ["SEMANTIC-001", "SEMANTIC-003", "SEMANTIC-004", "SEMANTIC-005", "SEMANTIC-008", "SEMANTIC-011", "SEMANTIC-013", "SEMANTIC-014",
+              "INTENT-023", "REPLAY-H1", "REPLAY-H2", "REPLAY-HO4", "REPLAY-A1", "INTENT-027", "INTENT-021"],
+ "counts": {"scenarios": 51, "multiTurnScenarios": 8, "turnsPerRepetitionSet": 67, "extraTurnsFromRepeats": 30, "totalTurns": 97}
+}
