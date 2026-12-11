@@ -48,6 +48,36 @@ services:
         limits:
           memory: 768m
 
+  # Demo API over the separate catalog database (shopping_demo, real R2.2 data). Started only on request:
+  #   docker compose --profile demo up -d --build api-demo        (http://localhost:5081)
+  # Never migrates, never seeds and exposes no diagnostics routes: it cannot change catalog data. The indexing job
+  # (python -m app.indexing) writes only derived search vectors through the guarded /internal/index endpoints.
+  api-demo:
+    profiles: ["demo"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INCLUDE_LOCAL_CA: "true"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development   # the static service token is development-only
+      ConnectionStrings__Shopping: "Host=postgres;Port=5432;Database=${DEMO_DB:-shopping_demo};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Database__ApplyMigrationsOnStartup: "false"
+      Database__SeedDevelopmentCatalog: "false"
+      Diagnostics__Enabled: "false"
+      AiService__BaseUrl: http://ai-service:8000
+      AiService__ServiceToken: ${AI_SERVICE_TOKEN:?set AI_SERVICE_TOKEN in .env}
+      InternalAuth__StaticToken: ${TOOLS_SERVICE_TOKEN:?set TOOLS_SERVICE_TOKEN in .env}
+    ports:
+      - "127.0.0.1:${DEMO_API_PORT:-5081}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+
   ai-service:
     build:
       context: .

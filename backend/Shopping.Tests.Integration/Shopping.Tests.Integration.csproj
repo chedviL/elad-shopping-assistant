@@ -14,4 +14,8 @@
     <ProjectReference Include="..\Shopping.Api\Shopping.Api.csproj" />
     <ProjectReference Include="..\Shopping.CatalogTool\Shopping.CatalogTool.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- G3 retrieval eval set shared with ai-service/evals/g3_semantic (same cases, same weak labels). -->
+    <None Include="..\contracts\g3-semantic-eval.json" Link="Fixtures\g3-semantic-eval.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

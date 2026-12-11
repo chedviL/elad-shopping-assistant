@@ -1,0 +1,57 @@
+{
+  "space": {
+    "model": "gemini-embedding-2",
+    "dimensions": 768,
+    "profile": "task-prefix-v1"
+  },
+  "indexCoverage": {
+    "space": "gemini-embedding-2/768/task-prefix-v1",
+    "builderVersion": "catalog-doc-v2",
+    "activeProducts": 291,
+    "documents": 291,
+    "ready": 291,
+    "pending": 0,
+    "failed": 0,
+    "readyInOtherSpace": 0,
+    "staleBuilder": 0,
+    "complete": true
+  },
+  "cases": 16,
+  "semanticErrors": 0,
+  "precisionAt5": {
+    "semantic": {
+      "combined": 0.92,
+      "structuredOrder": null
+    },
+    "hybrid": {
+      "combined": 0.72,
+      "structuredOrder": 0.88
+    },
+    "text": {
+      "combined": 0.8,
+      "structuredOrder": 1.0
+    }
+  },
+  "latencyMs": {
+    "prepare": {
+      "p50": 31.1,
+      "p95": 71.6
+    },
+    "embed_query": {
+      "p50": 535.1,
+      "p95": 1175.6
+    },
+    "search": {
+      "p50": 97.4,
+      "p95": 182.2
+    },
+    "total": {
+      "p50": 668.1,
+      "p95": 1674.5
+    },
+    "structuredSearch": {
+      "p50": 81.3,
+      "p95": 127.8
+    }
+  }
+}

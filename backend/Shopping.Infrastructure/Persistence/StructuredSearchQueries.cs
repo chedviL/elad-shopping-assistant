@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using NpgsqlTypes;
+using Pgvector;
 using Shopping.Application.Search.Structured;
 using Shopping.Domain.Attributes;
 
@@ -26,6 +27,9 @@ internal sealed class StructuredSearchQueries(ShoppingDbContext db) : IStructure
                v.id, v.sku, c.code, c.name_he, c.color_family, s.size_system, s.label, v.price, v.sale_price, v.stock_quantity, v.is_active
         """;
 
+    // Column 20: exact cosine distance, or NULL when there is no probe or no comparable vector.
+    private const string NoDistance = ", NULL::double precision";
+
     private const string From = """
         FROM products p
         JOIN categories pc0 ON pc0.id = p.primary_category_id
@@ -34,13 +38,26 @@ internal sealed class StructuredSearchQueries(ShoppingDbContext db) : IStructure
         LEFT JOIN sizes s ON s.id = v.size_id
         """;
 
-    public async Task<IReadOnlyList<CandidateProduct>> EvaluateAsync(SearchPlan plan, bool plausibleOnly, CancellationToken ct)
+    public async Task<IReadOnlyList<CandidateProduct>> EvaluateAsync(SearchPlan plan, bool plausibleOnly, CancellationToken ct, SemanticProbe? probe = null)
     {
         var sql = new SqlBuilder();
         var branches = plan.Intent.Branches.Select(b => Branch(b, plan, sql)).ToList();
         var text = new StringBuilder(Select);
+        var documentJoin = string.Empty;
+        if (probe is null) text.Append(NoDistance);
+        else
+        {
+            // Only a READY vector of the same space and builder version is comparable (spec §11.2); anything else stays NULL.
+            // No vector index exists, so this is an exact scan, evaluated only for rows that passed the WHERE clause.
+            text.Append($", (d.embedding <=> {sql.Add(new Vector(probe.Vector))})::double precision");
+            documentJoin = $"""
+
+                LEFT JOIN product_search_documents d ON d.product_id = p.id AND d.index_status = 'ready'
+                     AND d.embedding_model = {sql.Add(probe.Space, NpgsqlDbType.Text)} AND d.builder_version = {sql.Add(probe.BuilderVersion, NpgsqlDbType.Text)}
+                """;
+        }
         for (var i = 0; i < branches.Count; i++) text.Append($", {branches[i]} AS b{i}");
-        text.Append('\n').Append(From).Append($"""
+        text.Append('\n').Append(From).Append(documentJoin).Append($"""
 
             WHERE p.is_active
               AND p.primary_category_id = ANY({sql.Add(plan.VisibleCategoryIds, NpgsqlDbType.Array | NpgsqlDbType.Bigint)})
@@ -54,7 +71,7 @@ internal sealed class StructuredSearchQueries(ShoppingDbContext db) : IStructure
     public async Task<CandidateProduct?> LoadProductAsync(long productId, CancellationToken ct)
     {
         var sql = new SqlBuilder();
-        var text = $"{Select}\n{From}\nWHERE p.id = {sql.Add(productId, NpgsqlDbType.Bigint)}\nORDER BY v.id";
+        var text = $"{Select}{NoDistance}\n{From}\nWHERE p.id = {sql.Add(productId, NpgsqlDbType.Bigint)}\nORDER BY v.id";
         return (await RunAsync(text, sql, 0, ct)).SingleOrDefault();
     }
 
@@ -68,26 +85,26 @@ internal sealed class StructuredSearchQueries(ShoppingDbContext db) : IStructure
             command.Parameters.AddRange(sql.Parameters.ToArray());
             await using var reader = await command.ExecuteReaderAsync(ct);
             var products = new List<CandidateProduct>();
-            (ProductFacts Facts, string Name, string Description, bool Active, string Slug, List<CandidateVariant> Variants)? current = null;
+            (ProductFacts Facts, string Name, string Description, bool Active, string Slug, List<CandidateVariant> Variants, double? Distance)? current = null;
             while (await reader.ReadAsync(ct))
             {
                 var productId = reader.GetInt64(0);
                 if (current?.Facts.ProductId != productId)
                 {
-                    if (current is { } done) products.Add(new CandidateProduct(done.Facts, done.Name, done.Description, done.Active, done.Slug, done.Variants));
+                    if (current is { } done) products.Add(new CandidateProduct(done.Facts, done.Name, done.Description, done.Active, done.Slug, done.Variants, done.Distance));
                     using var attributes = JsonDocument.Parse(reader.GetString(8));
                     var facts = new ProductFacts(productId, reader.GetString(1), reader.GetInt64(5), reader.GetFieldValue<long[]>(7), attributes.RootElement.Clone());
-                    current = (facts, reader.GetString(2), reader.GetString(3), reader.GetBoolean(4), reader.GetString(6), []);
+                    current = (facts, reader.GetString(2), reader.GetString(3), reader.GetBoolean(4), reader.GetString(6), [], Distance(reader));
                 }
                 var variant = new VariantFacts(
                     reader.GetInt64(9), reader.GetString(10),
                     NullableString(reader, 11), NullableString(reader, 13), NullableString(reader, 14), NullableString(reader, 15),
                     reader.GetDecimal(16), reader.IsDBNull(17) ? null : reader.GetDecimal(17), reader.GetInt32(18), reader.GetBoolean(19));
                 var verdicts = new bool?[branchCount];
-                for (var b = 0; b < branchCount; b++) verdicts[b] = reader.IsDBNull(20 + b) ? null : reader.GetBoolean(20 + b);
+                for (var b = 0; b < branchCount; b++) verdicts[b] = reader.IsDBNull(21 + b) ? null : reader.GetBoolean(21 + b);
                 current.Value.Variants.Add(new CandidateVariant(variant, NullableString(reader, 12), verdicts));
             }
-            if (current is { } last) products.Add(new CandidateProduct(last.Facts, last.Name, last.Description, last.Active, last.Slug, last.Variants));
+            if (current is { } last) products.Add(new CandidateProduct(last.Facts, last.Name, last.Description, last.Active, last.Slug, last.Variants, last.Distance));
             return products;
         }
         finally
@@ -97,6 +114,10 @@ internal sealed class StructuredSearchQueries(ShoppingDbContext db) : IStructure
     }
 
     private static string? NullableString(NpgsqlDataReader reader, int ordinal) => reader.IsDBNull(ordinal) ? null : reader.GetString(ordinal);
+
+    /// <summary>A non-finite distance cannot be ranked; it is treated like a missing vector (never as a perfect or worst match).</summary>
+    private static double? Distance(NpgsqlDataReader reader) =>
+        reader.IsDBNull(20) ? null : reader.GetDouble(20) is var d && double.IsFinite(d) ? d : null;
 
     // ------------------------------------------------------------------------------------------------ compiler
 
@@ -209,6 +230,14 @@ internal sealed class StructuredSearchQueries(ShoppingDbContext db) : IStructure
         {
             var name = $"p{Parameters.Count}";
             Parameters.Add(new NpgsqlParameter(name, type) { Value = value });
+            return "@" + name;
+        }
+
+        /// <summary>A pgvector parameter (type resolved by the Pgvector plugin registered with UseVector()).</summary>
+        public string Add(Vector value)
+        {
+            var name = $"p{Parameters.Count}";
+            Parameters.Add(new NpgsqlParameter(name, value));
             return "@" + name;
         }
     }

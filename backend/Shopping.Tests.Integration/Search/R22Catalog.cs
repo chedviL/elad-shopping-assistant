@@ -13,7 +13,7 @@ namespace Shopping.Tests.Integration.Search;
 internal static class R22Catalog
 {
     private static readonly SemaphoreSlim Gate = new(1, 1);
-    private static CatalogDatabase? _database;
+    private static readonly Dictionary<string, CatalogDatabase> Databases = [];
     private static R22Oracle? _oracle;
 
     public static string? DataDirectory
@@ -31,7 +31,8 @@ internal static class R22Catalog
     private static string RegistryPath(string root) => Path.Combine(root, "registry", "contract-2.1", "catalog-registry.json");
     private static string ProductsPath(string root) => Path.Combine(root, "releases", "r2.2", "catalog-products-r2.2.json");
 
-    public static async Task<(CatalogDatabase Db, R22Oracle Oracle)> LoadAsync(PostgresFixture postgres)
+    /// <summary>The R2.2 catalog in database <paramref name="name"/>, imported once per name (separate names = isolated index state).</summary>
+    public static async Task<(CatalogDatabase Db, R22Oracle Oracle)> LoadAsync(PostgresFixture postgres, string name = "r22_search")
     {
         var root = DataDirectory;
         if (root is null || !File.Exists(RegistryPath(root)) || !File.Exists(ProductsPath(root)))
@@ -46,19 +47,19 @@ internal static class R22Catalog
         await Gate.WaitAsync();
         try
         {
-            if (_database is null)
+            if (!Databases.TryGetValue(name, out var database))
             {
-                var db = await postgres.CatalogDatabaseAsync("r22_search", seed: false);
+                var db = await postgres.CatalogDatabaseAsync(name, seed: false);
                 foreach (var path in new[] { RegistryPath(root), ProductsPath(root) })
                 {
                     await using var stream = File.OpenRead(path);
                     var file = await CatalogImportJson.ReadAsync(stream, Ct);
                     await db.RunAsync<CatalogImportService, CatalogImportReport>(s => s.ImportAsync(file, Ct));
                 }
-                _oracle = R22Oracle.Load(RegistryPath(root), ProductsPath(root));
-                _database = db;
+                _oracle ??= R22Oracle.Load(RegistryPath(root), ProductsPath(root));
+                Databases[name] = database = db;
             }
-            return (_database, _oracle!);
+            return (database, _oracle!);
         }
         finally
         {

@@ -37,6 +37,9 @@ dotnet $quotedArgs
 # into their own throwaway Testcontainers database. Nothing is ever written back to catalog-data/.
 $catalogMount = @()
 if (Test-Path "${repo}\catalog-data") { $catalogMount = @('-v', "${repo}\catalog-data:/src/catalog-data:ro", '-e', 'CATALOG_DATA_DIR=/src/catalog-data', '-e', 'REQUIRE_R22_CATALOG=1') }
+# Real Gemini vectors exported by the indexing job (python -m app.indexing index --export / embed-queries): when they exist,
+# the G3 real-embedding tests must run (a missing or broken file fails them instead of skipping).
+if (Test-Path "${repo}\catalog-data\embeddings\r2.2-documents.gemini-embedding-2.768.task-prefix-v1.json") { $catalogMount += @('-e', 'REQUIRE_R22_EMBEDDINGS=1') }
 
 docker run --rm @catalogMount `
     --memory 2g --memory-swap 2g `

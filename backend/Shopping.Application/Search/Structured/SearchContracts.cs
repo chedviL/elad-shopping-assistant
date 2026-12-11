@@ -66,7 +66,34 @@ public sealed record SearchToolRequest(
     SearchArguments? Search,
     RefineArguments? Refine,
     SearchArguments? ActiveSearch,
-    int? Limit = null);
+    int? Limit = null,
+    IReadOnlyList<QueryEmbedding>? QueryEmbeddings = null);
+
+/// <summary>
+/// A query vector computed by Python for a semantic query that <c>search/prepare</c> returned (spec §6.5). Model, dimensions
+/// and profile together identify the embedding space; vectors are compared only within the same space.
+/// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record QueryEmbedding(string QueryKey, string Model, int Dimensions, string Profile, float[] Vector);
+
+/// <summary>The residual semantic need derived by code from the validated intent (never chosen by the model).</summary>
+public sealed record SemanticQueryText(string QueryKey, string Text, string Source);
+
+public sealed record EmbeddingSpaceView(string Model, int Dimensions, string Profile);
+
+/// <summary>Output of <c>POST /internal/tools/search/prepare</c>: what to embed (if anything) before executing the search.</summary>
+public sealed record SearchPreparation(
+    string ContractVersion,
+    string RequestId,
+    string ToolCallId,
+    string Status,
+    string SchemaVersion,
+    string IntentFingerprint,
+    string RetrievalMode,
+    IReadOnlyList<SemanticQueryText> SemanticQueries,
+    EmbeddingSpaceView EmbeddingSpace,
+    IReadOnlyList<string> Warnings,
+    NormalizedIntent NormalizedIntent);
 
 // ======================================================================================================
 // Canonical, typed intent (spec §7.1). Built by .NET only; scope is derived from the key, never from the model.
@@ -162,6 +189,33 @@ public static class SearchStatuses
     public const string Success = "success";
     public const string NoMatches = "no_matches";
     public const string InsufficientEvidence = "insufficient_evidence";
+    public const string IncompleteSearch = "incomplete_search";
+}
+
+public static class RetrievalModes
+{
+    public const string Structured = "structured";
+    public const string Semantic = "semantic";
+    public const string Hybrid = "hybrid_structured_semantic";
+}
+
+public static class MatchClasses
+{
+    /// <summary>Every hard requirement of a branch is verified on the same SKU.</summary>
+    public const string StructuredPass = "structured_pass";
+    /// <summary>Structured requirements verified; a hard text requirement is not assessed yet (never presented as met).</summary>
+    public const string TextPending = "text_pending";
+}
+
+/// <summary>Where a candidate stands on the semantic axis. Similarity orders candidates; it never proves a requirement.</summary>
+public static class SemanticStatuses
+{
+    public const string NotRequested = "not_requested";
+    public const string Ranked = "ranked";
+    /// <summary>No valid vector of the current space for this product: not comparable, kept apart, never scored as 0 or 1.</summary>
+    public const string Unindexed = "unindexed";
+    /// <summary>Semantic ranking was requested but no query vector was available (provider failure).</summary>
+    public const string Unavailable = "unavailable";
 }
 
 public static class TruthStatuses
@@ -205,7 +259,20 @@ public sealed record SearchCandidate(
     IReadOnlyList<RequirementMatch> RequirementMatches,
     IReadOnlyList<Fact> Facts,
     int Rank,
-    int PreferencesMatched);
+    int PreferencesMatched,
+    CandidateRanking Ranking);
+
+/// <summary>
+/// Ranking telemetry (spec §12.1, §13.1): ordering information, not facts and never a "suitability %". Components are null when
+/// they did not take part. <c>SemanticDistance</c> is the exact pgvector cosine distance (smaller = closer).
+/// </summary>
+public sealed record CandidateRanking(
+    string Basis,
+    string SemanticStatus,
+    double? SemanticDistance,
+    double? SemanticComponent,
+    double? PreferenceComponent,
+    double? Score);
 
 public sealed record SearchCoverage(
     bool StructuredSearchComplete,
@@ -214,6 +281,8 @@ public sealed record SearchCoverage(
     int StructuredUndecidedProducts,
     bool SemanticRequested,
     bool SemanticAvailable,
+    int? IndexedEligibleProducts,
+    bool? SemanticIndexComplete,
     int RetrievedEligibleProducts,
     bool AllEligibleCandidatesRetrieved,
     bool TextAssessmentComplete,

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using Shopping.Api;
 using Shopping.Api.Authentication;
@@ -36,6 +36,11 @@ builder.Services.AddScoped<CatalogImportService>();
 // Phase 4 G1/G2: structured search tools (no LLM, no embeddings).
 builder.Services.AddScoped<StructuredSearchService>();
 builder.Services.AddScoped<GetProductsService>();
+builder.Services.AddScoped<SearchIndexService>();
+// One embedding space for the whole index (model + dimensions + profile); validated at startup, not on the first request.
+builder.Services.AddOptions<EmbeddingSpaceOptions>().BindConfiguration(EmbeddingSpaceOptions.SectionName)
+    .Validate(o => { o.Validate(); return true; }).ValidateOnStart();
+builder.Services.AddSingleton(sp => sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<EmbeddingSpaceOptions>>().Value);
 
 builder.Services.AddOptions<DiagnosticsOptions>().BindConfiguration(DiagnosticsOptions.SectionName);
 builder.Services.AddInternalServiceAuthentication();

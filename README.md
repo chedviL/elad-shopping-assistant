@@ -8,10 +8,12 @@ code comments point to it. Decisions taken and verified results are recorded in 
 > catalog release against contract v2.1 and imports it, insert-only and idempotent, into a separate local demo
 > database (`shopping_demo`); a description-only release (R2.2) is applied with `update-descriptions`. Schema: [docs/DATABASE.md](docs/DATABASE.md); import format and tool:
 > [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md). Images, embeddings and search are not part of this phase.
-> **Phase 4 (search) in progress — G0 approved; G1/G2 structured search engine done, awaiting review**: typed
+> **Phase 4 (search) in progress — G0, G1/G2 and G3 (semantic + combined search) approved; G4 in progress**: typed
 > contracts and normalization against the live Registry, and a structured search engine on PostgreSQL (same-SKU
 > matching, three-valued missing values, exact counts), exposed as internal tools `GET /internal/catalog/schema`,
-> `POST /internal/tools/search`, `POST /internal/tools/get-products`. No semantic search, ranking or answer flow yet.
+> `POST /internal/tools/search`, `POST /internal/tools/get-products`. G3 adds `POST /internal/tools/search/prepare`, exact
+> cosine ranking (pgvector, filter first, no approximate index) over a Gemini index of the whole catalog, and the indexing
+> endpoints `/internal/index/*` used by `python -m app.indexing`. No answer flow yet (G0B / G4 / G5).
 > Contract experiment: `ai-service/evals/g0_contract/`; results and decisions in docs/PROGRESS.md.
 > The Phase 1 diagnostics page, `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table
 > are still temporary and are enabled only in Development.
@@ -86,6 +88,24 @@ The catalog tool never writes to the development database. Full flow and rules: 
 python -I scripts/catalog/generate_registry.py --contract docs/CATALOG_GENERATION_REVIEW.md --out catalog-data/registry/contract-2.1 [--check]
 ```
 
+## Semantic index (G3)
+
+The index lives in `product_search_documents` (one deterministic document per product; vector of the configured space
+`Search:Embedding` = model/dimensions/profile, default `gemini-embedding-2/768/task-prefix-v1`). Indexing is an explicit
+job, never part of a chat request; it writes only derived vectors, never catalog data.
+
+```powershell
+docker compose --profile demo up -d --build api-demo        # API over shopping_demo on http://localhost:5081 (no migrations, no seed, no diagnostics)
+cd ai-service
+uv run python -m app.indexing coverage --base-url http://localhost:5081
+uv run python -m app.indexing index    --base-url http://localhost:5081 [--include-failed] [--export ../catalog-data/embeddings/r2.2-documents.gemini-embedding-2.768.task-prefix-v1.json]
+uv run python -m app.indexing embed-queries --input ../backend/contracts/g3-semantic-eval.json --output ../catalog-data/embeddings/r2.2-queries.gemini-embedding-2.768.task-prefix-v1.json
+uv run python -m evals.g3_semantic.run --base-url http://localhost:5081   # retrieval baseline + latency (real Gemini query embeddings)
+```
+
+The exported vector files (local, git-ignored) let the .NET tests replay the real index offline; each vector is bound to
+its product slug, content hash and builder version and is rejected if the document changed.
+
 ## Tests
 
 On a memory-constrained machine wrap each command with the guard (hard timeout, kills the whole process tree, free-RAM floor), one at a time:
@@ -100,6 +120,7 @@ On a memory-constrained machine wrap each command with the guard (hard timeout, 
 | .NET unit | `../scripts/dotnet.ps1 test --project Shopping.Tests.Unit --no-build` |
 | .NET integration (real PostgreSQL + pgvector via Testcontainers) | `../scripts/dotnet.ps1 test --project Shopping.Tests.Integration --no-build` |
 | Search engine on the real R2.2 catalog (part of integration; needs the local `catalog-data/`, mounted read-only — skipped with a reason otherwise) | `../scripts/dotnet.ps1 test --project Shopping.Tests.Integration --no-build --filter-namespace Shopping.Tests.Integration.Search` (examples → `backend/TestResults/search-examples.txt`) |
+| G3 semantic tests (each R2.2 database is heavy: on a small machine run these classes one at a time, and the rest with `--filter-not-class`) | `... --filter-class Shopping.Tests.Integration.Search.SemanticSearchTests` (synthetic vectors) and `... --filter-class Shopping.Tests.Integration.Search.R22RealEmbeddingTests` (real Gemini vectors from `catalog-data/embeddings/`; required when the file exists; examples → `backend/TestResults/semantic-examples.txt`) |
 | Python | `uv run python -m pytest` and `uv run ruff check .` (`ai-service/`) |
 | Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run python -m pytest -m gemini` (includes a real failover check) |
 | G0 contract experiment (real Gemini calls, uses quota) | `uv run python -m evals.g0_contract.run --set heldout --contracts simple,lean --reps 2` (`ai-service/`; results under `evals/g0_contract/results/`) |

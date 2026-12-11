@@ -1,0 +1,2133 @@
+[
+  {
+    "id": "S1",
+    "kind": "semantic",
+    "message": "משהו חם ונעים לימי חורף קרים",
+    "semanticQuery": "משהו חם ונעים לימי חורף קרים",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "צעיף אריג עם גדילים קצרים",
+        "category": "scarves",
+        "relevant": true,
+        "price": "99.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.312456,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "סוודר עם צמת סריגה מרכזית",
+        "category": "knitwear",
+        "relevant": true,
+        "price": "299.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.316996,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+        "category": "scarves",
+        "relevant": true,
+        "price": "189.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.317801,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "סריג אורז בצווארון גבוה עם חיבור אוכף",
+        "category": "knitwear",
+        "relevant": true,
+        "price": "309.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.317966,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "סוודר אורז בכתף נשמטת",
+        "category": "knitwear",
+        "relevant": true,
+        "price": "259.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.319116,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 294.2,
+        "embed_query": 1012.1,
+        "search": 568.0,
+        "total": 1874.3,
+        "semanticError": null
+      },
+      {
+        "prepare": 26.0,
+        "embed_query": 499.5,
+        "search": 142.4,
+        "total": 668.1,
+        "semanticError": null
+      },
+      {
+        "prepare": 81.1,
+        "embed_query": 738.1,
+        "search": 179.4,
+        "total": 998.8,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 219.4
+  },
+  {
+    "id": "S2",
+    "kind": "semantic",
+    "message": "נעליים נוחות לעמידה ארוכה ביום עבודה",
+    "semanticQuery": "נעליים נוחות לעמידה ארוכה ביום עבודה",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 0.8,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+        "category": "heels",
+        "relevant": false,
+        "price": "359.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.321384,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "נעלי ריצה לשביל עם סוליה משוננת וחרטום מחופה",
+        "category": "running-shoes",
+        "relevant": true,
+        "price": "509.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.331997,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "נעלי ריצה עם שריכה א־סימטרית",
+        "category": "running-shoes",
+        "relevant": true,
+        "price": "489.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.333273,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "נעלי ריצה לשביל עם סוליה משוננת",
+        "category": "running-shoes",
+        "relevant": true,
+        "price": "569.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.333537,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "289.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.334678,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 27.6,
+        "embed_query": 558.8,
+        "search": 129.6,
+        "total": 716.1,
+        "semanticError": null
+      },
+      {
+        "prepare": 47.4,
+        "embed_query": 442.0,
+        "search": 138.9,
+        "total": 628.6,
+        "semanticError": null
+      },
+      {
+        "prepare": 35.9,
+        "embed_query": 472.2,
+        "search": 182.2,
+        "total": 690.5,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 86.2
+  },
+  {
+    "id": "S3",
+    "kind": "semantic",
+    "message": "תיק שמתאים לנסיעת עבודה עם מחשב נייד",
+    "semanticQuery": "תיק שמתאים לנסיעת עבודה עם מחשב נייד",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "תיק מחשב עם לשונית למזוודה",
+        "category": "laptop-bags",
+        "relevant": true,
+        "price": "389.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.185404,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "תיק מחשב עם תחנת כתיבה נפתחת",
+        "category": "laptop-bags",
+        "relevant": true,
+        "price": "369.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.212184,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "תיק גב נפתח כמזוודה",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "379.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.212442,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "תיק גב לנסיעות ברכבת – פוליאסטר",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "219.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.221455,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "תיק גב לנסיעות ברכבת – ניילון",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "309.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.221765,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 29.7,
+        "embed_query": 453.3,
+        "search": 128.5,
+        "total": 611.6,
+        "semanticError": null
+      },
+      {
+        "prepare": 33.0,
+        "embed_query": 1643.1,
+        "search": 87.3,
+        "total": 1763.5,
+        "semanticError": null
+      },
+      {
+        "prepare": 34.5,
+        "embed_query": 693.0,
+        "search": 84.5,
+        "total": 812.1,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 71.7
+  },
+  {
+    "id": "S4",
+    "kind": "semantic",
+    "message": "בגד אלגנטי לאירוע ערב",
+    "semanticQuery": "בגד אלגנטי לאירוע ערב",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "שמלת סירה עם קפל קדמי",
+        "category": "dresses",
+        "relevant": true,
+        "price": "619.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.332256,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "שמלת פאנלים בגזרת טרפז באורך מידי",
+        "category": "dresses",
+        "relevant": true,
+        "price": "444.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.335046,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "שמלת סירה עם קפל קדמי וכיס צד",
+        "category": "dresses",
+        "relevant": true,
+        "price": "349.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.336681,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "שמלת אריג בחגורת קשירה עד הברך",
+        "category": "dresses",
+        "relevant": true,
+        "price": "329.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.341597,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "שמלת פאנלים בגזרת טרפז עד הברך",
+        "category": "dresses",
+        "relevant": true,
+        "price": "379.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.34668,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 28.2,
+        "embed_query": 535.1,
+        "search": 222.0,
+        "total": 785.4,
+        "semanticError": null
+      },
+      {
+        "prepare": 31.1,
+        "embed_query": 513.9,
+        "search": 92.8,
+        "total": 637.9,
+        "semanticError": null
+      },
+      {
+        "prepare": 24.6,
+        "embed_query": 492.9,
+        "search": 101.0,
+        "total": 618.8,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 87.7
+  },
+  {
+    "id": "S5",
+    "kind": "semantic",
+    "message": "ציוד לטיול רגלי בטבע",
+    "semanticQuery": "ציוד לטיול רגלי בטבע",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 0.6,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "נעלי שטח עם חיזוק היקפי",
+        "category": "hiking-boots",
+        "relevant": true,
+        "price": "739.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.305481,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "תיק נסיעות עם הפרדה לנעליים",
+        "category": "travel-bags",
+        "relevant": false,
+        "price": "829.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.310293,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "נעלי שטח עם צווארון מדורג",
+        "category": "hiking-boots",
+        "relevant": true,
+        "price": "319.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.315826,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "תיק נסיעות עם פתח לכל האורך",
+        "category": "travel-bags",
+        "relevant": false,
+        "price": "849.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.318224,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "מכנסי טיולים קצרים עם כיס מפה",
+        "category": "shorts",
+        "relevant": true,
+        "price": "119.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.321261,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 29.5,
+        "embed_query": 581.2,
+        "search": 102.1,
+        "total": 712.9,
+        "semanticError": null
+      },
+      {
+        "prepare": 26.7,
+        "embed_query": 532.4,
+        "search": 150.8,
+        "total": 710.1,
+        "semanticError": null
+      },
+      {
+        "prepare": 43.5,
+        "embed_query": 537.3,
+        "search": 152.6,
+        "total": 733.5,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 92.9
+  },
+  {
+    "id": "S6",
+    "kind": "semantic",
+    "message": "משהו קליל לקיץ חם",
+    "semanticQuery": "משהו קליל לקיץ חם",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 0.8,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "חולצה באריג קל עם צווארון פתוח",
+        "category": "shirts-blouses",
+        "relevant": true,
+        "price": "339.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.311493,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "חליפת בית במרקם ג׳רסי",
+        "category": "sleepwear",
+        "relevant": false,
+        "price": "89.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.316022,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "חצאית מקסי בכיווץ עדין עם תפרי מכפלת",
+        "category": "skirts",
+        "relevant": true,
+        "price": "289.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.318426,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "חולצה באריג קל עם צווארון פתוח ולשונית צד",
+        "category": "shirts-blouses",
+        "relevant": true,
+        "price": "149.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.324011,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "חצאית מקסי בכיווץ עדין",
+        "category": "skirts",
+        "relevant": true,
+        "price": "99.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.328932,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 23.4,
+        "embed_query": 1089.7,
+        "search": 105.0,
+        "total": 1218.1,
+        "semanticError": null
+      },
+      {
+        "prepare": 28.3,
+        "embed_query": 592.0,
+        "search": 97.4,
+        "total": 718.0,
+        "semanticError": null
+      },
+      {
+        "prepare": 29.5,
+        "embed_query": 860.0,
+        "search": 73.5,
+        "total": 963.2,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 75.1
+  },
+  {
+    "id": "S7",
+    "kind": "semantic",
+    "message": "בגדים להתאמן בחדר כושר",
+    "semanticQuery": "בגדים להתאמן בחדר כושר",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "חולצת אימון בפנלים צדדיים עם פס כתף",
+        "category": "activewear",
+        "relevant": true,
+        "price": "159.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.299117,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "חולצת אימון עם כיס מפתח",
+        "category": "activewear",
+        "relevant": true,
+        "price": "229.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.301141,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "חולצת אימון בפנלים צדדיים",
+        "category": "activewear",
+        "relevant": true,
+        "price": "129.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.308688,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "חולצת אימון עם פתח אוורור בגב וחיתוך גב",
+        "category": "activewear",
+        "relevant": true,
+        "price": "209.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.315106,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "חולצת חימום עם חפתים מתקפלים",
+        "category": "activewear",
+        "relevant": true,
+        "price": "159.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.31628,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 32.9,
+        "embed_query": 876.2,
+        "search": 92.9,
+        "total": 1002.2,
+        "semanticError": null
+      },
+      {
+        "prepare": 26.2,
+        "embed_query": 1526.7,
+        "search": 121.3,
+        "total": 1674.5,
+        "semanticError": null
+      },
+      {
+        "prepare": 35.8,
+        "embed_query": 478.3,
+        "search": 110.6,
+        "total": 624.9,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 81.3
+  },
+  {
+    "id": "S8",
+    "kind": "semantic",
+    "message": "בגדי בית נוחים לערב רגוע",
+    "semanticQuery": "בגדי בית נוחים לערב רגוע",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "חליפת בית במרקם ג׳רסי",
+        "category": "sleepwear",
+        "relevant": true,
+        "price": "89.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.245813,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "חליפת בית במרקם ג׳רסי עם פס כתף",
+        "category": "sleepwear",
+        "relevant": true,
+        "price": "99.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.287423,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "פיג׳מת אריג עם פס גימור",
+        "category": "sleepwear",
+        "relevant": true,
+        "price": "69.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.290222,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "פיג׳מת אריג עם פס גימור ולולאת עורף",
+        "category": "sleepwear",
+        "relevant": true,
+        "price": "59.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.323229,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "נעלי בית עם שפה מקופלת",
+        "category": "slippers",
+        "relevant": true,
+        "price": "69.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.337224,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 28.0,
+        "embed_query": 500.2,
+        "search": 138.7,
+        "total": 666.9,
+        "semanticError": null
+      },
+      {
+        "prepare": 32.5,
+        "embed_query": 507.8,
+        "search": 112.6,
+        "total": 653.1,
+        "semanticError": null
+      },
+      {
+        "prepare": 30.1,
+        "embed_query": 494.2,
+        "search": 120.7,
+        "total": 645.3,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 127.8
+  },
+  {
+    "id": "S9",
+    "kind": "semantic",
+    "message": "משהו שיגן עליי מגשם",
+    "semanticQuery": "משהו שיגן עליי מגשם",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "מעיל גשם הנארז לכיס שרוול",
+        "category": "raincoats",
+        "relevant": true,
+        "price": "329.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.25252,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "מעיל גשם מתקפל עם כיס מעטפה",
+        "category": "raincoats",
+        "relevant": true,
+        "price": "409.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.255406,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "מעיל גשם ברכיסה דו־כיוונית",
+        "category": "raincoats",
+        "relevant": true,
+        "price": "489.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.257364,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "מעיל גשם עם שכמיית גב",
+        "category": "raincoats",
+        "relevant": true,
+        "price": "479.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.260647,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "מעיל גשם עם שכמיית גב וכיס שרוול",
+        "category": "raincoats",
+        "relevant": true,
+        "price": "129.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.27624,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 38.0,
+        "embed_query": 540.7,
+        "search": 163.0,
+        "total": 741.9,
+        "semanticError": null
+      },
+      {
+        "prepare": 33.6,
+        "embed_query": 1175.6,
+        "search": 83.3,
+        "total": 1292.7,
+        "semanticError": null
+      },
+      {
+        "prepare": 29.1,
+        "embed_query": 575.6,
+        "search": 127.9,
+        "total": 732.9,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 103.3
+  },
+  {
+    "id": "S10",
+    "kind": "semantic",
+    "message": "אביזר קטן ושימושי למתנה",
+    "semanticQuery": "אביזר קטן ושימושי למתנה",
+    "retrievalMode": "semantic",
+    "status": "success",
+    "structuredStatus": "incomplete_search",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 282,
+      "structuredEligibleVariants": 1716,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 282,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": null,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "ארנק מתקפל עם כיסי מניפה",
+        "category": "wallets",
+        "relevant": true,
+        "price": "349.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.346321,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "ארנק רוכסן שטוח עם מפריד מטבעות",
+        "category": "wallets",
+        "relevant": true,
+        "price": "329.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.353602,
+        "score": 0.996441
+      },
+      {
+        "rank": 3,
+        "name": "ארנק מתקפל עם מניפת כרטיסים נשלפת",
+        "category": "wallets",
+        "relevant": true,
+        "price": "269.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.35746,
+        "score": 0.992883
+      },
+      {
+        "rank": 4,
+        "name": "צעיף אריג עם גדילים קצרים",
+        "category": "scarves",
+        "relevant": true,
+        "price": "99.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.358739,
+        "score": 0.989324
+      },
+      {
+        "rank": 5,
+        "name": "צעיף ריב צר וארוך",
+        "category": "scarves",
+        "relevant": true,
+        "price": "89.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.360265,
+        "score": 0.985765
+      }
+    ],
+    "structuredTop": [],
+    "timingsMs": [
+      {
+        "prepare": 36.9,
+        "embed_query": 485.3,
+        "search": 132.3,
+        "total": 654.6,
+        "semanticError": null
+      },
+      {
+        "prepare": 30.2,
+        "embed_query": 474.0,
+        "search": 105.1,
+        "total": 609.6,
+        "semanticError": null
+      },
+      {
+        "prepare": 71.6,
+        "embed_query": 487.4,
+        "search": 108.7,
+        "total": 667.8,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 100.9
+  },
+  {
+    "id": "H1",
+    "kind": "hybrid",
+    "message": "תיק נוח לנסיעות עבודה ארוכות",
+    "semanticQuery": "נוח לנסיעות עבודה ארוכות",
+    "retrievalMode": "hybrid_structured_semantic",
+    "status": "success",
+    "structuredStatus": "success",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 26,
+      "structuredEligibleVariants": 58,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 26,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": 1.0,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "תיק גב לנסיעות ברכבת – ניילון",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "309.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.290027,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "תיק גב לנסיעות ברכבת – פוליאסטר",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "219.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.295325,
+        "score": 0.96
+      },
+      {
+        "rank": 3,
+        "name": "תיק מחשב עם לשונית למזוודה",
+        "category": "laptop-bags",
+        "relevant": true,
+        "price": "389.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.298108,
+        "score": 0.92
+      },
+      {
+        "rank": 4,
+        "name": "תיק מחשב עם תחנת כתיבה נפתחת",
+        "category": "laptop-bags",
+        "relevant": true,
+        "price": "369.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.304812,
+        "score": 0.88
+      },
+      {
+        "rank": 5,
+        "name": "תיק סוף שבוע בחיתוך גלילי",
+        "category": "travel-bags",
+        "relevant": true,
+        "price": "569.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.30849,
+        "score": 0.84
+      }
+    ],
+    "structuredTop": [
+      {
+        "rank": 1,
+        "name": "תיק גב לנסיעות ברכבת – ניילון",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "309.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 2,
+        "name": "תיק גב לנסיעות ברכבת – פוליאסטר",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "219.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 3,
+        "name": "תיק גב נפתח כמזוודה",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "379.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 4,
+        "name": "תיק גב עם פתח מתגלגל ופס היקפי",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "339.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 5,
+        "name": "ילקוט עם כיס חזית מעוגל ולולאת צד",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "209.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      }
+    ],
+    "timingsMs": [
+      {
+        "prepare": 68.0,
+        "embed_query": 898.1,
+        "search": 89.1,
+        "total": 1055.4,
+        "semanticError": null
+      },
+      {
+        "prepare": 46.9,
+        "embed_query": 547.8,
+        "search": 53.6,
+        "total": 648.6,
+        "semanticError": null
+      },
+      {
+        "prepare": 43.3,
+        "embed_query": 575.5,
+        "search": 35.1,
+        "total": 654.2,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 46.5
+  },
+  {
+    "id": "H2",
+    "kind": "hybrid",
+    "message": "נעליים עד 400 ש\"ח שמתאימות להליכה ארוכה בעיר",
+    "semanticQuery": "מתאימות להליכה ארוכה בעיר",
+    "retrievalMode": "hybrid_structured_semantic",
+    "status": "success",
+    "structuredStatus": "success",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 42,
+      "structuredEligibleVariants": 326,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 42,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 0.8,
+    "structuredPrecisionAt5": 1.0,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "סניקרס עם לשונית אחיזה",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "299.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.275067,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "289.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.28192,
+        "score": 0.97561
+      },
+      {
+        "rank": 3,
+        "name": "נעלי בלרינה מתקפלות",
+        "category": "flats",
+        "relevant": false,
+        "price": "309.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.284735,
+        "score": 0.95122
+      },
+      {
+        "rank": 4,
+        "name": "נעלי ריצה עם גפה עוטפת",
+        "category": "running-shoes",
+        "relevant": true,
+        "price": "349.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.287647,
+        "score": 0.926829
+      },
+      {
+        "rank": 5,
+        "name": "סניקרס סיפון בגזרה נמוכה עם חריץ בסוליה",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "389.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.288797,
+        "score": 0.902439
+      }
+    ],
+    "structuredTop": [
+      {
+        "rank": 1,
+        "name": "סניקרס מגרש עם תפר קשת – עור",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "279.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 2,
+        "name": "סניקרס מגרש עם תפר קשת – דמוי עור",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "300.00",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 3,
+        "name": "סניקרס עם לשונית אחיזה",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "299.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 4,
+        "name": "סניקרס עם שתי רצועות סגירה",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "300.01",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 5,
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "289.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      }
+    ],
+    "timingsMs": [
+      {
+        "prepare": 35.6,
+        "embed_query": 801.3,
+        "search": 51.6,
+        "total": 888.5,
+        "semanticError": null
+      },
+      {
+        "prepare": 29.9,
+        "embed_query": 564.3,
+        "search": 56.6,
+        "total": 651.2,
+        "semanticError": null
+      },
+      {
+        "prepare": 43.3,
+        "embed_query": 999.9,
+        "search": 62.3,
+        "total": 1105.7,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 64.7
+  },
+  {
+    "id": "H3",
+    "kind": "hybrid",
+    "message": "בגד לחורף",
+    "semanticQuery": "לחורף",
+    "retrievalMode": "hybrid_structured_semantic",
+    "status": "success",
+    "structuredStatus": "success",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 179,
+      "structuredEligibleVariants": 1150,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 179,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 1.0,
+    "structuredPrecisionAt5": 1.0,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "מעיל קווילט עם ברדס",
+        "category": "coats",
+        "relevant": true,
+        "price": "489.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.306262,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "מעיל קווילט עם ברדס בתיפורי שוליים",
+        "category": "coats",
+        "relevant": true,
+        "price": "809.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.309423,
+        "score": 0.994382
+      },
+      {
+        "rank": 3,
+        "name": "מעיל עם צווארון עומד בתיפורי שוליים",
+        "category": "coats",
+        "relevant": true,
+        "price": "299.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.312438,
+        "score": 0.988764
+      },
+      {
+        "rank": 4,
+        "name": "מעיל קווילט עם ברדס וחפת מתכוונן",
+        "category": "coats",
+        "relevant": true,
+        "price": "229.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.31279,
+        "score": 0.983146
+      },
+      {
+        "rank": 5,
+        "name": "מעיל דשים ברכיסה כפולה עם לולאת תלייה",
+        "category": "coats",
+        "relevant": true,
+        "price": "599.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.312908,
+        "score": 0.977528
+      }
+    ],
+    "structuredTop": [
+      {
+        "rank": 1,
+        "name": "מעיל גשם עם שכמיית גב",
+        "category": "raincoats",
+        "relevant": true,
+        "price": "479.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 2,
+        "name": "מעיל גשם מתקפל עם כיס מעטפה",
+        "category": "raincoats",
+        "relevant": true,
+        "price": "409.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 3,
+        "name": "מעיל קווילט עם ברדס",
+        "category": "coats",
+        "relevant": true,
+        "price": "489.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 4,
+        "name": "ז׳קט עבודה עם כיסי טלאי – כותנה",
+        "category": "jackets",
+        "relevant": true,
+        "price": "359.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 5,
+        "name": "ז׳קט עבודה עם כיסי טלאי – פשתן",
+        "category": "jackets",
+        "relevant": true,
+        "price": "409.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      }
+    ],
+    "timingsMs": [
+      {
+        "prepare": 31.4,
+        "embed_query": 382.4,
+        "search": 87.5,
+        "total": 501.4,
+        "semanticError": null
+      },
+      {
+        "prepare": 48.0,
+        "embed_query": 563.7,
+        "search": 82.3,
+        "total": 694.3,
+        "semanticError": null
+      },
+      {
+        "prepare": 28.1,
+        "embed_query": 434.3,
+        "search": 85.8,
+        "total": 548.3,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 61.8
+  },
+  {
+    "id": "H4",
+    "kind": "hybrid",
+    "message": "אביזר אופנה שמשלים מראה רשמי",
+    "semanticQuery": "משלים מראה רשמי",
+    "retrievalMode": "hybrid_structured_semantic",
+    "status": "success",
+    "structuredStatus": "success",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 18,
+      "structuredEligibleVariants": 56,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 18,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 0.4,
+    "structuredPrecisionAt5": 0.4,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "משקפי שמש במסגרת מרובעת",
+        "category": "sunglasses",
+        "relevant": false,
+        "price": "169.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.380425,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "משקפי שמש במסגרת אובלית דקה",
+        "category": "sunglasses",
+        "relevant": false,
+        "price": "129.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.386112,
+        "score": 0.941176
+      },
+      {
+        "rank": 3,
+        "name": "משקפי שמש עגולים בגשר מפתח",
+        "category": "sunglasses",
+        "relevant": false,
+        "price": "219.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.390654,
+        "score": 0.882353
+      },
+      {
+        "rank": 4,
+        "name": "חגורה עם אבזם אובלי בשוליים מובלטים",
+        "category": "belts",
+        "relevant": true,
+        "price": "84.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.393922,
+        "score": 0.823529
+      },
+      {
+        "rank": 5,
+        "name": "חגורת עור בתפר שוליים בגימור עדין",
+        "category": "belts",
+        "relevant": true,
+        "price": "169.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.396982,
+        "score": 0.764706
+      }
+    ],
+    "structuredTop": [
+      {
+        "rank": 1,
+        "name": "כובע שוליים בתיפורים מעגליים",
+        "category": "hats",
+        "relevant": false,
+        "price": "139.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 2,
+        "name": "כובע מצחייה משישה חלקים",
+        "category": "hats",
+        "relevant": false,
+        "price": "139.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 3,
+        "name": "כובע סרוג עם קיפול רחב",
+        "category": "hats",
+        "relevant": false,
+        "price": "109.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 4,
+        "name": "צעיף אריג עם גדילים קצרים",
+        "category": "scarves",
+        "relevant": true,
+        "price": "99.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 5,
+        "name": "צעיף ריב צר וארוך",
+        "category": "scarves",
+        "relevant": true,
+        "price": "89.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      }
+    ],
+    "timingsMs": [
+      {
+        "prepare": 34.1,
+        "embed_query": 466.3,
+        "search": 26.4,
+        "total": 526.9,
+        "semanticError": null
+      },
+      {
+        "prepare": 27.3,
+        "embed_query": 386.9,
+        "search": 39.0,
+        "total": 453.3,
+        "semanticError": null
+      },
+      {
+        "prepare": 27.9,
+        "embed_query": 436.2,
+        "search": 32.1,
+        "total": 496.3,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 47.7
+  },
+  {
+    "id": "H5",
+    "kind": "hybrid",
+    "message": "נעלי נשים שנוחות ליום עבודה ארוך",
+    "semanticQuery": "נוחות ליום עבודה ארוך",
+    "retrievalMode": "hybrid_structured_semantic",
+    "status": "success",
+    "structuredStatus": "success",
+    "warnings": [],
+    "structuredWarnings": [
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 32,
+      "structuredEligibleVariants": 257,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 32,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": true,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 0.4,
+    "structuredPrecisionAt5": 1.0,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+        "category": "heels",
+        "relevant": false,
+        "price": "359.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.323746,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "289.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.340126,
+        "score": 0.967742
+      },
+      {
+        "rank": 3,
+        "name": "נעלי בית עם עקב מתקפל",
+        "category": "slippers",
+        "relevant": false,
+        "price": "69.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.340376,
+        "score": 0.935484
+      },
+      {
+        "rank": 4,
+        "name": "נעלי ריצה לשביל עם סוליה משוננת וחרטום מחופה",
+        "category": "running-shoes",
+        "relevant": true,
+        "price": "509.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.341394,
+        "score": 0.903226
+      },
+      {
+        "rank": 5,
+        "name": "נעלי עקב ברצועת גב",
+        "category": "heels",
+        "relevant": false,
+        "price": "414.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "ranked",
+        "distance": 0.343037,
+        "score": 0.870968
+      }
+    ],
+    "structuredTop": [
+      {
+        "rank": 1,
+        "name": "סניקרס מגרש עם תפר קשת – עור",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "279.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 2,
+        "name": "סניקרס מגרש עם תפר קשת – דמוי עור",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "300.00",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 3,
+        "name": "סניקרס עם לשונית אחיזה",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "299.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 4,
+        "name": "סניקרס עם שתי רצועות סגירה",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "300.01",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 5,
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "relevant": true,
+        "price": "289.90",
+        "matchClass": "structured_pass",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      }
+    ],
+    "timingsMs": [
+      {
+        "prepare": 29.4,
+        "embed_query": 425.3,
+        "search": 52.3,
+        "total": 507.1,
+        "semanticError": null
+      },
+      {
+        "prepare": 25.6,
+        "embed_query": 463.1,
+        "search": 46.9,
+        "total": 535.8,
+        "semanticError": null
+      },
+      {
+        "prepare": 27.7,
+        "embed_query": 679.1,
+        "search": 53.7,
+        "total": 760.7,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 64.7
+  },
+  {
+    "id": "T1",
+    "kind": "text",
+    "message": "תיק שמתאים לטיסות",
+    "semanticQuery": "מתאים לטיסות",
+    "retrievalMode": "hybrid_structured_semantic",
+    "status": "insufficient_evidence",
+    "structuredStatus": "insufficient_evidence",
+    "warnings": [
+      "text_requirements_not_assessed"
+    ],
+    "structuredWarnings": [
+      "text_requirements_not_assessed",
+      "semantic_unavailable"
+    ],
+    "coverage": {
+      "structuredSearchComplete": true,
+      "structuredEligibleProducts": 26,
+      "structuredEligibleVariants": 58,
+      "structuredUndecidedProducts": 0,
+      "semanticRequested": true,
+      "semanticAvailable": true,
+      "indexedEligibleProducts": 26,
+      "semanticIndexComplete": true,
+      "retrievedEligibleProducts": 10,
+      "allEligibleCandidatesRetrieved": false,
+      "textAssessmentComplete": false,
+      "hasMoreEligibleCandidates": true,
+      "limitApplied": 10
+    },
+    "precisionAt5": 0.8,
+    "structuredPrecisionAt5": 1.0,
+    "combinedTop": [
+      {
+        "rank": 1,
+        "name": "תיק מחשב עם לשונית למזוודה",
+        "category": "laptop-bags",
+        "relevant": false,
+        "price": "389.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "ranked",
+        "distance": 0.320472,
+        "score": 1
+      },
+      {
+        "rank": 2,
+        "name": "תיק נסיעות עם פתח לכל האורך",
+        "category": "travel-bags",
+        "relevant": true,
+        "price": "849.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "ranked",
+        "distance": 0.320773,
+        "score": 0.96
+      },
+      {
+        "rank": 3,
+        "name": "תיק גב נפתח כמזוודה",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "379.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "ranked",
+        "distance": 0.335953,
+        "score": 0.92
+      },
+      {
+        "rank": 4,
+        "name": "תיק סוף שבוע בחיתוך גלילי",
+        "category": "travel-bags",
+        "relevant": true,
+        "price": "569.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "ranked",
+        "distance": 0.335983,
+        "score": 0.88
+      },
+      {
+        "rank": 5,
+        "name": "תיק נסיעות עם הפרדה לנעליים",
+        "category": "travel-bags",
+        "relevant": true,
+        "price": "829.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "ranked",
+        "distance": 0.336521,
+        "score": 0.84
+      }
+    ],
+    "structuredTop": [
+      {
+        "rank": 1,
+        "name": "תיק גב לנסיעות ברכבת – ניילון",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "309.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 2,
+        "name": "תיק גב לנסיעות ברכבת – פוליאסטר",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "219.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 3,
+        "name": "תיק גב נפתח כמזוודה",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "379.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 4,
+        "name": "תיק גב עם פתח מתגלגל ופס היקפי",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "339.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      },
+      {
+        "rank": 5,
+        "name": "ילקוט עם כיס חזית מעוגל ולולאת צד",
+        "category": "backpacks",
+        "relevant": true,
+        "price": "209.90",
+        "matchClass": "text_pending",
+        "semanticStatus": "unavailable",
+        "distance": null,
+        "score": null
+      }
+    ],
+    "timingsMs": [
+      {
+        "prepare": 30.7,
+        "embed_query": 422.9,
+        "search": 37.2,
+        "total": 490.9,
+        "semanticError": null
+      },
+      {
+        "prepare": 33.1,
+        "embed_query": 380.7,
+        "search": 37.4,
+        "total": 451.3,
+        "semanticError": null
+      },
+      {
+        "prepare": 29.0,
+        "embed_query": 451.6,
+        "search": 61.7,
+        "total": 542.5,
+        "semanticError": null
+      }
+    ],
+    "structuredSearchMs": 50.3
+  }
+]

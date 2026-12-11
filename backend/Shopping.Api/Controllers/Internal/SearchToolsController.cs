@@ -19,7 +19,11 @@ public sealed class SearchToolsController(StructuredSearchService search, GetPro
     [HttpGet("catalog/schema")]
     public Task<CatalogSchemaSnapshot> Schema(CancellationToken ct) => search.GetSchemaAsync(ct);
 
-    /// <summary>search_products / refine_search on the structured route.</summary>
+    /// <summary>Validates and normalizes a search without running it: route + the semantic query Python must embed (spec §6.5).</summary>
+    [HttpPost("tools/search/prepare")]
+    public Task<SearchPreparation> Prepare([FromBody] SearchToolRequest request, CancellationToken ct) => search.PrepareAsync(request, ct);
+
+    /// <summary>search_products / refine_search: structured, semantic or hybrid (route decided by code), with optional query vector.</summary>
     [HttpPost("tools/search")]
     public Task<SearchToolResult> Search([FromBody] SearchToolRequest request, CancellationToken ct) => search.SearchAsync(request, ct);
 

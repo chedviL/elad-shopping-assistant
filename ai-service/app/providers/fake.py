@@ -59,6 +59,7 @@ class FakeEmbedder:
     def __init__(self, dimensions: int) -> None:
         self.dimensions = dimensions
         self.model = f"fake-hash-{dimensions}"
+        self.profile = "hash-bow-v1"
 
     async def embed_query(self, text: str) -> list[float]:
         return self._vector(text)

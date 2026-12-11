@@ -1,0 +1,114 @@
+precision@5 (weak category label): semantic combined=0.92 vs structured-order=0.00; hybrid combined=0.72 vs structured-order=0.88; in-process search p50=135ms max=237ms
+
+» [S1/semantic] משהו חם ונעים לימי חורף קרים   (semantic text: "משהו חם ונעים לימי חורף קרים")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=1.0 structured-order= search=228ms
+  1. צעיף אריג עם גדילים קצרים [scarves ✓] d=0.3122 structured_pass ₪99.90
+  2. סוודר עם צמת סריגה מרכזית [knitwear ✓] d=0.3166 structured_pass ₪299.90
+  3. סריג אורז בצווארון גבוה עם חיבור אוכף [knitwear ✓] d=0.3173 structured_pass ₪309.90
+  4. צעיף אריג עם גדילים קצרים בשוליים מובלטים [scarves ✓] d=0.3175 structured_pass ₪189.90
+  5. סוודר אורז בכתף נשמטת [knitwear ✓] d=0.3190 structured_pass ₪259.90
+» [S2/semantic] נעליים נוחות לעמידה ארוכה ביום עבודה   (semantic text: "נעליים נוחות לעמידה ארוכה ביום עבודה")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=0.8 structured-order= search=135ms
+  1. נעלי עקב רחב עם חרטום מרובע ושפה תחומה [heels] d=0.3214 structured_pass ₪359.90
+  2. נעלי ריצה לשביל עם סוליה משוננת וחרטום מחופה [running-shoes ✓] d=0.3320 structured_pass ₪509.90
+  3. נעלי ריצה עם שריכה א־סימטרית [running-shoes ✓] d=0.3333 structured_pass ₪489.90
+  4. נעלי ריצה לשביל עם סוליה משוננת [running-shoes ✓] d=0.3335 structured_pass ₪569.90
+  5. סניקרס מגרש עם לשון מחוברת [casual-sneakers ✓] d=0.3347 structured_pass ₪289.90
+» [S3/semantic] תיק שמתאים לנסיעת עבודה עם מחשב נייד   (semantic text: "תיק שמתאים לנסיעת עבודה עם מחשב נייד")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=1.0 structured-order= search=136ms
+  1. תיק מחשב עם לשונית למזוודה [laptop-bags ✓] d=0.1864 structured_pass ₪389.90
+  2. תיק מחשב עם תחנת כתיבה נפתחת [laptop-bags ✓] d=0.2131 structured_pass ₪369.90
+  3. תיק גב נפתח כמזוודה [backpacks ✓] d=0.2136 structured_pass ₪379.90
+  4. תיק גב לנסיעות ברכבת – פוליאסטר [backpacks ✓] d=0.2225 structured_pass ₪219.90
+  5. תיק גב לנסיעות ברכבת – ניילון [backpacks ✓] d=0.2227 structured_pass ₪309.90
+» [S4/semantic] בגד אלגנטי לאירוע ערב   (semantic text: "בגד אלגנטי לאירוע ערב")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=1.0 structured-order= search=174ms
+  1. שמלת סירה עם קפל קדמי [dresses ✓] d=0.3327 structured_pass ₪619.90
+  2. שמלת פאנלים בגזרת טרפז באורך מידי [dresses ✓] d=0.3353 structured_pass ₪444.90
+  3. שמלת סירה עם קפל קדמי וכיס צד [dresses ✓] d=0.3368 structured_pass ₪349.90
+  4. שמלת אריג בחגורת קשירה עד הברך [dresses ✓] d=0.3412 structured_pass ₪329.90
+  5. שמלת פאנלים בגזרת טרפז עד הברך [dresses ✓] d=0.3463 structured_pass ₪379.90
+» [S5/semantic] ציוד לטיול רגלי בטבע   (semantic text: "ציוד לטיול רגלי בטבע")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=0.6 structured-order= search=143ms
+  1. נעלי שטח עם חיזוק היקפי [hiking-boots ✓] d=0.3073 structured_pass ₪739.90
+  2. תיק נסיעות עם הפרדה לנעליים [travel-bags] d=0.3115 structured_pass ₪829.90
+  3. נעלי שטח עם צווארון מדורג [hiking-boots ✓] d=0.3168 structured_pass ₪319.90
+  4. תיק נסיעות עם פתח לכל האורך [travel-bags] d=0.3191 structured_pass ₪849.90
+  5. מכנסי טיולים קצרים עם כיס מפה [shorts ✓] d=0.3215 structured_pass ₪119.90
+» [S6/semantic] משהו קליל לקיץ חם   (semantic text: "משהו קליל לקיץ חם")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=0.8 structured-order= search=143ms
+  1. חולצה באריג קל עם צווארון פתוח [shirts-blouses ✓] d=0.3115 structured_pass ₪339.90
+  2. חליפת בית במרקם ג׳רסי [sleepwear] d=0.3160 structured_pass ₪89.90
+  3. חצאית מקסי בכיווץ עדין עם תפרי מכפלת [skirts ✓] d=0.3184 structured_pass ₪289.90
+  4. חולצה באריג קל עם צווארון פתוח ולשונית צד [shirts-blouses ✓] d=0.3240 structured_pass ₪149.90
+  5. חצאית מקסי בכיווץ עדין [skirts ✓] d=0.3289 structured_pass ₪99.90
+» [S7/semantic] בגדים להתאמן בחדר כושר   (semantic text: "בגדים להתאמן בחדר כושר")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=1.0 structured-order= search=135ms
+  1. חולצת אימון בפנלים צדדיים עם פס כתף [activewear ✓] d=0.2991 structured_pass ₪159.90
+  2. חולצת אימון עם כיס מפתח [activewear ✓] d=0.3011 structured_pass ₪229.90
+  3. חולצת אימון בפנלים צדדיים [activewear ✓] d=0.3087 structured_pass ₪129.90
+  4. חולצת אימון עם פתח אוורור בגב וחיתוך גב [activewear ✓] d=0.3151 structured_pass ₪209.90
+  5. חולצת חימום עם חפתים מתקפלים [activewear ✓] d=0.3163 structured_pass ₪159.90
+» [S8/semantic] בגדי בית נוחים לערב רגוע   (semantic text: "בגדי בית נוחים לערב רגוע")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=1.0 structured-order= search=237ms
+  1. חליפת בית במרקם ג׳רסי [sleepwear ✓] d=0.2491 structured_pass ₪89.90
+  2. חליפת בית במרקם ג׳רסי עם פס כתף [sleepwear ✓] d=0.2891 structured_pass ₪99.90
+  3. פיג׳מת אריג עם פס גימור [sleepwear ✓] d=0.2929 structured_pass ₪69.90
+  4. פיג׳מת אריג עם פס גימור ולולאת עורף [sleepwear ✓] d=0.3255 structured_pass ₪59.90
+  5. נעלי בית עם שפה מקופלת [slippers ✓] d=0.3383 structured_pass ₪69.90
+» [S9/semantic] משהו שיגן עליי מגשם   (semantic text: "משהו שיגן עליי מגשם")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=1.0 structured-order= search=140ms
+  1. מעיל גשם הנארז לכיס שרוול [raincoats ✓] d=0.2525 structured_pass ₪329.90
+  2. מעיל גשם מתקפל עם כיס מעטפה [raincoats ✓] d=0.2554 structured_pass ₪409.90
+  3. מעיל גשם ברכיסה דו־כיוונית [raincoats ✓] d=0.2574 structured_pass ₪489.90
+  4. מעיל גשם עם שכמיית גב [raincoats ✓] d=0.2606 structured_pass ₪479.90
+  5. מעיל גשם עם שכמיית גב וכיס שרוול [raincoats ✓] d=0.2762 structured_pass ₪129.90
+» [S10/semantic] אביזר קטן ושימושי למתנה   (semantic text: "אביזר קטן ושימושי למתנה")
+  mode=semantic status=success eligible=282 indexed=282 warnings=[] P@5 combined=1.0 structured-order= search=132ms
+  1. ארנק מתקפל עם כיסי מניפה [wallets ✓] d=0.3463 structured_pass ₪349.90
+  2. ארנק רוכסן שטוח עם מפריד מטבעות [wallets ✓] d=0.3536 structured_pass ₪329.90
+  3. ארנק מתקפל עם מניפת כרטיסים נשלפת [wallets ✓] d=0.3575 structured_pass ₪269.90
+  4. צעיף אריג עם גדילים קצרים [scarves ✓] d=0.3587 structured_pass ₪99.90
+  5. צעיף ריב צר וארוך [scarves ✓] d=0.3603 structured_pass ₪89.90
+» [H1/hybrid] תיק נוח לנסיעות עבודה ארוכות   (semantic text: "נוח לנסיעות עבודה ארוכות")
+  mode=hybrid_structured_semantic status=success eligible=26 indexed=26 warnings=[] P@5 combined=1.0 structured-order=1.0 search=34ms
+  1. תיק גב לנסיעות ברכבת – ניילון [backpacks ✓] d=0.2900 structured_pass ₪309.90   | structured: תיק גב לנסיעות ברכבת – ניילון [backpacks]
+  2. תיק גב לנסיעות ברכבת – פוליאסטר [backpacks ✓] d=0.2953 structured_pass ₪219.90   | structured: תיק גב לנסיעות ברכבת – פוליאסטר [backpacks]
+  3. תיק מחשב עם לשונית למזוודה [laptop-bags ✓] d=0.2981 structured_pass ₪389.90   | structured: תיק גב נפתח כמזוודה [backpacks]
+  4. תיק מחשב עם תחנת כתיבה נפתחת [laptop-bags ✓] d=0.3048 structured_pass ₪369.90   | structured: תיק גב עם פתח מתגלגל ופס היקפי [backpacks]
+  5. תיק סוף שבוע בחיתוך גלילי [travel-bags ✓] d=0.3085 structured_pass ₪569.90   | structured: ילקוט עם כיס חזית מעוגל ולולאת צד [backpacks]
+» [H2/hybrid] נעליים עד 400 ש"ח שמתאימות להליכה ארוכה בעיר   (semantic text: "מתאימות להליכה ארוכה בעיר")
+  mode=hybrid_structured_semantic status=success eligible=42 indexed=42 warnings=[] P@5 combined=0.8 structured-order=1.0 search=49ms
+  1. סניקרס עם לשונית אחיזה [casual-sneakers ✓] d=0.2764 structured_pass ₪299.90   | structured: סניקרס מגרש עם תפר קשת – עור [casual-sneakers]
+  2. סניקרס מגרש עם לשון מחוברת [casual-sneakers ✓] d=0.2820 structured_pass ₪289.90   | structured: סניקרס מגרש עם תפר קשת – דמוי עור [casual-sneakers]
+  3. נעלי בלרינה מתקפלות [flats] d=0.2849 structured_pass ₪309.90   | structured: סניקרס עם לשונית אחיזה [casual-sneakers]
+  4. נעלי ריצה עם גפה עוטפת [running-shoes ✓] d=0.2869 structured_pass ₪349.90   | structured: סניקרס עם שתי רצועות סגירה [casual-sneakers]
+  5. סניקרס סיפון בגזרה נמוכה עם חריץ בסוליה [casual-sneakers ✓] d=0.2898 structured_pass ₪389.90   | structured: סניקרס מגרש עם לשון מחוברת [casual-sneakers]
+» [H3/hybrid] בגד לחורף   (semantic text: "לחורף")
+  mode=hybrid_structured_semantic status=success eligible=179 indexed=179 warnings=[] P@5 combined=1.0 structured-order=1.0 search=96ms
+  1. מעיל קווילט עם ברדס [coats ✓] d=0.3057 structured_pass ₪489.90   | structured: מעיל גשם עם שכמיית גב [raincoats]
+  2. מעיל קווילט עם ברדס בתיפורי שוליים [coats ✓] d=0.3087 structured_pass ₪809.90   | structured: מעיל גשם מתקפל עם כיס מעטפה [raincoats]
+  3. מעיל עם צווארון עומד בתיפורי שוליים [coats ✓] d=0.3120 structured_pass ₪299.90   | structured: מעיל קווילט עם ברדס [coats]
+  4. מעיל דשים ברכיסה כפולה עם לולאת תלייה [coats ✓] d=0.3125 structured_pass ₪599.90   | structured: ז׳קט עבודה עם כיסי טלאי – כותנה [jackets]
+  5. מעיל קווילט עם ברדס וחפת מתכוונן [coats ✓] d=0.3126 structured_pass ₪229.90   | structured: ז׳קט עבודה עם כיסי טלאי – פשתן [jackets]
+» [H4/hybrid] אביזר אופנה שמשלים מראה רשמי   (semantic text: "משלים מראה רשמי")
+  mode=hybrid_structured_semantic status=success eligible=18 indexed=18 warnings=[] P@5 combined=0.4 structured-order=0.4 search=25ms
+  1. משקפי שמש במסגרת מרובעת [sunglasses] d=0.3777 structured_pass ₪169.90   | structured: כובע שוליים בתיפורים מעגליים [hats]
+  2. משקפי שמש במסגרת אובלית דקה [sunglasses] d=0.3838 structured_pass ₪129.90   | structured: כובע מצחייה משישה חלקים [hats]
+  3. משקפי שמש עגולים בגשר מפתח [sunglasses] d=0.3888 structured_pass ₪219.90   | structured: כובע סרוג עם קיפול רחב [hats]
+  4. חגורה עם אבזם אובלי בשוליים מובלטים [belts ✓] d=0.3917 structured_pass ₪84.90   | structured: צעיף אריג עם גדילים קצרים [scarves]
+  5. חגורת עור בתפר שוליים בגימור עדין [belts ✓] d=0.3950 structured_pass ₪169.90   | structured: צעיף ריב צר וארוך [scarves]
+» [H5/hybrid] נעלי נשים שנוחות ליום עבודה ארוך   (semantic text: "נוחות ליום עבודה ארוך")
+  mode=hybrid_structured_semantic status=success eligible=32 indexed=32 warnings=[] P@5 combined=0.4 structured-order=1.0 search=48ms
+  1. נעלי עקב רחב עם חרטום מרובע ושפה תחומה [heels] d=0.3270 structured_pass ₪359.90   | structured: סניקרס מגרש עם תפר קשת – עור [casual-sneakers]
+  2. נעלי בית עם עקב מתקפל [slippers] d=0.3407 structured_pass ₪69.90   | structured: סניקרס מגרש עם תפר קשת – דמוי עור [casual-sneakers]
+  3. סניקרס מגרש עם לשון מחוברת [casual-sneakers ✓] d=0.3426 structured_pass ₪289.90   | structured: סניקרס עם לשונית אחיזה [casual-sneakers]
+  4. נעלי ריצה לשביל עם סוליה משוננת וחרטום מחופה [running-shoes ✓] d=0.3433 structured_pass ₪509.90   | structured: סניקרס עם שתי רצועות סגירה [casual-sneakers]
+  5. נעלי עקב ברצועת גב [heels] d=0.3448 structured_pass ₪414.90   | structured: סניקרס מגרש עם לשון מחוברת [casual-sneakers]
+» [T1/text] תיק שמתאים לטיסות   (semantic text: "מתאים לטיסות")
+  mode=hybrid_structured_semantic status=insufficient_evidence eligible=26 indexed=26 warnings=[text_requirements_not_assessed] P@5 combined=0.8 structured-order=1.0 search=28ms
+  1. תיק מחשב עם לשונית למזוודה [laptop-bags] d=0.3205 text_pending ₪389.90   | structured: תיק גב לנסיעות ברכבת – ניילון [backpacks]
+  2. תיק נסיעות עם פתח לכל האורך [travel-bags ✓] d=0.3208 text_pending ₪849.90   | structured: תיק גב לנסיעות ברכבת – פוליאסטר [backpacks]
+  3. תיק גב נפתח כמזוודה [backpacks ✓] d=0.3360 text_pending ₪379.90   | structured: תיק גב נפתח כמזוודה [backpacks]
+  4. תיק סוף שבוע בחיתוך גלילי [travel-bags ✓] d=0.3360 text_pending ₪569.90   | structured: תיק גב עם פתח מתגלגל ופס היקפי [backpacks]
+  5. תיק נסיעות עם הפרדה לנעליים [travel-bags ✓] d=0.3365 text_pending ₪829.90   | structured: ילקוט עם כיס חזית מעוגל ולולאת צד [backpacks]

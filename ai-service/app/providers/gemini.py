@@ -128,6 +128,9 @@ class GeminiEmbedder:
         self._pool = pool
         # gemini-embedding-2 rejects task_type; the task is written into the text instead.
         self._task_in_text = model.startswith("gemini-embedding-2")
+        # Part of the embedding space id: changing the prefixes or task types below is a new profile (full
+        # re-index).
+        self.profile = "task-prefix-v1" if self._task_in_text else "task-type-v1"
 
     async def embed_query(self, text: str) -> list[float]:
         if self._task_in_text:

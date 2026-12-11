@@ -5,24 +5,108 @@ using System.Text.Json;
 using Shopping.Application.Catalog;
 using Shopping.Application.Common;
 using Shopping.Domain.Attributes;
+using Shopping.Domain.Common;
+using Shopping.Domain.Search;
 
 namespace Shopping.Application.Search.Structured;
 
 /// <summary>
-/// search_products / refine_search on the structured route (spec §10.1), no LLM and no embeddings:
-/// validate envelope → apply delta (refine) → normalize against the live Registry → one SQL evaluation → parity check
-/// against the in-memory evaluator → exact counts → representative SKU, order, limit → facts and requirement statuses.
+/// search_products / refine_search (spec §10.1, §11.2, §12.1). No LLM inside:
+/// validate envelope → apply delta (refine) → normalize against the live Registry → decide the route in code
+/// (structured / semantic / hybrid) → ONE SQL statement: mandatory filters first, then exact cosine distance for the
+/// survivors only → parity check against the in-memory evaluator → exact counts → rank → limit → facts and statuses.
+///
+/// Semantic similarity only ORDERS candidates that already passed every structured requirement; it never proves a
+/// requirement. A hard text requirement stays "pending" (never presented as met) until evidence verification (G5).
+/// The query vector is computed by Python (<see cref="PrepareAsync"/> says what to embed); without it the structured part
+/// still runs and the result says that semantic ranking was unavailable.
 /// </summary>
-public sealed class StructuredSearchService(ICatalogStore store, IStructuredSearchQueries queries, TimeProvider clock)
+public sealed class StructuredSearchService(
+    ICatalogStore store, IStructuredSearchQueries queries, TimeProvider clock, EmbeddingSpaceOptions embeddingSpace)
 {
     public const int DefaultLimit = 10;
     public const int MaxLimit = 24;
     public const int MaxVariantsPerCandidate = 6;
 
+    /// <summary>Initial relevance weights (spec §12.1 baseline, tunable, not proven optimal).</summary>
+    public const double SemanticWeight = 0.65;
+    public const double PreferenceWeight = 0.35;
+
     public async Task<CatalogSchemaSnapshot> GetSchemaAsync(CancellationToken ct) =>
         CatalogSchema.Build(await store.LoadSnapshotAsync(ct));
 
+    /// <summary>
+    /// <c>search/prepare</c>: the same validation and normalization as <see cref="SearchAsync"/>, without touching products.
+    /// Returns the route and the residual semantic query (if any) that Python must embed before executing the search.
+    /// </summary>
+    public async Task<SearchPreparation> PrepareAsync(SearchToolRequest request, CancellationToken ct)
+    {
+        if (request.QueryEmbeddings is not null)
+            throw new RequestValidationException("invalid_shape", "prepare takes no query vectors.");
+        var prepared = await PrepareCoreAsync(request, ct);
+        var space = embeddingSpace;
+        return new SearchPreparation(SearchFields.ContractVersion, request.RequestId, request.ToolCallId, "ok",
+            prepared.Schema.SchemaVersion, prepared.Intent.Fingerprint, prepared.Mode,
+            prepared.Semantic is null ? [] : [prepared.Semantic],
+            new EmbeddingSpaceView(space.Model, space.Dimensions, space.Profile), prepared.Warnings, prepared.Intent);
+    }
+
     public async Task<SearchToolResult> SearchAsync(SearchToolRequest request, CancellationToken ct)
+    {
+        var prepared = await PrepareCoreAsync(request, ct);
+        var (intent, plan, semantic, mode, limit) = (prepared.Intent, prepared.Plan, prepared.Semantic, prepared.Mode, prepared.Limit);
+        var warnings = prepared.Warnings;
+        var probe = ResolveProbe(request.QueryEmbeddings, semantic);
+
+        var products = await queries.EvaluateAsync(plan, plausibleOnly: true, ct, probe);
+        var snapshotAt = clock.GetUtcNow();
+
+        var evaluated = products.Select(p => Evaluate(p, plan)).ToList();
+        var eligible = evaluated.Where(p => p.Eligible.Count > 0).ToList();
+        var undecided = evaluated.Count(p => p.Eligible.Count == 0);
+        var indexed = probe is null ? (int?)null : eligible.Count(p => p.Product.SemanticDistance is not null);
+
+        var hasText = intent.Branches.Any(b => b.Requirements.Any(r => r.Scope == RequirementScopes.Text));
+        if (hasText) warnings.Add("text_requirements_not_assessed");
+        if (semantic is not null && probe is null) warnings.Add("semantic_unavailable");
+        if (indexed is { } i && i < eligible.Count) warnings.Add("semantic_index_incomplete");
+
+        // Open discovery with no structured basis and no usable similarity: say so instead of listing arbitrary products
+        // as if they were relevant (spec §11.2).
+        var semanticOnlyWithoutVectors = mode == RetrievalModes.Semantic && (probe is null || indexed == 0);
+        var ranked = semanticOnlyWithoutVectors ? [] : Rank(eligible, plan, semantic is not null, probe is not null);
+        var candidates = ranked.Take(limit).Select((r, n) => BuildCandidate(r, plan, n + 1)).ToList();
+
+        var qualified = eligible.Count(p => p.Qualified);
+        var status = semanticOnlyWithoutVectors ? SearchStatuses.IncompleteSearch
+            : qualified > 0 ? SearchStatuses.Success
+            : eligible.Count > 0 || undecided > 0 ? SearchStatuses.InsufficientEvidence
+            : SearchStatuses.NoMatches;
+        var coverage = new SearchCoverage(
+            StructuredSearchComplete: true,
+            StructuredEligibleProducts: eligible.Count,
+            StructuredEligibleVariants: eligible.Sum(e => e.Eligible.Count),
+            StructuredUndecidedProducts: undecided,
+            SemanticRequested: semantic is not null,
+            SemanticAvailable: indexed > 0,
+            IndexedEligibleProducts: indexed,
+            SemanticIndexComplete: indexed is null ? null : indexed == eligible.Count,
+            RetrievedEligibleProducts: candidates.Count,
+            AllEligibleCandidatesRetrieved: candidates.Count == eligible.Count,
+            TextAssessmentComplete: !hasText,
+            HasMoreEligibleCandidates: eligible.Count > candidates.Count,
+            LimitApplied: limit);
+
+        return new SearchToolResult(SearchFields.ContractVersion, request.RequestId, request.ToolCallId, "s-" + Guid.NewGuid().ToString("N")[..12],
+            prepared.Schema.SchemaVersion, intent.Fingerprint, snapshotAt, status, mode, coverage, warnings, intent, candidates);
+    }
+
+    // ------------------------------------------------------------------------------------------------ preparation
+
+    private sealed record Prepared(
+        CatalogSchemaSnapshot Schema, NormalizedIntent Intent, SearchPlan Plan, List<string> Warnings, SemanticQueryText? Semantic, string Mode, int Limit);
+
+    private async Task<Prepared> PrepareCoreAsync(SearchToolRequest request, CancellationToken ct)
     {
         ToolEnvelope.Validate(request.ContractVersion, request.RequestId, request.ToolCallId, request.OriginalMessage);
         var limit = request.Limit ?? DefaultLimit;
@@ -32,7 +116,7 @@ public sealed class StructuredSearchService(ICatalogStore store, IStructuredSear
         var schema = CatalogSchema.Build(catalog);
         ToolEnvelope.CheckSchemaVersion(request.SchemaVersion, schema.SchemaVersion);
 
-        // Comparison with a displayed product needs a resolved reference and a live price basis (spec §16): not in G2.
+        // Comparison with a displayed product needs a resolved reference and a live price basis (spec §16): not yet.
         // Rejected explicitly so the caller can say so, instead of silently searching without the comparison.
         if (request.Search is { Reference: not null } or { RelativePrice: not null } || request.Refine is { Reference: not null } or { RelativePrice: not null })
             throw new UnprocessableRequestException("unsupported_requirement", request.Search is not null ? "search.relativePrice" : "refine.relativePrice",
@@ -62,46 +146,50 @@ public sealed class StructuredSearchService(ICatalogStore store, IStructuredSear
         var intent = new IntentNormalizer(catalog, schema.SchemaVersion)
             .Normalize(arguments, request.OriginalMessageId, request.OriginalMessage, inherited, pathPrefix);
         var plan = SearchPlan.Create(intent, catalog);
-        var products = await queries.EvaluateAsync(plan, plausibleOnly: true, ct);
-        var snapshotAt = clock.GetUtcNow();
+        var semantic = SemanticNeed.Derive(intent);
+        var hasStructuredHard = intent.Branches.Any(b => b.Requirements.Any(r => r.Scope != RequirementScopes.Text));
+        var mode = semantic is null ? RetrievalModes.Structured : hasStructuredHard ? RetrievalModes.Hybrid : RetrievalModes.Semantic;
+        return new Prepared(schema, intent, plan, warnings, semantic, mode, limit);
+    }
 
-        var evaluated = products.Select(p => Evaluate(p, plan)).ToList();
-        var eligible = evaluated.Where(p => p.Eligible.Count > 0).ToList();
-        var undecided = evaluated.Count(p => p.Eligible.Count == 0);
-
-        var ranked = Rank(eligible, plan);
-        var selected = ranked.Take(limit).ToList();
-        var candidates = selected.Select((e, i) => BuildCandidate(e, plan, i + 1)).ToList();
-
-        var hasText = intent.Branches.Any(b => b.Requirements.Any(r => r.Scope == RequirementScopes.Text));
-        if (hasText) warnings.Add("text_requirements_not_assessed");
-        if (intent.SemanticQuery is not null) warnings.Add("semantic_route_not_available");
-
-        var status = eligible.Count > 0 ? SearchStatuses.Success
-            : undecided > 0 ? SearchStatuses.InsufficientEvidence
-            : SearchStatuses.NoMatches;
-        var coverage = new SearchCoverage(
-            StructuredSearchComplete: true,
-            StructuredEligibleProducts: eligible.Count,
-            StructuredEligibleVariants: eligible.Sum(e => e.Eligible.Count),
-            StructuredUndecidedProducts: undecided,
-            SemanticRequested: false,
-            SemanticAvailable: false,
-            RetrievedEligibleProducts: candidates.Count,
-            AllEligibleCandidatesRetrieved: candidates.Count == eligible.Count,
-            TextAssessmentComplete: !hasText,
-            HasMoreEligibleCandidates: eligible.Count > candidates.Count,
-            LimitApplied: limit);
-
-        return new SearchToolResult(SearchFields.ContractVersion, request.RequestId, request.ToolCallId, "s-" + Guid.NewGuid().ToString("N")[..12],
-            schema.SchemaVersion, intent.Fingerprint, snapshotAt, status, "structured", coverage, warnings, intent, candidates);
+    /// <summary>
+    /// Accepts at most one query vector (P0: one semantic query), only for the semantic query this intent produces, only in
+    /// the configured embedding space, and only if it is a valid vector. Anything else is rejected, never silently ignored.
+    /// </summary>
+    private SemanticProbe? ResolveProbe(IReadOnlyList<QueryEmbedding>? embeddings, SemanticQueryText? semantic)
+    {
+        if (embeddings is null || embeddings.Count == 0) return null;
+        if (semantic is null)
+            throw new UnprocessableRequestException("unexpected_query_embedding", "queryEmbeddings", "This search has no semantic query; send no vectors.");
+        if (embeddings.Count > 1)
+            throw new UnprocessableRequestException("too_many_query_embeddings", "queryEmbeddings", "One semantic query per search.");
+        var embedding = embeddings[0] ?? throw new RequestValidationException("invalid_shape", "queryEmbeddings[0] is required.");
+        if (embedding.QueryKey != semantic.QueryKey)
+            throw new UnprocessableRequestException("query_embedding_mismatch", "queryEmbeddings[0].queryKey",
+                $"The vector was computed for another query ({embedding.QueryKey}); this search needs {semantic.QueryKey}.");
+        embeddingSpace.Require(embedding.Model, embedding.Dimensions, embedding.Profile);
+        try
+        {
+            EmbeddingRules.Validate(embedding.Vector);
+        }
+        catch (DomainRuleException ex)
+        {
+            throw new UnprocessableRequestException(ex.Code, "queryEmbeddings[0].vector", ex.Message);
+        }
+        return new SemanticProbe(embedding.Vector, embeddingSpace.Id, SearchDocumentBuilder.Version);
     }
 
     // ------------------------------------------------------------------------------------------------ evaluation
 
-    private sealed record EligibleVariant(CandidateVariant Row, IReadOnlyList<string> BranchIds, int PreferencesMatched);
+    /// <summary><paramref name="Qualified"/>: verified in a branch with no hard text requirement (nothing left to assess).</summary>
+    private sealed record EligibleVariant(CandidateVariant Row, IReadOnlyList<string> BranchIds, int PreferencesMatched, bool Qualified);
 
-    private sealed record EvaluatedProduct(CandidateProduct Product, IReadOnlyList<EligibleVariant> Eligible);
+    private sealed record EvaluatedProduct(CandidateProduct Product, IReadOnlyList<EligibleVariant> Eligible)
+    {
+        public bool Qualified => Eligible.Any(v => v.Qualified);
+    }
+
+    private sealed record RankedProduct(EvaluatedProduct Product, CandidateRanking Ranking);
 
     /// <summary>
     /// Re-evaluates every returned SKU with the in-memory evaluator and requires the same verdict as SQL. A disagreement is a
@@ -113,6 +201,7 @@ public sealed class StructuredSearchService(ICatalogStore store, IStructuredSear
         foreach (var variant in product.Variants)
         {
             var branchIds = new List<string>();
+            var qualified = false;
             for (var b = 0; b < plan.Intent.Branches.Count; b++)
             {
                 var branch = plan.Intent.Branches[b];
@@ -121,13 +210,15 @@ public sealed class StructuredSearchService(ICatalogStore store, IStructuredSear
                 if (expected != sql)
                     throw new InvalidOperationException(
                         $"Eligibility parity failure: product {product.Facts.ProductId} variant {variant.Facts.VariantId} branch {branch.BranchId}: SQL {sql}, evaluator {expected}.");
-                if (sql == TruthStatuses.Verified) branchIds.Add(branch.BranchId);
+                if (sql != TruthStatuses.Verified) continue;
+                branchIds.Add(branch.BranchId);
+                qualified |= branch.Requirements.All(r => r.Scope != RequirementScopes.Text);
             }
             if (branchIds.Count == 0) continue;
             var preferences = plan.Intent.Preferences.Count(p =>
                 p.Operator is not ("lower" or "higher" or "match_text")
                 && EligibilityEvaluator.Evaluate(p, plan, product.Facts, variant.Facts).Status == TruthStatuses.Verified);
-            eligible.Add(new EligibleVariant(variant, branchIds, preferences));
+            eligible.Add(new EligibleVariant(variant, branchIds, preferences, qualified));
         }
         return new EvaluatedProduct(product, eligible);
     }
@@ -136,37 +227,140 @@ public sealed class StructuredSearchService(ICatalogStore store, IStructuredSear
 
     /// <summary>
     /// Representative SKU (D11): price_asc → cheapest eligible, price_desc → most expensive, otherwise most preferences
-    /// matched, then cheapest; ties by variant id. Products: by the requested sort; relevance = preferences matched, then any
-    /// lower/higher preference value (missing last), then product id. No hidden scores.
+    /// matched, then cheapest; ties by variant id.
+    ///
+    /// Without semantic ranking (approved G2 order): by the requested sort; relevance = preferences matched, then the first
+    /// lower/higher preference (missing last), then product id.
+    ///
+    /// With semantic ranking (spec §12.1): S = rank percentile of the exact cosine distance among the eligible products that
+    /// have a vector (ties share the average rank); P = mean structured preference score in [0,1] (known match 1, mismatch or
+    /// unknown 0; lower/higher min-max normalized, missing 0); score = 0.65·S + 0.35·P, or S alone without preferences.
+    /// Relevance: products with a score by score, then products without a comparable vector (kept apart, never scored).
+    /// An explicit sort stays primary; the score only breaks its ties. Product id is the final, stable tie-breaker.
     /// </summary>
-    private static List<EvaluatedProduct> Rank(List<EvaluatedProduct> products, SearchPlan plan)
+    private static List<RankedProduct> Rank(List<EvaluatedProduct> products, SearchPlan plan, bool semanticRequested, bool semanticActive)
+    {
+        var sort = plan.Intent.Sort;
+        var rows = products.Select(p => (Product: p, Rep: Representative(p, sort.By))).ToList();
+        var semanticStatusIfInactive = semanticRequested ? SemanticStatuses.Unavailable : SemanticStatuses.NotRequested;
+
+        if (!semanticActive)
+            return StructuredOrder(rows, plan)
+                .Select(x => new RankedProduct(Reorder(x.Product, x.Rep),
+                    new CandidateRanking(sort.By == "relevance" ? "structured" : sort.By, semanticStatusIfInactive, null, null, null, null)))
+                .ToList();
+
+        var semantic = SemanticComponents(rows.Where(x => x.Product.Product.SemanticDistance is not null)
+            .Select(x => (x.Product.Product.Facts.ProductId, x.Product.Product.SemanticDistance!.Value)).ToList());
+        var preference = PreferenceComponents(rows, plan);
+        double? Score(long id) => semantic.TryGetValue(id, out var s)
+            ? preference is null ? s : SemanticWeight * s + PreferenceWeight * preference[id]
+            : null;
+
+        var scored = rows.Select(x => (x.Product, x.Rep, Score: Score(x.Product.Product.Facts.ProductId))).ToList();
+        IOrderedEnumerable<(EvaluatedProduct Product, EligibleVariant Rep, double? Score)> ordered = sort.By switch
+        {
+            "price_asc" => scored.OrderBy(x => x.Rep.Row.Facts.EffectivePrice),
+            "price_desc" => scored.OrderByDescending(x => x.Rep.Row.Facts.EffectivePrice),
+            "attribute_asc" => scored.OrderBy(x => NumericAttribute(x.Product, sort.AttributeKey!) is null).ThenBy(x => NumericAttribute(x.Product, sort.AttributeKey!)),
+            "attribute_desc" => scored.OrderBy(x => NumericAttribute(x.Product, sort.AttributeKey!) is null).ThenByDescending(x => NumericAttribute(x.Product, sort.AttributeKey!)),
+            _ => scored.OrderBy(x => x.Score is null),
+        };
+        ordered = ordered.ThenByDescending(x => x.Score ?? double.MinValue);
+        if (preference is not null) ordered = ordered.ThenByDescending(x => preference[x.Product.Product.Facts.ProductId]);
+
+        var basis = sort.By != "relevance" ? sort.By : preference is null ? "semantic" : "semantic+preferences";
+        return ordered.ThenBy(x => x.Product.Product.Facts.ProductId)
+            .Select(x =>
+            {
+                var id = x.Product.Product.Facts.ProductId;
+                var distance = x.Product.Product.SemanticDistance;
+                return new RankedProduct(Reorder(x.Product, x.Rep), new CandidateRanking(basis,
+                    distance is null ? SemanticStatuses.Unindexed : SemanticStatuses.Ranked,
+                    distance is null ? null : Math.Round(distance.Value, 6),
+                    semantic.TryGetValue(id, out var s) ? Math.Round(s, 6) : null,
+                    preference is null ? null : Math.Round(preference[id], 6),
+                    x.Score is { } score ? Math.Round(score, 6) : null));
+            })
+            .ToList();
+    }
+
+    private static IEnumerable<(EvaluatedProduct Product, EligibleVariant Rep)> StructuredOrder(
+        List<(EvaluatedProduct Product, EligibleVariant Rep)> rows, SearchPlan plan)
     {
         var sort = plan.Intent.Sort;
         var ordering = plan.Intent.Preferences.FirstOrDefault(p => p.Operator is "lower" or "higher");
-        var withRepresentative = products.Select(p => (Product: p, Rep: Representative(p, sort.By))).ToList();
-
         IOrderedEnumerable<(EvaluatedProduct Product, EligibleVariant Rep)> ordered = sort.By switch
         {
-            "price_asc" => withRepresentative.OrderBy(x => x.Rep.Row.Facts.EffectivePrice),
-            "price_desc" => withRepresentative.OrderByDescending(x => x.Rep.Row.Facts.EffectivePrice),
-            "attribute_asc" => withRepresentative.OrderBy(x => NumericAttribute(x.Product, sort.AttributeKey!) is null)
+            "price_asc" => rows.OrderBy(x => x.Rep.Row.Facts.EffectivePrice),
+            "price_desc" => rows.OrderByDescending(x => x.Rep.Row.Facts.EffectivePrice),
+            "attribute_asc" => rows.OrderBy(x => NumericAttribute(x.Product, sort.AttributeKey!) is null)
                 .ThenBy(x => NumericAttribute(x.Product, sort.AttributeKey!)),
-            "attribute_desc" => withRepresentative.OrderBy(x => NumericAttribute(x.Product, sort.AttributeKey!) is null)
+            "attribute_desc" => rows.OrderBy(x => NumericAttribute(x.Product, sort.AttributeKey!) is null)
                 .ThenByDescending(x => NumericAttribute(x.Product, sort.AttributeKey!)),
-            _ => withRepresentative.OrderByDescending(x => x.Rep.PreferencesMatched),
+            _ => rows.OrderByDescending(x => x.Rep.PreferencesMatched),
         };
         if (sort.By == "relevance" && ordering is not null)
         {
-            decimal? Value((EvaluatedProduct Product, EligibleVariant Rep) x) => ordering.Key == SearchFields.EffectivePrice
-                ? x.Rep.Row.Facts.EffectivePrice
-                : NumericAttribute(x.Product, ordering.Key);
-            ordered = ordered.ThenBy(x => Value(x) is null);
-            ordered = ordering.Operator == "lower" ? ordered.ThenBy(Value) : ordered.ThenByDescending(Value);
+            ordered = ordered.ThenBy(x => PreferenceValue(x, ordering) is null);
+            ordered = ordering.Operator == "lower" ? ordered.ThenBy(x => PreferenceValue(x, ordering)) : ordered.ThenByDescending(x => PreferenceValue(x, ordering));
         }
-        return ordered.ThenBy(x => x.Product.Product.Facts.ProductId)
-            .Select(x => x.Product with { Eligible = [x.Rep, .. x.Product.Eligible.Where(v => v != x.Rep)] })
-            .ToList();
+        return ordered.ThenBy(x => x.Product.Product.Facts.ProductId);
     }
+
+    /// <summary>Rank percentile 1 − (rank−1)/(n−1) of the cosine distance (smaller = closer); ties share the average rank; n = 1 → 1.</summary>
+    public static Dictionary<long, double> SemanticComponents(IReadOnlyList<(long ProductId, double Distance)> distances)
+    {
+        var result = new Dictionary<long, double>();
+        var sorted = distances.OrderBy(d => d.Distance).ThenBy(d => d.ProductId).ToList();
+        var n = sorted.Count;
+        for (var start = 0; start < n;)
+        {
+            var end = start;
+            while (end + 1 < n && sorted[end + 1].Distance == sorted[start].Distance) end++;
+            var averageRank = (start + end) / 2.0 + 1; // 1-based
+            var component = n == 1 ? 1.0 : 1.0 - (averageRank - 1) / (n - 1);
+            for (var k = start; k <= end; k++) result[sorted[k].ProductId] = component;
+            start = end + 1;
+        }
+        return result;
+    }
+
+    /// <summary>Mean structured preference score per product (null when there are no structured preferences).</summary>
+    private static Dictionary<long, double>? PreferenceComponents(List<(EvaluatedProduct Product, EligibleVariant Rep)> rows, SearchPlan plan)
+    {
+        var preferences = plan.Intent.Preferences.Where(p => p.Scope != RequirementScopes.Text).ToList();
+        if (preferences.Count == 0) return null;
+        var totals = rows.ToDictionary(x => x.Product.Product.Facts.ProductId, _ => 0.0);
+        foreach (var p in preferences)
+        {
+            if (p.Operator is "lower" or "higher")
+            {
+                var values = rows.Select(x => (Id: x.Product.Product.Facts.ProductId, Value: PreferenceValue(x, p))).ToList();
+                var known = values.Where(v => v.Value is not null).Select(v => v.Value!.Value).ToList();
+                if (known.Count == 0) continue;
+                var (min, max) = (known.Min(), known.Max());
+                foreach (var (id, value) in values)
+                {
+                    if (value is not { } v) continue; // missing = 0, never a bonus
+                    totals[id] += max == min ? 1.0 : (double)(p.Operator == "lower" ? (max - v) / (max - min) : (v - min) / (max - min));
+                }
+            }
+            else
+            {
+                foreach (var x in rows)
+                    if (EligibilityEvaluator.Evaluate(p, plan, x.Product.Product.Facts, x.Rep.Row.Facts).Status == TruthStatuses.Verified)
+                        totals[x.Product.Product.Facts.ProductId] += 1.0;
+            }
+        }
+        return totals.ToDictionary(t => t.Key, t => t.Value / preferences.Count);
+    }
+
+    private static decimal? PreferenceValue((EvaluatedProduct Product, EligibleVariant Rep) x, Requirement preference) =>
+        preference.Key == SearchFields.EffectivePrice ? x.Rep.Row.Facts.EffectivePrice : NumericAttribute(x.Product, preference.Key);
+
+    private static EvaluatedProduct Reorder(EvaluatedProduct product, EligibleVariant representative) =>
+        product with { Eligible = [representative, .. product.Eligible.Where(v => v != representative)] };
 
     private static EligibleVariant Representative(EvaluatedProduct product, string sortBy) => sortBy switch
     {
@@ -182,8 +376,9 @@ public sealed class StructuredSearchService(ICatalogStore store, IStructuredSear
 
     // ------------------------------------------------------------------------------------------------ result
 
-    private static SearchCandidate BuildCandidate(EvaluatedProduct product, SearchPlan plan, int rank)
+    private static SearchCandidate BuildCandidate(RankedProduct ranked, SearchPlan plan, int rank)
     {
+        var product = ranked.Product;
         var p = product.Product;
         var productVersion = ResultViews.ProductVersion(p);
         var representative = product.Eligible[0];
@@ -211,10 +406,37 @@ public sealed class StructuredSearchService(ICatalogStore store, IStructuredSear
         var facts = ResultViews.Facts(p, representative.Row.Facts, keys, plan.Definitions, productVersion);
 
         return new SearchCandidate(
-            p.Facts.ProductId.ToString(CultureInfo.InvariantCulture), p.Facts.Slug, p.NameHe, p.PrimaryCategorySlug, "structured_pass",
+            p.Facts.ProductId.ToString(CultureInfo.InvariantCulture), p.Facts.Slug, p.NameHe, p.PrimaryCategorySlug,
+            product.Qualified ? MatchClasses.StructuredPass : MatchClasses.TextPending,
             productVersion, product.Eligible.Count, product.Eligible.Count > shown.Count, variants,
-            representative.Row.Facts.VariantId.ToString(CultureInfo.InvariantCulture), matches, facts, rank, representative.PreferencesMatched);
+            representative.Row.Facts.VariantId.ToString(CultureInfo.InvariantCulture), matches, facts, rank, representative.PreferencesMatched,
+            ranked.Ranking);
     }
+}
+
+/// <summary>
+/// The residual semantic need (spec §11.2), derived by code from the validated intent: the explicit <c>semanticQuery</c>, or
+/// else the preserved text requirements (musts and preferences). Exact filters (price, codes, sizes) are never part of it.
+/// The query key binds a query vector to this exact text, so a vector computed for other words is rejected.
+/// </summary>
+public static class SemanticNeed
+{
+    public static SemanticQueryText? Derive(NormalizedIntent intent)
+    {
+        if (!string.IsNullOrWhiteSpace(intent.SemanticQuery)) return Make(intent.SemanticQuery.Trim(), "semantic_query");
+        var texts = intent.Branches.SelectMany(b => b.Requirements).Concat(intent.Preferences)
+            .Where(r => r.Scope == RequirementScopes.Text)
+            .Select(r => ((string)r.Value.Value!).Trim())
+            .Where(t => t.Length > 0)
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+        return texts.Count == 0 ? null : Make(string.Join(" ; ", texts), "text_requirements");
+    }
+
+    public static string QueryKey(string text) =>
+        "q-" + Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(text.Normalize(NormalizationForm.FormC))))[..16];
+
+    private static SemanticQueryText Make(string text, string source) => new(QueryKey(text), text, source);
 }
 
 /// <summary>Shared envelope checks for the internal tools (spec §6.5).</summary>

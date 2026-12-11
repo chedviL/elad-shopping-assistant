@@ -90,9 +90,14 @@ class LlmProvider(Protocol):
 
 
 class EmbeddingProvider(Protocol):
+    """model + dimensions + profile identify the embedding space. The profile names how this adapter turns
+    documents and queries into embedding inputs (task types or task prefixes); vectors are only comparable
+    within one space."""
+
     name: str
     model: str
     dimensions: int
+    profile: str
 
     async def embed_query(self, text: str) -> list[float]: ...
 

@@ -58,6 +58,46 @@ class DotnetToolsClient:
             json={"embedding": vector, "model": model},
         )
 
+    # --- Catalog semantic index (spec §11.1): .NET lists, Python embeds, .NET stores with compare-and-set ---
+
+    async def list_pending_documents(
+        self, space: dict[str, Any], limit: int, include_failed: bool, correlation_id: str
+    ) -> dict[str, Any]:
+        params = {**space, "limit": limit, "includeFailed": str(include_failed).lower()}
+        return await self._send("GET", "/internal/index/documents", correlation_id, params=params)
+
+    async def save_document_embedding(
+        self,
+        product_id: int,
+        content_hash: str,
+        builder_version: str,
+        space: dict[str, Any],
+        vector: list[float],
+        correlation_id: str,
+    ) -> None:
+        body = {"contentHash": content_hash, "builderVersion": builder_version, **space, "embedding": vector}
+        await self._send(
+            "PUT", f"/internal/index/documents/{product_id}/embedding", correlation_id, json=body
+        )
+
+    async def mark_document_failed(
+        self, product_id: int, content_hash: str, builder_version: str, reason: str, correlation_id: str
+    ) -> None:
+        body = {"contentHash": content_hash, "builderVersion": builder_version, "reason": reason}
+        await self._send("POST", f"/internal/index/documents/{product_id}/failed", correlation_id, json=body)
+
+    async def index_coverage(self, correlation_id: str) -> dict[str, Any]:
+        return await self._send("GET", "/internal/index/coverage", correlation_id)
+
+    # --- Search tools (spec §6.5): prepare says what to embed; search executes (with the query vector, if
+    # any) ---
+
+    async def prepare_search(self, envelope: dict[str, Any], correlation_id: str) -> dict[str, Any]:
+        return await self._send("POST", "/internal/tools/search/prepare", correlation_id, json=envelope)
+
+    async def search(self, envelope: dict[str, Any], correlation_id: str) -> dict[str, Any]:
+        return await self._send("POST", "/internal/tools/search", correlation_id, json=envelope)
+
     async def _send(self, method: str, path: str, correlation_id: str, **kwargs: Any) -> Any:
         try:
             response = await self._http.request(
