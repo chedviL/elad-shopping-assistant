@@ -52,7 +52,7 @@ $catalogMount = @()
 if (Test-Path $catalogDir) { $catalogMount = @('-v', "${catalogDir}:/src/catalog-data:ro", '-e', 'CATALOG_DATA_DIR=/src/catalog-data', '-e', 'REQUIRE_R22_CATALOG=1') }
 # Real Gemini vectors exported by the indexing job (python -m app.indexing index --export / embed-queries): when they exist,
 # the G3 real-embedding tests must run (a missing or broken file fails them instead of skipping).
-if (Test-Path "${catalogDir}\embeddings2.2-documents.gemini-embedding-2.768.task-prefix-v1.json") { $catalogMount += @('-e', 'REQUIRE_R22_EMBEDDINGS=1') }
+if (Test-Path "${catalogDir}\embeddings\r2.2-documents.gemini-embedding-2.768.task-prefix-v1.json") { $catalogMount += @('-e', 'REQUIRE_R22_EMBEDDINGS=1') }
 if ($env:ELAD_EVAL_IO_DIR) { $catalogMount += @('-v', "$($env:ELAD_EVAL_IO_DIR):/src/eval-io", '-e', 'EVAL_IO_DIR=/src/eval-io') }
 
 docker run --rm @catalogMount `
