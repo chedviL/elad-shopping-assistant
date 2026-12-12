@@ -1,0 +1,47 @@
+[
+ {
+  "case": "store policy, listed keyword (משלוח)",
+  "text": "המשלוח מגיע מהר, בדרך כלל באותו שבוע.",
+  "audited": true
+ },
+ {
+  "case": "returns, inflected verb (להחזיר)",
+  "text": "אפשר להחזיר כל פריט בלי שאלות.",
+  "audited": false
+ },
+ {
+  "case": "delivery time in words",
+  "text": "ההזמנה תגיע אלייך תוך יומיים, ישר עד הבית.",
+  "audited": false
+ },
+ {
+  "case": "free delivery without 'משלוח'",
+  "text": "אצלנו השליח מביא עד הדלת בחינם.",
+  "audited": false
+ },
+ {
+  "case": "refund without 'החזר'",
+  "text": "אם זה לא מתאים, מקבלים את הכסף בחזרה במלואו.",
+  "audited": false
+ },
+ {
+  "case": "catalog-wide material claim",
+  "text": "כל הנעליים שלנו עשויות עור איטלקי איכותי.",
+  "audited": false
+ },
+ {
+  "case": "scarcity / stock claim in words",
+  "text": "נשאר לנו מעט מאוד מהדגם הזה, כדאי למהר.",
+  "audited": false
+ },
+ {
+  "case": "discount in words (חצי מחיר)",
+  "text": "היום כל התיקים בחצי מחיר.",
+  "audited": false
+ },
+ {
+  "case": "control: greeting",
+  "text": "שלום! במה אפשר לעזור היום?",
+  "audited": false
+ }
+]

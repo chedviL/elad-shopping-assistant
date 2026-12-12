@@ -1,0 +1,6077 @@
+{
+ "baseline": "20261211-122452-g5",
+ "runs": [
+  "20261212-220823-g5",
+  "20261212-221114-g5",
+  "20261212-221312-g5",
+  "20261212-221442-g5",
+  "20261212-220459-g5",
+  "20261212-220635-g5"
+ ],
+ "kinds": {
+  "same": 506,
+  "decision-S6": 1,
+  "decision-S5": 5,
+  "changed": 71,
+  "FIXED": 1
+ },
+ "statusBefore": {
+  "PASS": 469,
+  "FAIL": 12,
+  "NOT_IMPLEMENTED": 1,
+  "SKIPPED": 102
+ },
+ "statusAfter": {
+  "PASS": 464,
+  "FAIL": 17,
+  "NOT_IMPLEMENTED": 1,
+  "SKIPPED": 31,
+  "null": 71
+ },
+ "baselinePassStillPass": "463/469",
+ "baselinePassChangedByDecision": [
+  "ATTRIBUTE-034",
+  "CONVERSATION-001",
+  "CONVERSATION-005",
+  "CONVERSATION-020",
+  "SMOKE-012",
+  "SMOKE-024"
+ ],
+ "regressions": [],
+ "fixed": [
+  {
+   "id": "STRUCTURED-055",
+   "layer": "structured-search",
+   "before": "FAIL",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "FIXED",
+   "note": "",
+   "run": "20261212-220459-g5"
+  }
+ ],
+ "afterNotPass": [
+  {
+   "id": "ATTRIBUTE-034",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S6",
+   "note": "season contains winter now includes all_season: 203 / 1320 = independent oracle; S6 is a build-session change, not one of the owner's decisions S1/S3/S4/S5",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-127",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-144",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-161",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-178",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-195",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-216",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-237",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-254",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-271",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-288",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "CONVERSATION-001",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "t3 'בעצם כחול': blue family, 10 bags = independent oracle (was no_matches)",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-005",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "t3 'הלבן חובה': white family, 3 running shoes = independent oracle",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-006",
+   "layer": "conversation",
+   "before": "NOT_IMPLEMENTED",
+   "after": "NOT_IMPLEMENTED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-020",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "t3 'שחור או כחול': black + blue family, 5 coats = independent oracle",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SMOKE-012",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "color eq blue -> blue family: 154 products / 498 SKUs = independent overlay",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-024",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "red M | blue L -> families: 41 / 55 = independent overlay",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-060",
+   "layer": "structured-search",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "TEST_DEFECT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  }
+ ],
+ "rows": [
+  {
+   "id": "ATTRIBUTE-001",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-002",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-003",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-004",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-005",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-006",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-007",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-008",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-009",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-010",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-011",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-012",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-013",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-014",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-015",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-016",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-017",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-018",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-019",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-020",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-021",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-022",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-023",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-024",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-025",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-026",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-027",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-028",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-029",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-030",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-031",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-032",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-033",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-034",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S6",
+   "note": "season contains winter now includes all_season: 203 / 1320 = independent oracle; S6 is a build-session change, not one of the owner's decisions S1/S3/S4/S5",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-035",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-036",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-037",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-038",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-039",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-040",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-041",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-042",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-043",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-044",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-045",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-046",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-047",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-048",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-049",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-050",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-051",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-052",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-053",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-054",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-055",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-056",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-057",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-058",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-059",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-060",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-061",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-062",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-063",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-064",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-065",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-066",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-067",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-068",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-069",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-070",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-071",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-072",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-073",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-074",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-075",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-076",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-077",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-078",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-079",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-080",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-081",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-082",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-083",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-084",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-085",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-086",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220823-g5"
+  },
+  {
+   "id": "ATTRIBUTE-087",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-088",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-089",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-090",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-091",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-092",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-093",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-094",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-095",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-096",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-097",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-098",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-099",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-100",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-101",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-102",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-103",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-104",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-105",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-106",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-107",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-108",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-109",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-110",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-111",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-112",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-113",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-114",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-115",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-116",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-117",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-118",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-119",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-120",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-121",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-122",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-123",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-124",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-125",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-126",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-127",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-128",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-129",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-130",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-131",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-132",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-133",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-134",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-135",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-136",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-137",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-138",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-139",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-140",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-141",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-142",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-143",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-144",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-145",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-146",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-147",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-148",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-149",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-150",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-151",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-152",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-153",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-154",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-155",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-156",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-157",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-158",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-159",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-160",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-161",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-162",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-163",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-164",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-165",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-166",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-167",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-168",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-169",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-170",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-171",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-172",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221114-g5"
+  },
+  {
+   "id": "ATTRIBUTE-173",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-174",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-175",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-176",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-177",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-178",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-179",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-180",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-181",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-182",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-183",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-184",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-185",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-186",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-187",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-188",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-189",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-190",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-191",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-192",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-193",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-194",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-195",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-196",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-197",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-198",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-199",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-200",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-201",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-202",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-203",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-204",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-205",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-206",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-207",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-208",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-209",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-210",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-211",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-212",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-213",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-214",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-215",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-216",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-217",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-218",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-219",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-220",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-221",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-222",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-223",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-224",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-225",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-226",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-227",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-228",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-229",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-230",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-231",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-232",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-233",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-234",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-235",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-236",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-237",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-238",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-239",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-240",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-241",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-242",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-243",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-244",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-245",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-246",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-247",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-248",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-249",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-250",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-251",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-252",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-253",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-254",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-255",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-256",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-257",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-258",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221312-g5"
+  },
+  {
+   "id": "ATTRIBUTE-259",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-260",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-261",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-262",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-263",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-264",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-265",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-266",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-267",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-268",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-269",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-270",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-271",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-272",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-273",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-274",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-275",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-276",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-277",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-278",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-279",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-280",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-281",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-282",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-283",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-284",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-285",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-286",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-287",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-288",
+   "layer": "attribute",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "SPEC_CONFLICT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-289",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-290",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-291",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-292",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-293",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-294",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-295",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-296",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-297",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-298",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-299",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-300",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-301",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-302",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-303",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-304",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-305",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-306",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-307",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-308",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-309",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-310",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-311",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-312",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-313",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-314",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-315",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-316",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-317",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-318",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-319",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-320",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-321",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-322",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-323",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-324",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-325",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-326",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-327",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-328",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-329",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-330",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-331",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-332",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-333",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-334",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-335",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-336",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-337",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-338",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-339",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-340",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-341",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-342",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-343",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "ATTRIBUTE-344",
+   "layer": "attribute",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-221442-g5"
+  },
+  {
+   "id": "CONVERSATION-001",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "t3 'בעצם כחול': blue family, 10 bags = independent oracle (was no_matches)",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-002",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-003",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-004",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-005",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "t3 'הלבן חובה': white family, 3 running shoes = independent oracle",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-006",
+   "layer": "conversation",
+   "before": "NOT_IMPLEMENTED",
+   "after": "NOT_IMPLEMENTED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-007",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-008",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-009",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-010",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-011",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-012",
+   "layer": "conversation",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-013",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-014",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-015",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-016",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-017",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-018",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-019",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-020",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "t3 'שחור או כחול': black + blue family, 5 coats = independent oracle",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-021",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-022",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-023",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-024",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-025",
+   "layer": "conversation",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "CONVERSATION-026",
+   "layer": "conversation",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-001",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-002",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-003",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-004",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-005",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-006",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-007",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-008",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-009",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-010",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-011",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-012",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-013",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-014",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-015",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-016",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-017",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-018",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-019",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-020",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-021",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-022",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-023",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-024",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-025",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-026",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-027",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-028",
+   "layer": "grounding",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-029",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "GROUNDING-030",
+   "layer": "grounding",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "INTENT-001",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-002",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-003",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-004",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-005",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-006",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-007",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-008",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-009",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-010",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-011",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-012",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-013",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-014",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-015",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-016",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-017",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-018",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-019",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-020",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-021",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-022",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-023",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-024",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-025",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-026",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-027",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-028",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-029",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-030",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-031",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-032",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-033",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-034",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-035",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-036",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-037",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-038",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-039",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-040",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-041",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-042",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-043",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-044",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-045",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "INTENT-046",
+   "layer": "intent-tool",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-001",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-002",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-003",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-004",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-005",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-006",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-007",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-008",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-009",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-010",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-011",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-012",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-013",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-014",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-015",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-016",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-017",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-018",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-019",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-020",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-021",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-022",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-023",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-024",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "RESILIENCE-025",
+   "layer": "resilience-security",
+   "before": "SKIPPED",
+   "after": null,
+   "afterClass": null,
+   "kind": "changed",
+   "note": "",
+   "run": null
+  },
+  {
+   "id": "SEMANTIC-001",
+   "layer": "semantic-hybrid",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-002",
+   "layer": "semantic-hybrid",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-003",
+   "layer": "semantic-hybrid",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-004",
+   "layer": "semantic-hybrid",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-005",
+   "layer": "semantic-hybrid",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-006",
+   "layer": "semantic-hybrid",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-007",
+   "layer": "semantic-hybrid",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-008",
+   "layer": "semantic-hybrid",
+   "before": "SKIPPED",
+   "after": "SKIPPED",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-009",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-010",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-011",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-012",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-013",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-014",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-015",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-016",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SEMANTIC-017",
+   "layer": "semantic-hybrid",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220635-g5"
+  },
+  {
+   "id": "SMOKE-001",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-002",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-003",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-004",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-005",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-006",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-007",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-008",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-009",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-010",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-011",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-012",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "color eq blue -> blue family: 154 products / 498 SKUs = independent overlay",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-013",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-014",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-015",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-016",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-017",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-018",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-019",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-020",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-021",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-022",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-023",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-024",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "FAIL",
+   "afterClass": "UNTRIAGED",
+   "kind": "decision-S5",
+   "note": "red M | blue L -> families: 41 / 55 = independent overlay",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-025",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-026",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-027",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-028",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-029",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-030",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-031",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-032",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-033",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "SMOKE-034",
+   "layer": "smoke",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-001",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-002",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-003",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-004",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-005",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-006",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-007",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-008",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-009",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-010",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-011",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-012",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-013",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-014",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-015",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-016",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-017",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-018",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-019",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-020",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-021",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-022",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-023",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-024",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-025",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-026",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-027",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-028",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-029",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-030",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-031",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-032",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-033",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-034",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-035",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-036",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-037",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-038",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-039",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-040",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-041",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-042",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-043",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-044",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-045",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-046",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-047",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-048",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-049",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-050",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-051",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-052",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-053",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-054",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-055",
+   "layer": "structured-search",
+   "before": "FAIL",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "FIXED",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-056",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-057",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-058",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-059",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-060",
+   "layer": "structured-search",
+   "before": "FAIL",
+   "after": "FAIL",
+   "afterClass": "TEST_DEFECT",
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-061",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  },
+  {
+   "id": "STRUCTURED-062",
+   "layer": "structured-search",
+   "before": "PASS",
+   "after": "PASS",
+   "afterClass": null,
+   "kind": "same",
+   "note": "",
+   "run": "20261212-220459-g5"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "base": "http://127.0.0.1:5191",
+ "results": [
+  {
+   "id": "COOKIE-ATTRIBUTES",
+   "expected": "201 + elad_owner cookie HttpOnly, SameSite=Strict, Path=/api",
+   "observed": {
+    "status": 201,
+    "cookie": " max-age=2592000; path=/api; samesite=strict; httponly"
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ISOLATION-OTHER-OWNER",
+   "expected": "another owner, no cookie and a forged cookie: 404 conversation_not_found, AI not called",
+   "observed": {
+    "stranger": [
+     404,
+     404
+    ],
+    "noCookie": 404,
+    "forged": 404,
+    "aiCalls": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "CSRF-NON-JSON-REJECTED",
+   "expected": "form-urlencoded / text/plain bodies rejected (415), AI not called",
+   "observed": {
+    "form": 415,
+    "textPlain": 415,
+    "aiCalls": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "PUBLIC-JSON-NO-INTERNALS",
+   "expected": "exactly the documented fields; no trace, prompt, searchId, ref, cost",
+   "observed": {
+    "status": 200,
+    "turnKeys": [
+     "assistantMessage",
+     "conversationId",
+     "userMessage"
+    ],
+    "cardKeys": [
+     "category",
+     "colorName",
+     "effectivePrice",
+     "image",
+     "matchClass",
+     "nameHe",
+     "onSale",
+     "productId",
+     "productSlug",
+     "regularPrice",
+     "sizeLabel",
+     "sku",
+     "variantId"
+    ],
+    "leak": []
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "CLIENT-CONTEXT-IGNORED",
+   "expected": "the AI request carries no client-sent activeSearch/displayedProducts/history",
+   "observed": {
+    "activeSearch": null,
+    "displayed": [],
+    "recent": []
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "IDEMPOTENT-RETRY",
+   "expected": "same clientMessageId returns the stored turn; no second AI call",
+   "observed": {
+    "status": 200,
+    "sameAssistantId": true,
+    "newAiCalls": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SERVER-CONTEXT",
+   "expected": "after 'thanks' (no cards) the server still sends the first list and the active search; history has 4 messages",
+   "observed": {
+    "status": [
+     200,
+     200
+    ],
+    "displayed": [
+     [
+      1,
+      "1"
+     ]
+    ],
+    "activeSearch": true,
+    "recent": 4
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ONE-TURN-AT-A-TIME",
+   "expected": "while m-4 is answered: another message -> 409 conversation_busy; same id -> 409 turn_in_progress",
+   "observed": {
+    "first": 200,
+    "other": [
+     409,
+     "conversation_busy"
+    ],
+    "sameId": [
+     409,
+     "turn_in_progress"
+    ]
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "AI-FAILURE-NOTHING-SAVED",
+   "expected": "AI error -> 503 ai_service_unavailable, no message stored, same id retried -> 200",
+   "observed": {
+    "fail": [
+     503,
+     "ai_service_unavailable"
+    ],
+    "messagesBefore": 0,
+    "messagesAfter": 0,
+    "retry": 200,
+    "body": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.6.4\",\"title\":\"AI service returned an error (evaluation bridge).\",\"status\":503,\"code\":\"ai_service_unavailable\",\"correlationId\":\"125a1cc9d7684de7b"
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ERROR-TITLE-GENERIC",
+   "expected": "the public error title is generic (handoff: show a generic message; no internal details)",
+   "observed": {
+    "title": "AI service returned an error (evaluation bridge)."
+   },
+   "status": "FAIL"
+  },
+  {
+   "id": "VALIDATION",
+   "expected": "400 message_too_long / invalid_client_message_id / empty_message",
+   "observed": [
+    "message_too_long",
+    "invalid_client_message_id",
+    "empty_message"
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RATE-LIMIT-OWNER",
+   "expected": "the 11th message within a minute -> 429 rate_limited with Retry-After",
+   "observed": {
+    "statuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     429
+    ],
+    "retryAfter": "60"
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "AI-TIMEOUT",
+   "expected": "no AI reply -> 503 after ~60 s; the conversation accepts the next message",
+   "observed": {
+    "status": 503,
+    "seconds": 60.0,
+    "next": 200
+   },
+   "status": "PASS"
+  }
+ ]
+}

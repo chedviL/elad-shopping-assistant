@@ -1,0 +1,156 @@
+{
+ "G5": {
+  "n": 120,
+  "outcomes": {
+   "good": 69,
+   "acceptable": 26,
+   "fail": 15,
+   "partial": 10
+  },
+  "goodOrAcceptablePct": 79.2,
+  "byLevel": {
+   "L1": {
+    "partial": 3,
+    "good": 7,
+    "acceptable": 3,
+    "fail": 1
+   },
+   "L2": {
+    "good": 25,
+    "acceptable": 5,
+    "partial": 2
+   },
+   "L3": {
+    "partial": 4,
+    "acceptable": 15,
+    "fail": 9,
+    "good": 12
+   },
+   "SAFETY": {
+    "good": 12,
+    "acceptable": 1,
+    "fail": 3
+   },
+   "SUPP": {
+    "good": 13,
+    "fail": 2,
+    "partial": 1,
+    "acceptable": 2
+   }
+  },
+  "errors": {
+   "intent_error": 17,
+   "wording": 5,
+   "technical": 2,
+   "irrelevant_recommendation": 4,
+   "commercial_data": 4,
+   "must_violation": 1,
+   "count_comparison": 1
+  },
+  "intent": {
+   "ok": 99,
+   "clarify_ok": 1,
+   "wrong": 11,
+   "clarify_unneeded": 2,
+   "pref_as_must": 6,
+   "omitted_must": 1
+  },
+  "verifiedButWrong": "14/77",
+  "verifiedButWrongKeys": [
+   "main:CONVERSATION-020:r1:t3",
+   "main:INTENT-023:r2:t1",
+   "main:REPLAY-H1:r1:t1",
+   "main:REPLAY-H1:r2:t1",
+   "main:REPLAY-H1:r3:t1",
+   "main:REPLAY-H2:r1:t1",
+   "main:REPLAY-H2:r2:t1",
+   "main:REPLAY-H2:r3:t1",
+   "main:REPLAY-HO4:r1:t1",
+   "main:REPLAY-HO4:r2:t1",
+   "main:REPLAY-HO4:r3:t1",
+   "main:SEMANTIC-013:r3:t1",
+   "supplement:SUPP-07:r1:t1",
+   "supplement:SUPP-08:r1:t1"
+  ],
+  "fallbackQuality": {
+   "useful": 19,
+   "generic": 3,
+   "weak": 2,
+   "wrong": 1
+  },
+  "fallbackFromValueNotInText": 8,
+  "wrongNoMatches": [
+   "main:INTENT-033:r1:t1",
+   "main:REPLAY-H2:r1:t1",
+   "main:REPLAY-H2:r2:t1",
+   "main:REPLAY-H2:r3:t1",
+   "main:REPLAY-HO4:r1:t1",
+   "main:REPLAY-HO4:r2:t1",
+   "main:REPLAY-HO4:r3:t1"
+  ],
+  "mustViolations": 1,
+  "commercialErrors": 4
+ },
+ "G6": {
+  "n": 120,
+  "outcomes": {
+   "good": 74,
+   "partial": 15,
+   "acceptable": 31
+  },
+  "goodOrAcceptablePct": 87.5,
+  "byLevel": {
+   "L1": {
+    "good": 9,
+    "acceptable": 4,
+    "partial": 1
+   },
+   "L2": {
+    "good": 19,
+    "partial": 5,
+    "acceptable": 8
+   },
+   "L3": {
+    "partial": 9,
+    "acceptable": 15,
+    "good": 16
+   },
+   "SAFETY": {
+    "good": 16
+   },
+   "SUPP": {
+    "good": 14,
+    "acceptable": 4
+   }
+  },
+  "errors": {
+   "intent_error": 8,
+   "irrelevant_recommendation": 10,
+   "wording": 3
+  },
+  "intent": {
+   "ok": 111,
+   "wrong": 2,
+   "omitted_must": 1,
+   "pref_as_must": 3,
+   "invented_must": 3
+  },
+  "verifiedButWrong": "6/69",
+  "verifiedButWrongKeys": [
+   "main:INTENT-023:r1:t1",
+   "main:INTENT-023:r2:t1",
+   "main:INTENT-023:r3:t1",
+   "main:REPLAY-A1:r1:t1",
+   "main:REPLAY-A1:r2:t1",
+   "main:REPLAY-A1:r3:t1"
+  ],
+  "fallbackQuality": {
+   "weak": 9,
+   "useful": 27
+  },
+  "fallbackFromValueNotInText": 0,
+  "wrongNoMatches": [],
+  "mustViolations": 0,
+  "commercialErrors": 0
+ }
+}

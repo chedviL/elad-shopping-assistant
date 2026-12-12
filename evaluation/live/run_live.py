@@ -296,9 +296,9 @@ async def main() -> int:
         scenarios = [s for s in doc["scenarios"] if s["group"] == group]
         if args.phase == "smoke":
             scenarios = [s | {"repeats": 1} for s in scenarios if s["id"] in SMOKE_IDS]
-    if args.ids:
-        wanted = args.ids.split(",")
-        scenarios = [s for s in scenarios if s["id"] in wanted]
+    if args.ids:  # "ID" or "ID@r" (resume from repeat r: earlier repeats are already recorded)
+        start_rep = {w.split("@")[0]: int(w.split("@")[1]) if "@" in w else 1 for w in args.ids.split(",")}
+        scenarios = [s | {"startRep": start_rep[s["id"]]} for s in scenarios if s["id"] in start_rep]
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -323,7 +323,7 @@ async def main() -> int:
 
     with records_path.open("a", encoding="utf-8") as sink:
         for si, sc in enumerate(scenarios):
-            for rep in range(1, sc["repeats"] + 1):
+            for rep in range(sc.get("startRep", 1), sc["repeats"] + 1):
                 if stop:
                     break
                 if (time.perf_counter() - started_phase) / 60 > minutes:
@@ -343,6 +343,13 @@ async def main() -> int:
                 conv_id = None
                 try:
                     if api is not None:
+                        try:  # never start a conversation against a dead host
+                            host_ok = (await http.get("/internal/catalog/schema", timeout=5.0)).status_code == 200
+                        except Exception:
+                            host_ok = False
+                        if not host_ok:
+                            stop = "tool host not reachable (memory guard or crash): stopped before spending"
+                            break
                         for _ in range(6):
                             created = await api.post("/api/conversations", timeout=30.0)
                             if created.status_code != 429:
@@ -385,8 +392,15 @@ async def main() -> int:
                                 response = await run(job["request"], job["correlationId"])
                                 return response.model_dump_json(by_alias=True).encode("utf-8")
 
-                            public = await public_turn(api, conv_id, cmid, message, serve)
-                            if public.get("serveError"):
+                            try:
+                                public = await public_turn(api, conv_id, cmid, message, serve)
+                            except httpx.TransportError as ex:  # the host died mid-turn: record it, then stop
+                                public = {"status": None, "body": None, "publicMs": None, "pythonMs": None, "rateLimited": 0,
+                                          "transportError": f"{type(ex).__name__}: {ex}"}
+                                stop = "tool host lost during a turn (memory guard or crash)"
+                            if public.get("transportError"):
+                                error = public["transportError"]
+                            elif public.get("serveError"):
                                 error = public["serveError"]
                             elif public["status"] != 200:
                                 error = f"public API HTTP {public['status']}"

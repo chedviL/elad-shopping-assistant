@@ -1,0 +1,11 @@
+{
+ "phase": "regression",
+ "mode": "public",
+ "turnsRun": 0,
+ "stop": "budget headroom $0.115 (cap $5.0, phase cap None)",
+ "phaseSpentUsd": 0.0,
+ "ledgerSpentUsd": 4.885075,
+ "refused": 0,
+ "finishedAt": "2026-12-12T22:58:15+00:00",
+ "minutes": 0.02
+}

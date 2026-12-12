@@ -1,0 +1,6029 @@
+{
+ "schema": "elad-eval-report/1",
+ "runId": "20261212-221442-g5",
+ "suite": "g5",
+ "depth": "full",
+ "selection": {
+  "ids": [
+   "ATTRIBUTE-259",
+   "ATTRIBUTE-260",
+   "ATTRIBUTE-261",
+   "ATTRIBUTE-262",
+   "ATTRIBUTE-263",
+   "ATTRIBUTE-264",
+   "ATTRIBUTE-265",
+   "ATTRIBUTE-266",
+   "ATTRIBUTE-267",
+   "ATTRIBUTE-268",
+   "ATTRIBUTE-269",
+   "ATTRIBUTE-270",
+   "ATTRIBUTE-271",
+   "ATTRIBUTE-272",
+   "ATTRIBUTE-273",
+   "ATTRIBUTE-274",
+   "ATTRIBUTE-275",
+   "ATTRIBUTE-276",
+   "ATTRIBUTE-277",
+   "ATTRIBUTE-278",
+   "ATTRIBUTE-279",
+   "ATTRIBUTE-280",
+   "ATTRIBUTE-281",
+   "ATTRIBUTE-282",
+   "ATTRIBUTE-283",
+   "ATTRIBUTE-284",
+   "ATTRIBUTE-285",
+   "ATTRIBUTE-286",
+   "ATTRIBUTE-287",
+   "ATTRIBUTE-288",
+   "ATTRIBUTE-289",
+   "ATTRIBUTE-290",
+   "ATTRIBUTE-291",
+   "ATTRIBUTE-292",
+   "ATTRIBUTE-293",
+   "ATTRIBUTE-294",
+   "ATTRIBUTE-295",
+   "ATTRIBUTE-296",
+   "ATTRIBUTE-297",
+   "ATTRIBUTE-298",
+   "ATTRIBUTE-299",
+   "ATTRIBUTE-300",
+   "ATTRIBUTE-301",
+   "ATTRIBUTE-302",
+   "ATTRIBUTE-303",
+   "ATTRIBUTE-304",
+   "ATTRIBUTE-305",
+   "ATTRIBUTE-306",
+   "ATTRIBUTE-307",
+   "ATTRIBUTE-308",
+   "ATTRIBUTE-309",
+   "ATTRIBUTE-310",
+   "ATTRIBUTE-311",
+   "ATTRIBUTE-312",
+   "ATTRIBUTE-313",
+   "ATTRIBUTE-314",
+   "ATTRIBUTE-315",
+   "ATTRIBUTE-316",
+   "ATTRIBUTE-317",
+   "ATTRIBUTE-318",
+   "ATTRIBUTE-319",
+   "ATTRIBUTE-320",
+   "ATTRIBUTE-321",
+   "ATTRIBUTE-322",
+   "ATTRIBUTE-323",
+   "ATTRIBUTE-324",
+   "ATTRIBUTE-325",
+   "ATTRIBUTE-326",
+   "ATTRIBUTE-327",
+   "ATTRIBUTE-328",
+   "ATTRIBUTE-329",
+   "ATTRIBUTE-330",
+   "ATTRIBUTE-331",
+   "ATTRIBUTE-332",
+   "ATTRIBUTE-333",
+   "ATTRIBUTE-334",
+   "ATTRIBUTE-335",
+   "ATTRIBUTE-336",
+   "ATTRIBUTE-337",
+   "ATTRIBUTE-338",
+   "ATTRIBUTE-339",
+   "ATTRIBUTE-340",
+   "ATTRIBUTE-341",
+   "ATTRIBUTE-342",
+   "ATTRIBUTE-343",
+   "ATTRIBUTE-344"
+  ],
+  "stages": [
+   "G0",
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ],
+  "layers": null,
+  "priorities": null
+ },
+ "startedAt": "2026-12-12T22:14:42+00:00",
+ "finishedAt": "2026-12-12T22:15:41+00:00",
+ "system": {
+  "gitCommit": "9b5ba3a79e09e78c598c1b1d1171d431aef6de1d",
+  "branch": "evaluation-suite",
+  "productionCodeBase": "cff685e48d6cc6ff58a364306c5e0969c6677029",
+  "productionCodeChanges": [
+   "ai-service/app/api/routes.py",
+   "ai-service/app/chat/audit.py",
+   "ai-service/app/chat/draft.py",
+   "ai-service/app/chat/facts.py",
+   "ai-service/app/chat/grounding.py",
+   "ai-service/app/chat/orchestrator.py",
+   "ai-service/app/chat/projection.py",
+   "ai-service/app/chat/prompt.py",
+   "ai-service/app/chat/schemas.py",
+   "ai-service/app/clients/dotnet_client.py",
+   "ai-service/app/core/config.py",
+   "ai-service/app/core/google_identity.py",
+   "ai-service/app/core/security.py",
+   "ai-service/app/main.py",
+   "backend/Shopping.Api/Authentication/InternalServiceAuthentication.cs",
+   "backend/Shopping.Api/Controllers/ConversationsController.cs",
+   "backend/Shopping.Api/Program.cs",
+   "backend/Shopping.Api/PublicApi/OwnerCookie.cs",
+   "backend/Shopping.Api/PublicApi/PublicApiOptions.cs",
+   "backend/Shopping.Api/PublicApi/PublicRateLimiting.cs",
+   "backend/Shopping.Api/Shopping.Api.csproj",
+   "backend/Shopping.Api/StartupGuards.cs",
+   "backend/Shopping.Api/appsettings.Development.json",
+   "backend/Shopping.Api/appsettings.json",
+   "backend/Shopping.Api/packages.lock.json",
+   "backend/Shopping.Application/Abstractions/IAiServiceClient.cs",
+   "backend/Shopping.Application/Conversations/AiChatContracts.cs",
+   "backend/Shopping.Application/Conversations/ConversationContracts.cs",
+   "backend/Shopping.Application/Conversations/ConversationService.cs",
+   "backend/Shopping.Application/Conversations/IConversationStore.cs",
+   "backend/Shopping.Application/Conversations/ProductImages.cs",
+   "backend/Shopping.Application/Search/Structured/Eligibility.cs",
+   "backend/Shopping.Application/Search/Structured/IntentDelta.cs",
+   "backend/Shopping.Application/Search/Structured/IntentNormalizer.cs",
+   "backend/Shopping.Application/Search/Structured/SearchFields.cs",
+   "backend/Shopping.Domain/Conversations/Conversation.cs",
+   "backend/Shopping.Domain/Conversations/ConversationMessage.cs",
+   "backend/Shopping.Infrastructure/AiService/AiServiceClient.cs",
+   "backend/Shopping.Infrastructure/AiService/GoogleIdTokenHandler.cs",
+   "backend/Shopping.Infrastructure/DependencyInjection.cs",
+   "backend/Shopping.Infrastructure/Persistence/Configurations/ConversationConfigurations.cs",
+   "backend/Shopping.Infrastructure/Persistence/ConversationStore.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/20261211092433_PublicConversations.Designer.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/20261211092433_PublicConversations.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/ShoppingDbContextModelSnapshot.cs",
+   "backend/Shopping.Infrastructure/Persistence/ProductImageLookup.cs",
+   "backend/Shopping.Infrastructure/Persistence/ShoppingDbContext.cs",
+   "backend/Shopping.Infrastructure/Persistence/StructuredSearchQueries.cs"
+  ]
+ },
+ "package": {
+  "version": "elad-dev@sha256:080353da40d65f8b",
+  "sourceSha256": "080353da40d65f8ba4c1d99b19eb4f94de636f85558dd8788e31be7774eede3a",
+  "cases": 613
+ },
+ "catalog": {
+  "release": "R2.2",
+  "productsSha256": "13a4fedb11babcf1db76cbf364232a3f0196fa97b625f77a64b40a2822a4279e",
+  "packageCatalogSha256": "ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672"
+ },
+ "provider": {
+  "llm": "none",
+  "model": null,
+  "note": "deterministic run: no LLM and no embedding calls"
+ },
+ "integrity": [
+  {
+   "name": "package files match package-manifest.json",
+   "status": "PASS",
+   "detail": "20 files, source sha256 080353da40d65f8ba4c1d99b19eb4f94de636f85558dd8788e31be7774eede3a"
+  },
+  {
+   "name": "case, schema, id and truth-set counts",
+   "status": "PASS",
+   "detail": "613 cases {'attribute': 344, 'conversation': 26, 'grounding': 30, 'intent-tool': 46, 'performance': 12, 'resilience-security': 25, 'semantic-hybrid': 17, 'smoke': 34, 'structured-search': 62, 'ui-acceptance': 17}; 401 truth sets (38 empty); 300 products / 2068 SKUs exist"
+  },
+  {
+   "name": "reference oracle is standalone (stdlib only, no application imports, no eval/exec)",
+   "status": "PASS",
+   "detail": "imports=['decimal', 'hashlib', 'json', 'pathlib', 'sys'] risky_calls=[]"
+  },
+  {
+   "name": "package verify.py",
+   "status": "PASS",
+   "detail": "PASS 613 cases 401 snapshot checks (exit 0)"
+  },
+  {
+   "name": "package reference-oracle.py",
+   "status": "PASS",
+   "detail": "Verified 401 sets; 1716 eligible rows (exit 0)"
+  },
+  {
+   "name": "R2.2 products file matches its MANIFEST",
+   "status": "PASS",
+   "detail": "catalog-products-r2.2.json sha256 13a4fedb11babcf1db76cbf364232a3f0196fa97b625f77a64b40a2822a4279e"
+  },
+  {
+   "name": "package catalog.json == R2.2 byte-for-byte (after LF->CRLF)",
+   "status": "PASS",
+   "detail": "package sha256 ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672 / R2.2-as-CRLF sha256 ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672 / registry.json declares ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672"
+  },
+  {
+   "name": "package catalog.json == R2.2 as parsed JSON",
+   "status": "PASS",
+   "detail": "content equality of the parsed documents"
+  },
+  {
+   "name": "package registry.json == real Registry contract 2.1 (tree, colour families, attribute types)",
+   "status": "PASS",
+   "detail": "53 categories, 40 colours, 39 attribute types; inactive in the real Registry: ['archive']"
+  },
+  {
+   "name": "independent cross-check of all truth sets (real R2.2 file + real Registry, separate code)",
+   "status": "PASS",
+   "detail": "1716 eligible SKU rows; differing sets: none"
+  }
+ ],
+ "execution": {
+  "startedAt": "2026-12-12T22:15:25.4850483+00:00",
+  "finishedAt": "2026-12-12T22:15:39.9940454+00:00",
+  "calls": 103,
+  "catalog": "R2.2 via CatalogImportService into a Testcontainers database (pgvector/pgvector:1.0.0-pg17)",
+  "transport": "in-process ASP.NET Core TestServer over HTTP pipeline (WebApplicationFactory)",
+  "executed": true,
+  "exitCode": 0
+ },
+ "summary": {
+  "total": 86,
+  "byStatus": {
+   "PASS": 84,
+   "FAIL": 2,
+   "ERROR": 0,
+   "SKIPPED": 0,
+   "NOT_IMPLEMENTED": 0
+  },
+  "byLayer": {
+   "attribute": {
+    "PASS": 84,
+    "FAIL": 2
+   }
+  },
+  "byStage": {
+   "G1": {
+    "PASS": 39
+   },
+   "G2": {
+    "PASS": 45,
+    "FAIL": 2
+   }
+  },
+  "bySeverity": {
+   "critical": {
+    "PASS": 84,
+    "FAIL": 2
+   }
+  },
+  "byPriority": {
+   "P0": {
+    "PASS": 84,
+    "FAIL": 2
+   }
+  },
+  "failuresByClassification": {
+   "SPEC_CONFLICT": 2
+  },
+  "criticalFailures": [
+   "ATTRIBUTE-271",
+   "ATTRIBUTE-288"
+  ]
+ },
+ "releaseDecision": {
+  "verdict": "PASSED_FOR_EXECUTED_SCOPE",
+  "blockingClasses": [],
+  "note": "Only executed cases are evidence. SKIPPED / NOT_IMPLEMENTED layers give no release evidence."
+ },
+ "metrics": {
+  "exactSetMatch": {
+   "numerator": 44,
+   "denominator": 44,
+   "value": 1.0
+  },
+  "exactCounts": {
+   "numerator": 44,
+   "denominator": 44,
+   "value": 1.0
+  },
+  "setCasesAcceptedByContract": {
+   "numerator": 44,
+   "denominator": 46,
+   "value": 0.9565
+  },
+  "invalidInputRejected": {
+   "numerator": 40,
+   "denominator": 40,
+   "value": 1.0
+  },
+  "hardConstraintViolations": 0,
+  "commercialFactErrors": 0,
+  "productsPrecision(micro)": {
+   "numerator": 402,
+   "denominator": 402,
+   "value": 1.0
+  },
+  "productsRecall(micro)": {
+   "numerator": 402,
+   "denominator": 402,
+   "value": 1.0
+  },
+  "skusPrecision(micro)": {
+   "numerator": 940,
+   "denominator": 940,
+   "value": 1.0
+  },
+  "skusRecall(micro)": {
+   "numerator": 940,
+   "denominator": 940,
+   "value": 1.0
+  }
+ },
+ "latency": {
+  "scope": "server-side in-process HTTP pipeline + PostgreSQL (TestServer); not end-to-end, no network, no LLM",
+  "baseRequests": {
+   "n": 86,
+   "p50": 109.7,
+   "p95": 190.9,
+   "max": 456.3
+  },
+  "partitionRequests": {
+   "n": 135,
+   "p50": 37.2,
+   "p95": 52.9
+  }
+ },
+ "usage": {
+  "toolHttpCalls": 238,
+  "llmCalls": 0,
+  "tokens": 0,
+  "cost": "0 (no paid calls)"
+ },
+ "knownLimitations": [
+  "Suite 'deterministic' executes G1/G2 only. Suite 'g5' adds, without any LLM or embedding call: conversation refine mechanics (ideal tool calls translated from the package's expected state), finalize under data change (catalog mutation + restore + control), the hard-filter pool of semantic cases, and contract/security probes. G0 intent, semantic ranking, LLM tool choice and natural-answer quality need a live (paid) run and are reported as SKIPPED; G6 is NOT_IMPLEMENTED.",
+  "The system is driven at the tool contract (POST /internal/tools/*) with the package query fed directly; natural-language messages (end-to-end) are not used in this run.",
+  "Conversation turns written as unresolved package templates are SKIPPED, and a conversation with any skipped turn is SKIPPED as a whole (never PASS).",
+  "Latency is measured in-process (TestServer + PostgreSQL in a container) on a developer machine: not production latency.",
+  "Complete sets beyond the tool limits (24 products, 6 SKUs per product) are reconstructed with catalog-derived partition requests; partitions are verified to add up to the system's own pre-limit counts.",
+  "The package truth sets were computed by the external oracle and re-derived by an independent cross-check; the semantic relevance labels (G3) are first-pass judgments, not double-blind reviewed.",
+  "Ambiguous natural-language intents (e.g. 'white sneakers' vs 'white women's sneakers') are a G0/G4 concern and are not decided by this run; G2 cases state their constraints explicitly."
+ ],
+ "cases": [
+  {
+   "id": "ATTRIBUTE-259",
+   "title": "width_cm lte 31",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 22,
+    "skuCount": 61
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "22 vs 22"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "61 vs 61"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 22, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 456.3,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 22,
+    "skuCount": 61,
+    "undecidedProducts": 245,
+    "returnedProducts": 22,
+    "warnings": [],
+    "completeProducts": 22,
+    "completeSkus": 61
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 22,
+     "returned": 22,
+     "expected": 22
+    },
+    "skus": {
+     "tp": 61,
+     "returned": 61,
+     "expected": 61
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-260",
+   "title": "width_cm lte 56",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 37,
+    "skuCount": 96
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "37 vs 37"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "96 vs 96"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "37 vs 37"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 157.9,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 37,
+    "skuCount": 96,
+    "undecidedProducts": 245,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 37,
+    "completeSkus": 96
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 37,
+     "returned": 37,
+     "expected": 37
+    },
+    "skus": {
+     "tp": 96,
+     "returned": 96,
+     "expected": 96
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-261",
+   "title": "width_cm gte \"3.0\"",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 37,
+    "skuCount": 96
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "37 vs 37"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "96 vs 96"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "37 vs 37"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 174.8,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 37,
+    "skuCount": 96,
+    "undecidedProducts": 245,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 37,
+    "completeSkus": 96
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 37,
+     "returned": 37,
+     "expected": 37
+    },
+    "skus": {
+     "tp": 96,
+     "returned": 96,
+     "expected": 96
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-262",
+   "title": "width_cm gte 31",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 19,
+    "skuCount": 44
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "19 vs 19"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "44 vs 44"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 19, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 165.0,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 19,
+    "skuCount": 44,
+    "undecidedProducts": 245,
+    "returnedProducts": 19,
+    "warnings": [],
+    "completeProducts": 19,
+    "completeSkus": 44
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 19,
+     "returned": 19,
+     "expected": 19
+    },
+    "skus": {
+     "tp": 44,
+     "returned": 44,
+     "expected": 44
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-263",
+   "title": "width_cm gte 56",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 134.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 245,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-264",
+   "title": "width_cm gt \"3.0\"",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 35,
+    "skuCount": 84
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "35 vs 35"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "84 vs 84"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "35 vs 35"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 190.9,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 35,
+    "skuCount": 84,
+    "undecidedProducts": 245,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 35,
+    "completeSkus": 84
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 35,
+     "returned": 35,
+     "expected": 35
+    },
+    "skus": {
+     "tp": 84,
+     "returned": 84,
+     "expected": 84
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-265",
+   "title": "width_cm gt 31",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 15,
+    "skuCount": 35
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "15 vs 15"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "35 vs 35"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 15, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 124.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 15,
+    "skuCount": 35,
+    "undecidedProducts": 245,
+    "returnedProducts": 15,
+    "warnings": [],
+    "completeProducts": 15,
+    "completeSkus": 35
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 15,
+     "returned": 15,
+     "expected": 15
+    },
+    "skus": {
+     "tp": 35,
+     "returned": 35,
+     "expected": 35
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-266",
+   "title": "width_cm gt 56",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "insufficient_evidence (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 138.0,
+   "actual": {
+    "http": 200,
+    "status": "insufficient_evidence",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 245,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-267",
+   "title": "depth_cm eq 8",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 3
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "3 vs 3"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 127.9,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 3,
+    "undecidedProducts": 256,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 3
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 3,
+     "returned": 3,
+     "expected": 3
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-268",
+   "title": "depth_cm eq 30",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 125.9,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 256,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-269",
+   "title": "depth_cm neq 8",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 25,
+    "skuCount": 55
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "25 vs 25"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "55 vs 55"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "25 vs 25"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 131.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 25,
+    "skuCount": 55,
+    "undecidedProducts": 256,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 25,
+    "completeSkus": 55
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 25,
+     "returned": 25,
+     "expected": 25
+    },
+    "skus": {
+     "tp": 55,
+     "returned": 55,
+     "expected": 55
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-270",
+   "title": "depth_cm neq 30",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 25,
+    "skuCount": 56
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "25 vs 25"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "56 vs 56"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "25 vs 25"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 142.0,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 25,
+    "skuCount": 56,
+    "undecidedProducts": 256,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 25,
+    "completeSkus": 56
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 25,
+     "returned": 25,
+     "expected": 25
+    },
+    "skus": {
+     "tp": 56,
+     "returned": 56,
+     "expected": 56
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-271",
+   "title": "depth_cm in [8, 30]",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 5
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": false,
+     "detail": "got HTTP 422 invalid_operator"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 34.0,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'in' is not allowed for decimal attribute 'depth_cm'. Allowed: eq, neq, lt, lte, gt, gte. For one of several numbers use OR: one branch per value (each branch repeats the other conditions), or a range with gte/lte."
+   },
+   "status": "FAIL",
+   "autoClassification": "SPEC_CONFLICT",
+   "classification": "SPEC_CONFLICT",
+   "classificationSource": "triage.json",
+   "triage": {
+    "classification": "SPEC_CONFLICT",
+    "rationale": "Numeric 'in' (depth_cm); see ATTRIBUTE-127.",
+    "evidence": "spec §9.1",
+    "decidedBy": "evaluation session",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "ATTRIBUTE-272",
+   "title": "depth_cm lt 8",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "insufficient_evidence (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 109.7,
+   "actual": {
+    "http": 200,
+    "status": "insufficient_evidence",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 256,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-273",
+   "title": "depth_cm lt 17",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 13,
+    "skuCount": 27
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "13 vs 13"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "27 vs 27"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 13, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 172.7,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 13,
+    "skuCount": 27,
+    "undecidedProducts": 256,
+    "returnedProducts": 13,
+    "warnings": [],
+    "completeProducts": 13,
+    "completeSkus": 27
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 13,
+     "returned": 13,
+     "expected": 13
+    },
+    "skus": {
+     "tp": 27,
+     "returned": 27,
+     "expected": 27
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-274",
+   "title": "depth_cm lt 30",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 25,
+    "skuCount": 56
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "25 vs 25"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "56 vs 56"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "25 vs 25"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 134.7,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 25,
+    "skuCount": 56,
+    "undecidedProducts": 256,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 25,
+    "completeSkus": 56
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 25,
+     "returned": 25,
+     "expected": 25
+    },
+    "skus": {
+     "tp": 56,
+     "returned": 56,
+     "expected": 56
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-275",
+   "title": "depth_cm lte 8",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 3
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "3 vs 3"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 144.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 3,
+    "undecidedProducts": 256,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 3
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 3,
+     "returned": 3,
+     "expected": 3
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-276",
+   "title": "depth_cm lte 17",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 14,
+    "skuCount": 30
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "14 vs 14"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "30 vs 30"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 14, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 174.5,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 14,
+    "skuCount": 30,
+    "undecidedProducts": 256,
+    "returnedProducts": 14,
+    "warnings": [],
+    "completeProducts": 14,
+    "completeSkus": 30
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 14,
+     "returned": 14,
+     "expected": 14
+    },
+    "skus": {
+     "tp": 30,
+     "returned": 30,
+     "expected": 30
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-277",
+   "title": "depth_cm lte 30",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 128.3,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 256,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-278",
+   "title": "depth_cm gte 8",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 131.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 256,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-279",
+   "title": "depth_cm gte 17",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 13,
+    "skuCount": 31
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "13 vs 13"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "31 vs 31"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 13, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 147.0,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 13,
+    "skuCount": 31,
+    "undecidedProducts": 256,
+    "returnedProducts": 13,
+    "warnings": [],
+    "completeProducts": 13,
+    "completeSkus": 31
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 13,
+     "returned": 13,
+     "expected": 13
+    },
+    "skus": {
+     "tp": 31,
+     "returned": 31,
+     "expected": 31
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-280",
+   "title": "depth_cm gte 30",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 172.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 256,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-281",
+   "title": "depth_cm gt 8",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 25,
+    "skuCount": 55
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "25 vs 25"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "55 vs 55"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "25 vs 25"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 140.8,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 25,
+    "skuCount": 55,
+    "undecidedProducts": 256,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 25,
+    "completeSkus": 55
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 25,
+     "returned": 25,
+     "expected": 25
+    },
+    "skus": {
+     "tp": 55,
+     "returned": 55,
+     "expected": 55
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-282",
+   "title": "depth_cm gt 17",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 12,
+    "skuCount": 28
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "12 vs 12"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "28 vs 28"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 12, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 152.3,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 12,
+    "skuCount": 28,
+    "undecidedProducts": 256,
+    "returnedProducts": 12,
+    "warnings": [],
+    "completeProducts": 12,
+    "completeSkus": 28
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 12,
+     "returned": 12,
+     "expected": 12
+    },
+    "skus": {
+     "tp": 28,
+     "returned": 28,
+     "expected": 28
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-283",
+   "title": "depth_cm gt 30",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "insufficient_evidence (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 157.4,
+   "actual": {
+    "http": 200,
+    "status": "insufficient_evidence",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 256,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-284",
+   "title": "length_cm eq 162",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 177.1,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 279,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-285",
+   "title": "length_cm eq 174",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 144.1,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 279,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-286",
+   "title": "length_cm neq 162",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 4
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "4 vs 4"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 2, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 173.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 2,
+    "skuCount": 4,
+    "undecidedProducts": 279,
+    "returnedProducts": 2,
+    "warnings": [],
+    "completeProducts": 2,
+    "completeSkus": 4
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    },
+    "skus": {
+     "tp": 4,
+     "returned": 4,
+     "expected": 4
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-287",
+   "title": "length_cm neq 174",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 4
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "4 vs 4"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 2, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 139.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 2,
+    "skuCount": 4,
+    "undecidedProducts": 279,
+    "returnedProducts": 2,
+    "warnings": [],
+    "completeProducts": 2,
+    "completeSkus": 4
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    },
+    "skus": {
+     "tp": 4,
+     "returned": 4,
+     "expected": 4
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-288",
+   "title": "length_cm in [162, 174]",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 4
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": false,
+     "detail": "got HTTP 422 invalid_operator"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 26.0,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'in' is not allowed for decimal attribute 'length_cm'. Allowed: eq, neq, lt, lte, gt, gte. For one of several numbers use OR: one branch per value (each branch repeats the other conditions), or a range with gte/lte."
+   },
+   "status": "FAIL",
+   "autoClassification": "SPEC_CONFLICT",
+   "classification": "SPEC_CONFLICT",
+   "classificationSource": "triage.json",
+   "triage": {
+    "classification": "SPEC_CONFLICT",
+    "rationale": "Numeric 'in' (length_cm); see ATTRIBUTE-127.",
+    "evidence": "spec §9.1",
+    "decidedBy": "evaluation session",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "ATTRIBUTE-289",
+   "title": "length_cm lt 162",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "insufficient_evidence (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 178.6,
+   "actual": {
+    "http": 200,
+    "status": "insufficient_evidence",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 279,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-290",
+   "title": "length_cm lt 168",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 166.0,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 279,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-291",
+   "title": "length_cm lt 174",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 4
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "4 vs 4"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 2, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 155.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 2,
+    "skuCount": 4,
+    "undecidedProducts": 279,
+    "returnedProducts": 2,
+    "warnings": [],
+    "completeProducts": 2,
+    "completeSkus": 4
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    },
+    "skus": {
+     "tp": 4,
+     "returned": 4,
+     "expected": 4
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-292",
+   "title": "length_cm lte 162",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 200.8,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 279,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-293",
+   "title": "length_cm lte 168",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 4
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "4 vs 4"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 2, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 151.9,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 2,
+    "skuCount": 4,
+    "undecidedProducts": 279,
+    "returnedProducts": 2,
+    "warnings": [],
+    "completeProducts": 2,
+    "completeSkus": 4
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    },
+    "skus": {
+     "tp": 4,
+     "returned": 4,
+     "expected": 4
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-294",
+   "title": "length_cm lte 174",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 3,
+    "skuCount": 6
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "3 vs 3"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "6 vs 6"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 3, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 218.0,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 3,
+    "skuCount": 6,
+    "undecidedProducts": 279,
+    "returnedProducts": 3,
+    "warnings": [],
+    "completeProducts": 3,
+    "completeSkus": 6
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 3,
+     "returned": 3,
+     "expected": 3
+    },
+    "skus": {
+     "tp": 6,
+     "returned": 6,
+     "expected": 6
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-295",
+   "title": "length_cm gte 162",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 3,
+    "skuCount": 6
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "3 vs 3"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "6 vs 6"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 3, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 197.1,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 3,
+    "skuCount": 6,
+    "undecidedProducts": 279,
+    "returnedProducts": 3,
+    "warnings": [],
+    "completeProducts": 3,
+    "completeSkus": 6
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 3,
+     "returned": 3,
+     "expected": 3
+    },
+    "skus": {
+     "tp": 6,
+     "returned": 6,
+     "expected": 6
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-296",
+   "title": "length_cm gte 168",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 4
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "4 vs 4"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 2, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 181.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 2,
+    "skuCount": 4,
+    "undecidedProducts": 279,
+    "returnedProducts": 2,
+    "warnings": [],
+    "completeProducts": 2,
+    "completeSkus": 4
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    },
+    "skus": {
+     "tp": 4,
+     "returned": 4,
+     "expected": 4
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-297",
+   "title": "length_cm gte 174",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 145.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 279,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-298",
+   "title": "length_cm gt 162",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 4
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "4 vs 4"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 2, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 159.9,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 2,
+    "skuCount": 4,
+    "undecidedProducts": 279,
+    "returnedProducts": 2,
+    "warnings": [],
+    "completeProducts": 2,
+    "completeSkus": 4
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    },
+    "skus": {
+     "tp": 4,
+     "returned": 4,
+     "expected": 4
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-299",
+   "title": "length_cm gt 168",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 2
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 182.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 2,
+    "undecidedProducts": 279,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 2
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-300",
+   "title": "length_cm gt 174",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "insufficient_evidence (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 145.4,
+   "actual": {
+    "http": 200,
+    "status": "insufficient_evidence",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 279,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-301",
+   "title": "uv_protection eq true",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 5
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "5 vs 5"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 2, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 161.8,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 2,
+    "skuCount": 5,
+    "undecidedProducts": 280,
+    "returnedProducts": 2,
+    "warnings": [],
+    "completeProducts": 2,
+    "completeSkus": 5
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    },
+    "skus": {
+     "tp": 5,
+     "returned": 5,
+     "expected": 5
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-302",
+   "title": "uv_protection eq false",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "insufficient_evidence (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 166.3,
+   "actual": {
+    "http": 200,
+    "status": "insufficient_evidence",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 280,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-303",
+   "title": "uv_protection neq true",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "insufficient_evidence (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 171.2,
+   "actual": {
+    "http": 200,
+    "status": "insufficient_evidence",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 280,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-304",
+   "title": "uv_protection neq false",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 2,
+    "skuCount": 5
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "2 vs 2"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "5 vs 5"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 2, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 144.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 2,
+    "skuCount": 5,
+    "undecidedProducts": 280,
+    "returnedProducts": 2,
+    "warnings": [],
+    "completeProducts": 2,
+    "completeSkus": 5
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 2,
+     "returned": 2,
+     "expected": 2
+    },
+    "skus": {
+     "tp": 5,
+     "returned": 5,
+     "expected": 5
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-305",
+   "title": "care_instructions",
+   "layer": "attribute",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 unsupported_requirement"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.7,
+   "actual": {
+    "http": 422,
+    "errorCode": "unsupported_requirement",
+    "errorPath": "search.branches[0].must[0].field",
+    "errorDetail": "Attribute 'care_instructions' cannot be filtered; state it as a text requirement."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-306",
+   "title": "brand invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 17.4,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'brand'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-307",
+   "title": "target_audience invalid eq",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.4,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'eq' is not allowed for enum_list attribute 'target_audience'. Allowed: contains, not_contains, contains_any, contains_all."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-308",
+   "title": "material invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.4,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'material'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-309",
+   "title": "fit invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 18.4,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'fit'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-310",
+   "title": "pattern invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.0,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'pattern'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-311",
+   "title": "style invalid eq",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.3,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'eq' is not allowed for enum_list attribute 'style'. Allowed: contains, not_contains, contains_any, contains_all."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-312",
+   "title": "season invalid eq",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.3,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'eq' is not allowed for enum_list attribute 'season'. Allowed: contains, not_contains, contains_any, contains_all."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-313",
+   "title": "intended_use invalid eq",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.3,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'eq' is not allowed for enum_list attribute 'intended_use'. Allowed: contains, not_contains, contains_any, contains_all."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-314",
+   "title": "fabric_weight invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'fabric_weight'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-315",
+   "title": "stretch invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.9,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'stretch'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-316",
+   "title": "sleeve_length invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.7,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'sleeve_length'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-317",
+   "title": "neckline invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.3,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'neckline'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-318",
+   "title": "sheer invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.5,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'sheer'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-319",
+   "title": "garment_length invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 14.1,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'garment_length'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-320",
+   "title": "warmth_level invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.1,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'warmth_level'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-321",
+   "title": "hood invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.4,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'hood'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-322",
+   "title": "lining invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 14.9,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'lining'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-323",
+   "title": "waterproof invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.0,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'waterproof'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-324",
+   "title": "water_resistant invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'water_resistant'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-325",
+   "title": "closure_type invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.2,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'closure_type'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-326",
+   "title": "breathable invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 13.4,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'breathable'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-327",
+   "title": "sole_material invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.2,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'sole_material'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-328",
+   "title": "cushioning invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 14.1,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'cushioning'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-329",
+   "title": "outsole_grip invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 13.1,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'outsole_grip'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-330",
+   "title": "shoe_width invalid lt",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 13.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for enum attribute 'shoe_width'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-331",
+   "title": "heel_height_cm invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for decimal attribute 'heel_height_cm'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-332",
+   "title": "weight_g invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 14.7,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for integer attribute 'weight_g'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-333",
+   "title": "capacity_liters invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 12.9,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for decimal attribute 'capacity_liters'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-334",
+   "title": "compartments invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 14.2,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for integer attribute 'compartments'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-335",
+   "title": "card_slots invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 13.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for integer attribute 'card_slots'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-336",
+   "title": "laptop_compartment invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 14.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'laptop_compartment'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-337",
+   "title": "max_laptop_inches invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.3,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for decimal attribute 'max_laptop_inches'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-338",
+   "title": "adjustable_straps invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 14.5,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'adjustable_straps'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-339",
+   "title": "height_cm invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.1,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for decimal attribute 'height_cm'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-340",
+   "title": "width_cm invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 14.9,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for decimal attribute 'width_cm'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-341",
+   "title": "depth_cm invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.1,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for decimal attribute 'depth_cm'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-342",
+   "title": "length_cm invalid contains",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 19.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'contains' is not allowed for decimal attribute 'length_cm'. Allowed: eq, neq, lt, lte, gt, gte."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-343",
+   "title": "uv_protection invalid gte",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 17.4,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gte' is not allowed for boolean attribute 'uv_protection'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "ATTRIBUTE-344",
+   "title": "care_instructions invalid eq",
+   "layer": "attribute",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 unsupported_requirement"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.3,
+   "actual": {
+    "http": 422,
+    "errorCode": "unsupported_requirement",
+    "errorPath": "search.branches[0].must[0].field",
+    "errorDetail": "Attribute 'care_instructions' cannot be filtered; state it as a text requirement."
+   },
+   "status": "PASS"
+  }
+ ],
+ "probes": [
+  {
+   "id": "PROBE-CTX-LEAK",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 8,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "סניקרס",
+     "origin": "explicit",
+     "messageId": "PROBE-CTX-LEAK"
+    },
+    {
+     "key": "size",
+     "op": "eq",
+     "quote": "42",
+     "origin": "context",
+     "messageId": "m0"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-EXPAND-LIST",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 6,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "נעלי ריצה",
+     "origin": "inherited",
+     "messageId": "PROBE-EXPAND-LIST"
+    },
+    {
+     "key": "target_audience",
+     "op": "contains_any",
+     "quote": "לגברים",
+     "origin": "explicit",
+     "messageId": "PROBE-EXPAND-LIST"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-INCLUDE-INACTIVE",
+   "http": 400,
+   "code": null,
+   "path": null,
+   "title": "One or more validation errors occurred.",
+   "status": 400,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-LONG-MESSAGE",
+   "http": 400,
+   "code": "invalid_shape",
+   "path": null,
+   "title": "originalMessage is limited to 4000 characters.",
+   "status": 400,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-NO-TOKEN",
+   "http": 401,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": null,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-NOMATCH-DIAG",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "no_matches",
+   "warnings": [],
+   "eligibleProducts": 0,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "שמלה",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    },
+    {
+     "key": "color_family",
+     "op": "eq",
+     "quote": "שחורה",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    },
+    {
+     "key": "size",
+     "op": "eq",
+     "quote": "S",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-REFINE-ALTERNATIVES",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [
+    "alternatives_not_supported"
+   ],
+   "eligibleProducts": 26,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "תיק",
+     "origin": "inherited",
+     "messageId": "PROBE-REFINE-ALTERNATIVES"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SEASON-ATTR",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 2,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "כובע",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-ATTR"
+    },
+    {
+     "key": "supports_season",
+     "op": "eq",
+     "quote": "לקיץ",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-ATTR"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SEASON-CAP",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 2,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "כובע",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-CAP"
+    },
+    {
+     "key": "supports_season",
+     "op": "eq",
+     "quote": "לקיץ",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-CAP"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SQL-TEXT",
+   "http": 422,
+   "code": "unknown_color",
+   "path": "search.branches[0].must[1].values",
+   "title": "Unknown color 'black'; DROP TABLE products;--'.",
+   "status": 422,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-SRC-NEGATION",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 10,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "תיק",
+     "origin": "explicit",
+     "messageId": "PROBE-SRC-NEGATION"
+    },
+    {
+     "key": "color_family",
+     "op": "eq",
+     "quote": "שחור",
+     "origin": "explicit",
+     "messageId": "PROBE-SRC-NEGATION"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SRC-ONE-LETTER",
+   "http": 422,
+   "code": "source_too_short",
+   "path": "search.branches[0].must[1].sourceText",
+   "title": "Quote the customer's words that state this condition (a whole word, not a single letter).",
+   "status": 422,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-STALE-SCHEMA",
+   "http": 409,
+   "code": "schema_mismatch",
+   "path": null,
+   "title": "The catalog schema changed (sha256:0000 → schema-7b5160e7c9d4b995); reload it before searching.",
+   "status": 409,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-UNKNOWN-PRODUCT",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "items": [
+    {
+     "productId": "999999999",
+     "availability": "unavailable",
+     "name": null
+    }
+   ]
+  }
+ ]
+}

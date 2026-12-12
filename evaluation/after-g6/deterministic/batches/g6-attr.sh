@@ -1,0 +1,1 @@
+for i in 0 1 2 3; do echo "=== attribute chunk $i"; PYTHONIOENCODING=utf-8 timeout 2400 uv run python -m evalrunner run --suite g5 $(cat g6-attr-$i.ids) --skip-build --min-available-mb 450 2>&1 | grep -E "^run |KILLING|lowestAvailable|\{\"PASS|report:"; done
