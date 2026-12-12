@@ -251,6 +251,33 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         Assert.Equal("ושל השני?", sent.Message);
     }
 
+    /// <summary>The exact public JSON (docs/ANGULAR_API_HANDOFF.md): field names are the contract with the client.</summary>
+    [Fact]
+    public async Task The_public_json_has_exactly_the_documented_fields()
+    {
+        using var client = _factory.CreateClient();
+        var created = JsonDocument.Parse(await (await client.PostAsync("/api/conversations", null, Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
+        Assert.Equal(["createdAt", "id", "messages", "updatedAt"], Names(created));
+        var id = created.GetProperty("id").GetGuid();
+
+        var turn = JsonDocument.Parse(await (await SendAsync(client, id, "m-1", "נעלי ספורט", Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
+        Assert.Equal(["assistantMessage", "conversationId", "userMessage"], Names(turn));
+        string[] message = ["clientMessageId", "createdAt", "id", "kind", "products", "resultStatus", "role", "text", "verification"];
+        Assert.Equal(message, Names(turn.GetProperty("userMessage")));
+        Assert.Equal(message, Names(turn.GetProperty("assistantMessage")));
+        var card = turn.GetProperty("assistantMessage").GetProperty("products")[0];
+        Assert.Equal(["category", "colorName", "effectivePrice", "image", "matchClass", "nameHe", "onSale", "productId", "productSlug",
+            "regularPrice", "sizeLabel", "sku", "variantId"], Names(card));
+        Assert.Equal(["altText", "url"], Names(card.GetProperty("image")));
+
+        var missing = JsonDocument.Parse(await (await client.GetAsync($"/api/conversations/{Guid.NewGuid()}", Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
+        Assert.Equal("conversation_not_found", missing.GetProperty("code").GetString());
+        Assert.False(string.IsNullOrEmpty(missing.GetProperty("correlationId").GetString()));
+        Assert.Equal(404, missing.GetProperty("status").GetInt32());
+    }
+
+    private static string[] Names(JsonElement e) => e.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal).ToArray();
+
     private static AiProductCard Card(string productId, string name) =>
         new(productId, $"p-{productId}", name, "sneakers", "199.90", null, "structured_pass", $"v{productId}", $"SKU-{productId}", "לבן", "38");
 
