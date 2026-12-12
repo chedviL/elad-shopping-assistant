@@ -35,6 +35,8 @@ public sealed class PostgresFixture : IAsyncLifetime
             p.HostConfig.MemorySwap = 512L * 1024 * 1024; // no swap beyond the cap
         })
         .WithLabel("elad-shopping.dev", "1")
+        // Under scripts/run-guarded.ps1: the guard's per-run label, so an aborted run removes exactly its own databases.
+        .WithLabel("elad-shopping.run", Environment.GetEnvironmentVariable("ELAD_GUARD_RUN") ?? "none")
         .Build();
 
     private readonly ConcurrentDictionary<string, Lazy<Task<CatalogDatabase>>> _catalogDatabases = new();

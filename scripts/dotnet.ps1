@@ -41,7 +41,13 @@ if (Test-Path "${repo}\catalog-data") { $catalogMount = @('-v', "${repo}\catalog
 # the G3 real-embedding tests must run (a missing or broken file fails them instead of skipping).
 if (Test-Path "${repo}\catalog-data\embeddings\r2.2-documents.gemini-embedding-2.768.task-prefix-v1.json") { $catalogMount += @('-e', 'REQUIRE_R22_EMBEDDINGS=1') }
 
-docker run --rm @catalogMount `
+# Under scripts/run-guarded.ps1 the container also carries the guard's per-run label, so an aborted run stops
+# exactly this container (and nothing else).
+$runLabel = @()
+# The id also goes into the container, so Testcontainers labels the test databases with it.
+if ($env:ELAD_GUARD_RUN) { $runLabel = @('--label', "elad-shopping.run=$($env:ELAD_GUARD_RUN)", '-e', 'ELAD_GUARD_RUN') }
+
+docker run --rm @catalogMount @runLabel `
     --memory 2g --memory-swap 2g `
     --label elad-shopping.dev=1 `
     -v "${repo}\backend:/src/backend" `
