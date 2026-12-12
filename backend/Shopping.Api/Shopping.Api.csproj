@@ -2,6 +2,8 @@
   <!-- API: HTTP surface, auth, middleware and the composition root. -->
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <!-- Needed only by the dotnet-ef tool at design time (migrations). -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>

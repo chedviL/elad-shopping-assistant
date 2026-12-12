@@ -245,6 +245,8 @@ async def test_search_then_answer_uses_the_real_result_and_returns_the_new_activ
     }  # fmt: skip
     assert "11" not in str(view["products"])  # no raw database ids for the model
     assert response.products[0].product_id == "11" and response.products[0].effective_price == "279.90"
+    assert response.displayed_list == "replace"  # a newly shown search list becomes the reference list
+    assert {"checks", "finalize", "audit"} <= set(response.trace.grounding["timingsMs"])  # per-stage timing
     assert (
         response.active_search == SEARCH_ARGS
     )  # nulls stripped, kept by the caller as the next activeSearch
@@ -261,6 +263,27 @@ async def test_greeting_needs_no_tool_and_no_database_call() -> None:
     response = await turn(make(llm, dotnet), "שלום")
     assert response.reply_kind == "respond" and dotnet.calls == [] and response.products == []
     assert response.verification == "not_required" and llm.audit_messages == []  # no store facts, no audit
+    assert len(response.trace.llm_calls) == 1 and response.displayed_list == "keep"
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["המשלוח אצלנו חינם לכל הארץ.", "אפשר להחזיר כל פריט תוך 30 יום.", "יש לנו מגוון גדול של תיקים.", "זה עולה פחות ממה שחשבת."],
+)
+async def test_a_conversational_reply_with_a_store_fact_or_policy_still_goes_to_the_audit(text: str) -> None:
+    """The critic is skipped only for pure conversation; store facts and policies have no tool behind them."""
+    dotnet = StubDotnet()
+    llm = ScriptedLlm(final(respond(text)))
+    await turn(make(llm, dotnet), "שאלה")
+    assert len(llm.audit_messages) == 1 and dotnet.calls == []
+
+
+async def test_a_thank_you_keeps_the_active_search_and_the_list_the_customer_can_refer_to() -> None:
+    dotnet = StubDotnet()
+    llm = ScriptedLlm(final(respond("בשמחה! אם תרצו, אפשר לבדוק עוד משהו.")))
+    response = await turn(make(llm, dotnet), "תודה", active_search=SEARCH_ARGS, displayed_products=DISPLAYED)
+    assert dotnet.calls == [] and len(response.trace.llm_calls) == 1 and llm.audit_messages == []
+    assert response.active_search == SEARCH_ARGS and response.displayed_list == "keep"
 
 
 # ------------------------------------------------------------------------------------------------ validation
@@ -291,6 +314,19 @@ async def test_business_validation_error_from_dotnet_goes_back_to_the_model_with
     error = llm.received[1][0].response["error"]
     assert error == {"code": "unknown_code", "message": "Unknown category", "recoverable": True,
                      "path": "search.branches[0].must[0].values[0]"}  # fmt: skip
+
+
+async def test_contradictory_conditions_end_in_a_natural_question_not_an_error() -> None:
+    """Product decision S3: the internal 422 stays; the customer gets the model's plain explanation."""
+    rejected = DotnetToolError("422", 422, "contradiction", "search.branches[0]", "color eq black and eq white")
+    dotnet = StubDotnet(search=[rejected])
+    question = "ביקשת גם שחור וגם לבן לאותו פריט. איזה מהם להשאיר?"
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS), final(respond(question, action="clarify")))
+    response = await turn(make(llm, dotnet), "תיק שחור לבן")
+    assert llm.received[1][0].response["error"]["code"] == "contradiction"
+    assert llm.received[1][0].response["error"]["recoverable"] is True
+    assert response.reply_kind == "clarify" and response.text == question and response.products == []
+    assert "If the store answers that conditions contradict" in llm.started["system"]
 
 
 async def test_unknown_tool_is_rejected_without_execution() -> None:
@@ -325,7 +361,7 @@ async def test_provider_failure_after_a_verified_search_returns_labelled_structu
     llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
     response = await turn(make(llm, dotnet))
     assert response.reply_kind == "fallback" and response.result_status == "incomplete_search"
-    assert "לפי התנאים שזוהו" in response.text and "279.90 ₪" in response.text
+    assert "שעומד בתנאים שזיהיתי" in response.text and "279.90 ₪" in response.text
     assert response.verification == "fallback"
     assert response.products[0].product_id == "11"
 
@@ -334,7 +370,10 @@ async def test_fallback_never_shows_products_when_a_text_requirement_is_pending(
     dotnet = StubDotnet(search=[search_result(text_pending=True)])
     llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
     response = await turn(make(llm, dotnet))
-    assert response.text == FALLBACK_TEXT and response.products == []
+    # G5-F8 / review C6: no products, and an honest sentence about what could not be verified — not a
+    # generic "something went wrong".
+    assert response.products == [] and response.text != FALLBACK_TEXT
+    assert "לא הצלחתי לאמת" in response.text and "לא אציג אותם כהתאמה" in response.text
 
 
 async def test_a_reply_outside_the_frame_is_never_shown_as_an_answer() -> None:
@@ -449,6 +488,7 @@ async def test_get_products_resolves_a_position_from_the_trusted_displayed_list(
                                            "position": 2, "origin": "presented"}]  # fmt: skip
     assert "productId" not in llm.started["user"]  # the model sees positions and refs, not ids
     assert response.products[0].product_id == "12"
+    assert response.displayed_list == "keep"  # details of one product never replace "the second one"
 
 
 async def test_a_reference_that_matches_nothing_shown_is_not_guessed() -> None:

@@ -545,6 +545,131 @@ namespace Shopping.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Shopping.Domain.Conversations.Conversation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("MessageCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("message_count");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("owner_id");
+
+                    b.Property<string>("StateJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("state_json");
+
+                    b.Property<string>("TurnClientMessageId")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("turn_client_message_id");
+
+                    b.Property<Guid?>("TurnLockToken")
+                        .HasColumnType("uuid")
+                        .HasColumnName("turn_lock_token");
+
+                    b.Property<DateTimeOffset?>("TurnLockedUntil")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("turn_locked_until");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("integer")
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_conversations");
+
+                    b.HasIndex("OwnerId", "UpdatedAt")
+                        .HasDatabaseName("ix_conversations_owner_id_updated_at");
+
+                    b.ToTable("conversations", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_conversations_lock_complete", "(turn_lock_token IS NULL) = (turn_locked_until IS NULL)");
+
+                            t.HasCheckConstraint("ck_conversations_owner_not_blank", "btrim(owner_id) <> ''");
+
+                            t.HasCheckConstraint("ck_conversations_state_object", "state_json IS NULL OR jsonb_typeof(state_json) = 'object'");
+                        });
+                });
+
+            modelBuilder.Entity("Shopping.Domain.Conversations.ConversationMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ClientMessageId")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("client_message_id");
+
+                    b.Property<Guid>("ConversationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("conversation_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("ResponseJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("response_json");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("role");
+
+                    b.Property<int>("SequenceNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence_number");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("text");
+
+                    b.HasKey("Id")
+                        .HasName("pk_conversation_messages");
+
+                    b.HasIndex("ConversationId", "ClientMessageId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_conversation_messages_conversation_id_client_message_id")
+                        .HasFilter("client_message_id IS NOT NULL");
+
+                    b.HasIndex("ConversationId", "SequenceNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_conversation_messages_conversation_id_sequence_number");
+
+                    b.ToTable("conversation_messages", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_conversation_messages_response_object", "response_json IS NULL OR jsonb_typeof(response_json) = 'object'");
+
+                            t.HasCheckConstraint("ck_conversation_messages_role", "role IN ('user', 'assistant')");
+
+                            t.HasCheckConstraint("ck_conversation_messages_role_fields", "(role = 'user' AND client_message_id IS NOT NULL AND response_json IS NULL) OR (role = 'assistant' AND client_message_id IS NULL AND response_json IS NOT NULL)");
+
+                            t.HasCheckConstraint("ck_conversation_messages_sequence_positive", "sequence_number >= 1");
+                        });
+                });
+
             modelBuilder.Entity("Shopping.Domain.Search.ProductSearchDocument", b =>
                 {
                     b.Property<long>("ProductId")
@@ -801,6 +926,16 @@ namespace Shopping.Infrastructure.Persistence.Migrations
                     b.Navigation("Color");
 
                     b.Navigation("Size");
+                });
+
+            modelBuilder.Entity("Shopping.Domain.Conversations.ConversationMessage", b =>
+                {
+                    b.HasOne("Shopping.Domain.Conversations.Conversation", null)
+                        .WithMany()
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_conversation_messages_conversation_id");
                 });
 
             modelBuilder.Entity("Shopping.Domain.Search.ProductSearchDocument", b =>

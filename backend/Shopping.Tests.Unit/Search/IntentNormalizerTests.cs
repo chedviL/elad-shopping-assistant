@@ -23,7 +23,8 @@ public sealed class IntentNormalizerTests
             C("effective_price", "lte", "300.00"));
 
         var r = Assert.Single(intent.Branches).Requirements;
-        Assert.Equal(["category", "color", "material", "effective_price"], r.Select(x => x.Key));
+        // "שחור" is a general color: the whole black family (product decision S5).
+        Assert.Equal(["category", "color_family", "material", "effective_price"], r.Select(x => x.Key));
         Assert.Equal(["product", "sku", "product", "sku"], r.Select(x => x.Scope));
         Assert.Equal("eq", r[0].Operator); // in with one value is eq
         Assert.Equal(300.00m, r[3].Value.AsDecimal());
@@ -53,7 +54,8 @@ public sealed class IntentNormalizerTests
     [Fact]
     public void Exact_duplicates_collapse_and_nothing_else_is_dropped()
     {
-        var intent = Normalize(C("color", "eq", "black"), C("color", "in", "black"), C("attribute.waterproof", "eq", "TRUE"));
+        // An exact shade (navy), so the clause stays "color" (a general color would become its family, decision S5).
+        var intent = Normalize(C("color", "eq", "navy"), C("color", "in", "navy"), C("attribute.waterproof", "eq", "TRUE"));
         Assert.Equal(["color", "waterproof"], intent.Branches[0].Requirements.Select(r => r.Key));
         Assert.True(intent.Branches[0].Requirements[1].Value.AsBoolean());
     }
@@ -229,6 +231,111 @@ public sealed class IntentNormalizerTests
         // Without water_resistant in the Registry the capability is not offered at all.
         var missingInput = Normalizer(Snapshot(withLightRainInputs: false));
         Rejects("unknown_field", () => missingInput.Normalize(Args(C("capability.supports_light_rain", "eq", "true")), null, null));
+    }
+
+    // ---- final round (evaluation G5-F2/S6, F-1/S2, G5-F10) ----
+
+    private static NormalizedIntent FromMessage(string message, params WireClause[] must) =>
+        Normalizer().Normalize(Args(must), "m1", message);
+
+    [Fact]
+    public void Season_contains_means_suits_the_season_and_includes_all_season_products()
+    {
+        // "כובע לקיץ": attribute.season contains summer and capability.supports_season summer are one requirement now.
+        var viaAttribute = Normalize(C("attribute.season", "contains", "summer")).Branches[0].Requirements[0];
+        var viaCapability = Normalize(C("capability.supports_season", "eq", "summer")).Branches[0].Requirements[0];
+        Assert.Equal(("derived", "supports_season", "eq", "summer"),
+            (viaAttribute.Scope, viaAttribute.Key, viaAttribute.Operator, (string)viaAttribute.Value.Value!));
+        Assert.Equal((viaCapability.Key, viaCapability.Operator), (viaAttribute.Key, viaAttribute.Operator));
+        var plan = SearchPlan.Create(Normalize(C("attribute.season", "contains", "summer")), Snapshot());
+        Assert.Equal("verified", EligibilityEvaluator.Evaluate(viaAttribute, plan, Product("""{"season":["all_season"]}"""), Variant()).Status);
+        Assert.Equal("verified", EligibilityEvaluator.Evaluate(viaAttribute, plan, Product("""{"season":["summer"]}"""), Variant()).Status);
+        Assert.NotEqual("verified", EligibilityEvaluator.Evaluate(viaAttribute, plan, Product("""{"season":["winter"]}"""), Variant()).Status);
+        // The exact tag is still available when the customer asks for it.
+        var exact = Normalize(C("attribute.season", "contains", "all_season")).Branches[0].Requirements[0];
+        Assert.Equal(("season", "contains"), (exact.Key, exact.Operator));
+    }
+
+    [Fact]
+    public void Size_neq_is_allowed_with_one_value_and_a_sku_without_a_size_is_unknown()
+    {
+        var r = Normalize(C("size", "neq", "footwear_eu:38")).Branches[0].Requirements[0];
+        Assert.Equal(("size", "neq"), (r.Key, r.Operator));
+        Rejects("invalid_value", () => Normalize(C("size", "neq", "footwear_eu:38", "footwear_eu:39")));
+        var plan = SearchPlan.Create(Normalize(C("size", "neq", "footwear_eu:38")), Snapshot());
+        var product = Product("{}");
+        Assert.Equal("verified", EligibilityEvaluator.Evaluate(r, plan, product, Variant(sizeSystem: "footwear_eu", sizeLabel: "40")).Status);
+        Assert.Equal("contradicted", EligibilityEvaluator.Evaluate(r, plan, product, Variant(sizeSystem: "footwear_eu", sizeLabel: "38")).Status);
+        Assert.Equal("unknown", EligibilityEvaluator.Evaluate(r, plan, product, Variant()).Status); // no size: never "not 38"
+        Rejects("contradiction", () => Normalize(C("size", "eq", "footwear_eu:38"), C("size", "neq", "footwear_eu:38")));
+    }
+
+    // ---- product decisions S1 / S5 ----
+
+    [Fact]
+    public void A_general_color_means_its_whole_family_and_an_exact_shade_stays_exact()
+    {
+        // "תיק כחול": blue is the family's base color, so every shade of blue matches (navy, royal blue ...).
+        var general = Normalize(C("color", "eq", "blue")).Branches[0].Requirements[0];
+        Assert.Equal(("sku", "color_family", "eq", "blue"), (general.Scope, general.Key, general.Operator, (string)general.Value.Value!));
+        var plan = SearchPlan.Create(Normalize(C("color", "eq", "blue")), Snapshot());
+        Assert.Equal("verified", EligibilityEvaluator.Evaluate(general, plan, Product("{}"), Variant("navy", "blue")).Status);
+        Assert.Equal("contradicted", EligibilityEvaluator.Evaluate(general, plan, Product("{}"), Variant("red", "red")).Status);
+
+        // "נייבי" is a shade: exact.
+        Assert.Equal("color", Normalize(C("color", "eq", "navy")).Branches[0].Requirements[0].Key);
+        // Several general colors: their families. A list that names a shade stays exact as a whole.
+        Assert.Equal("color_family", Normalize(C("color", "in", "blue", "white")).Branches[0].Requirements[0].Key);
+        Assert.Equal("color", Normalize(C("color", "in", "navy", "white")).Branches[0].Requirements[0].Key);
+        // "לא כחול" excludes the whole family.
+        var not = Normalize(C("color", "neq", "blue")).Branches[0].Requirements[0];
+        Assert.Equal(("color_family", "neq"), (not.Key, not.Operator));
+        // An explicit request for that exact shade is kept.
+        var exact = FromMessage("תיק בדיוק בכחול הזה", new WireClause("color", "eq", ["blue"], "בדיוק בכחול")).Branches[0].Requirements[0];
+        Assert.Equal("color", exact.Key);
+    }
+
+    [Fact]
+    public void Numeric_in_is_not_added_and_the_rejection_says_how_to_use_or()
+    {
+        var price = Rejects("invalid_operator", () => Normalize(C("effective_price", "in", "100", "200")));
+        Assert.Contains("OR", price.Message);
+        // The same condition as OR branches is valid.
+        var or = Normalizer().Normalize(new SearchArguments([
+            new WireBranch([C("category", "eq", "bags"), C("effective_price", "eq", "100")]),
+            new WireBranch([C("category", "eq", "bags"), C("effective_price", "eq", "200")]),
+        ]), "m1", null);
+        Assert.Equal(2, or.Branches.Count);
+    }
+
+    [Fact]
+    public void A_quote_must_be_a_word_and_must_support_the_value()
+    {
+        // PROBE-SRC-ONE-LETTER: "ב" appears in almost every Hebrew message.
+        Rejects("source_too_short", () => FromMessage("תיק בצבע אדום", new WireClause("color", "eq", ["black"], "ב")));
+        // A size label as the whole quote is fine ("L", "38").
+        Assert.Single(FromMessage("חולצה L", new WireClause("size", "eq", ["clothing_alpha:L"], "L")).Branches[0].Requirements);
+        // The size digits must be in the quote: a size cannot come from unrelated words.
+        Rejects("source_mismatch", () => FromMessage("סניקרס במידה 42", new WireClause("size", "eq", ["footwear_eu:38"], "במידה")));
+        Assert.Single(FromMessage("סניקרס במידה 42", new WireClause("size", "eq", ["footwear_eu:42"], "במידה 42")).Branches[0].Requirements);
+    }
+
+    [Theory]
+    [InlineData("תיק לא שחור", "לא שחור")]
+    [InlineData("תיק בלי שחור", "בלי שחור")]
+    [InlineData("תיק בכל צבע חוץ משחור", "חוץ משחור")]
+    public void A_negated_quote_cannot_become_a_positive_color(string message, string quote)
+    {
+        Rejects("negated_source", () => FromMessage(message, new WireClause("color", "eq", ["black"], quote)));
+        Assert.Single(FromMessage(message, new WireClause("color", "neq", ["black"], quote)).Branches[0].Requirements);
+    }
+
+    [Fact]
+    public void A_negated_dominant_attribute_still_maps_to_its_positive_value()
+    {
+        // Prompt rule 2: "בלי שרוכים" maps to the closure attribute; negation words only block positive color/size/brand.
+        var intent = FromMessage("מעיל בלי קפוצ'ון", new WireClause("attribute.hood", "eq", ["false"], "בלי קפוצ'ון"));
+        Assert.Single(intent.Branches[0].Requirements);
     }
 
     [Fact]

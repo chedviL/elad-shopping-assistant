@@ -61,7 +61,13 @@ if ($env:ELAD_EVAL_LIVE_PORT) {
     $catalogMount += @('-p', "127.0.0.1:$($env:ELAD_EVAL_LIVE_PORT):$($env:ELAD_EVAL_LIVE_PORT)", '-e', "EVAL_LIVE_PORT=$($env:ELAD_EVAL_LIVE_PORT)")
 }
 
-docker run --rm @catalogMount `
+# Under scripts/run-guarded.ps1 the container also carries the guard's per-run label, so an aborted run stops
+# exactly this container (and nothing else).
+$runLabel = @()
+# The id also goes into the container, so Testcontainers labels the test databases with it.
+if ($env:ELAD_GUARD_RUN) { $runLabel = @('--label', "elad-shopping.run=$($env:ELAD_GUARD_RUN)", '-e', 'ELAD_GUARD_RUN') }
+
+docker run --rm @catalogMount @runLabel `
     --memory 2g --memory-swap 2g `
     --label $containerLabel `
     -v "${repo}\backend:/src/backend" `

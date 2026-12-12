@@ -149,8 +149,15 @@ public sealed class R22SearchTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Exact_color_is_the_default_and_family_is_an_explicit_wider_question()
+    public async Task A_named_shade_is_exact_and_a_general_color_is_its_whole_family()
     {
+        // Product decision S5: "כחול" = every blue; R2.2 has blue-family bags but no bag with the exact code blue.
+        var (blue, blueExpected) = await Check([C("category", "eq", "bags"), C("color", "eq", "blue")]);
+        var (blueFamily, blueFamilyExpected) = await Check([C("category", "eq", "bags"), C("color_family", "eq", "blue")]);
+        Assert.Equal(blueFamilyExpected.Eligible.Keys.Order(), blueExpected.Eligible.Keys.Order());
+        Assert.Equal(blueFamily.Coverage.StructuredEligibleProducts, blue.Coverage.StructuredEligibleProducts);
+        Assert.True(blue.Coverage.StructuredEligibleProducts > 0);
+
         var (navy, navyExpected) = await Check([C("category", "eq", "clothing"), C("color", "eq", "navy")]);
         var (blues, bluesExpected) = await Check([C("category", "eq", "clothing"), C("color_family", "eq", "blue")]);
         Assert.True(bluesExpected.Variants > navyExpected.Variants);
@@ -162,14 +169,34 @@ public sealed class R22SearchTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Size_negation_and_season_suitability_match_the_independent_oracle()
+    {
+        // F-1 / S2: "not size 38" keeps only SKUs that have a size other than 38 (unsized SKUs are unknown).
+        var (notThirtyEight, expected) = await Check([C("category", "eq", "sneakers"), C("size", "neq", "footwear_eu:38")]);
+        Assert.True(expected.Products > 0);
+        Assert.All(notThirtyEight.Candidates.SelectMany(c => c.MatchingVariants), v => Assert.NotEqual("38", v.Size!.Label));
+        // S6 / HO4: "a hat for summer" includes all-season hats, by either route.
+        var (viaAttribute, attributeExpected) = await Check([C("category", "eq", "hats"), C("attribute.season", "contains", "summer")]);
+        var (viaCapability, capabilityExpected) = await Check([C("category", "eq", "hats"), C("capability.supports_season", "eq", "summer")]);
+        Assert.Equal(capabilityExpected.Eligible.Keys.ToHashSet(), attributeExpected.Eligible.Keys.ToHashSet());
+        Assert.Equal(viaCapability.Coverage.StructuredEligibleProducts, viaAttribute.Coverage.StructuredEligibleProducts);
+        Assert.True(attributeExpected.Products > 0);
+    }
+
+    [Fact]
     public async Task Or_branches_keep_color_and_size_paired_per_branch()
     {
         var (result, expected) = await Check(
             [C("category", "eq", "clothing"), C("color", "eq", "red"), C("size", "eq", "clothing_alpha:M")],
             [C("category", "eq", "clothing"), C("color", "eq", "blue"), C("size", "eq", "clothing_alpha:L")]);
         Assert.True(expected.Products > 0);
+        // "red" and "blue" are general colors, so each branch means its color family (decision S5): navy L is a blue L.
         foreach (var v in result.Candidates.SelectMany(c => c.MatchingVariants))
-            Assert.True(v is { ColorCode: "red", Size.Label: "M" } or { ColorCode: "blue", Size.Label: "L" }, $"{v.Sku} mixes the branches");
+        {
+            var family = _oracle.ColorFamilies[v.ColorCode!];
+            Assert.True((family, v.Size!.Label) is ("red", "M") or ("blue", "L"), $"{v.Sku} mixes the branches");
+        }
+        Assert.Equal(expected.Products, result.Coverage.StructuredEligibleProducts);
     }
 
     [Fact]

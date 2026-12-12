@@ -1,0 +1,181 @@
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Shopping.Application.Abstractions;
+using Shopping.Application.Common;
+using Shopping.Domain.Conversations;
+
+namespace Shopping.Application.Conversations;
+
+public sealed class ConversationOptions
+{
+    public const string SectionName = "Conversations";
+
+    /// <summary>How long a claimed turn blocks the conversation if the instance dies mid-turn (then it can be claimed again).</summary>
+    public int TurnLockSeconds { get; set; } = 90;
+}
+
+/// <summary>
+/// The public chat use cases. The browser sends only its message and an idempotency id; everything the AI needs between
+/// turns (recent messages, the active search, the products shown) is read here from the server, for this owner only.
+/// One turn runs at a time per conversation; a retried send returns the stored turn; no transaction is held during the AI call.
+/// </summary>
+public sealed partial class ConversationService(
+    IConversationStore store, IAiServiceClient ai, TimeProvider clock, ConversationOptions options,
+    IProductImageLookup images, IImageUrlSigner signer)
+{
+    public const int MaxMessageLength = 2000; // the AI service rejects longer messages
+    private const int RecentMessages = 8;     // the AI service accepts at most 8
+    private const int MaxDisplayed = 20;
+
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    public async Task<ConversationDto> CreateAsync(string ownerId, CancellationToken ct)
+    {
+        var conversation = new Conversation(Guid.NewGuid(), ownerId, clock.GetUtcNow());
+        await store.AddAsync(conversation, ct);
+        return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, []);
+    }
+
+    public async Task<ConversationDto?> GetAsync(Guid id, string? ownerId, CancellationToken ct)
+    {
+        if (ownerId is null) return null;
+        var conversation = await store.FindAsync(id, ownerId, ct);
+        if (conversation is null) return null;
+        var messages = await store.MessagesAsync(id, ct);
+        return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, messages.Select(ToDto).ToList());
+    }
+
+    /// <summary>Null = no such conversation for this owner (the caller answers 404, never revealing it exists).</summary>
+    public async Task<TurnDto?> SendAsync(Guid id, string? ownerId, SendMessageRequest request, string correlationId, CancellationToken ct)
+    {
+        var (clientMessageId, text) = Validate(request);
+        if (ownerId is null) return null;
+        var conversation = await store.FindAsync(id, ownerId, ct);
+        if (conversation is null) return null;
+
+        // Idempotent retry: the same client id returns the turn that was already saved.
+        var stored = await store.FindTurnAsync(id, clientMessageId, ct);
+        if (stored is { } done) return new TurnDto(id, ToDto(done.User), ToDto(done.Assistant));
+
+        var now = clock.GetUtcNow();
+        var token = Guid.NewGuid();
+        if (!await store.TryClaimTurnAsync(id, ownerId, token, clientMessageId, now, now.AddSeconds(options.TurnLockSeconds), ct))
+        {
+            var sameMessage = conversation.TurnClientMessageId == clientMessageId;
+            throw new ConflictException(sameMessage ? "turn_in_progress" : "conversation_busy",
+                sameMessage ? "This message is still being answered." : "Another message of this conversation is being answered.");
+        }
+
+        AiChatResponse reply;
+        IReadOnlyList<ConversationMessage> history;
+        ConversationState state;
+        try
+        {
+            history = await store.MessagesAsync(id, ct);
+            state = ConversationState.Parse(conversation.StateJson);
+            reply = await ai.ChatAsync(BuildRequest(clientMessageId, text, history, state), correlationId, ct);
+        }
+        catch
+        {
+            await store.ReleaseTurnAsync(id, token, CancellationToken.None);
+            throw;
+        }
+
+        var savedAt = clock.GetUtcNow();
+        var sequence = conversation.MessageCount + 1;
+        var user = ConversationMessage.FromUser(id, sequence, text, clientMessageId, savedAt);
+        var cards = PublicCards(reply.Products);
+        var snapshot = new StoredReply(reply.ReplyKind, reply.Verification, reply.ResultStatus, cards, await ImagesAsync(cards, ct));
+        var assistant = ConversationMessage.FromAssistant(id, sequence + 1, reply.Text, JsonSerializer.Serialize(snapshot, Json), savedAt);
+        var next = reply.ReplyKind == "technical_error" ? state : state.After(reply, assistant.Id);
+
+        if (!await store.SaveTurnAsync(id, token, conversation.Version, user, assistant, next.ToJson(), savedAt, ct))
+            throw new ConflictException("turn_expired", "The conversation changed while the message was being answered. Please send it again.");
+        return new TurnDto(id, ToDto(user), ToDto(assistant));
+    }
+
+    private static (string ClientMessageId, string Text) Validate(SendMessageRequest request)
+    {
+        var clientMessageId = request.ClientMessageId?.Trim() ?? string.Empty;
+        if (!ClientId().IsMatch(clientMessageId))
+            throw new RequestValidationException("invalid_client_message_id", "clientMessageId must be 1-64 letters, digits or '-'.");
+        var text = request.Text?.Trim() ?? string.Empty;
+        if (text.Length == 0)
+            throw new RequestValidationException("empty_message", "The message is empty.");
+        if (text.Length > MaxMessageLength)
+            throw new RequestValidationException("message_too_long", $"The message is longer than {MaxMessageLength} characters.");
+        return (clientMessageId, text);
+    }
+
+    private static AiChatRequest BuildRequest(string clientMessageId, string text, IReadOnlyList<ConversationMessage> history, ConversationState state)
+    {
+        var recent = history.TakeLast(RecentMessages)
+            .Select(m => new AiRecentMessage(m.Role, Truncate(m.Text, MaxMessageLength), m.Id.ToString("N")))
+            .ToList();
+        return new AiChatRequest(
+            RequestId: $"req-{Guid.NewGuid():N}"[..24],
+            OriginalMessageId: clientMessageId,
+            Message: text,
+            RecentMessages: recent,
+            ActiveSearch: state.ActiveSearch,
+            DisplayedProducts: state.Displayed);
+    }
+
+    private static List<ProductCardDto> PublicCards(IReadOnlyList<AiProductCard>? cards) =>
+        (cards ?? []).Where(c => !string.IsNullOrEmpty(c.NameHe)).Select(c => new ProductCardDto(
+            c.ProductId, c.ProductSlug, c.NameHe!, c.Category, c.VariantId, c.Sku, c.ColorName, c.SizeLabel,
+            c.EffectivePrice, c.RegularPrice, OnSale: c.RegularPrice is not null, c.MatchClass)).ToList();
+
+    /// <summary>Per card, the chosen image of its SKU (stored as a key; the URL is signed on every read).</summary>
+    private async Task<List<CardImage?>> ImagesAsync(List<ProductCardDto> cards, CancellationToken ct)
+    {
+        var ids = cards.Select(c => long.TryParse(c.VariantId, out var v) ? v : (long?)null).ToList();
+        var found = await images.ForVariantsAsync(ids.OfType<long>().Distinct().ToList(), ct);
+        return ids.Select(v => v is { } id && found.TryGetValue(id, out var image) ? image : null).ToList();
+    }
+
+    private MessageDto ToDto(ConversationMessage m)
+    {
+        if (m.Role == ConversationMessage.UserRole)
+            return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, m.ClientMessageId, null, null, null, []);
+        var reply = JsonSerializer.Deserialize<StoredReply>(m.ResponseJson!, Json)!;
+        var products = reply.Products.Select((card, i) =>
+            reply.Images is { } stored && i < stored.Count && stored[i] is { } image
+                ? card with { Image = new ProductImageDto(signer.Sign(image.StorageKey), image.AltText) }
+                : card with { Image = null }).ToList();
+        return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, null, reply.Kind, reply.Verification, reply.ResultStatus, products);
+    }
+
+    private static string Truncate(string text, int max) => text.Length > max ? text[..max] : text;
+
+    [GeneratedRegex("^[A-Za-z0-9-]{1,64}$")]
+    private static partial Regex ClientId();
+
+    /// <summary>The public snapshot stored with an assistant message (what the customer saw).</summary>
+    private sealed record StoredReply(
+        string Kind, string Verification, string? ResultStatus, List<ProductCardDto> Products, List<CardImage?>? Images = null);
+
+    /// <summary>Server-side context between turns. Never sent to the browser.</summary>
+    private sealed record ConversationState(JsonElement? ActiveSearch, List<AiDisplayedProduct> Displayed)
+    {
+        public static ConversationState Parse(string? json) =>
+            json is null ? new ConversationState(null, []) : JsonSerializer.Deserialize<ConversationState>(json, Json)!;
+
+        /// <summary>
+        /// The active search follows the AI's reply. The products the customer can refer to ("the second one") change
+        /// only when the reply shows a new search list (DisplayedList = "replace"), in the order it was shown; details
+        /// of one product, a thank-you or a reply without cards keep the previous list.
+        /// </summary>
+        public ConversationState After(AiChatResponse reply, Guid assistantMessageId)
+        {
+            var shown = (reply.Products ?? []).Where(p => !string.IsNullOrEmpty(p.NameHe)).Take(MaxDisplayed).ToList();
+            var displayed = shown.Count == 0 || reply.DisplayedList != "replace"
+                ? Displayed
+                : shown.Select((p, i) => new AiDisplayedProduct(i + 1, $"d{i + 1}", p.ProductId, p.VariantId, p.NameHe!, null,
+                    p.EffectivePrice, assistantMessageId.ToString("N"))).ToList();
+            return new ConversationState(reply.ActiveSearch is { ValueKind: JsonValueKind.Object } a ? a : null, displayed);
+        }
+
+        public string ToJson() => JsonSerializer.Serialize(this, Json);
+    }
+}

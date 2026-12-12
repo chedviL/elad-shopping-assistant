@@ -100,8 +100,11 @@ public static class EligibilityEvaluator
                 return variant.ColorFamily is null ? Evaluation.Missing : Codes(r, variant.ColorFamily);
             case SearchFields.Size:
                 // A product without sizes does not carry the requested size: a definite mismatch, not an unknown.
-                if (variant.SizeSystem is null || variant.SizeLabel is null) return Evaluation.Mismatch;
-                return Evaluation.Of(r.Value.AsSizes().Contains(new SizeKey(variant.SizeSystem, variant.SizeLabel)));
+                // For neq it is unknown (spec §7.2: negation only where a size code exists).
+                if (variant.SizeSystem is null || variant.SizeLabel is null)
+                    return r.Operator == "neq" ? Evaluation.Missing : Evaluation.Mismatch;
+                var hasSize = r.Value.AsSizes().Contains(new SizeKey(variant.SizeSystem, variant.SizeLabel));
+                return Evaluation.Of(r.Operator == "neq" ? !hasSize : hasSize);
             case SearchFields.EffectivePrice:
                 return Evaluation.Of(Compare(variant.EffectivePrice, r.Operator, r.Value.AsDecimal()));
             case SearchFields.OnSale:

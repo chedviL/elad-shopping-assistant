@@ -45,7 +45,7 @@ public static class SearchFields
         new(Category, RequirementScopes.Product, ["eq", "in"], "category code; includes visible sub-categories and additional memberships"),
         new(Color, RequirementScopes.Sku, ["eq", "in", "neq"], "exact color code of the SKU"),
         new(ColorFamily, RequirementScopes.Sku, ["eq", "in", "neq"], "color family code (all shades of the family)"),
-        new(Size, RequirementScopes.Sku, ["eq", "in"], "system:label, e.g. footwear_eu:38"),
+        new(Size, RequirementScopes.Sku, ["eq", "in", "neq"], "system:label, e.g. footwear_eu:38"),
         new(EffectivePrice, RequirementScopes.Sku, ["eq", "lt", "lte", "gt", "gte"], "ILS decimal string, at most 2 decimals; sale price when present"),
         new(OnSale, RequirementScopes.Sku, ["eq"], "true | false"),
         new(Quantity, RequirementScopes.Sku, ["eq"], "integer units required from the same SKU (1-100)"),

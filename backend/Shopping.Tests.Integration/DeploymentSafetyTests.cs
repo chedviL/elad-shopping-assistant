@@ -77,4 +77,30 @@ public sealed class DeploymentSafetyTests(PostgresFixture postgres)
         var ex = Assert.ThrowsAny<Exception>(() => factory.CreateClient());
         Assert.Contains("development catalog seed is development-only", ex.ToString());
     }
+    [Fact]
+    public void Production_refuses_to_start_without_google_id_tokens_between_services_or_an_owner_cookie_key()
+    {
+        var safe = new Dictionary<string, string?>
+        {
+            ["Diagnostics:Enabled"] = "false",
+            ["InternalAuth:StaticToken"] = "",
+            ["Database:ApplyMigrationsOnStartup"] = "false",
+        };
+        using (var factory = new ApiFactory(postgres.ConnectionString, environment: "Production", overrides: safe))
+            Assert.Contains("InternalAuth:Mode=google", Assert.ThrowsAny<Exception>(() => factory.CreateClient()).ToString());
+
+        var google = new Dictionary<string, string?>(safe)
+        {
+            ["InternalAuth:Mode"] = "google",
+            ["InternalAuth:Google:Audience"] = "https://api.example.test",
+            ["InternalAuth:Google:AllowedServiceAccount"] = "ai@example.iam.gserviceaccount.com",
+        };
+        using (var factory = new ApiFactory(postgres.ConnectionString, environment: "Production", overrides: google))
+            Assert.Contains("AiService:AuthMode=google", Assert.ThrowsAny<Exception>(() => factory.CreateClient()).ToString());
+
+        google["AiService:AuthMode"] = "google";
+        google["AiService:Audience"] = "https://ai.example.test";
+        using (var factory = new ApiFactory(postgres.ConnectionString, environment: "Production", overrides: google))
+            Assert.Contains("OwnerCookieKey is required", Assert.ThrowsAny<Exception>(() => factory.CreateClient()).ToString());
+    }
 }

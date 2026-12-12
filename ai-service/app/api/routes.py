@@ -57,14 +57,26 @@ async def chat(body: ChatRequest, request: Request, cid: str = Depends(correlati
     # One structured summary line per turn; never the user's message or the model's answer.
     trace = result.trace
     logger.info(
-        "chat.turn correlation=%s llm=%s/%s kind=%s stop=%s llm_calls=%s tools=%s total_ms=%.0f cost_usd=%s",
+        "chat.turn correlation=%s llm=%s/%s kind=%s verification=%s stop=%s llm_calls=%s tools=%s "
+        "grounding_ms=%s finalize_ms=%s tokens_in=%s tokens_out=%s cache_read=%s total_ms=%.0f cost_usd=%s",
         cid,
         trace.llm_provider,
         trace.llm_model,
         result.reply_kind,
+        result.verification,
         trace.stop_reason,
-        ",".join(c.outcome for c in trace.llm_calls) or "none",
-        ",".join(f"{t.name}:{t.status}:{t.result_status or '-'}" for t in trace.tool_calls) or "none",
+        ",".join(f"{c.outcome}:{c.duration_ms:.0f}" for c in trace.llm_calls) or "none",
+        ",".join(
+            f"{t.name}:{t.status}:{t.result_status or '-'}"
+            + "".join(f":{k}={v:.0f}" for k, v in t.timings_ms.items())
+            for t in trace.tool_calls
+        )
+        or "none",
+        (trace.grounding or {}).get("timingsMs"),
+        ",".join(f"{m:.0f}" for m in trace.finalize_ms) or "none",
+        sum(c.prompt_tokens or 0 for c in trace.llm_calls),
+        sum(c.output_tokens or 0 for c in trace.llm_calls),
+        sum(c.cache_read_tokens or 0 for c in trace.llm_calls),
         trace.total_ms,
         trace.cost_usd,
     )

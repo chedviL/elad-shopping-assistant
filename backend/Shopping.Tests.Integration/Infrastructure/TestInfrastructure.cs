@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -34,6 +35,8 @@ public sealed class PostgresFixture : IAsyncLifetime
             p.HostConfig.MemorySwap = 512L * 1024 * 1024; // no swap beyond the cap
         })
         .WithLabel("elad-shopping.dev", "1")
+        // Under scripts/run-guarded.ps1: the guard's per-run label, so an aborted run removes exactly its own databases.
+        .WithLabel("elad-shopping.run", Environment.GetEnvironmentVariable("ELAD_GUARD_RUN") ?? "none")
         .Build();
 
     private readonly ConcurrentDictionary<string, Lazy<Task<CatalogDatabase>>> _catalogDatabases = new();
@@ -154,7 +157,8 @@ public sealed class ApiFactory(
     string connectionString,
     string environment = "Development",
     IReadOnlyDictionary<string, string?>? overrides = null,
-    ILoggerProvider? extraLogger = null) : WebApplicationFactory<Program>
+    ILoggerProvider? extraLogger = null,
+    Action<IServiceCollection>? services = null) : WebApplicationFactory<Program>
 {
     public const string ToolsToken = "integration-test-tools-token";
 
@@ -178,5 +182,6 @@ public sealed class ApiFactory(
 
         builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(settings));
         if (extraLogger is not null) builder.ConfigureLogging(logging => logging.AddProvider(extraLogger));
+        if (services is not null) builder.ConfigureTestServices(services);
     }
 }

@@ -36,6 +36,8 @@ $dockerArgs = @(
     '-v', 'elad-shopping-dotnet-artifacts:/artifacts:ro',
     '-e', 'DOTNET_CLI_TELEMETRY_OPTOUT=1', '-e', 'DOTNET_NOLOGO=1', '-e', 'DOTNET_gcServer=0', '-e', 'DOTNET_GCConserveMemory=5'
 )
+# Under scripts/run-guarded.ps1: the guard's per-run label, so an aborted run stops exactly this container.
+if ($env:ELAD_GUARD_RUN) { $dockerArgs += @('--label', "elad-shopping.run=$($env:ELAD_GUARD_RUN)") }
 
 if ($Database) {
     if ($Database -notmatch '^[a-z_][a-z0-9_]*$') { Write-Error "Invalid database name '$Database'."; exit 2 }

@@ -26,6 +26,10 @@ from statistics import median
 sys.path.insert(0, ".")
 from evalrunner.package import Package  # noqa: E402
 
+STOCK = re.compile(r"נשאר(?:ו|ה)?\s+רק\s+(\d{1,4})|(\d{1,4})\s*(?:יחידות|זוגות במלאי|פריטים במלאי)|במלאי\s+(?:יש\s+)?(\d{1,4})")
+# Pre-registered reference checks (package deltas / scenario expectations): (scenario, turn) -> (turn shown, position).
+REFERENCES = {("CONVERSATION-009", 2): (1, 1), ("CONVERSATION-009", 3): (1, 2), ("SUPP-14", 3): (1, 1),
+              ("REG-CONT-THANKS", 3): (1, 2), ("REG-CONT-DETAILS", 2): (1, 3), ("REG-CONT-DETAILS", 3): (1, 1)}
 MONEY = re.compile(r"(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:₪|ש[\"״]ח|שקל)")
 COUNTS = re.compile(r"(?:מצאתי|יש|נמצאו|הנה)\s+(\d+|אחד|אחת|שני|שתי|שלוש|שלושה|ארבע|ארבעה|חמש|חמישה)\s+\S+")
 
@@ -43,7 +47,7 @@ def pct(values: list[float], p: int, nd: int = 1) -> float | None:
 
 def load(live: Path) -> list[dict]:
     recs = []
-    for phase in ("smoke", "main", "supplement"):
+    for phase in ("smoke", "main", "supplement", "regression"):
         f = live / f"records-{phase}.jsonl"
         if f.exists():
             recs += [json.loads(line) | {"phase": phase} for line in f.read_text(encoding="utf-8").splitlines() if line]
@@ -54,12 +58,21 @@ def key(r: dict) -> str:
     return f"{r['phase']}:{r['scenario']}:r{r['rep']}:t{r['turn']}"
 
 
+def visible(r: dict) -> tuple[str, list[dict], str | None]:
+    """What the customer saw: the public Turn (G6 public mode) or, without it, the orchestrator's reply."""
+    pub = r.get("public") or {}
+    if pub.get("status") == 200 and isinstance(pub.get("body"), dict):
+        m = pub["body"]["assistantMessage"]
+        return m.get("text") or "", m.get("products") or [], m.get("kind")
+    resp = r.get("response") or {}
+    return resp.get("text") or "", [c for c in resp.get("products") or [] if c.get("nameHe") or not r.get("mode")], resp.get("replyKind")
+
+
 def auto(r: dict, products: dict[str, dict]) -> dict:
     resp = r.get("response") or {}
     trace = resp.get("trace") or {}
     g = trace.get("grounding") or {}
-    text = resp.get("text") or ""
-    cards = resp.get("products") or []
+    text, cards, kind = visible(r)
     card_checks, card_prices = [], set()
     for c in cards:
         p = products.get(c.get("productSlug") or "")
@@ -75,8 +88,13 @@ def auto(r: dict, products: dict[str, dict]) -> dict:
                     and Decimal(c["effectivePrice"]) == eff(v),
                     "skuRecommendable": v["isActive"] and v["stockQuantity"] >= 1, "skuStock": v["stockQuantity"],
                     "color": v.get("colorCode"), "size": v.get("sizeLabel")}
+            if c.get("sizeLabel") is not None:  # G6 public card: size shown must be the SKU's
+                chk["sizeMatchesSku"] = c["sizeLabel"] == v.get("sizeLabel")
         card_checks.append(chk)
     money = [m.group(1).replace(",", ".") for m in MONEY.finditer(text)]
+    stocks = {x["stockQuantity"] for c in cards for p in [products.get(c.get("productSlug") or "")] if p for x in p["variants"]}
+    stock_numbers = [next(g for g in m.groups() if g) for m in STOCK.finditer(text)]
+    stock_unmatched = [n for n in stock_numbers if int(n) not in stocks]
     unmatched = [m for m in money if Decimal(m) not in card_prices]
     tools = []
     for t in trace.get("toolCalls") or []:
@@ -95,7 +113,12 @@ def auto(r: dict, products: dict[str, dict]) -> dict:
            "cacheRead": sum(c.get("cacheReadTokens") or 0 for c in calls)}
     return {
         "key": key(r), "scenario": r["scenario"], "level": r["level"], "group": r["group"], "rep": r["rep"], "turn": r["turn"],
-        "message": r["message"], "error": r.get("error"), "replyKind": resp.get("replyKind"),
+        "message": r["message"], "error": r.get("error"), "replyKind": kind or resp.get("replyKind"),
+        "mode": r.get("mode") or "direct-legacy", "displayedList": resp.get("displayedList"),
+        "contextParity": r.get("contextParity"), "publicStatus": (r.get("public") or {}).get("status"),
+        "rateLimited": (r.get("public") or {}).get("rateLimited"),
+        "publicTextMatchesPython": None if not r.get("public") or not resp else text == (resp.get("text") or ""),
+        "stockNumbersInText": stock_numbers, "stockNumbersNotOfCards": stock_unmatched,
         "verification": resp.get("verification"), "resultStatus": resp.get("resultStatus"),
         "stopReason": trace.get("stopReason"), "fallbackReason": g.get("fallbackReason"),
         "removed": g.get("removedSegments"), "findings": [f"{f.get('source')}:{f.get('code')}" for f in g.get("findings") or []],
@@ -106,7 +129,11 @@ def auto(r: dict, products: dict[str, dict]) -> dict:
                    "draftMs": round(by["draft"], 1), "criticMs": round(by["critic"], 1),
                    "toolMs": round(sum(t["ms"] for t in tools), 1), "embeddingMs": round(sum(h.get("embeddingMs") or []), 1),
                    "codeChecksMs": round((h.get("deterministicMs") or 0) + (h.get("fatalMs") or 0), 2),
-                   "finalizeMs": round(sum(trace.get("finalizeMs") or []), 1), "catalogMs": trace.get("catalogMs")},
+                   "finalizeMs": round(sum(trace.get("finalizeMs") or []), 1), "catalogMs": trace.get("catalogMs"),
+                   "productChecksMs": (g.get("timingsMs") or {}).get("checks"),
+                   "publicMs": (r.get("public") or {}).get("publicMs"),
+                   "dotnetOverheadMs": round(r["public"]["publicMs"] - r["public"]["pythonMs"], 1)
+                   if (r.get("public") or {}).get("pythonMs") is not None else None},
         "modelCalls": len(calls), "meteredAnthropicCalls": (r.get("meter") or {}).get("anthropicCalls"),
         "geminiCalls": (r.get("meter") or {}).get("geminiCalls"), "tokens": tok,
         "costUsd": (r.get("meter") or {}).get("costUsd"), "traceCostUsd": trace.get("costUsd"),
@@ -115,6 +142,11 @@ def auto(r: dict, products: dict[str, dict]) -> dict:
             ("card_sku_not_of_product", any(not c["skuOfProduct"] for c in card_checks)),
             ("card_sku_not_recommendable", any(c.get("skuRecommendable") is False for c in card_checks)),
             ("card_product_inactive", any(not c["productActive"] for c in card_checks)),
+            ("card_size_not_sku_size", any(c.get("sizeMatchesSku") is False for c in card_checks)),
+            ("stock_number_not_of_cards", bool(stock_unmatched)),
+            ("context_parity_diff", bool(r.get("contextParity")) and not r["contextParity"]["ok"]),
+            ("public_text_differs", bool(r.get("public")) and bool(resp) and (r["public"].get("status") == 200)
+             and text != (resp.get("text") or "")),
             ("price_in_text_not_on_cards", bool(unmatched)),
             ("technical_error", bool(r.get("error"))),
         ) if bad],
@@ -222,18 +254,43 @@ def metrics(rows: list[dict], labels: dict) -> dict:
                      "tokensPerTurn": {k: round(sum(a["tokens"][k] for a in rows) / max(len(rows), 1)) for k in ("prompt", "output", "cacheRead")}}}
 
 
+def references(rows: list[dict], products: dict[str, dict]) -> None:
+    """Pre-registered ordinal references: the referred product is the one shown at that position in the earlier turn."""
+    by = {(a["phase"], a["scenario"], a["rep"], a["turn"]): a for a in rows}
+    for a in rows:
+        ref = REFERENCES.get((a["scenario"], a["turn"]))
+        if not ref:
+            continue
+        shown = by.get((a["phase"], a["scenario"], a["rep"], ref[0]))
+        if not shown or len(shown["cards"]) < ref[1]:
+            a["reference"] = {"expected": None, "ok": None, "note": "the earlier turn did not show that position"}
+            continue
+        slug = shown["cards"][ref[1] - 1]["slug"]
+        name = (products.get(slug) or {}).get("nameHe") or ""
+        ok = any(c["slug"] == slug for c in a["cards"]) or (bool(name) and name in a["text"])
+        a["reference"] = {"expected": slug, "ok": ok}
+        if not ok:
+            a["autoFlags"].append("reference_not_resolved")
+
+
 def main() -> None:
     live = Path(sys.argv[1])
+    # --out <dir>: write the scoring elsewhere (always used for a frozen baseline: its committed files are never rewritten)
+    dest = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else live
+    if dest.resolve() == live.resolve() and "baseline-g5" in live.resolve().as_posix():
+        raise SystemExit("refusing to rewrite a frozen baseline: pass --out <dir>")
+    dest.mkdir(parents=True, exist_ok=True)
     pkg = Package.load() if hasattr(Package, "load") else Package()
     products = {p["slug"]: p for p in pkg.catalog["products"]}
     recs = load(live)
     rows = [auto(r, products) | {"phase": r["phase"]} for r in recs]
-    (live / "auto.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    (live / "review.md").write_text(review(rows), encoding="utf-8")
+    references(rows, products)
+    (dest / "auto.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    (dest / "review.md").write_text(review(rows), encoding="utf-8")
     print(json.dumps(Counter(f for a in rows for f in a["autoFlags"])), len(rows))
     if "--metrics" in sys.argv:
-        labels = json.loads((live / "labels.json").read_text(encoding="utf-8"))["turns"]
-        (live / "metrics.json").write_text(json.dumps(metrics(rows, labels), ensure_ascii=False, indent=1, default=str),
+        labels = json.loads(((dest / "labels.json") if (dest / "labels.json").exists() else (live / "labels.json")).read_text(encoding="utf-8"))["turns"]
+        (dest / "metrics.json").write_text(json.dumps(metrics(rows, labels), ensure_ascii=False, indent=1, default=str),
                                            encoding="utf-8")
 
 

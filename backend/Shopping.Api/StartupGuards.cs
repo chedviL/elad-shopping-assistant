@@ -28,5 +28,12 @@ internal static class StartupGuards
             throw new InvalidOperationException("Automatic migrations on startup are development-only.");
         if (app.Configuration.GetValue<bool>("Database:SeedDevelopmentCatalog"))
             throw new InvalidOperationException("The development catalog seed is development-only.");
+
+        if (app.Configuration[$"{InternalServiceAuthentication.ConfigSection}:Mode"] != InternalServiceAuthentication.GoogleMode)
+            throw new InvalidOperationException("Outside Development, internal routes must use Google-signed ID tokens (InternalAuth:Mode=google).");
+        if (app.Configuration["AiService:AuthMode"] != "google" || !string.IsNullOrEmpty(app.Configuration["AiService:ServiceToken"]))
+            throw new InvalidOperationException("Outside Development, calls to the AI service must use Google-signed ID tokens (AiService:AuthMode=google).");
+        if (string.IsNullOrEmpty(app.Configuration["PublicApi:OwnerCookieKey"]))
+            throw new InvalidOperationException("PublicApi:OwnerCookieKey is required outside Development (Secret Manager).");
     }
 }

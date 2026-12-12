@@ -1,3 +1,4 @@
+using Shopping.Application.Conversations;
 using Shopping.Application.Catalog;
 using Shopping.Application.Common;
 using Shopping.Domain.Catalog;
@@ -145,6 +146,16 @@ public sealed class CatalogRulesTests(PostgresFixture postgres) : IAsyncLifetime
         var blackId = await _db.ScalarAsync<long>("SELECT id FROM colors WHERE code = 'black'");
         Assert.EndsWith("navy.webp", Assert.Single(ProductImageSelection.ForColor(images, navyId)).StorageKey);
         Assert.EndsWith("main.webp", Assert.Single(ProductImageSelection.ForColor(images, blackId)).StorageKey); // general fallback
+
+        // The card image lookup applies the same rule per SKU: navy SKU -> navy image, black SKU -> the general one.
+        var navySku = await _db.ScalarAsync<long>("SELECT v.id FROM product_variants v JOIN products p ON p.id = v.product_id " +
+            "WHERE p.slug = 'urban-work-backpack' AND v.color_id = (SELECT id FROM colors WHERE code = 'navy') ORDER BY v.id LIMIT 1");
+        var blackSku = await _db.ScalarAsync<long>("SELECT v.id FROM product_variants v JOIN products p ON p.id = v.product_id " +
+            "WHERE p.slug = 'urban-work-backpack' AND v.color_id = (SELECT id FROM colors WHERE code = 'black') ORDER BY v.id LIMIT 1");
+        var chosen = await _db.RunAsync<IProductImageLookup, IReadOnlyDictionary<long, CardImage>>(
+            lookup => lookup.ForVariantsAsync([navySku, blackSku], Ct));
+        Assert.EndsWith("navy.webp", chosen[navySku].StorageKey);
+        Assert.EndsWith("main.webp", chosen[blackSku].StorageKey);
     }
 
     [Fact]

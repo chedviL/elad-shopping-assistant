@@ -12,15 +12,25 @@ _BEARER = "Bearer "
 _SAFE_ID = re.compile(r"^[A-Za-z0-9-]{1,64}$")
 
 
-def require_service_token(request: Request, authorization: str | None = Header(default=None)) -> None:
-    """LOCAL DEV ONLY: static bearer token from .env. Fails closed when no token is configured.
+async def require_service_token(request: Request, authorization: str | None = Header(default=None)) -> None:
+    """Only .NET may call /internal routes. Fails closed.
 
-    In GCP, Cloud Run IAM (invoker permission + Google-signed ID token) protects this service instead.
+    static (LOCAL DEV ONLY): the bearer token from .env. google (GCP): a Google-signed ID token whose
+    verified email
+    is the .NET service account (app/core/google_identity.py); Cloud Run IAM invoker permission is the
+    outer layer.
     """
-    expected = request.app.state.settings.ai_service_token.get_secret_value()
-    if not expected or not authorization or not authorization.startswith(_BEARER):
+    settings = request.app.state.settings
+    if not authorization or not authorization.startswith(_BEARER):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="unauthorized")
     presented = authorization[len(_BEARER) :].strip()
+    if settings.service_auth_mode == "google":
+        if not presented or not await request.app.state.inbound_verifier.is_allowed(presented):
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="unauthorized")
+        return
+    expected = settings.ai_service_token.get_secret_value()
+    if not expected:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="unauthorized")
     # Constant-time comparison so timing does not reveal partial matches.
     if not hmac.compare_digest(presented.encode(), expected.encode()):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="unauthorized")

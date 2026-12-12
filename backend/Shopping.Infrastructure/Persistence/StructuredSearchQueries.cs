@@ -144,6 +144,9 @@ internal sealed class StructuredSearchQueries(ShoppingDbContext db) : IStructure
                 return Codes("c.color_family", r, sql);
             case SearchFields.Size:
                 var sizes = r.Value.AsSizes().Select(s => s.ToString()).ToArray();
+                // neq: NULL (unknown) for a SKU without a size, so it is never eligible as "not this size".
+                if (r.Operator == "neq")
+                    return $"((s.size_system || ':' || s.label) <> {sql.Add(sizes[0], NpgsqlDbType.Text)})";
                 return $"COALESCE((s.size_system || ':' || s.label) = ANY({sql.Add(sizes, NpgsqlDbType.Array | NpgsqlDbType.Text)}), FALSE)";
             case SearchFields.EffectivePrice:
                 return $"(COALESCE(v.sale_price, v.price) {Comparison(r.Operator)} {sql.Add(r.Value.AsDecimal(), NpgsqlDbType.Numeric)})";

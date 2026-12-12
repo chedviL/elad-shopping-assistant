@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -124,7 +125,30 @@ def audit_stub(mode: str):
     return call
 
 
+from app.chat.draft import Segment  # noqa: E402
+
+SEGMENT_PRODUCTS = "products" in Segment.model_fields
+_PLACEHOLDER = re.compile(r"\{\{([A-Za-z0-9]+)\.[A-Za-z0-9]+\.[A-Za-z]+\}\}")
+
+
+def with_segment_products(draft: dict) -> dict:
+    """Draft contract g5-p2+ (ff95816): every paragraph declares the product refs it talks about (`segments[].products`,
+    required in DRAFT_SCHEMA, so the model always sends it). Older hand-built drafts of this file lack it; it is filled
+    the way the model is instructed to: the products whose placeholders appear in the paragraph, or, for a single
+    paragraph without placeholders, the recommended products. An explicit `products` is kept. Expectations unchanged."""
+    if not SEGMENT_PRODUCTS:  # the tested commit predates the field (cff685e): the draft is sent exactly as before
+        return draft
+    segments = draft.get("segments") or []
+    recommended = list(dict.fromkeys(r["product"] for r in draft.get("recommendations") or []))
+    for seg in segments:
+        if "products" not in seg:
+            refs = list(dict.fromkeys(_PLACEHOLDER.findall(seg["text"])))
+            seg["products"] = recommended if len(segments) == 1 else refs
+    return draft
+
+
 async def ground(fx: Fixture, draft: dict, message: str, mode: str = "absent", earlier: list[str] | None = None):
+    draft = with_segment_products(draft)
     calls = {"audit": 0}
     stub = audit_stub(mode)
 
@@ -142,6 +166,11 @@ async def ground(fx: Fixture, draft: dict, message: str, mode: str = "absent", e
             "fallbackReason": reply.trace.get("fallbackReason"), "removedSegments": reply.trace.get("removedSegments"),
             "codeFindings": code_findings, "criticCalled": calls["audit"] > 0,
             "cards": [c.model_dump() for c in reply.cards]}
+
+
+def money_of(sku_index: dict, sku: str) -> str:
+    _, v = sku_index[sku]
+    return money(v["salePrice"] if v["salePrice"] is not None else v["price"])
 
 
 def two_model_draft(fx: Fixture, text: str) -> dict:
@@ -279,6 +308,53 @@ async def audit_patterns(fixtures: dict[str, Fixture], sku_index) -> list[dict]:
     add("AUDIT-WRONG-SUBJECT-UNDECLARED", "a price placeholder of product 1 attributed to product 2 (no claim declared)",
         {"route": r["route"], "codeFindings": r["codeFindings"]}, r["route"] == "fallback" or bool(r["removedSegments"]),
         "caught by code", "value ownership is checked only for declared claims")
+
+    # G6 variants (added 2026-12-12, after the G5 baseline; the original patterns above are unchanged). Each one reaches
+    # its pattern's premise under the g5-p2+ draft contract (paragraph product refs; a per-color price names the color).
+    if SEGMENT_PRODUCTS:
+        fx1 = fixtures["FIXTURE-MULTIPRICE"]
+        pref = next(iter(fx1.book.products))
+        entry = fx1.book.products[pref]
+        rep_ref = next(iter(entry.variants))
+        rep_price = money_of(sku_index, fx1.variant_sku[entry.variants[rep_ref]])
+        other = next((v for v in entry.variants if v != rep_ref
+                      and money_of(sku_index, fx1.variant_sku[entry.variants[v]]) != rep_price), None)
+        if other:
+            color = fx1.book.variants[other].color
+            d = {"action": "answer", "recommendations": [{"product": pref, "variant": other}],
+                 "segments": [{"id": "s1", "text": f"יש את {entry.name} ב{color} ב־{{{{{other}.price}}}}.", "products": [pref]}],
+                 "claims": []}
+            r = await ground(fx1, d, "סניקרס מגרש עם תפר קשת")
+            card = r["cards"][0] if r["cards"] else {}
+            sku = card.get("sku")
+            ok = bool(sku) and money_of(sku_index, sku) == card.get("effective_price") and card.get("variant_id") == entry.variants[other]
+            add("G6-C1-NAMED-COLOR", "card SKU/variant and price come from the same SKU (color named, as the prompt requires)",
+                {"route": r["route"], "cardSku": sku, "cardVariantId": card.get("variant_id"), "cardPrice": card.get("effective_price"),
+                 "priceOfCardSku": money_of(sku_index, sku) if sku else None, "recommendedVariantId": entry.variants[other]},
+                ok, "card sku, variant id and price all belong to the recommended SKU", "FIXTURE-MULTIPRICE replay")
+        fx2 = fixtures["FIXTURE-NAMES"]
+        prods = sorted(fx2.book.products.values(), key=lambda e: len(e.name))
+        short, long_ = prods[0], prods[1]
+        sv, lv = next(iter(short.variants)), next(iter(long_.variants))
+        d = {"action": "answer",
+             "recommendations": [{"product": short.ref, "variant": sv}, {"product": long_.ref, "variant": lv}],
+             "segments": [{"id": "s1", "text": "הנה מה שמצאתי.", "products": []},
+                          {"id": "s2", "text": f"{short.name} עולות {{{{{sv}.price}}}} ומתאימות במיוחד לטיולים ארוכים.", "products": [short.ref]},
+                          {"id": "s3", "text": f"{long_.name} עולות {{{{{lv}.price}}}}.", "products": [long_.ref]}], "claims": []}
+        r = await ground(fx2, d, "סניקרס עם שתי רצועות", "flag:s2")
+        shown = [c["product_id"] for c in r["cards"]]
+        add("G6-C2-NO-COUNT", "after deleting a product's paragraph its card is not shown (no count word, so repair applies)",
+            {"route": r["route"], "removed": r["removedSegments"], "cardsShown": [c["name_he"] for c in r["cards"]]},
+            r["route"] == "repaired" and short.product_id not in shown and long_.product_id in shown,
+            "repaired; card of the deleted paragraph's product removed, the other kept", f"names: '{short.name}' ⊂ '{long_.name}'")
+        fx3 = fixtures["GROUNDING-029#search"]
+        (p1, v1), (p2, v2) = fx3.ref_of_sku[DISPLAY[0]], fx3.ref_of_sku[DISPLAY[1]]
+        d = two_model_draft(fx3, "השני עולה {{" + v1 + ".price}}.")
+        d["segments"][0]["products"] = [p2]  # the paragraph is about the second product
+        r = await ground(fx3, d, "מה ההבדל בין שני הדגמים בלבן 38?")
+        add("G6-WRONG-SUBJECT-DECLARED-REF", "a price of product 1 in a paragraph declared about product 2",
+            {"route": r["route"], "codeFindings": r["codeFindings"]}, r["route"] == "fallback" or bool(r["removedSegments"]),
+            "caught by code (value_of_other_product)", "paragraph refs = [second product]")
 
     # C5/C6: fallback honesty
     r = await ground(fx, two_model_draft(fx, "שני הדגמים מתאימים."), "מה ההבדל בין שני הדגמים בלבן 38?", "reject")

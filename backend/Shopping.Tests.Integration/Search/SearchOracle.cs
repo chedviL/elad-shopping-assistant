@@ -57,10 +57,21 @@ internal static class SearchOracle
             case "category": return values.Any(slug => o.InCategory(p, slug));
             case "product_slug": return values.Contains(p.Slug);
             case "sku": return values.Contains(v.Sku);
-            case "color": return Code(c.Operator, v.Color, values);
+            // Product decision S5: a general color (a code that is also a family: blue, white) means its whole family;
+            // a named shade (navy) is exact. ColorFamilies maps color code -> family code (from the Registry file).
+            case "color":
+                var families = o.ColorFamilies.Values.ToHashSet();
+                return values.All(x => o.ColorFamilies.ContainsKey(x) && families.Contains(x))
+                    ? Code(c.Operator, v.Family, values)
+                    : Code(c.Operator, v.Color, values);
             case "color_family": return Code(c.Operator, v.Family, values);
             case "size": // system:label; labels are case-insensitive (stored upper-case), systems are exact codes
-                return v.Size is not null && values.Select(x => x[..(x.IndexOf(':') + 1)] + x[(x.IndexOf(':') + 1)..].ToUpperInvariant()).Contains(v.Size);
+            {
+                var wanted = values.Select(x => x[..(x.IndexOf(':') + 1)] + x[(x.IndexOf(':') + 1)..].ToUpperInvariant()).ToList();
+                // Spec §7.2: size negation only where a size exists; an unsized SKU is unknown, never "not 38".
+                if (c.Operator == "neq") return v.Size is null ? null : !wanted.Contains(v.Size);
+                return v.Size is not null && wanted.Contains(v.Size);
+            }
             case "effective_price": return Compare(v.Effective, c.Operator, decimal.Parse(values[0], System.Globalization.CultureInfo.InvariantCulture));
             case "on_sale": return v.OnSale == bool.Parse(values[0]);
             case "quantity": return v.Stock >= int.Parse(values[0], System.Globalization.CultureInfo.InvariantCulture);
@@ -85,6 +96,10 @@ internal static class SearchOracle
             case "capability.supports_season":
                 return p.List("season") is { } seasons ? seasons.Contains(values[0]) || seasons.Contains("all_season") : null;
         }
+
+        // Owner decision (evaluation S6): "contains <season>" means suits that season, as supports_season.
+        if (c.Field == "attribute.season" && c.Operator == "contains" && values[0] != "all_season")
+            return p.List("season") is { } list ? list.Contains(values[0]) || list.Contains("all_season") : null;
 
         var key = c.Field["attribute.".Length..];
         var definition = o.Attributes.Single(a => a.Key == key);

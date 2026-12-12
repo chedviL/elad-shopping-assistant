@@ -132,8 +132,11 @@ uv run python -m evals.g0b_response.live --base-url http://localhost:5081 --max-
 On a memory-constrained machine wrap each command with the guard (hard timeout, kills the whole process tree, free-RAM floor), one at a time:
 
 ```powershell
-./scripts/run-guarded.ps1 -FilePath <exe> -Arguments '<args>' -TimeoutSeconds 300 -MinAvailableMB 400 -WorkingDirectory <dir> [-DockerCleanupLabel 'elad-shopping.dev=1']
+./scripts/run-guarded.ps1 -FilePath <exe> -Arguments '<args>' -TimeoutSeconds 300 -MinAvailableMB 400 -WorkingDirectory <dir>
 ```
+
+When the guard aborts a run it also removes that run's containers (the `dotnet.ps1` / `catalog-tool.ps1` container and its
+Testcontainers databases), found by a per-run label `elad-shopping.run=<id>`; containers of other runs are never touched.
 
 | Suite | Command (working dir) |
 |---|---|

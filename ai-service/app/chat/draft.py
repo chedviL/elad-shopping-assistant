@@ -60,8 +60,16 @@ DRAFT_SCHEMA: dict = {
             "description": "The message to the customer in natural Hebrew, as 1-6 short paragraphs.",
             "items": {
                 "type": "object",
-                "properties": {"id": _STR, "text": _STR},
-                "required": ["id", "text"],
+                "properties": {
+                    "id": _STR,
+                    "text": _STR,
+                    "products": {
+                        "type": "array",
+                        "items": _STR,
+                        "description": "Refs of the products this paragraph talks about; [] if none.",
+                    },
+                },
+                "required": ["id", "text", "products"],
                 "additionalProperties": False,
             },
         },
@@ -114,6 +122,8 @@ class Recommendation(_Strict):
 class Segment(_Strict):
     id: str = Field(min_length=1, max_length=10)
     text: str = Field(min_length=1)
+    # Products the paragraph talks about, by ref: what a deletion removes is decided by refs, never by names.
+    products: list[str] = Field(default_factory=list, max_length=6)
 
 
 class Claim(_Strict):

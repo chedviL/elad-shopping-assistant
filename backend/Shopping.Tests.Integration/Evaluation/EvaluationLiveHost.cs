@@ -4,7 +4,10 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
+using Shopping.Application.Abstractions;
 using Shopping.Application.Search;
 using Shopping.Tests.Integration.Infrastructure;
 using Shopping.Tests.Integration.Search;
@@ -21,6 +24,11 @@ namespace Shopping.Tests.Integration.Evaluation;
 /// Runs only when EVAL_IO_DIR contains live-host.json and EVAL_LIVE_PORT is set (evaluation/live/host.ps1); otherwise
 /// skipped. A thin pass-through listener on EVAL_LIVE_PORT forwards every request unchanged to the in-process API host.
 /// Writes ready.json when serving and stops when the harness writes a 'stop' file (or the time limit expires).
+///
+/// G6 (public API): the API host is the real Program.cs with ONE substitution, the AI client (EvaluationAiBridge), so
+/// /api/conversations runs the real server-side conversation code. The bridge routes /eval/ai/next and /eval/ai/reply/{id}
+/// exist only on this evaluation listener. Cookies pass through unchanged (no cookie jar here: each harness client is its
+/// own anonymous owner). Rate limits stay at the product defaults unless live-host.json sets "publicApiOverrides".
 /// </summary>
 [Collection(DatabaseCollection.Name)]
 public sealed class EvaluationLiveHost(PostgresFixture postgres)
@@ -41,12 +49,38 @@ public sealed class EvaluationLiveHost(PostgresFixture postgres)
         var (db, _) = await R22Catalog.LoadAsync(postgres, "r22_live");
         var vectors = await LoadVectorsAsync(db);
 
-        using var upstream = db.Factory.CreateClient();
-        upstream.Timeout = TimeSpan.FromSeconds(30);
+        var bridge = new EvaluationAiBridge();
+        var overrides = (config["publicApiOverrides"] as JsonObject)?.ToDictionary(kv => kv.Key, kv => (string?)kv.Value?.ToString())
+                        ?? new Dictionary<string, string?>();
+        await using var api = new ApiFactory(db.ConnectionString, overrides: overrides,
+            services: s => s.AddSingleton<IAiServiceClient>(bridge));
+        using var upstream = api.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false, AllowAutoRedirect = false });
+        upstream.Timeout = TimeSpan.FromSeconds(90); // above the 60 s AI timeout of a public turn
         var builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
         await using var app = builder.Build();
-        app.Run(async context => await ForwardAsync(context, upstream));
+        app.Run(async context =>
+        {
+            var path = context.Request.Path.Value ?? "";
+            if (path == "/eval/ai/next" && HttpMethods.IsGet(context.Request.Method))
+            {
+                var next = await bridge.NextAsync(TimeSpan.FromSeconds(25), context.RequestAborted);
+                if (next is null) { context.Response.StatusCode = StatusCodes.Status204NoContent; return; }
+                context.Response.ContentType = "application/json";
+                await context.Response.WriteAsync(next, context.RequestAborted);
+                return;
+            }
+            if (path.StartsWith("/eval/ai/reply/", StringComparison.Ordinal) && HttpMethods.IsPost(context.Request.Method))
+            {
+                using var reader = new StreamReader(context.Request.Body);
+                var body = await reader.ReadToEndAsync(context.RequestAborted);
+                var failed = context.Request.Query.ContainsKey("error");
+                var known = bridge.Complete(path["/eval/ai/reply/".Length..], failed ? null : body);
+                context.Response.StatusCode = known ? StatusCodes.Status204NoContent : StatusCodes.Status410Gone;
+                return;
+            }
+            await ForwardAsync(context, upstream);
+        });
         await app.StartAsync(Ct);
 
         var ready = new JsonObject
@@ -57,6 +91,8 @@ public sealed class EvaluationLiveHost(PostgresFixture postgres)
             ["activeDocuments"] = vectors.Documents,
             ["vectorSpace"] = SpaceFile,
             ["toolsToken"] = "integration-test-tools-token (ApiFactory.ToolsToken)",
+            ["publicApi"] = "real Program.cs; AI client = EvaluationAiBridge (/eval/ai/next, /eval/ai/reply/{id})",
+            ["publicApiOverrides"] = new JsonObject(overrides.Select(kv => KeyValuePair.Create(kv.Key, (JsonNode?)kv.Value)).ToArray()),
             ["startedAt"] = DateTimeOffset.UtcNow.ToString("O"),
         };
         await File.WriteAllTextAsync(Path.Combine(io, "ready.json"), ready.ToJsonString(), Ct);
@@ -115,12 +151,15 @@ public sealed class EvaluationLiveHost(PostgresFixture postgres)
             request.Content = new ByteArrayContent(buffer.ToArray());
             if (context.Request.ContentType is { } type) request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse(type);
         }
-        foreach (var name in new[] { "Authorization", "X-Correlation-Id", "X-Request-Id", "Accept" })
+        foreach (var name in new[] { "Authorization", "X-Correlation-Id", "X-Request-Id", "Accept", "Cookie" })
             if (context.Request.Headers.TryGetValue(name, out var value))
                 request.Headers.TryAddWithoutValidation(name, value.ToArray());
 
         using var response = await upstream.SendAsync(request, context.RequestAborted);
         context.Response.StatusCode = (int)response.StatusCode;
+        foreach (var name in new[] { "Set-Cookie", "Retry-After", "X-Correlation-Id" })
+            if (response.Headers.TryGetValues(name, out var values))
+                context.Response.Headers[name] = values.ToArray();
         if (response.Content.Headers.ContentType is { } contentType) context.Response.ContentType = contentType.ToString();
         var body = await response.Content.ReadAsByteArrayAsync(context.RequestAborted);
         await context.Response.Body.WriteAsync(body, context.RequestAborted);

@@ -13,6 +13,8 @@ dependencies = [
     # Uses the OS trust store for TLS (needed behind TLS-inspecting proxies/antivirus; harmless elsewhere).
     "truststore==0.10.5",
     "anthropic==2.19.0",
+    # Google-signed ID tokens between the Cloud Run services (app/core/google_identity.py).
+    "google-auth[requests]==2.63.4",
 ]
 
 [dependency-groups]
@@ -56,6 +58,7 @@ select = ["E", "F", "I", "B", "UP", "ASYNC"]
 "app/chat/audit.py" = ["E501"]
 "tests/test_g0_contract.py" = ["E501"]
 "tests/test_grounding.py" = ["E501"]
+"tests/test_grounding_policy.py" = ["E501"]  # Hebrew draft fixtures read better unwrapped
 "tests/test_anthropic_provider.py" = ["E501"]
 "tests/test_chat_orchestrator.py" = ["E501"]  # result fixtures read better unwrapped
 "tests/test_call_guard_and_reply.py" = ["E501"]
