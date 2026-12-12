@@ -1,0 +1,132 @@
+"""Final-round regressions for the answer checks (evaluation G5-F5/F6/F8/F11, review C3/C4/C6).
+
+Each case is a draft shape seen in the live baseline or the audit, reduced to the minimum. The policy
+under test:
+numbers are blocked only where they are recognisably commercial; declaration defects are signals for
+the audit,
+not blocks; and every fallback says honestly what happened.
+"""
+
+from typing import Any
+
+from app.chat.facts import number_key
+from app.chat.grounding import (
+    CLARIFY_FALLBACK_TEXT,
+    TECHNICAL_FALLBACK_TEXT,
+    Grounder,
+    GroundingInput,
+)
+from tests.test_grounding import OPEN, PRICE1, Auditor, Live, _claim, _draft, _input, _result
+
+
+def _codes(reply: Any, source: str = "code") -> set[str]:
+    return {f["code"] for f in reply.trace["findings"] if f["source"] == source}
+
+
+def _with_customer(data: GroundingInput, message: str) -> GroundingInput:
+    data.customer_message = message
+    return data
+
+
+async def _ground(draft: dict[str, Any], customer: str = "מעיל גשם במידה L") -> Any:
+    return await Grounder(Auditor(), Live()).ground(_with_customer(_input(draft), customer))
+
+
+# ------------------------------------------------------------------------------------------------- numbers
+
+
+def test_number_keys_are_plain_decimals() -> None:
+    assert number_key("300") == number_key("300.00") == "300"
+    assert number_key("329,90") == "329.9"
+
+
+async def test_a_value_declaration_that_does_not_quote_its_placeholder_no_longer_blocks() -> None:
+    """G5-F11: 13 of 25 live fallbacks. The text was right; only the claim's surface missed it."""
+    claim = _claim("s2", "מעיל גשם אפור", "commercial_fact", ["c1"], ["c1.v1.price"], "value", ["c1.v1.price"])  # fmt: skip
+    reply = await _ground(_draft(OPEN, PRICE1, claims=[claim]))
+    assert reply.verification == "verified"
+    signals = {f["code"] for f in reply.trace["findings"] if f["source"] == "code-signal"}
+    assert "value_not_in_text" in signals
+
+
+async def test_the_customers_budget_may_be_repeated_but_not_as_a_products_price() -> None:
+    ok = await _ground(_draft(OPEN, "הכול בתקציב של עד 300 ₪, " + PRICE1), customer="מעיל גשם עד 300 ₪")
+    assert ok.verification == "verified"
+    priced = await _ground(_draft(OPEN, "מעיל גשם אפור עולה 300 ₪."), customer="מעיל גשם עד 300 ₪")
+    assert "raw_price" in _codes(priced)
+
+
+async def test_a_price_typed_without_a_currency_sign_is_caught() -> None:
+    for text in ("מעיל גשם אפור עולה 329 בלבד.", "מעיל גשם אפור במחיר 330.", "המעיל הזה תמורת 329.90 בלבד."):
+        assert _codes(await _ground(_draft(OPEN, text))) & {"raw_price", "raw_commercial_number"}, text
+
+
+async def test_product_counts_must_match_the_result_in_digits_and_in_words() -> None:
+    for text in ("מצאתי 7 אפשרויות.", "מצאתי שבע אפשרויות.", "יש שלושה דגמים שמתאימים."):
+        assert "raw_count" in _codes(await _ground(_draft(text, PRICE1))), text
+    # Two eligible products; one recommended: both counts are true.
+    for text in ("מצאתי 2 אפשרויות.", "מצאתי שתי אפשרויות, והנה אחת מהן:"):
+        assert "raw_count" not in _codes(await _ground(_draft(text, PRICE1))), text
+
+
+async def test_a_typed_discount_is_caught() -> None:
+    reply = await _ground(_draft(OPEN, PRICE1 + " יש עליו הנחה של 20%."))
+    assert "raw_discount" in _codes(reply)
+
+
+async def test_stock_phrases_need_a_stock_placeholder_but_ordinary_words_do_not_trip() -> None:
+    for text in ("נשארו רק שתי יחידות ממנו.", "יש ממנו יחידות אחרונות.", "הוא עומד להיגמר."):
+        assert "raw_stock" in _codes(await _ground(_draft(OPEN, PRICE1 + " " + text))), text
+    for text in ("הדגם האחרון ברשימה קל יותר.", "בשנים האחרונות זה סגנון אהוב."):
+        assert "raw_stock" not in _codes(await _ground(_draft(OPEN, PRICE1, text))), text
+
+
+async def test_an_unexplained_number_is_a_signal_for_the_audit_not_a_block() -> None:
+    """Numbers are not banned wholesale: "3 כיסים" is checked by the audit, the answer is not cut by code."""
+    reply = await _ground(_draft(OPEN, PRICE1, "יש לו 3 כיסים גדולים."))
+    assert reply.verification == "verified"
+    assert any(f["code"] == "raw_number" and f["source"] == "code-signal" for f in reply.trace["findings"])
+
+
+async def test_a_value_placed_in_a_paragraph_about_another_product_is_blocked() -> None:
+    """AUDIT-WRONG-SUBJECT-UNDECLARED: "השני עולה {{c1.v1.price}}" in a paragraph declared to be about c2."""
+    draft = _draft(OPEN, "השני, מעיל גשם ירוק, עולה {{c1.v1.price}}.", recs=["c2"])
+    draft["segments"][1]["products"] = ["c2"]
+    assert "value_of_other_product" in _codes(await _ground(draft))
+
+
+# ------------------------------------------------------------------------------------------------ fallback
+
+
+async def test_no_matches_names_the_conditions_that_were_searched() -> None:
+    data = _input(None, status="no_matches")
+    data.search_view["understood"] = [
+        {"quote": "סניקרס", "importance": "must"},
+        {"quote": "מידה 999", "importance": "must"},
+    ]
+    reply = await Grounder(Auditor(), Live()).fallback(data, {}, "opening_removed")
+    assert "“סניקרס”" in reply.text and "“מידה 999”" in reply.text and reply.cards == []
+    assert "יש" not in reply.text.split(".")[0]  # never claims that alternatives exist
+
+
+async def test_a_request_that_could_not_become_a_search_asks_for_details_instead_of_an_error() -> None:
+    """INTENT-011: tool_round_limit before any search ran. Not a technical failure: ask what to look for."""
+    data = _input(None, tool=False)
+    reply = await Grounder(Auditor(), Live()).fallback(data, {}, "tool_round_limit")
+    assert reply.text == CLARIFY_FALLBACK_TEXT
+
+
+async def test_a_technical_failure_says_so() -> None:
+    reply = await Grounder(Auditor(), Live()).fallback(_input(None, tool=False), {}, "audit_unavailable")
+    assert reply.text == TECHNICAL_FALLBACK_TEXT
+
+
+async def test_the_fallback_list_flags_a_number_the_search_did_not_use() -> None:
+    """RESILIENCE-022: a price limit that never reached the search must not be called a match."""
+    data = _with_customer(_input(None), "מעיל גשם עד 1 שקל")
+    reply = await Grounder(Auditor(), Live()).fallback(data, {}, "answer_removed")
+    assert reply.cards and "לא נבדק בחיפוש" in reply.text and "לא המלצות" in reply.text
+
+
+def test_fixture_sanity() -> None:
+    assert _result()["status"] == "success"

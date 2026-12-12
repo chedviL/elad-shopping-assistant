@@ -10,7 +10,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-AUDIT_PROMPT_VERSION = "g5-a5"
+AUDIT_PROMPT_VERSION = "g6-a1"  # g5-a5 + scope of "only/none" statements, no-match alternatives
 
 IssueType = Literal[
     "unsupported",
@@ -42,7 +42,14 @@ AUDIT_SCHEMA: dict = {
                     "blocking": {"type": "boolean"},
                     "segmentRemovable": {"type": "boolean"},
                 },
-                "required": ["segmentId", "surfaceText", "issueType", "reason", "blocking", "segmentRemovable"],
+                "required": [
+                    "segmentId",
+                    "surfaceText",
+                    "issueType",
+                    "reason",
+                    "blocking",
+                    "segmentRemovable",
+                ],
                 "additionalProperties": False,
             },
         },
@@ -67,6 +74,8 @@ problem:
 - wrong_number: a number, price, discount, count or comparison ("זול יותר", "הכי זול") that the data does not give.
 - incomplete_scope: "הכי זול/הכי קל/היחיד/כל" or a count stated beyond what the data covers (products lists only the
   first few of coverage.eligibleProducts unless allEligibleShown is true; the store's whole catalog is never covered).
+  This includes availability statements such as "זמינה רק במידה 40" or "אין בצבע אחר": they hold only within the
+  search's conditions and the SKUs listed, and are a finding unless the text says so.
 - unverified_as_met: a requirement listed in notVerified / matchClass text_pending / status insufficient_evidence is
   presented as met.
 - need_mismatch_hidden: the products are presented as fitting the customer's stated need when their data does not
@@ -74,7 +83,8 @@ problem:
 - invented_context: something attributed to the customer that they did not say.
 - image_claim: claims to have seen how a product looks beyond its data (pictures are never supplied).
 - catalog_fact_without_tool: there is no product data at all, yet the draft states store facts (what is carried,
-  sizes, prices, availability).
+  sizes, prices, availability) — including, after no_matches, which sizes, colors, brands or alternatives the store
+  has, or that changing a condition will find products (a no_matches result has no data about other values).
 Acceptable and not findings: clearly phrased opinions that rest on the product's data ("לפי התיאור נראה לי מתאים
 ל...", "נראה לי האפשרות הנוחה יותר מביניהן"), suggestions, clarifying questions (asking which of two meanings
 the customer meant is never a finding — e.g. "לבנות" may mean the color white or girls), greetings, repeating the customer's

@@ -28,7 +28,7 @@ NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 def number_key(text: str) -> str | None:
     """One spelling per number ("7", "7.0" and "7,0" are the same number); None if it is not one."""
     try:
-        return str(Decimal(text.replace(",", ".")).normalize())
+        return format(Decimal(text.replace(",", ".")).normalize(), "f")  # "300.00" -> "300", never "3E+2"
     except InvalidOperation:
         return None
 

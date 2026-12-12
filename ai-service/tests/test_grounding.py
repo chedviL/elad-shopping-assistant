@@ -10,7 +10,7 @@ import json
 from typing import Any
 
 from app.chat.facts import FactBook
-from app.chat.grounding import FALLBACK_TEXT, NO_MATCH_TEXT, Grounder, GroundingInput
+from app.chat.grounding import FALLBACK_TEXT, NO_MATCH_TEXT, TECHNICAL_FALLBACK_TEXT, Grounder, GroundingInput
 from app.chat.projection import RefBook, project_search
 
 
@@ -234,7 +234,8 @@ async def test_frame_errors_fall_back_without_publishing_anything_from_the_draft
 
 async def test_finalize_failure_means_no_products_and_no_draft() -> None:
     reply = await Grounder(Auditor(), Live(down=True)).ground(_input(_draft(OPEN, PRICE1, claims=[PRICE1_CLAIM])))
-    assert reply.verification == "fallback" and reply.cards == [] and reply.text == FALLBACK_TEXT
+    # A technical failure says so; it is never presented as "no products".
+    assert reply.verification == "fallback" and reply.cards == [] and reply.text == TECHNICAL_FALLBACK_TEXT
 
 
 async def test_no_match_fallback_says_so_without_inventing_a_reason() -> None:
@@ -348,7 +349,7 @@ async def test_prices_and_stock_typed_as_plain_numbers_are_caught_by_code() -> N
                  "ממעיל גשם אפור נשארו יחידות אחרונות.", "מעיל גשם אפור ב-329.90 בלבד."):  # fmt: skip
         reply = await Grounder(Auditor(), Live()).ground(_input(_draft(OPEN, text, "רוצה לראות עוד?")))
         codes = {f["code"] for f in reply.trace["findings"] if f["source"] == "code"}
-        assert codes & {"raw_number", "raw_commercial_number", "raw_stock"}, text
+        assert codes & {"raw_price", "raw_commercial_number", "raw_stock"}, text
         assert reply.trace["removedSegments"] == ["s2"] or reply.verification == "fallback", text
 
 

@@ -15,8 +15,10 @@ _SAFE_ID = re.compile(r"^[A-Za-z0-9-]{1,64}$")
 async def require_service_token(request: Request, authorization: str | None = Header(default=None)) -> None:
     """Only .NET may call /internal routes. Fails closed.
 
-    static (LOCAL DEV ONLY): the bearer token from .env. google (GCP): a Google-signed ID token whose verified email
-    is the .NET service account (app/core/google_identity.py); Cloud Run IAM invoker permission is the outer layer.
+    static (LOCAL DEV ONLY): the bearer token from .env. google (GCP): a Google-signed ID token whose
+    verified email
+    is the .NET service account (app/core/google_identity.py); Cloud Run IAM invoker permission is the
+    outer layer.
     """
     settings = request.app.state.settings
     if not authorization or not authorization.startswith(_BEARER):

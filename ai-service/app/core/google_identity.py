@@ -1,9 +1,11 @@
 """Google-signed ID tokens between the Cloud Run services (SERVICE_AUTH_MODE=google).
 
-Inbound: the token .NET presents is verified with Google's public keys (signature, issuer, audience = this service's
+Inbound: the token .NET presents is verified with Google's public keys (signature, issuer, audience =
+this service's
 URL, expiry) and its verified email must be the .NET service account. A verified token is remembered until it
 expires, so Google's keys are not fetched on every request.
-Outbound: a token for the .NET URL is fetched from the metadata server for this service's own account, cached for
+Outbound: a token for the .NET URL is fetched from the metadata server for this service's own account,
+cached for
 50 minutes (tokens live one hour). No key material exists in configuration.
 """
 

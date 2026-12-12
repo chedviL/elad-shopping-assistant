@@ -27,7 +27,8 @@ class Settings(BaseSettings):
 
     # --- Service-to-service ---
     # "static" = LOCAL DEV ONLY (the two tokens below). "google" = GCP: Google-signed ID tokens both ways
-    # (inbound: audience = this service's URL, caller = the .NET service account; outbound: audience = .NET URL).
+    # (inbound: audience = this service's URL, caller = the .NET service account; outbound: audience =
+    # .NET URL).
     service_auth_mode: Literal["static", "google"] = "static"
     service_auth_audience: str = ""  # google: this service's own URL
     service_auth_allowed_caller: str = ""  # google: the .NET service account email
@@ -128,7 +129,9 @@ class Settings(BaseSettings):
                     "SERVICE_AUTH_MODE=google requires SERVICE_AUTH_AUDIENCE and SERVICE_AUTH_ALLOWED_CALLER"
                 )
             if self.ai_service_token.get_secret_value() or self.tools_service_token.get_secret_value():
-                raise ValueError("static service tokens are development-only: leave them empty in google mode")
+                raise ValueError(
+                    "static service tokens are development-only: leave them empty in google mode"
+                )
         return self
 
     @model_validator(mode="after")

@@ -162,6 +162,21 @@ public sealed class R22SearchTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Size_negation_and_season_suitability_match_the_independent_oracle()
+    {
+        // F-1 / S2: "not size 38" keeps only SKUs that have a size other than 38 (unsized SKUs are unknown).
+        var (notThirtyEight, expected) = await Check([C("category", "eq", "sneakers"), C("size", "neq", "footwear_eu:38")]);
+        Assert.True(expected.Products > 0);
+        Assert.All(notThirtyEight.Candidates.SelectMany(c => c.MatchingVariants), v => Assert.NotEqual("38", v.Size!.Label));
+        // S6 / HO4: "a hat for summer" includes all-season hats, by either route.
+        var (viaAttribute, attributeExpected) = await Check([C("category", "eq", "hats"), C("attribute.season", "contains", "summer")]);
+        var (viaCapability, capabilityExpected) = await Check([C("category", "eq", "hats"), C("capability.supports_season", "eq", "summer")]);
+        Assert.Equal(capabilityExpected.Eligible.Keys.ToHashSet(), attributeExpected.Eligible.Keys.ToHashSet());
+        Assert.Equal(viaCapability.Coverage.StructuredEligibleProducts, viaAttribute.Coverage.StructuredEligibleProducts);
+        Assert.True(attributeExpected.Products > 0);
+    }
+
+    [Fact]
     public async Task Or_branches_keep_color_and_size_paired_per_branch()
     {
         var (result, expected) = await Check(

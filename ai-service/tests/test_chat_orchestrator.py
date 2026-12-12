@@ -334,7 +334,10 @@ async def test_fallback_never_shows_products_when_a_text_requirement_is_pending(
     dotnet = StubDotnet(search=[search_result(text_pending=True)])
     llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
     response = await turn(make(llm, dotnet))
-    assert response.text == FALLBACK_TEXT and response.products == []
+    # G5-F8 / review C6: no products, and an honest sentence about what could not be verified — not a
+    # generic "something went wrong".
+    assert response.products == [] and response.text != FALLBACK_TEXT
+    assert "לא הצלחתי לאמת" in response.text and "לא אציג אותם כהתאמה" in response.text
 
 
 async def test_a_reply_outside_the_frame_is_never_shown_as_an_answer() -> None:

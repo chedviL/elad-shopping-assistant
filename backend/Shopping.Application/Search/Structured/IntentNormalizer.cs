@@ -185,10 +185,45 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
             throw new UnprocessableRequestException("invalid_operator", path + ".operator", $"'{op}' is not a preference operator.");
 
         var (scope, key, canonicalOp, value) = Resolve(field, op, values, clause.Unit, path);
+        // Same scope as the quote check above: only where the original message is known (always in production).
+        if (!isInherited && context.NormalizedMessage is not null) CheckQuoteSupportsValue(source, key, canonicalOp, value, path);
         var origin = isInherited ? "inherited" : fromContext ? "context" : "explicit";
         return new Requirement(id, scope, key, canonicalOp, value, preference ? "prefer" : "must",
             new RequirementSource(sourceMessageId, source, origin), isText ? "explicit_catalog_text" : "structured_only");
     }
+
+    /// <summary>
+    /// The quote proves words, not meaning (evaluation G5-F10, review C8). Three cheap checks catch the misuse seen in
+    /// probes without trying to parse Hebrew: a quote must be a word, not one letter ("ב" appears in every message); a
+    /// size with digits must quote those digits; and a negated quote ("לא שחור", "בלי אדום") cannot become a positive
+    /// color, size or brand condition. Each is a recoverable error the model can fix (or ask).
+    /// </summary>
+    private static void CheckQuoteSupportsValue(string source, string key, string op, TypedValue value, string path)
+    {
+        var quote = NormalizeForQuote(source).Trim();
+        var meaningful = quote.Count(char.IsLetterOrDigit);
+        if (meaningful < 2 && !(meaningful == 1 && quote.All(c => char.IsAsciiLetterOrDigit(c) || char.IsWhiteSpace(c))))
+            throw new UnprocessableRequestException("source_too_short", path + ".sourceText",
+                "Quote the customer's words that state this condition (a whole word, not a single letter).");
+        if (key == SearchFields.Size && op is "eq" or "in" or "neq")
+        {
+            foreach (var size in value.AsSizes())
+            {
+                var digits = new string(size.Label.Where(char.IsAsciiDigit).ToArray());
+                if (digits.Length > 0 && !quote.Contains(digits, StringComparison.Ordinal))
+                    throw new UnprocessableRequestException("source_mismatch", path + ".sourceText",
+                        $"The quote does not contain the size '{size.Label}'. Quote the customer's words that state it.");
+            }
+        }
+        var positive = op is "eq" or "in" or "contains" or "contains_any" or "contains_all";
+        var negatable = key is SearchFields.Color or SearchFields.ColorFamily or SearchFields.Size or "brand";
+        if (positive && negatable && NegatedQuote().IsMatch(quote))
+            throw new UnprocessableRequestException("negated_source", path + ".sourceText",
+                "The quoted words negate this value. For 'not X' use neq / not_contains, or ask the customer.");
+    }
+
+    [GeneratedRegex(@"(^|\s)(לא|בלי|ללא|אין|חוץ|מלבד)(\s|$)")]
+    private static partial Regex NegatedQuote();
 
     private (string Scope, string Key, string Op, TypedValue Value) Resolve(string field, string op, List<string> values, string? unit, string path)
     {
@@ -231,7 +266,10 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
                 return CodeValue(core.Scope, field, op, values, path);
             case SearchFields.Size:
                 var sizes = values.Select(v => ParseSize(v, path)).Distinct().ToList();
-                if (op == "eq" && sizes.Count != 1) throw new UnprocessableRequestException("invalid_value", path + ".values", "eq takes one value; use in.");
+                if (op is "eq" or "neq" && sizes.Count != 1)
+                    throw new UnprocessableRequestException("invalid_value", path + ".values", $"{op} takes one value" + (op == "eq" ? "; use in." : "."));
+                // Spec §7.2: size negation where a size code exists; a SKU without a size is unknown, never "not 38".
+                if (op == "neq") return (core.Scope, field, "neq", TypedValue.Size(sizes[0]));
                 return sizes.Count == 1 ? (core.Scope, field, "eq", TypedValue.Size(sizes[0])) : (core.Scope, field, "in", TypedValue.Sizes(sizes));
             case SearchFields.EffectivePrice:
                 if (unit is not null && !SearchFields.CurrencyUnits.Contains(unit.Trim(), StringComparer.OrdinalIgnoreCase))
@@ -292,7 +330,14 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
                     if (!definition.IsAllowedValue(code))
                         throw new UnprocessableRequestException("unknown_value", path + ".values",
                             $"'{code}' is not a value of '{key}'. Allowed: {string.Join(", ", definition.AllowedValues!.Select(v => v.Value))}.");
-                return CodeValue(RequirementScopes.Product, key, op, values, path);
+                var resolved = CodeValue(RequirementScopes.Product, key, op, values, path);
+                // One meaning, one route (evaluation S6 / review C7): "a hat for summer" asks for a product that suits
+                // summer, and an all-season product does. attribute.season contains <season> is therefore the same
+                // requirement as capability.supports_season; only "contains all_season" keeps the exact tag.
+                if (key == "season" && resolved.Item3 == "contains" && resolved.Item4.Value is string season
+                    && season != "all_season" && _capabilities.Contains(SearchFields.SupportsSeason))
+                    return (RequirementScopes.Derived, SearchFields.SupportsSeason, "eq", TypedValue.Code(season));
+                return resolved;
             default:
                 throw new UnprocessableRequestException("unsupported_requirement", path + ".field", $"Attribute '{key}' cannot be filtered.");
         }
