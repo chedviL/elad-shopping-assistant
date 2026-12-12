@@ -14,6 +14,7 @@ not published.
 """
 
 import re
+import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Any
@@ -153,6 +154,9 @@ class Grounder:
 
     async def ground(self, data: GroundingInput) -> GroundedReply:
         trace: dict[str, Any] = {"route": None, "findings": [], "removedSegments": [], "audit": None}
+        timings: dict[str, float] = {}
+        trace["timingsMs"] = timings  # checks, live recheck and audit (the audit is also in llmCalls)
+        started = time.perf_counter()
         draft, problem = parse_draft(data.raw_draft)
         if draft is None:
             return await self.fallback(data, trace, f"invalid_draft:{problem}")
@@ -170,7 +174,10 @@ class Grounder:
 
         mentions = _mentions(draft, data.book)
         findings = self._deterministic(draft, data)
+        timings["checks"] = _elapsed(started)
+        started = time.perf_counter()
         live = await self._live(draft, data.book, mentions)
+        timings["finalize"] = _elapsed(started)
         if live is None:
             trace["findings"] = [f.as_dict() for f in findings]
             return await self.fallback(data, trace, "finalize_unavailable")
@@ -188,6 +195,7 @@ class Grounder:
         needs_audit = self._needs_audit(draft, data.book, _customer_numbers(data))
         report: AuditReport | None = None
         if needs_audit:
+            started = time.perf_counter()
             raw = await self._audit(
                 audit_message(
                     customer_message=data.customer_message,
@@ -199,6 +207,7 @@ class Grounder:
                     deterministic_findings=[f.as_dict() for f in findings],
                 )
             )
+            timings["audit"] = _elapsed(started)
             report = parse_audit(raw, [s.id for s in draft.segments])
             if report is None:
                 trace["findings"] = [f.as_dict() for f in findings]
@@ -884,3 +893,7 @@ def re_mark_unknown(text: str, display: dict[str, str]) -> str:
 
     The paragraph is never published."""
     return re.sub(r"\{\{\s*([^{}\s]+)\s*\}\}", lambda m: display.get(m.group(1), "[?]"), text)
+
+
+def _elapsed(started: float) -> float:
+    return round((time.perf_counter() - started) * 1000, 1)

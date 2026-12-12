@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     service_auth_mode: Literal["static", "google"] = "static"
     service_auth_audience: str = ""  # google: this service's own URL
     service_auth_allowed_caller: str = ""  # google: the .NET service account email
+    k_service: str = ""  # set by Cloud Run itself: static tokens are refused there
     ai_service_token: SecretStr = SecretStr("")  # static: what .NET must present to us
     tools_service_token: SecretStr = SecretStr("")  # static: what we present to .NET's /internal tools
 
@@ -123,6 +124,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _service_auth_is_consistent(self) -> "Settings":
+        if self.k_service.strip() and self.service_auth_mode != "google":
+            raise ValueError("on Cloud Run (K_SERVICE is set) SERVICE_AUTH_MODE must be google")
         if self.service_auth_mode == "google":
             if not self.service_auth_audience.strip() or not self.service_auth_allowed_caller.strip():
                 raise ValueError(

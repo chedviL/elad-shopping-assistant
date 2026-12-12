@@ -246,6 +246,7 @@ async def test_search_then_answer_uses_the_real_result_and_returns_the_new_activ
     assert "11" not in str(view["products"])  # no raw database ids for the model
     assert response.products[0].product_id == "11" and response.products[0].effective_price == "279.90"
     assert response.displayed_list == "replace"  # a newly shown search list becomes the reference list
+    assert {"checks", "finalize", "audit"} <= set(response.trace.grounding["timingsMs"])  # per-stage timing
     assert (
         response.active_search == SEARCH_ARGS
     )  # nulls stripped, kept by the caller as the next activeSearch

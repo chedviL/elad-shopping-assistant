@@ -92,6 +92,11 @@ def test_google_mode_requires_its_settings_and_forbids_static_tokens() -> None:
                  service_auth_allowed_caller=DOTNET_SA, tools_service_token="x")  # fmt: skip
 
 
+def test_static_tokens_are_refused_on_cloud_run() -> None:
+    with pytest.raises(ValueError, match="K_SERVICE"):
+        Settings(ai_provider="fake", k_service="ai-service", ai_service_token="x", tools_service_token="y")
+
+
 async def test_outbound_id_token_is_fetched_once_and_sent_as_bearer() -> None:
     fetched: list[str] = []
 
