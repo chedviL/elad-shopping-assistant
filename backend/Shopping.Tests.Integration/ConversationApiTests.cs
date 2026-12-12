@@ -257,12 +257,12 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     {
         using var client = _factory.CreateClient();
         var created = JsonDocument.Parse(await (await client.PostAsync("/api/conversations", null, Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
-        Assert.Equal(["createdAt", "id", "messages", "updatedAt"], Names(created));
+        Assert.Equal(["activeListMessageId", "createdAt", "id", "messages", "updatedAt"], Names(created));
         var id = created.GetProperty("id").GetGuid();
 
         var turn = JsonDocument.Parse(await (await SendAsync(client, id, "m-1", "נעלי ספורט", Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
-        Assert.Equal(["assistantMessage", "conversationId", "userMessage"], Names(turn));
-        string[] message = ["clientMessageId", "createdAt", "id", "kind", "products", "resultStatus", "role", "text", "verification"];
+        Assert.Equal(["activeListMessageId", "assistantMessage", "conversationId", "userMessage"], Names(turn));
+        string[] message = ["clientMessageId", "createdAt", "id", "kind", "listUpdate", "products", "resultStatus", "role", "text", "verification"];
         Assert.Equal(message, Names(turn.GetProperty("userMessage")));
         Assert.Equal(message, Names(turn.GetProperty("assistantMessage")));
         var card = turn.GetProperty("assistantMessage").GetProperty("products")[0];
@@ -307,6 +307,47 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         Assert.Equal(firstList, seen[3]); // a thank-you did not clear it: "the second one" is still product 2
         Assert.Equal(firstList, seen[4]);
         Assert.Equal(["1:9", "2:8"], seen[5]); // a new search list replaced it, in the order shown
+    }
+
+    [Fact]
+    public async Task The_browser_sees_which_reply_holds_the_active_list_and_it_survives_a_reload()
+    {
+        var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
+        var replies = new Queue<AiChatResponse>([
+            new("r1", "answer", "שתי אפשרויות", "verified", [Card("1", "ראשון"), Card("2", "שני")], "success", search, "replace"),
+            new("r2", "answer", "פרטי הראשון", "verified", [Card("1", "ראשון")], "success", search, "keep"),
+            new("r3", "fallback", "לא מצאתי", "fallback", [], "no_matches", search, "keep"),
+            new("r4", "technical_error", "תקלה", "not_verified", [Card("7", "שביעי")], null, null, "replace"), // never replaces
+            new("r5", "answer", "חיפוש חדש", "verified", [Card("9", "תשיעי")], "success", search, "replace"),
+        ]);
+        _ai.Respond = _ => replies.Dequeue();
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+
+        async Task<TurnDto> Send(int n) => (await (await SendAsync(client, id, $"m-{n}", $"הודעה {n}", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!;
+        var first = await Send(1);
+        Assert.Equal("replace", first.AssistantMessage.ListUpdate);
+        Assert.Null(first.UserMessage.ListUpdate);
+        Assert.Equal(first.AssistantMessage.Id, first.ActiveListMessageId);
+        foreach (var n in new[] { 2, 3, 4 })
+        {
+            var turn = await Send(n);
+            Assert.Equal("keep", turn.AssistantMessage.ListUpdate);
+            Assert.Equal(first.AssistantMessage.Id, turn.ActiveListMessageId); // details, no matches and a failure keep the list
+        }
+
+        var reloaded = (await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!;
+        Assert.Equal(first.AssistantMessage.Id, reloaded.ActiveListMessageId);
+        Assert.Equal(["replace", "keep", "keep", "keep"], reloaded.Messages.Where(m => m.Role == "assistant").Select(m => m.ListUpdate));
+
+        var fifth = await Send(5);
+        Assert.Equal("replace", fifth.AssistantMessage.ListUpdate);
+        Assert.Equal(fifth.AssistantMessage.Id, fifth.ActiveListMessageId);
+        var retried = (await (await SendAsync(client, id, "m-1", "הודעה 1", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!;
+        Assert.Equal(first.AssistantMessage.Id, retried.AssistantMessage.Id);       // the stored turn, unchanged
+        Assert.Equal(fifth.AssistantMessage.Id, retried.ActiveListMessageId);       // with the conversation's current list
+        Assert.Equal(fifth.AssistantMessage.Id,
+            (await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!.ActiveListMessageId);
     }
 
     [Fact]

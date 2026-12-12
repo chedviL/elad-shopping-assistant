@@ -8,6 +8,7 @@ using Shopping.Api.PublicApi;
 using Shopping.Application.Conversations;
 using Shopping.Application.Catalog;
 using Shopping.Application.Catalog.Import;
+using Shopping.Application.Catalog.Storefront;
 using Shopping.Application.Search;
 using Shopping.Application.Search.Structured;
 using Shopping.Application.Skeleton;
@@ -35,6 +36,8 @@ builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<AttributeRegistryService>();
 builder.Services.AddScoped<ProductService>();
 builder.Services.AddScoped<CatalogImportService>();
+// Storefront (Phase 5): public read-only catalog for Angular (no AI).
+builder.Services.AddScoped<StorefrontService>();
 // Phase 4 G1/G2: structured search tools (no LLM, no embeddings).
 builder.Services.AddScoped<StructuredSearchService>();
 builder.Services.AddScoped<GetProductsService>();

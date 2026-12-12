@@ -42,7 +42,8 @@ public sealed partial class ConversationService(
         var conversation = await store.FindAsync(id, ownerId, ct);
         if (conversation is null) return null;
         var messages = await store.MessagesAsync(id, ct);
-        return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, messages.Select(ToDto).ToList());
+        return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, messages.Select(ToDto).ToList(),
+            ConversationState.Parse(conversation.StateJson).ActiveListMessageId);
     }
 
     /// <summary>Null = no such conversation for this owner (the caller answers 404, never revealing it exists).</summary>
@@ -55,7 +56,8 @@ public sealed partial class ConversationService(
 
         // Idempotent retry: the same client id returns the turn that was already saved.
         var stored = await store.FindTurnAsync(id, clientMessageId, ct);
-        if (stored is { } done) return new TurnDto(id, ToDto(done.User), ToDto(done.Assistant));
+        if (stored is { } done)
+            return new TurnDto(id, ToDto(done.User), ToDto(done.Assistant), ConversationState.Parse(conversation.StateJson).ActiveListMessageId);
 
         var now = clock.GetUtcNow();
         var token = Guid.NewGuid();
@@ -85,13 +87,15 @@ public sealed partial class ConversationService(
         var sequence = conversation.MessageCount + 1;
         var user = ConversationMessage.FromUser(id, sequence, text, clientMessageId, savedAt);
         var cards = PublicCards(reply.Products);
-        var snapshot = new StoredReply(reply.ReplyKind, reply.Verification, reply.ResultStatus, cards, await ImagesAsync(cards, ct));
+        var replacesList = reply.ReplyKind != "technical_error" && ConversationState.ReplacesList(reply);
+        var snapshot = new StoredReply(reply.ReplyKind, reply.Verification, reply.ResultStatus, cards, await ImagesAsync(cards, ct),
+            replacesList ? ListReplace : ListKeep);
         var assistant = ConversationMessage.FromAssistant(id, sequence + 1, reply.Text, JsonSerializer.Serialize(snapshot, Json), savedAt);
         var next = reply.ReplyKind == "technical_error" ? state : state.After(reply, assistant.Id);
 
         if (!await store.SaveTurnAsync(id, token, conversation.Version, user, assistant, next.ToJson(), savedAt, ct))
             throw new ConflictException("turn_expired", "The conversation changed while the message was being answered. Please send it again.");
-        return new TurnDto(id, ToDto(user), ToDto(assistant));
+        return new TurnDto(id, ToDto(user), ToDto(assistant), next.ActiveListMessageId);
     }
 
     private static (string ClientMessageId, string Text) Validate(SendMessageRequest request)
@@ -143,7 +147,8 @@ public sealed partial class ConversationService(
             reply.Images is { } stored && i < stored.Count && stored[i] is { } image
                 ? card with { Image = new ProductImageDto(signer.Sign(image.StorageKey), image.AltText) }
                 : card with { Image = null }).ToList();
-        return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, null, reply.Kind, reply.Verification, reply.ResultStatus, products);
+        return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, null, reply.Kind, reply.Verification, reply.ResultStatus, products,
+            reply.ListUpdate ?? ListKeep);
     }
 
     private static string Truncate(string text, int max) => text.Length > max ? text[..max] : text;
@@ -153,7 +158,11 @@ public sealed partial class ConversationService(
 
     /// <summary>The public snapshot stored with an assistant message (what the customer saw).</summary>
     private sealed record StoredReply(
-        string Kind, string Verification, string? ResultStatus, List<ProductCardDto> Products, List<CardImage?>? Images = null);
+        string Kind, string Verification, string? ResultStatus, List<ProductCardDto> Products, List<CardImage?>? Images = null,
+        string? ListUpdate = null);
+
+    private const string ListReplace = "replace";
+    private const string ListKeep = "keep";
 
     /// <summary>Server-side context between turns. Never sent to the browser.</summary>
     private sealed record ConversationState(JsonElement? ActiveSearch, List<AiDisplayedProduct> Displayed)
@@ -166,10 +175,18 @@ public sealed partial class ConversationService(
         /// only when the reply shows a new search list (DisplayedList = "replace"), in the order it was shown; details
         /// of one product, a thank-you or a reply without cards keep the previous list.
         /// </summary>
+        /// <summary>The assistant message whose products are the active list (null = none yet). For the browser.</summary>
+        public Guid? ActiveListMessageId =>
+            Displayed.FirstOrDefault()?.MessageId is { } m && Guid.TryParseExact(m, "N", out var id) ? id : null;
+
+        /// <summary>True when <see cref="After"/> makes this reply's products the new list (one rule for state and contract).</summary>
+        public static bool ReplacesList(AiChatResponse reply) =>
+            reply.DisplayedList == ListReplace && (reply.Products ?? []).Any(p => !string.IsNullOrEmpty(p.NameHe));
+
         public ConversationState After(AiChatResponse reply, Guid assistantMessageId)
         {
             var shown = (reply.Products ?? []).Where(p => !string.IsNullOrEmpty(p.NameHe)).Take(MaxDisplayed).ToList();
-            var displayed = shown.Count == 0 || reply.DisplayedList != "replace"
+            var displayed = !ReplacesList(reply)
                 ? Displayed
                 : shown.Select((p, i) => new AiDisplayedProduct(i + 1, $"d{i + 1}", p.ProductId, p.VariantId, p.NameHe!, null,
                     p.EffectivePrice, assistantMessageId.ToString("N"))).ToList();

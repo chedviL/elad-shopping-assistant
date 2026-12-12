@@ -35,3 +35,9 @@ public sealed class DependencyUnavailableException(string dependency, string mes
 {
     public string Dependency { get; } = dependency;
 }
+
+/// <summary>A public read of something that does not exist or is not visible (e.g. an unpublished product). Mapped to HTTP 404.</summary>
+public sealed class NotFoundException(string code, string message) : Exception(message)
+{
+    public string Code { get; } = code;
+}

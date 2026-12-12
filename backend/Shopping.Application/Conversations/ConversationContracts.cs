@@ -30,6 +30,9 @@ public sealed record ProductImageDto(string? Url, string AltText);
 /// <summary>
 /// kind: answer | respond | clarify | unsupported | fallback | technical_error.
 /// verification: verified | repaired | not_required | fallback | not_verified (how the text was checked before it was shown).
+/// listUpdate (assistant only): replace = these products became the conversation's active list (the list the customer
+/// refers to with "the second one", in this order); keep = the active list did not change (details of one product, a
+/// thank-you, a clarification, no matches, a technical error). The server's own decision, never inferred from the text.
 /// </summary>
 public sealed record MessageDto(
     Guid Id,
@@ -40,8 +43,11 @@ public sealed record MessageDto(
     string? Kind,
     string? Verification,
     string? ResultStatus,
-    IReadOnlyList<ProductCardDto> Products);
+    IReadOnlyList<ProductCardDto> Products,
+    string? ListUpdate = null);
 
-public sealed record ConversationDto(Guid Id, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, IReadOnlyList<MessageDto> Messages);
+/// <summary>activeListMessageId: the assistant message whose products are the active list now; null = none yet.</summary>
+public sealed record ConversationDto(
+    Guid Id, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, IReadOnlyList<MessageDto> Messages, Guid? ActiveListMessageId = null);
 
-public sealed record TurnDto(Guid ConversationId, MessageDto UserMessage, MessageDto AssistantMessage);
+public sealed record TurnDto(Guid ConversationId, MessageDto UserMessage, MessageDto AssistantMessage, Guid? ActiveListMessageId = null);
