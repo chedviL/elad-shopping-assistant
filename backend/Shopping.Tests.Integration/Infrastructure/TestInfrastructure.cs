@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -154,7 +155,8 @@ public sealed class ApiFactory(
     string connectionString,
     string environment = "Development",
     IReadOnlyDictionary<string, string?>? overrides = null,
-    ILoggerProvider? extraLogger = null) : WebApplicationFactory<Program>
+    ILoggerProvider? extraLogger = null,
+    Action<IServiceCollection>? services = null) : WebApplicationFactory<Program>
 {
     public const string ToolsToken = "integration-test-tools-token";
 
@@ -178,5 +180,6 @@ public sealed class ApiFactory(
 
         builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(settings));
         if (extraLogger is not null) builder.ConfigureLogging(logging => logging.AddProvider(extraLogger));
+        if (services is not null) builder.ConfigureTestServices(services);
     }
 }

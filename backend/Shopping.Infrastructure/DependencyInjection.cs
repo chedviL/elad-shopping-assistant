@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Shopping.Application.Abstractions;
 using Shopping.Application.Catalog;
+using Shopping.Application.Conversations;
 using Shopping.Application.Search;
 using Shopping.Application.Search.Structured;
 using Shopping.Infrastructure.AiService;
@@ -36,11 +37,15 @@ public static class DependencyInjection
         services.AddScoped<IStructuredSearchQueries, StructuredSearchQueries>();
         services.AddScoped<ISearchIndexQueries, SearchIndexQueries>();
         services.AddScoped<IDatabaseProbe, DatabaseProbe>();
+        services.AddScoped<IConversationStore, ConversationStore>();
 
         services.AddOptions<AiServiceOptions>()
             .BindConfiguration(AiServiceOptions.SectionName)
             .Validate(o => Uri.TryCreate(o.BaseUrl, UriKind.Absolute, out _), "AiService:BaseUrl must be an absolute URL.")
             .Validate(o => o.TimeoutSeconds is > 0 and <= 300, "AiService:TimeoutSeconds must be 1..300.")
+            .Validate(o => o.AuthMode is "static" or "google", "AiService:AuthMode must be static or google.")
+            .Validate(o => o.AuthMode != "google" || Uri.TryCreate(o.Audience, UriKind.Absolute, out _),
+                "AiService:Audience must be the AI service URL in google mode.")
             .ValidateOnStart();
 
         services.AddHttpClient<IAiServiceClient, AiServiceClient>((sp, client) =>
@@ -48,11 +53,20 @@ public static class DependencyInjection
             var options = sp.GetRequiredService<IOptions<AiServiceOptions>>().Value;
             client.BaseAddress = new Uri(options.BaseUrl.TrimEnd('/') + "/");
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
-            if (!string.IsNullOrEmpty(options.ServiceToken))
+            if (options.AuthMode == "static" && !string.IsNullOrEmpty(options.ServiceToken))
                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", options.ServiceToken);
+        }).AddHttpMessageHandler(sp =>
+        {
+            var options = sp.GetRequiredService<IOptions<AiServiceOptions>>().Value;
+            return options.AuthMode == "google"
+                ? new GoogleIdTokenHandler(options.Audience, sp.GetRequiredService<TimeProvider>())
+                : new PassThroughHandler();
         });
 
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>(DatabaseHealthCheckName, tags: ["ready"]);
         return services;
     }
 }
+
+/// <summary>No-op handler (static mode): keeps one client pipeline for both modes.</summary>
+internal sealed class PassThroughHandler : DelegatingHandler;

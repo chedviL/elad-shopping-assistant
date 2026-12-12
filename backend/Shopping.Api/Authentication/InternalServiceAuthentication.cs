@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 
 namespace Shopping.Api.Authentication;
@@ -10,10 +11,11 @@ namespace Shopping.Api.Authentication;
 /// <summary>
 /// Authentication for /internal/* routes (Python → .NET callbacks).
 ///
-/// LOCAL DEVELOPMENT ONLY: a static bearer token shared through .env. Fails closed: if no token
-/// is configured, every internal request is rejected. Startup refuses this mode outside the
-/// Development environment (see StartupGuards). In GCP this is replaced by validating a
-/// Google-signed ID token (issuer, audience, expiry, caller service account) — architecture §15.3.
+/// Two modes (InternalAuth:Mode):
+/// - "static" — LOCAL DEVELOPMENT ONLY: a static bearer token shared through .env. Fails closed: if no token is
+///   configured, every internal request is rejected. Startup refuses it outside Development (StartupGuards).
+/// - "google" — GCP: a Google-signed ID token (signature from Google's keys, issuer, audience = this service's URL,
+///   expiry) whose verified email is the AI service's service account (architecture §15.3).
 /// </summary>
 public static class InternalServiceAuthentication
 {
@@ -23,11 +25,51 @@ public static class InternalServiceAuthentication
     public const string AiServiceName = "ai-service";
     public const string ConfigSection = "InternalAuth";
 
-    public static IServiceCollection AddInternalServiceAuthentication(this IServiceCollection services)
+    public const string GoogleMode = "google";
+
+    public static IServiceCollection AddInternalServiceAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddAuthentication()
-            .AddScheme<StaticServiceTokenOptions, StaticServiceTokenHandler>(Scheme, _ => { });
-        services.AddOptions<StaticServiceTokenOptions>(Scheme).BindConfiguration(ConfigSection);
+        var mode = configuration[$"{ConfigSection}:Mode"] ?? "static";
+        if (mode == GoogleMode)
+        {
+            var audience = configuration[$"{ConfigSection}:Google:Audience"];
+            var caller = configuration[$"{ConfigSection}:Google:AllowedServiceAccount"];
+            if (string.IsNullOrWhiteSpace(audience) || string.IsNullOrWhiteSpace(caller))
+                throw new InvalidOperationException("InternalAuth:Google:Audience and AllowedServiceAccount are required in google mode.");
+            services.AddAuthentication().AddJwtBearer(Scheme, o =>
+            {
+                o.Authority = "https://accounts.google.com"; // signing keys from Google's discovery document
+                o.MapInboundClaims = false;
+                o.TokenValidationParameters.ValidIssuers = ["https://accounts.google.com", "accounts.google.com"];
+                o.TokenValidationParameters.ValidAudience = audience;
+                o.Events = new JwtBearerEvents
+                {
+                    OnTokenValidated = context =>
+                    {
+                        var principal = context.Principal!;
+                        var email = principal.FindFirst("email")?.Value;
+                        var verified = principal.FindFirst("email_verified")?.Value;
+                        if (!string.Equals(email, caller, StringComparison.OrdinalIgnoreCase) || verified != "true")
+                        {
+                            context.Fail("The caller is not the AI service account.");
+                            return Task.CompletedTask;
+                        }
+                        ((ClaimsIdentity)principal.Identity!).AddClaim(new Claim(ServiceClaim, AiServiceName));
+                        return Task.CompletedTask;
+                    },
+                };
+            });
+        }
+        else if (mode == "static")
+        {
+            services.AddAuthentication()
+                .AddScheme<StaticServiceTokenOptions, StaticServiceTokenHandler>(Scheme, _ => { });
+            services.AddOptions<StaticServiceTokenOptions>(Scheme).BindConfiguration(ConfigSection);
+        }
+        else
+        {
+            throw new InvalidOperationException($"Unknown InternalAuth:Mode '{mode}' (static | google).");
+        }
 
         services.AddAuthorizationBuilder().AddPolicy(Policy, policy => policy
             .AddAuthenticationSchemes(Scheme)

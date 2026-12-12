@@ -5,6 +5,7 @@ questions end to end). These tests pin the decisions code makes on its own: what
 may be deleted, and when the whole draft falls back.
 """
 
+import dataclasses
 import json
 from typing import Any
 
@@ -181,7 +182,7 @@ async def test_a_product_that_is_no_longer_eligible_is_dropped_with_its_paragrap
 async def test_without_the_audit_no_factual_prose_is_published() -> None:
     reply = await Grounder(Auditor(down=True), Live()).ground(_input(_draft(OPEN, PRICE1, claims=[PRICE1_CLAIM])))
     assert reply.verification == "fallback" and reply.trace["fallbackReason"] == "audit_unavailable"
-    assert reply.text.startswith("לפי התנאים שזוהו")  # deterministic server text with live-rechecked products
+    assert reply.text.startswith("מצאתי")  # deterministic server text with live-rechecked products
 
 
 async def test_an_independent_flagged_paragraph_is_deleted_and_the_rest_kept_byte_for_byte() -> None:
@@ -251,3 +252,157 @@ async def test_a_claim_with_no_surface_words_is_dropped_and_the_draft_is_kept() 
     empty = _claim("s2", "", "commercial_fact", ["c1"], ["c1.v1.price"])
     reply = await Grounder(Auditor(), Live()).ground(_input(_draft(OPEN, PRICE1, claims=[PRICE1_CLAIM, empty])))
     assert reply.verification == "verified" and reply.trace["droppedClaims"] == 1
+
+
+# ------------------------------------------------------------------------------------------------------------
+# Regressions from the independent review of cff685e (docs: REGRESSION_SCENARIOS.md, G5 review fixes)
+
+
+def _colored(vid: str, price: str, color: str, size: str = "38", stock: int = 5) -> dict[str, Any]:
+    return _variant(vid, price, stock=stock) | {"colorCode": color, "colorNameHe": color,
+                                                "size": {"system": "eu_shoe", "label": size}}  # fmt: skip
+
+
+def _two_variant_candidate(pid: str, name: str, *variants: dict[str, Any]) -> dict[str, Any]:
+    c = _candidate(pid, name, variants[0])
+    return c | {"matchingVariants": list(variants), "matchingVariantCount": len(variants)}
+
+
+def _custom(raw: dict[str, Any], candidates: list[dict[str, Any]], customer: str = "נעליים",
+            preferences: list[dict[str, Any]] | None = None) -> GroundingInput:  # fmt: skip
+    result = _result() | {"candidates": candidates}
+    result["coverage"] = result["coverage"] | {"structuredEligibleProducts": len(candidates),
+                                               "retrievedEligibleProducts": len(candidates)}  # fmt: skip
+    result["normalizedIntent"] = result["normalizedIntent"] | {"preferences": preferences or []}
+    book, refs = FactBook(), RefBook([])
+    view, cards = project_search(result, refs, book)
+    return GroundingInput(json.dumps(raw, ensure_ascii=False), book, [view], view, customer, [],
+                          {c.ref: c for c in cards if c.ref})  # fmt: skip
+
+
+SHORT, LONG = "נעלי עקב רחב עם חרטום מרובע", "נעלי עקב רחב עם חרטום מרובע ושפה תחומה"
+
+
+def _names_input(raw: dict[str, Any]) -> GroundingInput:
+    return _custom(raw, [_candidate("1", SHORT, _colored("11", "659.90", "שחור")),
+                         _candidate("2", LONG, _colored("21", "359.90", "שחור"))])  # fmt: skip
+
+
+async def test_the_card_is_the_recommended_sku_not_the_representative_one() -> None:
+    """Review C1: the card carried the representative SKU id with the recommended SKU's price."""
+    candidate = _two_variant_candidate("1", "נעל א", _colored("11", "249.00", "שחור"), _colored("12", "199.00", "חום"))
+    draft = {"action": "answer", "recommendations": [{"product": "c1", "variant": "c1.v2"}],
+             "segments": [{"id": "s1", "text": "נעל א בצבע חום עולה {{c1.v2.price}}.", "products": ["c1"]}],
+             "claims": []}  # fmt: skip
+    reply = await Grounder(Auditor(), Live()).ground(_custom(draft, [candidate]))
+    card = reply.cards[0]
+    assert (card.variant_id, card.sku, card.color_name, card.effective_price) == ("12", "SKU-12", "חום", "199.00")
+
+
+async def test_a_deleted_paragraph_removes_its_card_by_ref_even_when_its_name_is_inside_another_name() -> None:
+    """Review C2: the card of the deleted product stayed because its name is contained in the other name."""
+    draft = {"action": "answer",
+             "recommendations": [{"product": "c1", "variant": "c1.v1"}, {"product": "c2", "variant": "c2.v1"}],
+             "segments": [{"id": "s1", "text": "מצאתי כמה נעלי עקב.", "products": []},
+                          {"id": "s2", "text": f"{SHORT}: נוחות לכל היום, במחיר {{{{c1.v1.price}}}}.", "products": ["c1"]},
+                          {"id": "s3", "text": f"{LONG}: עור, במחיר {{{{c2.v1.price}}}}.", "products": ["c2"]}],
+             "claims": []}  # fmt: skip
+    reply = await Grounder(Auditor({"s2": (True, True)}), Live()).ground(_names_input(draft))
+    assert reply.verification == "repaired" and [c.ref for c in reply.cards] == ["c2"]
+
+
+async def test_deleting_a_product_paragraph_under_a_count_falls_back() -> None:
+    """Review C2/C11: "מצאתי שתי אפשרויות" stayed while only one product was left."""
+    draft = {"action": "answer",
+             "recommendations": [{"product": "c1", "variant": "c1.v1"}, {"product": "c2", "variant": "c2.v1"}],
+             "segments": [{"id": "s1", "text": "מצאתי שתי אפשרויות.", "products": []},
+                          {"id": "s2", "text": f"{SHORT}: נוחות לכל היום, {{{{c1.v1.price}}}}.", "products": ["c1"]},
+                          {"id": "s3", "text": f"{LONG}: עור, {{{{c2.v1.price}}}}.", "products": ["c2"]}],
+             "claims": []}  # fmt: skip
+    reply = await Grounder(Auditor({"s2": (True, True)}), Live()).ground(_names_input(draft))
+    assert reply.verification == "fallback" and reply.trace["fallbackReason"] == "count_after_removal"
+
+
+async def test_an_ineligible_product_is_traced_to_its_paragraph_by_ref_not_by_name() -> None:
+    """Review C2: the long-named paragraph was flagged for the short-named product (name containment)."""
+    draft = {"action": "answer",
+             "recommendations": [{"product": "c1", "variant": "c1.v1"}, {"product": "c2", "variant": "c2.v1"}],
+             "segments": [{"id": "s1", "text": "בדקתי נעלי עקב.", "products": []},
+                          {"id": "s2", "text": f"{SHORT}.", "products": ["c1"]},
+                          {"id": "s3", "text": f"{LONG} מעור.", "products": ["c2"]}],
+             "claims": []}  # fmt: skip
+    reply = await Grounder(Auditor(), Live(ineligible={"c1"})).ground(_names_input(draft))
+    assert reply.trace["removedSegments"] == ["s2"] and [c.ref for c in reply.cards] == ["c2"]
+    assert LONG in reply.text
+
+
+async def test_an_unknown_product_ref_in_a_paragraph_is_a_frame_error() -> None:
+    draft = _draft(OPEN, PRICE1) | {"segments": [{"id": "s1", "text": OPEN, "products": ["c9"]}]}
+    reply = await Grounder(Auditor(), Live()).ground(_input(draft))
+    assert reply.trace["fallbackReason"] == "unknown_paragraph_product"
+
+
+async def test_prices_and_stock_typed_as_plain_numbers_are_caught_by_code() -> None:
+    """Review C3: "עולה 249" and "נשארו רק 2" passed the code checks."""
+    for text in ("מעיל גשם אפור עולה 329 בלבד.", "ממעיל גשם אפור נשארו רק 2 יחידות.",
+                 "ממעיל גשם אפור נשארו יחידות אחרונות.", "מעיל גשם אפור ב-329.90 בלבד."):  # fmt: skip
+        reply = await Grounder(Auditor(), Live()).ground(_input(_draft(OPEN, text, "רוצה לראות עוד?")))
+        codes = {f["code"] for f in reply.trace["findings"] if f["source"] == "code"}
+        assert codes & {"raw_number", "raw_commercial_number", "raw_stock"}, text
+        assert reply.trace["removedSegments"] == ["s2"] or reply.verification == "fallback", text
+
+
+async def test_numbers_that_are_product_data_or_the_customers_own_stay() -> None:
+    text = "1. מעיל גשם אפור במידה L עם שרוולים 3/4, עד 400 כמו שביקשת, עולה {{c1.v1.price}}."
+    data = dataclasses.replace(_input(_draft(OPEN, text)), customer_message="מעיל גשם במידה L עד 400")
+    reply = await Grounder(Auditor(), Live()).ground(data)
+    assert reply.verification == "verified", reply.trace["findings"]
+
+
+async def test_a_price_of_a_product_whose_colors_cost_differently_must_name_the_color() -> None:
+    """Review: one price written for several colors when the lilac one costs more (A1/H1/T1/G3)."""
+    candidate = _two_variant_candidate("1", "נעל א", _colored("11", "619.90", "שחור"), _colored("12", "629.90", "לילך"))
+    def draft(text: str) -> dict[str, Any]:  # noqa: E306
+        return {"action": "answer", "recommendations": [{"product": "c1", "variant": "c1.v1"}],
+                "segments": [{"id": "s1", "text": "מצאתי נעל אחת.", "products": []},
+                             {"id": "s2", "text": text, "products": ["c1"]}], "claims": []}  # fmt: skip
+
+    unclear = await Grounder(Auditor(), Live()).ground(_custom(draft("נעל א עולה {{c1.v1.price}}."), [candidate]))
+    assert any(f["code"] == "price_variant_unclear" for f in unclear.trace["findings"])
+    clear = await Grounder(Auditor(), Live()).ground(
+        _custom(draft("נעל א בשחורה עולה {{c1.v1.price}}."), [candidate])
+    )
+    assert clear.verification == "verified" and clear.cards[0].color_name == "שחור"
+
+
+async def test_values_are_rechecked_after_the_audit_and_a_change_falls_back() -> None:
+    """Review A2: finalize ran before the audit only; a change during the audit was published."""
+
+    class ChangesDuringAudit(Live):
+        async def __call__(self, body: dict[str, Any]) -> dict[str, Any] | None:
+            if self.bodies:
+                self.changed = {"c1.v1.price": "299.90"}
+            return await super().__call__(body)
+
+    live = ChangesDuringAudit()
+    reply = await Grounder(Auditor(), live).ground(_input(_draft(OPEN, PRICE1, claims=[PRICE1_CLAIM])))
+    assert len(live.bodies) >= 2 and reply.verification == "fallback"
+    assert reply.trace["fallbackReason"] == "changed_during_verification" and "329.90" not in reply.text
+
+    steady = Live()
+    reply = await Grounder(Auditor(), steady).ground(_input(_draft(OPEN, PRICE1, claims=[PRICE1_CLAIM])))
+    assert len(steady.bodies) == 2 and reply.trace["finalizeAfterAudit"] is True
+
+
+async def test_the_fallback_never_presents_a_structured_match_as_a_fit_to_an_unverified_need() -> None:
+    """Review C5 (F1): three high heels were listed as "מוצרים מתאימים" for "נוחות ליום עבודה ארוך"."""
+    preference = {"requirementId": "p1", "key": "cushioning", "operator": "in",
+                  "value": {"kind": "strings", "value": ["high"]}, "importance": "prefer",
+                  "source": {"quote": "נוחות ליום עבודה ארוך"}}  # fmt: skip
+    candidates = [_candidate("1", SHORT, _colored("11", "659.90", "שחור"))]
+    reply = await Grounder(Auditor(down=True), Live()).ground(
+        _custom(_draft("מצאתי.", recs=[]), candidates, preferences=[preference])
+    )
+    assert reply.verification == "fallback" and "מתאימים." not in reply.text
+    assert "לא הצלחתי לאמת שהם מתאימים גם ל“נוחות ליום עבודה ארוך”" in reply.text
+    assert "(שחור, מידה 38) – 659.90 ₪" in reply.text and reply.cards[0].color_name == "שחור"

@@ -1,0 +1,43 @@
+using System.Text.Json;
+
+namespace Shopping.Application.Conversations;
+
+// .NET → Python `POST /internal/ai/chat` (ai-service/app/chat/schemas.py). .NET owns the conversation and sends the trusted
+// context it keeps on the server; Python is stateless between turns. Property names serialize as camelCase.
+
+public sealed record AiRecentMessage(string Role, string Text, string? MessageId);
+
+public sealed record AiDisplayedProduct(
+    int Position, string Ref, string ProductId, string? VariantId, string NameHe, string? ColorCode, string? EffectivePrice, string? MessageId);
+
+public sealed record AiChatRequest(
+    string RequestId,
+    string OriginalMessageId,
+    string Message,
+    IReadOnlyList<AiRecentMessage> RecentMessages,
+    JsonElement? ActiveSearch,
+    IReadOnlyList<AiDisplayedProduct> DisplayedProducts);
+
+/// <summary>A product card built by code from live data (never from the model's text): one SKU.</summary>
+public sealed record AiProductCard(
+    string ProductId,
+    string? ProductSlug,
+    string? NameHe,
+    string? Category,
+    string? EffectivePrice,
+    string? RegularPrice,
+    string? MatchClass,
+    string? VariantId,
+    string? Sku,
+    string? ColorName,
+    string? SizeLabel);
+
+/// <summary>The fields .NET reads from Python's reply. The internal trace is deliberately not part of it: it never leaves .NET.</summary>
+public sealed record AiChatResponse(
+    string RequestId,
+    string ReplyKind,
+    string Text,
+    string Verification,
+    IReadOnlyList<AiProductCard>? Products,
+    string? ResultStatus,
+    JsonElement? ActiveSearch);

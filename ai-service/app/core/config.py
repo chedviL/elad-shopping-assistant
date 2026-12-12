@@ -25,9 +25,14 @@ class Settings(BaseSettings):
         env_file=_REPO_ROOT_ENV, env_file_encoding="utf-8", extra="ignore", hide_input_in_errors=True
     )
 
-    # --- Service-to-service (LOCAL DEV ONLY: static tokens; GCP uses Google-signed ID tokens) ---
-    ai_service_token: SecretStr = SecretStr("")  # what .NET must present to us
-    tools_service_token: SecretStr = SecretStr("")  # what we present to .NET's /internal tools
+    # --- Service-to-service ---
+    # "static" = LOCAL DEV ONLY (the two tokens below). "google" = GCP: Google-signed ID tokens both ways
+    # (inbound: audience = this service's URL, caller = the .NET service account; outbound: audience = .NET URL).
+    service_auth_mode: Literal["static", "google"] = "static"
+    service_auth_audience: str = ""  # google: this service's own URL
+    service_auth_allowed_caller: str = ""  # google: the .NET service account email
+    ai_service_token: SecretStr = SecretStr("")  # static: what .NET must present to us
+    tools_service_token: SecretStr = SecretStr("")  # static: what we present to .NET's /internal tools
 
     # --- .NET tools ---
     dotnet_base_url: str = "http://localhost:5080"
@@ -114,6 +119,17 @@ class Settings(BaseSettings):
             if value:
                 keys.append((f"key{i}", value))
         return keys
+
+    @model_validator(mode="after")
+    def _service_auth_is_consistent(self) -> "Settings":
+        if self.service_auth_mode == "google":
+            if not self.service_auth_audience.strip() or not self.service_auth_allowed_caller.strip():
+                raise ValueError(
+                    "SERVICE_AUTH_MODE=google requires SERVICE_AUTH_AUDIENCE and SERVICE_AUTH_ALLOWED_CALLER"
+                )
+            if self.ai_service_token.get_secret_value() or self.tools_service_token.get_secret_value():
+                raise ValueError("static service tokens are development-only: leave them empty in google mode")
+        return self
 
     @model_validator(mode="after")
     def _provider_is_usable(self) -> "Settings":

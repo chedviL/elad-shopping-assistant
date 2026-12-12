@@ -61,8 +61,11 @@ class ProductCard(_Camel):
     effective_price: str | None = None
     regular_price: str | None = None
     match_class: str | None = None
+    # The card is one SKU: id, sku, color, size and price always belong to the same variant.
     variant_id: str | None = None
     sku: str | None = None
+    color_name: str | None = None
+    size_label: str | None = None
     ref: str | None = None  # request-local ref (c1...) the answer used for it
 
 

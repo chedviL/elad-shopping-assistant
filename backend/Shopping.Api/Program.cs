@@ -4,6 +4,8 @@ using Shopping.Api;
 using Shopping.Api.Authentication;
 using Shopping.Api.Diagnostics;
 using Shopping.Api.Middleware;
+using Shopping.Api.PublicApi;
+using Shopping.Application.Conversations;
 using Shopping.Application.Catalog;
 using Shopping.Application.Catalog.Import;
 using Shopping.Application.Search;
@@ -44,16 +46,34 @@ builder.Services.AddOptions<EmbeddingSpaceOptions>().BindConfiguration(Embedding
 builder.Services.AddSingleton(sp => sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<EmbeddingSpaceOptions>>().Value);
 
 builder.Services.AddOptions<DiagnosticsOptions>().BindConfiguration(DiagnosticsOptions.SectionName);
-builder.Services.AddInternalServiceAuthentication();
+builder.Services.AddInternalServiceAuthentication(builder.Configuration);
+
+// Public chat API: server-side conversations per owner, anonymous signed owner cookie (P0), rate limits.
+builder.Services.AddOptions<ConversationOptions>().BindConfiguration(ConversationOptions.SectionName);
+builder.Services.AddSingleton(sp => sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<ConversationOptions>>().Value);
+builder.Services.AddScoped<ConversationService>();
+builder.Services.AddOptions<PublicApiOptions>().BindConfiguration(PublicApiOptions.SectionName);
+builder.Services.AddSingleton<OwnerCookie>();
+builder.Services.AddPublicRateLimiting();
+builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(o =>
+{
+    // Cloud Run's front end appends the client address; only the rightmost hop is trusted.
+    o.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor;
+    o.ForwardLimit = 1;
+    o.KnownIPNetworks.Clear();
+    o.KnownProxies.Clear();
+});
 
 var app = builder.Build();
 StartupGuards.Validate(app);
 
 // ---- HTTP pipeline ----
+if (app.Configuration.GetValue<bool>("PublicApi:TrustForwardedHeaders")) app.UseForwardedHeaders();
 app.UseExceptionHandler();
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 

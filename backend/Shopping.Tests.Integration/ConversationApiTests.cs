@@ -1,0 +1,253 @@
+using System.Collections.Concurrent;
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
+using Shopping.Application.Abstractions;
+using Shopping.Application.Common;
+using Shopping.Application.Conversations;
+using Shopping.Application.Skeleton;
+using Shopping.Tests.Integration.Infrastructure;
+
+namespace Shopping.Tests.Integration;
+
+/// <summary>
+/// The public chat API through the real HTTP pipeline and real PostgreSQL, with a stub AI service: owner isolation,
+/// server-side context between turns, idempotent retries, one turn at a time, failures, rate limits and the public contract.
+/// </summary>
+[Collection(DatabaseCollection.Name)]
+public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifetime
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    private readonly StubAi _ai = new();
+    private ApiFactory _factory = null!;
+
+    public async ValueTask InitializeAsync()
+    {
+        var connection = await postgres.CreateDatabaseAsync($"t_conv_{Guid.NewGuid():N}"[..30]);
+        _factory = Factory(connection, messagesPerMinute: 100);
+    }
+
+    public async ValueTask DisposeAsync() => await _factory.DisposeAsync();
+
+    private CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    private ApiFactory Factory(string connection, int messagesPerMinute) => new(connection,
+        overrides: new Dictionary<string, string?> { ["PublicApi:RateLimits:MessagesPerMinute"] = messagesPerMinute.ToString() },
+        services: s => s.AddSingleton<IAiServiceClient>(_ai));
+
+    private static async Task<Guid> CreateAsync(HttpClient client, CancellationToken ct)
+    {
+        var response = await client.PostAsync("/api/conversations", null, ct);
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        return (await response.Content.ReadFromJsonAsync<ConversationDto>(Json, ct))!.Id;
+    }
+
+    private static Task<HttpResponseMessage> SendAsync(HttpClient client, Guid id, string clientMessageId, string text, CancellationToken ct) =>
+        client.PostAsJsonAsync($"/api/conversations/{id}/messages", new { clientMessageId, text }, ct);
+
+    [Fact]
+    public async Task Creating_a_conversation_issues_an_httponly_strict_owner_cookie()
+    {
+        using var client = _factory.CreateClient();
+        var response = await client.PostAsync("/api/conversations", null, Ct);
+        var cookie = Assert.Single(response.Headers.GetValues("Set-Cookie"));
+        Assert.StartsWith("elad_owner=", cookie);
+        Assert.Contains("httponly", cookie, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("samesite=strict", cookie, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("path=/api", cookie, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Another_owner_cannot_read_or_write_a_conversation_and_cannot_tell_it_exists()
+    {
+        using var owner = _factory.CreateClient();
+        var id = await CreateAsync(owner, Ct);
+        Assert.Equal(HttpStatusCode.OK, (await owner.GetAsync($"/api/conversations/{id}", Ct)).StatusCode);
+
+        using var stranger = _factory.CreateClient();
+        await CreateAsync(stranger, Ct); // a valid owner of its own
+        var read = await stranger.GetAsync($"/api/conversations/{id}", Ct);
+        Assert.Equal(HttpStatusCode.NotFound, read.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.GetAsync($"/api/conversations/{Guid.NewGuid()}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(stranger, id, "m-1", "שלום", Ct)).StatusCode);
+        Assert.Contains("conversation_not_found", await read.Content.ReadAsStringAsync(Ct));
+        Assert.Empty(_ai.Requests);
+
+        using var anonymous = _factory.CreateClient(new() { HandleCookies = false });
+        Assert.Equal(HttpStatusCode.NotFound, (await anonymous.GetAsync($"/api/conversations/{id}", Ct)).StatusCode);
+    }
+
+    [Fact]
+    public async Task A_forged_owner_cookie_is_not_an_owner()
+    {
+        using var owner = _factory.CreateClient(new() { HandleCookies = false });
+        var created = await owner.PostAsync("/api/conversations", null, Ct);
+        var id = (await created.Content.ReadFromJsonAsync<ConversationDto>(Json, Ct))!.Id;
+        var cookie = created.Headers.GetValues("Set-Cookie").Single().Split(';')[0];
+
+        using var genuine = new HttpRequestMessage(HttpMethod.Get, $"/api/conversations/{id}");
+        genuine.Headers.Add("Cookie", cookie);
+        Assert.Equal(HttpStatusCode.OK, (await owner.SendAsync(genuine, Ct)).StatusCode);
+
+        var (value, signature) = (cookie[..cookie.IndexOf('.')], cookie[(cookie.IndexOf('.') + 1)..]);
+        foreach (var forged in new[] { value + "x." + signature, value + ".AAAA", "elad_owner=anything" })
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/conversations/{id}");
+            request.Headers.Add("Cookie", forged);
+            Assert.Equal(HttpStatusCode.NotFound, (await owner.SendAsync(request, Ct)).StatusCode);
+        }
+    }
+
+    [Fact]
+    public async Task The_server_keeps_the_context_between_turns_and_the_public_reply_has_no_internal_data()
+    {
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+
+        var first = await SendAsync(client, id, "m-1", "נעלי ספורט לבנות במידה 38", Ct);
+        Assert.Equal(HttpStatusCode.OK, first.StatusCode);
+        var body = await first.Content.ReadAsStringAsync(Ct);
+        foreach (var forbidden in new[] { "trace", "\"ref\"", "activeSearch", "draft", "requestId", "displayed" })
+            Assert.DoesNotContain(forbidden, body);
+        var turn = JsonSerializer.Deserialize<TurnDto>(body, Json)!;
+        Assert.Equal("answer", turn.AssistantMessage.Kind);
+        Assert.Equal("verified", turn.AssistantMessage.Verification);
+        var card = Assert.Single(turn.AssistantMessage.Products);
+        Assert.Equal(("12", "SKU-12", "לבן", "38", "279.90", true), (card.VariantId, card.Sku, card.ColorName, card.SizeLabel, card.EffectivePrice, card.OnSale));
+
+        var request1 = _ai.Requests.Single();
+        Assert.Empty(request1.RecentMessages);
+        Assert.Null(request1.ActiveSearch);
+        Assert.Empty(request1.DisplayedProducts);
+
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, "m-2", "תראי לי את הראשון", Ct)).StatusCode);
+        var request2 = _ai.Requests.Last();
+        Assert.Equal(["user", "assistant"], request2.RecentMessages.Select(m => m.Role));
+        Assert.Equal("נעלי ספורט לבנות במידה 38", request2.RecentMessages[0].Text);
+        Assert.Equal("sneakers", request2.ActiveSearch!.Value.GetProperty("category").GetString());
+        var shown = Assert.Single(request2.DisplayedProducts);
+        Assert.Equal((1, "d1", "7", "12"), (shown.Position, shown.Ref, shown.ProductId, shown.VariantId));
+
+        var conversation = await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct);
+        Assert.Equal(4, conversation!.Messages.Count);
+        Assert.Equal("m-1", conversation.Messages[0].ClientMessageId);
+        Assert.Single(conversation.Messages[1].Products);
+    }
+
+    [Fact]
+    public async Task A_retried_send_returns_the_saved_turn_without_a_second_ai_call()
+    {
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+        var first = await (await SendAsync(client, id, "m-1", "שלום", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct);
+        var retry = await SendAsync(client, id, "m-1", "שלום", Ct);
+        Assert.Equal(HttpStatusCode.OK, retry.StatusCode);
+        Assert.Equal(first!.AssistantMessage.Id, (await retry.Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!.AssistantMessage.Id);
+        Assert.Single(_ai.Requests);
+    }
+
+    [Fact]
+    public async Task Only_one_turn_runs_at_a_time_and_its_retry_says_it_is_in_progress()
+    {
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+        _ai.Gate = new TaskCompletionSource();
+        var running = SendAsync(client, id, "m-1", "שלום", Ct);
+        await _ai.Started.Task.WaitAsync(TimeSpan.FromSeconds(10), Ct);
+
+        var other = await SendAsync(client, id, "m-2", "ועוד משהו", Ct);
+        Assert.Equal(HttpStatusCode.Conflict, other.StatusCode);
+        Assert.Contains("conversation_busy", await other.Content.ReadAsStringAsync(Ct));
+        var same = await SendAsync(client, id, "m-1", "שלום", Ct);
+        Assert.Equal(HttpStatusCode.Conflict, same.StatusCode);
+        Assert.Contains("turn_in_progress", await same.Content.ReadAsStringAsync(Ct));
+
+        _ai.Gate.SetResult();
+        Assert.Equal(HttpStatusCode.OK, (await running).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, "m-2", "ועוד משהו", Ct)).StatusCode);
+    }
+
+    [Fact]
+    public async Task An_ai_failure_is_a_503_that_saves_nothing_and_frees_the_conversation()
+    {
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+        _ai.Fail = true;
+        var failed = await SendAsync(client, id, "m-1", "שלום", Ct);
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, failed.StatusCode);
+        Assert.Contains("ai_service_unavailable", await failed.Content.ReadAsStringAsync(Ct));
+        Assert.Empty((await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!.Messages);
+
+        _ai.Fail = false;
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, "m-1", "שלום", Ct)).StatusCode);
+    }
+
+    [Theory]
+    [InlineData("", "שלום", "invalid_client_message_id")]
+    [InlineData("bad id!", "שלום", "invalid_client_message_id")]
+    [InlineData("m-1", "   ", "empty_message")]
+    [InlineData("m-1", null, "empty_message")]
+    public async Task Invalid_messages_are_rejected_before_any_ai_call(string clientMessageId, string? text, string code)
+    {
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+        var response = await client.PostAsJsonAsync($"/api/conversations/{id}/messages", new { clientMessageId, text }, Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Contains(code, await response.Content.ReadAsStringAsync(Ct));
+        Assert.Empty(_ai.Requests);
+    }
+
+    [Fact]
+    public async Task A_message_over_2000_characters_is_rejected()
+    {
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+        var response = await SendAsync(client, id, "m-1", new string('א', 2001), Ct);
+        Assert.Contains("message_too_long", await response.Content.ReadAsStringAsync(Ct));
+    }
+
+    [Fact]
+    public async Task Ai_messages_are_rate_limited_per_owner_with_a_429_problem()
+    {
+        var connection = await postgres.CreateDatabaseAsync($"t_rate_{Guid.NewGuid():N}"[..30]);
+        await using var factory = Factory(connection, messagesPerMinute: 2);
+        using var client = factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, "m-1", "א", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, "m-2", "ב", Ct)).StatusCode);
+        var limited = await SendAsync(client, id, "m-3", "ג", Ct);
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        Assert.Contains("rate_limited", await limited.Content.ReadAsStringAsync(Ct));
+        Assert.Equal(2, _ai.Requests.Count);
+
+        using var otherOwner = factory.CreateClient(); // a different owner has its own budget
+        var other = await CreateAsync(otherOwner, Ct);
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(otherOwner, other, "m-1", "א", Ct)).StatusCode);
+    }
+
+    /// <summary>Answers like the Python service would; records every request; can block or fail on demand.</summary>
+    private sealed class StubAi : IAiServiceClient
+    {
+        public ConcurrentQueue<AiChatRequest> Queue { get; } = new();
+        public IReadOnlyList<AiChatRequest> Requests => Queue.ToList();
+        public TaskCompletionSource? Gate { get; set; }
+        public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public bool Fail { get; set; }
+
+        public async Task<AiChatResponse> ChatAsync(AiChatRequest request, string correlationId, CancellationToken ct)
+        {
+            if (Fail) throw new DependencyUnavailableException("ai_service", "down");
+            Queue.Enqueue(request);
+            Started.TrySetResult();
+            if (Gate is { } gate) await gate.Task.WaitAsync(ct);
+            var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
+            var card = new AiProductCard("7", "p-7", "סניקרס מגרש", "sneakers", "279.90", "359.90", "structured_pass", "12", "SKU-12", "לבן", "38");
+            return new AiChatResponse(request.RequestId, "answer", "מצאתי זוג אחד במחיר 279.90 ₪.", "verified", [card], "success", search);
+        }
+
+        public Task<AiServiceStatus> GetStatusAsync(string correlationId, CancellationToken ct) => throw new NotSupportedException();
+        public Task<AiSkeletonRunResult> RunSkeletonAsync(string message, string correlationId, CancellationToken ct) => throw new NotSupportedException();
+        public Task<AiSkeletonIndexResult> IndexSkeletonDocumentsAsync(string correlationId, CancellationToken ct) => throw new NotSupportedException();
+    }
+}

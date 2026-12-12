@@ -325,7 +325,7 @@ async def test_provider_failure_after_a_verified_search_returns_labelled_structu
     llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
     response = await turn(make(llm, dotnet))
     assert response.reply_kind == "fallback" and response.result_status == "incomplete_search"
-    assert "לפי התנאים שזוהו" in response.text and "279.90 ₪" in response.text
+    assert "שעומד בתנאים שזיהיתי" in response.text and "279.90 ₪" in response.text
     assert response.verification == "fallback"
     assert response.products[0].product_id == "11"
 

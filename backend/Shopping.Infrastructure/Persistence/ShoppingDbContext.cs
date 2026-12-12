@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Shopping.Domain.Attributes;
 using Shopping.Domain.Catalog;
+using Shopping.Domain.Conversations;
 using Shopping.Domain.Search;
 using Shopping.Domain.Skeleton;
 
@@ -25,6 +26,10 @@ public sealed class ShoppingDbContext(DbContextOptions<ShoppingDbContext> option
     public DbSet<AttributeDefinition> AttributeDefinitions => Set<AttributeDefinition>();
     public DbSet<CategoryAttribute> CategoryAttributes => Set<CategoryAttribute>();
     public DbSet<ProductSearchDocument> ProductSearchDocuments => Set<ProductSearchDocument>();
+
+    // Conversations (public chat API): server-side context per owner
+    public DbSet<Conversation> Conversations => Set<Conversation>();
+    public DbSet<ConversationMessage> ConversationMessages => Set<ConversationMessage>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {

@@ -27,12 +27,17 @@ class DotnetToolError(Exception):
         self.errors = errors  # ASP.NET shape errors: JSON path -> messages (400 without a business code)
 
 
-def create_http_client(base_url: str, tools_token: str, timeout_seconds: float) -> httpx.AsyncClient:
-    """One pooled client for the app lifetime (created in the FastAPI lifespan)."""
-    headers = {"Authorization": f"Bearer {tools_token}"} if tools_token else {}
+def create_http_client(
+    base_url: str, tools_token: str, timeout_seconds: float, auth: httpx.Auth | None = None
+) -> httpx.AsyncClient:
+    """One pooled client for the app lifetime (created in the FastAPI lifespan).
+
+    Static token (local dev) or a Google ID token per request (GCP, `auth`)."""
+    headers = {"Authorization": f"Bearer {tools_token}"} if tools_token and auth is None else {}
     return httpx.AsyncClient(
         base_url=base_url,
         headers=headers,
+        auth=auth,
         timeout=httpx.Timeout(timeout_seconds, connect=3.0),
     )
 

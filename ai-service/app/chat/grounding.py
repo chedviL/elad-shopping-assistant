@@ -16,20 +16,28 @@ not published.
 import re
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from app.chat.audit import AuditReport, audit_message, parse_audit
 from app.chat.draft import Draft, parse_draft, placeholders, render
-from app.chat.facts import FactBook
+from app.chat.facts import NUMBER, FactBook, VariantEntry, number_key, numbers_in
 from app.chat.schemas import ProductCard
 
 FALLBACK_TEXT = "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע."
 NO_MATCH_TEXT = "לא מצאתי מוצרים שעומדים בכל התנאים שזוהו. אפשר לשנות או להסיר אחד התנאים, ואחפש שוב."
 
 _COMPARISONS = {"eq", "neq", "lt", "lte", "gt", "gte"}
-_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 _CURRENCY = re.compile(r"(₪|ש\"ח|ש״ח|שקל)")
+_LIST_MARKER = re.compile(r"(?m)^\s*\d{1,2}[.)]\s")
+# A stock statement must come from a {{...stock}} placeholder; these words state stock without one.
+_STOCK_CLAIM = re.compile(r"(נשאר|נשארו|נשארה|נותר|נותרו|נותרה|אחרונ|מלאי מוגבל|להיגמר|עומד להיגמר)")
+# Words that say how many products the text presents (wrong once a product's paragraph is deleted).
+_HEB = "א-ת"
+_QUANTITY = re.compile(
+    rf"(?<![{_HEB}])ו?(שתי|שני|שתיים|שניים|שלוש|שלושה|ארבע|ארבעה|חמש|חמישה|שתיהן|שניהם|שלושתן|שלושתם"
+    rf"|כולן|כולם)(?![{_HEB}])|\d+\s*(אפשרויות|מוצרים|דגמים|זוגות|פריטים|תוצאות)"
+)
+_FINALS = str.maketrans("ךםןףץ", "כמנפצ")
 # Words that make a paragraph depend on the one before it: deleting that one would leave it dangling or
 # misleading.
 _DEPENDENT_START = re.compile(
@@ -101,8 +109,9 @@ class Grounder:
             trace["findings"] = [f.as_dict() for f in fatal]
             return await self.fallback(data, trace, fatal[0].code)
 
+        mentions = _mentions(draft, data.book)
         findings = self._deterministic(draft, data)
-        live = await self._live(draft, data.book, data.search_view)
+        live = await self._live(draft, data.book, mentions)
         if live is None:
             trace["findings"] = [f.as_dict() for f in findings]
             return await self.fallback(data, trace, "finalize_unavailable")
@@ -161,22 +170,28 @@ class Grounder:
         keep = [s for s in rendered if s["id"] not in bad]
         recommendations = [r for r in draft.recommendations if r.product not in live.dropped]
         if bad:
-            reason = self._removal_blocker(draft, rendered, bad, blocking, recommendations, data.book)
+            reason = self._removal_blocker(draft, rendered, bad, blocking, recommendations, mentions)
             if reason:
                 return await self.fallback(data, trace, reason)
             trace["removedSegments"] = sorted(bad)
-            # Cards follow the text: a product no longer mentioned after the deletion is not shown either.
-            remaining = " ".join(s["text"] for s in keep)
-            original = {s.id: s.text for s in draft.segments}
-            kept_raw = " ".join(original[s["id"]] for s in keep)
-            recommendations = [
-                r
-                for r in recommendations
-                if data.book.products[r.product].name in remaining or f"{{{{{r.product}." in kept_raw
-            ]
+        # Cards follow the text by ref: a product no kept paragraph talks about is not shown either.
+        kept_products = set().union(*(mentions[s["id"]] for s in keep))
+        unreferenced = [r.product for r in recommendations if r.product not in kept_products]
+        if unreferenced:
+            trace["cardsWithoutText"] = unreferenced
+        recommendations = [r for r in recommendations if r.product in kept_products]
+
+        if needs_audit:
+            # The audit took seconds: the commercial values are checked once more right before publishing.
+            again = await self._live(draft, data.book, mentions)
+            if again is None:
+                return await self.fallback(data, trace, "finalize_unavailable")
+            trace["finalizeAfterAudit"] = _live_signature(again) == _live_signature(live)
+            if not trace["finalizeAfterAudit"]:
+                return await self.fallback(data, trace, "changed_during_verification")
 
         trace["route"] = "repaired" if bad else ("verified" if needs_audit else "not_required")
-        cards = self._cards(recommendations, data.cards, live.display)
+        cards = self._cards(recommendations, data.cards, live.display, data.book)
         return GroundedReply(
             action=draft.action,
             text="\n\n".join(s["text"] for s in keep),
@@ -207,36 +222,48 @@ class Grounder:
             elif r.product in seen:
                 out.append(Finding(None, "duplicate_recommendation", r.product))
             seen.add(r.product)
+        for s in draft.segments:
+            unknown = [p for p in s.products if p not in book.products]
+            if unknown:
+                out.append(Finding(None, "unknown_paragraph_product", f"{s.id}:{','.join(unknown)}"))
         return out
 
     @staticmethod
     def _deterministic(draft: Draft, data: GroundingInput) -> list[Finding]:
         book = data.book
         out: list[Finding] = []
-        customer_numbers = {
-            _decimal(n)
-            for text in [data.customer_message, *data.earlier_customer_messages]
-            for n in _NUMBER.findall(text)
-        }
-        prices = {
-            _decimal(v.seen) for v in book.values.values() if v.field in ("effective_price", "regular_price")
-        }
+        customer_numbers = set().union(
+            *(numbers_in(text) for text in [data.customer_message, *data.earlier_customer_messages])
+        )
+        commercial = {number_key(v.seen) for v in book.values.values()}  # prices and stock the model saw
         for s in draft.segments:
             for ref in placeholders(s.text):
                 if ref not in book.values and ref not in book.counts:
                     out.append(Finding(s.id, "unknown_placeholder", ref))
+            out += _price_attribution(s.id, s.text, book)
             bare = re.sub(r"\{\{[^{}]*\}\}", " ", s.text)
-            for m in _NUMBER.finditer(bare):
-                number = _decimal(m.group())
+            markers = {m.end() - 3 for m in _LIST_MARKER.finditer(bare)}  # last digit of "1. " / "2) "
+            # Every digit outside a placeholder is either the customer's own number or product data the model
+            # was shown (a size, an attribute, a number in a name or description). Anything else may be a
+            # typed price, stock or count, which only a placeholder may state.
+            for m in NUMBER.finditer(bare):
+                key = number_key(m.group())
+                if key in customer_numbers or m.end() - 1 in markers:
+                    continue
+                if bare[m.end() : m.end() + 1] == "/" or bare[max(0, m.start() - 1) : m.start()] == "/":
+                    continue  # a fraction such as "שרוולים 3/4" is a measure, never a price or stock
                 window = bare[max(0, m.start() - 4) : m.end() + 6]
-                if _CURRENCY.search(window) and number not in customer_numbers:
+                if _CURRENCY.search(window):
                     out.append(Finding(s.id, "raw_price", m.group()))
-                elif (
-                    ("." in m.group() or "," in m.group())
-                    and number in prices
-                    and number not in customer_numbers
-                ):
+                elif key in book.data_numbers:
+                    continue
+                elif key in commercial:
                     out.append(Finding(s.id, "raw_commercial_number", m.group()))
+                else:
+                    out.append(Finding(s.id, "raw_number", m.group()))
+            stock = _STOCK_CLAIM.search(bare)
+            if stock and not any(r.endswith(".stock") for r in placeholders(s.text)):
+                out.append(Finding(s.id, "raw_stock", stock.group()))
 
         texts = {s.id: s.text for s in draft.segments}
         for i, c in enumerate(draft.claims, start=1):
@@ -281,7 +308,7 @@ class Grounder:
 
     # -------------------------------------------------------------------------------------------- live (.NET)
 
-    async def _live(self, draft: Draft, book: FactBook, search_view: dict[str, Any] | None) -> "_Live | None":
+    async def _live(self, draft: Draft, book: FactBook, mentions: dict[str, set[str]]) -> "_Live | None":
         value_refs: list[str] = []
 
         def want(ref: str) -> None:
@@ -355,9 +382,8 @@ class Grounder:
         for item in raw.get("items", []):
             if item["status"] != "eligible":
                 live.dropped.add(item["ref"])
-                name = book.products[item["ref"]].name
                 for s in draft.segments:
-                    if name in s.text or f"{{{{{item['ref']}." in s.text:
+                    if item["ref"] in mentions[s.id]:
                         live.findings.append(Finding(s.id, f"item_{item['status']}", item["ref"], "finalize"))
         segment_of = {f"cl{i}": c.segment for i, c in enumerate(draft.claims, start=1)}
         for p in raw.get("predicates", []):
@@ -376,11 +402,11 @@ class Grounder:
         bad: set[str | None],
         findings: list[Finding],
         recommendations: list[Any],
-        book: FactBook,
+        mentions: dict[str, set[str]],
     ) -> str | None:
         """Why deleting the flagged paragraphs is not safe (None = safe).
 
-        P0: whole paragraphs only (spec §17.4)."""
+        P0: whole paragraphs only (spec §17.4). Products are followed by ref, never by name."""
         if any(not f.removable for f in findings if f.segment in bad):
             return "finding_not_removable"
         keep = [s for s in rendered if s["id"] not in bad]
@@ -394,37 +420,32 @@ class Grounder:
                 following = rendered[i + 1]["text"]
                 if _DEPENDENT_START.match(following):
                     return "dependent_paragraph"
-        if draft.action == "answer" and draft.recommendations:
-            original = {s.id: s.text for s in draft.segments}
-            kept_raw = " ".join(original[s["id"]] for s in keep)
-            mentioned = [
-                r
-                for r in recommendations
-                if book.products[r.product].name in kept_raw or f"{{{{{r.product}." in kept_raw
-            ]
-            if not mentioned:
-                return "answer_removed"
+        kept_products = set().union(*(mentions[s["id"]] for s in keep))
+        removed = {p for sid in bad if sid in mentions for p in mentions[sid]} - kept_products
+        recommended = {r.product for r in recommendations}
+        if draft.action == "answer" and recommended and not recommended & kept_products:
+            return "answer_removed"
+        if removed & {r.product for r in draft.recommendations} and any(
+            _QUANTITY.search(s["text"]) for s in keep
+        ):
+            # "מצאתי שתי אפשרויות" would now introduce fewer products than it says.
+            return "count_after_removal"
         return None
 
     @staticmethod
     def _cards(
-        recommendations: list[Any], cards: dict[str, ProductCard], display: dict[str, str]
+        recommendations: list[Any], cards: dict[str, ProductCard], display: dict[str, str], book: FactBook
     ) -> list[ProductCard]:
+        """One card per recommended SKU: id, sku, color, size and price all of the variant the text used."""
         out = []
         for r in recommendations:
             card = cards.get(r.product)
-            if card is None:
-                continue
+            variant = book.variants.get(r.variant)
             price = display.get(f"{r.variant}.price")
+            if card is None or variant is None or price is None:
+                continue
             regular = display.get(f"{r.variant}.regularPrice")
-            out.append(
-                card.model_copy(
-                    update={
-                        "effective_price": price.removesuffix(" ₪") if price else card.effective_price,
-                        "regular_price": regular.removesuffix(" ₪") if regular else None,
-                    }
-                )
-            )
+            out.append(card.model_copy(update=_variant_card(variant, price, regular)))
         return out
 
     # ---------------------------------------------------------------------------------------------- fallback
@@ -448,25 +469,28 @@ class Grounder:
             return GroundedReply("fallback", FALLBACK_TEXT, [], "fallback", trace)
 
         top = view["products"][:3]
+        variant_refs = {p["ref"]: p["variants"][0]["ref"] for p in top}
         body = {
             "search": data.book.products[top[0]["ref"]].search_arguments,
             "items": [
                 {
                     "ref": p["ref"],
                     "productId": data.book.products[p["ref"]].product_id,
-                    "variantId": data.book.products[p["ref"]].variants[p["variants"][0]["ref"]],
+                    "variantId": data.book.products[p["ref"]].variants[variant_refs[p["ref"]]],
                 }
                 for p in top
             ],
             "values": [
                 {
-                    "ref": f"{p['variants'][0]['ref']}.price",
+                    "ref": f"{variant_refs[p['ref']]}.{name}",
                     "productId": data.book.products[p["ref"]].product_id,
-                    "variantId": data.book.products[p["ref"]].variants[p["variants"][0]["ref"]],
-                    "field": "effective_price",
-                    "expected": p["variants"][0]["price"],
+                    "variantId": data.book.products[p["ref"]].variants[variant_refs[p["ref"]]],
+                    "field": field,
+                    "expected": data.book.values[f"{variant_refs[p['ref']]}.{name}"].seen,
                 }
                 for p in top
+                for name, field in (("price", "effective_price"), ("regularPrice", "regular_price"))
+                if f"{variant_refs[p['ref']]}.{name}" in data.book.values
             ],
             "predicates": [],
         }
@@ -478,19 +502,112 @@ class Grounder:
         display = {v["ref"]: v["displayValue"] for v in result["values"] if v["status"] != "unavailable"}
         lines, cards = [], []
         for p in top:
-            price = display.get(f"{p['variants'][0]['ref']}.price")
-            if p["ref"] in eligible and price:
-                lines.append(f"• {p['name']} – {price}")
-                card = data.cards.get(p["ref"])
-                if card:
-                    cards.append(card.model_copy(update={"effective_price": price.removesuffix(" ₪")}))
+            variant = data.book.variants.get(variant_refs[p["ref"]])
+            price = display.get(f"{variant_refs[p['ref']]}.price")
+            card = data.cards.get(p["ref"])
+            if p["ref"] not in eligible or not price or variant is None:
+                continue
+            identity = ", ".join(
+                x for x in (variant.color, f"מידה {variant.size}" if variant.size else None) if x
+            )
+            lines.append(f"• {p['name']}" + (f" ({identity})" if identity else "") + f" – {price}")
+            if card:
+                regular = display.get(f"{variant_refs[p['ref']]}.regularPrice")
+                cards.append(card.model_copy(update=_variant_card(variant, price, regular)))
         if not lines:
             return GroundedReply("fallback", FALLBACK_TEXT, [], "fallback", trace)
-        text = (
-            f"לפי התנאים שזוהו מצאתי {view['coverage']['eligibleProducts']} מוצרים מתאימים. הנה כמה מהם:\n"
-            + "\n".join(lines)
-        )
-        return GroundedReply("fallback", text, cards, "fallback", trace)
+        return GroundedReply("fallback", _fallback_text(view, trace, lines), cards, "fallback", trace)
+
+
+def _fallback_text(view: dict[str, Any], trace: dict[str, Any], lines: list[str]) -> str:
+    """Says what was checked and what was not: a structured match is never presented as a fit to the need."""
+    understood = view.get("understood") or []
+    checked = [u["quote"] for u in understood if u.get("importance") == "must"]
+    unchecked = [u["quote"] for u in understood if u.get("importance") != "must"]
+    for p in view["products"]:
+        unchecked += [q for q in p.get("notVerified", []) if q not in unchecked]
+    need_flagged = any("need" in (f.get("code") or "") for f in trace.get("findings", []))
+    count = view["coverage"]["eligibleProducts"]
+    opening = (
+        "מצאתי מוצר אחד שעומד בתנאים שזיהיתי"
+        if count == 1
+        else f"מצאתי {count} מוצרים שעומדים בתנאים שזיהיתי"
+    )
+    opening += f" ({', '.join(f'“{q}”' for q in checked)})." if checked else "."
+    caveat = ""
+    if unchecked:
+        caveat = f"לא הצלחתי לאמת שהם מתאימים גם ל{', '.join(f'“{q}”' for q in unchecked)}"
+    elif view.get("semanticQuery") or need_flagged:
+        caveat = "לא הצלחתי לאמת שהם מתאימים לכל מה שתיארת"
+    if caveat:
+        caveat += ", ולכן אלה לא המלצות. כדאי לבדוק את הפרטים לפני שבוחרים:"
+    else:
+        caveat = "הנה כמה מהם:"
+    return f"{opening} {caveat}\n" + "\n".join(lines)
+
+
+def _mentions(draft: Draft, book: FactBook) -> dict[str, set[str]]:
+    """Products each paragraph talks about, by ref only: declared refs plus the owners of its placeholders."""
+    out: dict[str, set[str]] = {}
+    for s in draft.segments:
+        refs = {p for p in s.products if p in book.products}
+        refs |= {o for o in (book.owner(r) for r in placeholders(s.text)) if o is not None}
+        out[s.id] = refs
+    return out
+
+
+def _fold(text: str) -> str:
+    return text.translate(_FINALS)
+
+
+def _price_attribution(segment: str, text: str, book: FactBook) -> list["Finding"]:
+    """A price of a product whose shown SKUs cost differently must say which color (or size) it is for."""
+    out = []
+    folded = _fold(text)
+    for ref in placeholders(text):
+        variant_ref, _, name = ref.rpartition(".")
+        me = book.variants.get(variant_ref)
+        if name not in ("price", "regularPrice") or me is None:
+            continue
+        price = book.values.get(f"{variant_ref}.price")
+        others = [
+            v
+            for v in book.variants_of(me.product_ref)
+            if (o := book.values.get(f"{v.ref}.price")) is not None
+            and price is not None
+            and number_key(o.seen) != number_key(price.seen)
+        ]
+        if not others:
+            continue
+        need_color = any(o.color != me.color for o in others) and me.color
+        need_size = any(o.color == me.color and o.size != me.size for o in others) and me.size
+        missing = []
+        if need_color and _fold(me.color) not in folded:
+            missing.append(f"color:{me.color}")
+        if need_size and not re.search(rf"(?<![\w.]){re.escape(me.size)}(?![\w.])", text):
+            missing.append(f"size:{me.size}")
+        if missing:
+            out.append(Finding(segment, "price_variant_unclear", f"{ref} {','.join(missing)}"))
+    return out
+
+
+def _variant_card(variant: VariantEntry, price: str, regular: str | None) -> dict[str, Any]:
+    return {
+        "variant_id": variant.variant_id,
+        "sku": variant.sku,
+        "color_name": variant.color,
+        "size_label": variant.size,
+        "effective_price": price.removesuffix(" ₪"),
+        "regular_price": regular.removesuffix(" ₪") if regular else None,
+    }
+
+
+def _live_signature(live: "_Live") -> tuple[Any, ...]:
+    return (
+        sorted(live.display.items()),
+        sorted(live.dropped),
+        sorted((f.segment or "", f.code) for f in live.findings),
+    )
 
 
 @dataclass
@@ -531,10 +648,3 @@ def re_mark_unknown(text: str, display: dict[str, str]) -> str:
 
     The paragraph is never published."""
     return re.sub(r"\{\{\s*([^{}\s]+)\s*\}\}", lambda m: display.get(m.group(1), "[?]"), text)
-
-
-def _decimal(text: str) -> Decimal | None:
-    try:
-        return Decimal(text.replace(",", "."))
-    except InvalidOperation:
-        return None

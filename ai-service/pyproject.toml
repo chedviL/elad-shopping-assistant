@@ -13,6 +13,8 @@ dependencies = [
     # Uses the OS trust store for TLS (needed behind TLS-inspecting proxies/antivirus; harmless elsewhere).
     "truststore==0.10.5",
     "anthropic==2.19.0",
+    # Google-signed ID tokens between the Cloud Run services (app/core/google_identity.py).
+    "google-auth[requests]==2.63.4",
 ]
 
 [dependency-groups]

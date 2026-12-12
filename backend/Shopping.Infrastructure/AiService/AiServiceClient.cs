@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Shopping.Application.Abstractions;
 using Shopping.Application.Common;
+using Shopping.Application.Conversations;
 using Shopping.Application.Skeleton;
 
 namespace Shopping.Infrastructure.AiService;
@@ -19,6 +20,12 @@ public sealed class AiServiceOptions
 
     /// <summary>Upper bound for a whole orchestration call (LLM calls + tool callbacks).</summary>
     public int TimeoutSeconds { get; set; } = 60;
+
+    /// <summary>"static" (local dev: <see cref="ServiceToken"/>) or "google" (GCP: Google-signed ID token for <see cref="Audience"/>).</summary>
+    public string AuthMode { get; set; } = "static";
+
+    /// <summary>google mode: the AI service's URL, the audience of the ID token.</summary>
+    public string Audience { get; set; } = string.Empty;
 }
 
 /// <summary>Typed HttpClient (created by IHttpClientFactory) for .NET → Python calls.</summary>
@@ -41,6 +48,9 @@ internal sealed class AiServiceClient(HttpClient http, ILogger<AiServiceClient> 
 
     public Task<AiSkeletonIndexResult> IndexSkeletonDocumentsAsync(string correlationId, CancellationToken ct) =>
         SendAsync<AiSkeletonIndexResult>(HttpMethod.Post, "internal/skeleton/index", new { }, correlationId, ct, ct);
+
+    public Task<AiChatResponse> ChatAsync(AiChatRequest request, string correlationId, CancellationToken ct) =>
+        SendAsync<AiChatResponse>(HttpMethod.Post, "internal/ai/chat", request, correlationId, ct, ct);
 
     private async Task<T> SendAsync<T>(
         HttpMethod method, string path, object? body, string correlationId,

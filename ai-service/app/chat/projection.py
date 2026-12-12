@@ -8,7 +8,7 @@ only through this book or the trusted displayed products, never from an id the m
 from dataclasses import dataclass
 from typing import Any
 
-from app.chat.facts import VALUE_FIELDS, FactBook, ProductEntry, ValueEntry
+from app.chat.facts import VALUE_FIELDS, FactBook, ProductEntry, ValueEntry, VariantEntry, numbers_in
 from app.chat.schemas import DisplayedProduct, ProductCard
 
 _MAX_VARIANTS_SEARCH = 4
@@ -90,6 +90,10 @@ def _variant(
     out: dict[str, Any] = {"ref": ref, "color": v.get("colorNameHe") or v.get("colorCode")}
     if v.get("size"):
         out["size"] = v["size"]["label"]
+    book.variants[ref] = VariantEntry(
+        ref, product_ref, v["variantId"], v.get("sku"), out["color"], out.get("size")
+    )
+    book.data_numbers |= numbers_in(out.get("size"))
     values = {"price": v["effectivePrice"], "stock": str(v["stockQuantity"])}
     if v.get("salePrice"):
         values["regularPrice"] = v["price"]
@@ -105,6 +109,15 @@ def _variant(
     if v.get("availability") and v["availability"] != "available":
         out["availability"] = v["availability"]
     return out
+
+
+def _register_text_numbers(book: FactBook, name: str, attributes: dict[str, Any], description: str) -> None:
+    """Numbers the model may repeat as plain text: product data it was shown (never prices or stock)."""
+    book.data_numbers |= numbers_in(name) | numbers_in(description)
+    for value in attributes.values():
+        for item in value if isinstance(value, list) else [value]:
+            if isinstance(item, (int, float, str)) and not isinstance(item, bool):
+                book.data_numbers |= numbers_in(str(item))
 
 
 def _attributes(facts: list[dict[str, Any]]) -> dict[str, Any]:
@@ -162,6 +175,7 @@ def project_search(
         )
         attributes = _attributes(c["facts"])
         description = (c.get("descriptionHe") or "")[:_MAX_DESCRIPTION]
+        _register_text_numbers(book, c["nameHe"], attributes, description)
         item: dict[str, Any] = {
             "ref": ref,
             "name": c["nameHe"],
@@ -199,6 +213,8 @@ def project_search(
                 match_class=c["matchClass"],
                 variant_id=c["representativeVariantId"],
                 sku=rep["sku"] if rep else None,
+                color_name=(rep.get("colorNameHe") or rep.get("colorCode")) if rep else None,
+                size_label=rep["size"]["label"] if rep and rep.get("size") else None,
                 ref=ref,
             )
         )
@@ -243,6 +259,7 @@ def project_products(
             variant_views, bound = _variants(rows, ref, p["productId"], refs, book)
             attributes = _attributes(p["facts"])
             description = (p.get("descriptionHe") or "")[:_MAX_DESCRIPTION]
+            _register_text_numbers(book, p["nameHe"], attributes, description)
             item = {
                 "ref": ref,
                 "name": p["nameHe"],
@@ -275,6 +292,8 @@ def project_products(
                     effective_price=rows[0]["effectivePrice"] if rows else None,
                     variant_id=first,
                     sku=rows[0]["sku"] if rows else None,
+                    color_name=(rows[0].get("colorNameHe") or rows[0].get("colorCode")) if rows else None,
+                    size_label=rows[0]["size"]["label"] if rows and rows[0].get("size") else None,
                     ref=ref,
                 )
             )
