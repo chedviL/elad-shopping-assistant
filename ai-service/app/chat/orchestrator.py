@@ -660,7 +660,8 @@ def _ms(started: float) -> float:
 
 def _displayed_list(turn: "_Turn | None") -> str:
     """Spec §10 (references): only a list shown from a search of this turn becomes the list the customer can
-    refer to ("the second one"); details of one product, a thank-you or a reply without cards keep the old list."""
+    refer to ("the second one"); details of one product, a thank-you or a reply without cards keep the old
+    list."""
     if turn is None or not turn.cards:
         return "keep"
     shown_from_search = [c for c in turn.cards if c.ref and c.ref.split(".")[0] in turn.search_refs]
