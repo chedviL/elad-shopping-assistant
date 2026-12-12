@@ -25,7 +25,7 @@
 | G5-F7: המבקר פספס טענת היקף | FIXED (פרומפט מבקר) | ב-`g6-a1`, ‏`incomplete_scope` כולל "רק/אין" על זמינות, ו-`catalog_fact_without_tool` כולל טענות "לא נמצא" על מידות, צבעים, מותגים וחלופות. המבקר נשאר הסתברותי | `audit.py` ‏AUDIT_PROMPT_VERSION=g6-a1 |
 | G5-F8 / C5 / C6 / P5: ה-fallback מציג חלקי כמלא או הודעת תקלה | FIXED | יש fallback נפרד לכל מצב. **אין התאמה:** "לא מצאתי…" עם התנאים שזוהו. **דרישת טקסט לא אומתה:** אין רשימה, ויש הסבר ישר. **get_products:** פרטים עדכניים. **תקלה טכנית:** טקסט טכני נפרד. **לא הובן:** בקשת הבהרה. **מספר שלא נבדק בחיפוש:** הסתייגות מפורשת | `test_fallback_never_shows_products_when_a_text_requirement_is_pending`, ‏`test_grounding_policy.py` (no-match, clarify, technical, caveat) |
 | A2 / P11: פער בין תיעוד לקוד ב-reserve אחרי המבקר | FIXED | יש כעת finalize חי שני אחרי המבקר (`changed_during_verification`), ולכן `_FINALIZE_RESERVE` מתאר קוד שקיים | `grounding.py`, ‏600c1b7 |
-| P9: עלות המבקר | FIXED חלקית / DEFERRED | המבקר **נשאר** בכל מסלול עם עובדות חנות. דילוג רק בשיחה טהורה בלי מספרים, placeholders או מילות קטלוג (`_needs_audit`). מדידה חיה של התרומה: BLOCKED (תקציב) | `test_greeting_needs_no_tool…` (קריאת מודל אחת, בלי מבקר) |
+| P9: עלות המבקר | FIXED חלקית / DEFERRED | המבקר **נשאר** בכל מסלול עם עובדות חנות. דילוג רק בשיחה טהורה, בלי מספרים, placeholders, מילות קטלוג או מילות מדיניות (משלוח, החזרה, אחריות…), לפי `_needs_audit`. מדידה חיה של התרומה: BLOCKED (תקציב) | `test_greeting_needs_no_tool…`, ‏`test_a_conversational_reply_with_a_store_fact_or_policy_still_goes_to_the_audit` |
 | P10: ה-claims מנפחים את פלט הטיוטה | DEFERRED | לא שיניתי את פורמט הטיוטה בלי מדידה. שינוי כזה מחייב ריצה חיה | — |
 | A1: מורכבות שכבת התשובה | DEFERRED | המבנה נשאר לפי ההנחיה (מבקר נשאר, בלי קריאת תיקון נוספת). החלקים שהוכחו כמזיקים (שמות, metadata) הוסרו | — |
 
@@ -41,7 +41,7 @@
 | C7 / S6: שתי משמעויות ל"עונה" | FIXED | `attribute.season contains X` (X≠all_season) ממופה ל-`capability.supports_season`, כך ש-all_season נחשב מתאים. משמעות אחת | אותו מבחן oracle + ‏`IntentNormalizerTests` |
 | G5-F10 / C8 / P12: ‏sourceText מאמת מילים | FIXED חלקית | נחסמים: ציטוט קצר מדי, מידה שלא מופיעה בציטוט, וציטוט שלילי ("לא שחור") לתנאי חיובי על צבע, מידה ומותג | `IntentNormalizerTests` (quote checks) |
 | C9: ציטוט מהודעה קודמת בחיפוש חדש | DEFERRED | הכלל בפרומפט בלבד. המקור (`origin`) גלוי ב-trace. אכיפה בקוד מחייבת להגדיר "חיפוש חדש" מול "המשך", ולא הספקתי בלי סיכון לרגרסיה | — |
-| G5-F14 / S4: ‏`expand` על מאפיין רשימה | SPEC_CONFLICT | המודל עוקף עם `replace contains_any`, והתוצאה נכונה (CONVERSATION-015). לא שיניתי את החוזה | — |
+| G5-F14 / S4: ‏`expand` על מאפיין רשימה | FIXED (הכרעת מוצר) | ‏`expand` על `contains`/`contains_any` שומר את הערכים הקודמים ומוסיף את החדשים (`contains_any`). ‏`contains_all` לא מורחב, כי זה מצמצם. הפרומפט: "גם X" = expand | `Expanding_a_list_attribute_keeps_the_previous_values_and_adds_the_new_ones` |
 | RESILIENCE-022: "משקל" כמשקל | FIXED (פרומפט) | הערה מפורשת: "פחות/עד משקל אחד" = מחיר | `prompt.py` |
 | מותג או מידה שלא קיימים (INTENT-032/033) | FIXED | הם נשארים תנאי חובה, בלי ריכוך שקט. מידה שלא קיימת: "לא מצאתי" עם התנאים שזוהו. מותג שהמודל שלח כטקסט חופשי: "לא הצלחתי לאמת", בלי רשימה. במקום הודעה כללית, בלי המצאת חלופות | `test_grounding_policy.py` (no-match quotes), ‏`test_fallback_never_shows_products_when_a_text_requirement_is_pending` |
 
@@ -81,11 +81,11 @@
 
 | # | סטטוס | הערה |
 |---|---|---|
-| S1: ‏`in` על שדה מספרי | SPEC_CONFLICT | לא הוכרע |
+| S1: ‏`in` על שדה מספרי | FIXED (הכרעת מוצר) | החוזה לא הורחב. הדחייה מסבירה למודל איך לבטא את זה ב-OR (ענף לכל ערך) או בטווח. הפרומפט אומר זאת מראש. בדיקה: `Numeric_in_is_not_added_and_the_rejection_says_how_to_use_or` |
 | S2: ‏size neq | FIXED | לפי האפיון (F-1) |
-| S3: ‏eq+eq סותרים, 200 מול 422 | SPEC_CONFLICT | המימוש נשאר 422 (לפי האפיון). בריצה החיה ה-422 הוביל להסבר טוב |
-| S4: ‏expand על רשימה | SPEC_CONFLICT | ראו G5-F14 |
-| S5: "כחול" לבד, קוד מול משפחה | SPEC_CONFLICT | המימוש תואם לחבילה |
+| S3: ‏eq+eq סותרים, 200 מול 422 | FIXED (הכרעת מוצר) | ‏422 נשאר בכלי הפנימי. השגיאה חוזרת למודל כניתנת לתיקון. הפרומפט: להסביר במילים פשוטות אילו שני תנאים סותרים, ולשאול מה להשאיר. בדיקה: `test_contradictory_conditions_end_in_a_natural_question_not_an_error` |
+| S4: ‏expand על רשימה | FIXED (הכרעת מוצר) | ראו G5-F14 |
+| S5: "כחול" לבד, קוד מול משפחה | FIXED (הכרעת מוצר) | צבע כללי (קוד שהוא גם משפחה: blue, ‏white…) הופך ל-`color_family`, כולל ב-neq וב-get_products. גוון בשם (navy, ‏turquoise) נשאר מדויק. "בדיוק"/"דווקא" בציטוט שומרים על הקוד המדויק. רשימה שיש בה גוון נשארת מדויקת כולה. ה-oracle העצמאי עודכן. **שינוי מכוון בהתנהגות:** ציפיות החבילה ל-`color=blue` (CONVERSATION-001/020) כבר לא מתאימות להכרעה | `A_general_color_means_its_whole_family…` (unit), ‏`A_named_shade_is_exact_and_a_general_color_is_its_whole_family` (R2.2) |
 | S6: ‏season מול all_season | FIXED | משמעות אחת (C7) |
 
 ## מה עדיין לא ידוע

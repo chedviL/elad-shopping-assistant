@@ -107,6 +107,8 @@ _DEPENDENT_START = re.compile(
 _CATALOG_SIGNAL = re.compile(
     r"₪|במלאי|אין לנו|יש לנו|יש אצלנו|אין אצלנו|מוכרים|קיים|קיימות|קיימים|קיימת|מגיע ב|מגיעות ב|מגיעים ב"
     r"|זמינ(ה|ים|ות)? (ב|רק|במידה|בצבע)|הנחה|מבצע|מוזל|עולה|עולות|עולים|במחיר של|המחיר הוא|מחירו|מחירה"
+    # Store policies have no tool behind them: a conversational reply that mentions one goes to the audit.
+    r"|משלוח|החזר|החלפ|אחריות|תשלומים|קופון|מועדון|סניף|שעות פתיחה|איסוף עצמי"
 )
 
 

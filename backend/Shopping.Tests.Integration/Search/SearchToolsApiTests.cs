@@ -253,8 +253,11 @@ public sealed class SearchToolsApiTests(PostgresFixture postgres) : IAsyncLifeti
         var product = _oracle.Products.First(p => _oracle.IsPublic(p)
             && p.Variants.Any(v => v.Recommendable) && p.Variants.Any(v => v is { Active: true, Stock: 0, Color: not null }));
         var soldOut = product.Variants.First(v => v is { Active: true, Stock: 0 });
-        var otherColorsInStock = product.Variants.Any(v => v.Color == soldOut.Color && v.Recommendable);
-        var missingColor = _oracle.ColorFamilies.Keys.First(c => product.Variants.All(v => v.Color != c));
+        // Product decision S5: a general color (a code that is also a family) asks for the whole family; a shade is exact.
+        var families = _oracle.ColorFamilies.Values.ToHashSet();
+        bool Matches(R22Oracle.Variant v, string code) => families.Contains(code) ? v.Family == code : v.Color == code;
+        var otherColorsInStock = product.Variants.Any(v => Matches(v, soldOut.Color!) && v.Recommendable);
+        var missingColor = _oracle.ColorFamilies.Keys.First(c => product.Variants.All(v => !Matches(v, c)));
         var id = await ProductId(product.Slug);
 
         var details = await Get([Ref(id)]);

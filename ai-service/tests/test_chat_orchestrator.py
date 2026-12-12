@@ -266,6 +266,18 @@ async def test_greeting_needs_no_tool_and_no_database_call() -> None:
     assert len(response.trace.llm_calls) == 1 and response.displayed_list == "keep"
 
 
+@pytest.mark.parametrize(
+    "text",
+    ["המשלוח אצלנו חינם לכל הארץ.", "אפשר להחזיר כל פריט תוך 30 יום.", "יש לנו מגוון גדול של תיקים.", "זה עולה פחות ממה שחשבת."],
+)
+async def test_a_conversational_reply_with_a_store_fact_or_policy_still_goes_to_the_audit(text: str) -> None:
+    """The critic is skipped only for pure conversation; store facts and policies have no tool behind them."""
+    dotnet = StubDotnet()
+    llm = ScriptedLlm(final(respond(text)))
+    await turn(make(llm, dotnet), "שאלה")
+    assert len(llm.audit_messages) == 1 and dotnet.calls == []
+
+
 async def test_a_thank_you_keeps_the_active_search_and_the_list_the_customer_can_refer_to() -> None:
     dotnet = StubDotnet()
     llm = ScriptedLlm(final(respond("בשמחה! אם תרצו, אפשר לבדוק עוד משהו.")))
@@ -302,6 +314,19 @@ async def test_business_validation_error_from_dotnet_goes_back_to_the_model_with
     error = llm.received[1][0].response["error"]
     assert error == {"code": "unknown_code", "message": "Unknown category", "recoverable": True,
                      "path": "search.branches[0].must[0].values[0]"}  # fmt: skip
+
+
+async def test_contradictory_conditions_end_in_a_natural_question_not_an_error() -> None:
+    """Product decision S3: the internal 422 stays; the customer gets the model's plain explanation."""
+    rejected = DotnetToolError("422", 422, "contradiction", "search.branches[0]", "color eq black and eq white")
+    dotnet = StubDotnet(search=[rejected])
+    question = "ביקשת גם שחור וגם לבן לאותו פריט. איזה מהם להשאיר?"
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS), final(respond(question, action="clarify")))
+    response = await turn(make(llm, dotnet), "תיק שחור לבן")
+    assert llm.received[1][0].response["error"]["code"] == "contradiction"
+    assert llm.received[1][0].response["error"]["recoverable"] is True
+    assert response.reply_kind == "clarify" and response.text == question and response.products == []
+    assert "If the store answers that conditions contradict" in llm.started["system"]
 
 
 async def test_unknown_tool_is_rejected_without_execution() -> None:

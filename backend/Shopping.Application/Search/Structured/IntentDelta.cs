@@ -69,13 +69,23 @@ public static class IntentDelta
                     break;
                 case "expand":
                     RequireClauses(clauses, path);
-                    if (existing.Count != 1 || existing[0].Operator is not ("eq" or "in")
-                        || clauses.Any(c => c.Operator is not ("eq" or "in")))
+                    // Expanding keeps every value already asked for and adds the new ones: eq/in -> in, and on a list
+                    // attribute ("גם לגברים" after "לנשים") contains/contains_any -> contains_any (product decision S4).
+                    // contains_all is not expanded: "all of" plus more values is a narrower search, not a wider one.
+                    var single = existing.Count == 1 ? existing[0] : null;
+                    var expandOperator = single?.Operator switch
+                    {
+                        "eq" or "in" when clauses.All(c => c.Operator is "eq" or "in") => "in",
+                        "contains" or "contains_any" when clauses.All(c => c.Operator is "contains" or "contains_any") => "contains_any",
+                        _ => null,
+                    };
+                    if (single is null || expandOperator is null)
                         throw new UnprocessableRequestException("delta_target_missing", path,
-                            $"expand needs exactly one eq/in condition on '{change.Field}' in the active search.");
-                    var values = existing[0].Values.Concat(clauses.SelectMany(c => c.Values)).Distinct(StringComparer.Ordinal).ToList();
-                    var merged = new WireClause(change.Field, "in", values, change.SourceText, existing[0].Unit);
-                    must[must.IndexOf(existing[0])] = merged;
+                            $"expand needs exactly one eq/in (or, on a list attribute, contains/contains_any) condition on '{change.Field}' " +
+                            "in the active search, and new values with a matching operator.");
+                    var values = single.Values.Concat(clauses.SelectMany(c => c.Values)).Distinct(StringComparer.Ordinal).ToList();
+                    var merged = new WireClause(change.Field, expandOperator, values, change.SourceText, single.Unit);
+                    must[must.IndexOf(single)] = merged;
                     break;
                 default:
                     throw new UnprocessableRequestException("invalid_operation", path + ".operation",

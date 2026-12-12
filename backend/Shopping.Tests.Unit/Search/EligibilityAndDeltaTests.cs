@@ -78,7 +78,9 @@ public sealed class EligibilityAndDeltaTests
         Assert.Equal("contradicted", Status(C("size", "eq", "footwear_eu:38"), "{}", Variant()));                       // product without sizes
         Assert.Equal("contradicted", Status(C("size", "eq", "footwear_eu:38"), "{}", Variant(sizeSystem: "clothing_eu", sizeLabel: "38")));
         Assert.Equal("verified", Status(C("color_family", "eq", "blue"), "{}", Variant(color: "navy", family: "blue")));
-        Assert.Equal("contradicted", Status(C("color", "eq", "blue"), "{}", Variant(color: "navy", family: "blue"))); // exact by default
+        // Decision S5: a general color is its family; a named shade stays exact.
+        Assert.Equal("verified", Status(C("color", "eq", "blue"), "{}", Variant(color: "navy", family: "blue")));
+        Assert.Equal("contradicted", Status(C("color", "eq", "navy"), "{}", Variant(color: "blue", family: "blue")));
         Assert.Equal("verified", Status(C("effective_price", "lte", "300"), "{}", Variant(price: 349.90m, sale: 300.00m)));
         Assert.Equal("contradicted", Status(C("effective_price", "lte", "300"), "{}", Variant(price: 300.01m)));
         Assert.Equal("verified", Status(C("on_sale", "eq", "false"), "{}", Variant(price: 100m, sale: 100m)));       // equal sale is not a sale
@@ -137,6 +139,25 @@ public sealed class EligibilityAndDeltaTests
 
         var added = IntentDelta.Apply(Active, Refine(new WireDelta("add", "attribute.material", [C("attribute.material", "eq", "leather")], "מעור")));
         Assert.Equal(4, added.Arguments.Branches[0].Must.Count);
+    }
+
+    [Fact]
+    public void Expanding_a_list_attribute_keeps_the_previous_values_and_adds_the_new_ones()
+    {
+        // Product decision S4: "לנשים" then "גם לגברים" = women OR men, never men only.
+        var active = new SearchArguments([new WireBranch([C("category", "eq", "bags"), C("attribute.intended_use", "contains", "work")])]);
+        var expanded = IntentDelta.Apply(active, Refine(new WireDelta("expand", "attribute.intended_use",
+            [C("attribute.intended_use", "contains", "travel")], "גם לטיולים")));
+        var merged = expanded.Arguments.Branches[0].Must[1];
+        Assert.Equal(("attribute.intended_use", "contains_any"), (merged.Field, merged.Operator));
+        Assert.Equal(["work", "travel"], merged.Values);
+        var intent = Normalizer().Normalize(expanded.Arguments, "m1", null, expanded.Inherited);
+        Assert.Equal("contains_any", intent.Branches[0].Requirements[1].Operator);
+
+        // contains_all + more values would narrow the search: not an expansion.
+        var all = new SearchArguments([new WireBranch([C("attribute.intended_use", "contains_all", "work", "travel")])]);
+        Assert.Equal("delta_target_missing", Assert.Throws<UnprocessableRequestException>(() => IntentDelta.Apply(all,
+            Refine(new WireDelta("expand", "attribute.intended_use", [C("attribute.intended_use", "contains", "running")], "גם לריצה")))).Code);
     }
 
     [Fact]

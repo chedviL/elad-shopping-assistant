@@ -149,8 +149,15 @@ public sealed class R22SearchTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Exact_color_is_the_default_and_family_is_an_explicit_wider_question()
+    public async Task A_named_shade_is_exact_and_a_general_color_is_its_whole_family()
     {
+        // Product decision S5: "כחול" = every blue; R2.2 has blue-family bags but no bag with the exact code blue.
+        var (blue, blueExpected) = await Check([C("category", "eq", "bags"), C("color", "eq", "blue")]);
+        var (blueFamily, blueFamilyExpected) = await Check([C("category", "eq", "bags"), C("color_family", "eq", "blue")]);
+        Assert.Equal(blueFamilyExpected.Eligible.Keys.Order(), blueExpected.Eligible.Keys.Order());
+        Assert.Equal(blueFamily.Coverage.StructuredEligibleProducts, blue.Coverage.StructuredEligibleProducts);
+        Assert.True(blue.Coverage.StructuredEligibleProducts > 0);
+
         var (navy, navyExpected) = await Check([C("category", "eq", "clothing"), C("color", "eq", "navy")]);
         var (blues, bluesExpected) = await Check([C("category", "eq", "clothing"), C("color_family", "eq", "blue")]);
         Assert.True(bluesExpected.Variants > navyExpected.Variants);
@@ -183,8 +190,13 @@ public sealed class R22SearchTests(PostgresFixture postgres) : IAsyncLifetime
             [C("category", "eq", "clothing"), C("color", "eq", "red"), C("size", "eq", "clothing_alpha:M")],
             [C("category", "eq", "clothing"), C("color", "eq", "blue"), C("size", "eq", "clothing_alpha:L")]);
         Assert.True(expected.Products > 0);
+        // "red" and "blue" are general colors, so each branch means its color family (decision S5): navy L is a blue L.
         foreach (var v in result.Candidates.SelectMany(c => c.MatchingVariants))
-            Assert.True(v is { ColorCode: "red", Size.Label: "M" } or { ColorCode: "blue", Size.Label: "L" }, $"{v.Sku} mixes the branches");
+        {
+            var family = _oracle.ColorFamilies[v.ColorCode!];
+            Assert.True((family, v.Size!.Label) is ("red", "M") or ("blue", "L"), $"{v.Sku} mixes the branches");
+        }
+        Assert.Equal(expected.Products, result.Coverage.StructuredEligibleProducts);
     }
 
     [Fact]

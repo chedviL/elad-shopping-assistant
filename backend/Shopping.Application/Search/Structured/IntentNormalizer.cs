@@ -185,6 +185,7 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
             throw new UnprocessableRequestException("invalid_operator", path + ".operator", $"'{op}' is not a preference operator.");
 
         var (scope, key, canonicalOp, value) = Resolve(field, op, values, clause.Unit, path);
+        (key, value) = GeneralColorAsFamily(key, value, source);
         // Same scope as the quote check above: only where the original message is known (always in production).
         if (!isInherited && context.NormalizedMessage is not null) CheckQuoteSupportsValue(source, key, canonicalOp, value, path);
         var origin = isInherited ? "inherited" : fromContext ? "context" : "explicit";
@@ -225,6 +226,33 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
     [GeneratedRegex(@"(^|\s)(לא|בלי|ללא|אין|חוץ|מלבד)(\s|$)")]
     private static partial Regex NegatedQuote();
 
+    /// <summary>
+    /// Product decision S1: no "in" on numbers; the contract already says "one of several numbers" with OR branches
+    /// (or a range). The rejection says how, so the model can repair the call in one step.
+    /// </summary>
+    private static string NumericInHint(string op, bool numeric) => op == "in" && numeric
+        ? " For one of several numbers use OR: one branch per value (each branch repeats the other conditions), or a range with gte/lte."
+        : "";
+
+    /// <summary>
+    /// Product decision S5: a general color ("כחול") means its whole family (navy, royal blue, light blue ...); an exact
+    /// shade ("נייבי", "טורקיז") stays exact. A color condition whose codes are all family base colors (the code is also
+    /// the family code: blue, white, gray ...) becomes a color_family condition, unless the customer's words ask for that
+    /// exact shade ("בדיוק כחול", "דווקא לבן"). A list that names a specific shade is kept exact as a whole: one clause
+    /// cannot mix the two fields. Same scope (SKU) and operators, so neq ("לא כחול") excludes the whole family too.
+    /// </summary>
+    private (string Key, TypedValue Value) GeneralColorAsFamily(string key, TypedValue value, string source)
+    {
+        if (key != SearchFields.Color || ExactShade().IsMatch(NormalizeForQuote(source))) return (key, value);
+        var codes = value.AsCodes();
+        var allBase = codes.Count > 0 && codes.All(code =>
+            catalog.Colors.Any(c => c.Code == code) && catalog.Colors.Any(c => c.ColorFamily == code));
+        return allBase ? (SearchFields.ColorFamily, value) : (key, value);
+    }
+
+    [GeneratedRegex(@"(^|\s)(בדיוק|דווקא|ספציפי|ספציפית)(\s|$)")]
+    private static partial Regex ExactShade();
+
     private (string Scope, string Key, string Op, TypedValue Value) Resolve(string field, string op, List<string> values, string? unit, string path)
     {
         if (field.StartsWith(SearchFields.AttributePrefix, StringComparison.Ordinal))
@@ -243,7 +271,7 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
         }
         if (!core.Operators.Contains(op))
             throw new UnprocessableRequestException("invalid_operator", path + ".operator",
-                $"'{op}' is not allowed for {field}. Allowed: {string.Join(", ", core.Operators)}.");
+                $"'{op}' is not allowed for {field}. Allowed: {string.Join(", ", core.Operators)}." + NumericInHint(op, numeric));
         if (unit is not null && field != SearchFields.EffectivePrice)
             throw new UnprocessableRequestException("invalid_value", path + ".unit", $"{field} takes no unit.");
 
@@ -314,7 +342,8 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
         var allowed = SearchFields.AttributeOperators(type);
         if (!allowed.Contains(op))
             throw new UnprocessableRequestException("invalid_operator", path + ".operator",
-                $"'{op}' is not allowed for {type.ToCode()} attribute '{key}'. Allowed: {string.Join(", ", allowed)}.");
+                $"'{op}' is not allowed for {type.ToCode()} attribute '{key}'. Allowed: {string.Join(", ", allowed)}."
+                + NumericInHint(op, type.IsNumeric()));
         if (unit is not null && !type.IsNumeric())
             throw new UnprocessableRequestException("invalid_value", path + ".unit", $"Attribute '{key}' takes no unit.");
 
