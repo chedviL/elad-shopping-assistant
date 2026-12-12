@@ -122,4 +122,7 @@ class ChatResponse(_Camel):
     products: list[ProductCard] = Field(default_factory=list)
     result_status: str | None = None
     active_search: dict[str, Any] | None = None
+    # replace = `products` is a newly shown search list and becomes the reference list for the next turns
+    # (in this order); keep = the caller keeps the list it already has.
+    displayed_list: Literal["replace", "keep"] = "keep"
     trace: TurnTrace

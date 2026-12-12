@@ -245,6 +245,7 @@ async def test_search_then_answer_uses_the_real_result_and_returns_the_new_activ
     }  # fmt: skip
     assert "11" not in str(view["products"])  # no raw database ids for the model
     assert response.products[0].product_id == "11" and response.products[0].effective_price == "279.90"
+    assert response.displayed_list == "replace"  # a newly shown search list becomes the reference list
     assert (
         response.active_search == SEARCH_ARGS
     )  # nulls stripped, kept by the caller as the next activeSearch
@@ -261,6 +262,15 @@ async def test_greeting_needs_no_tool_and_no_database_call() -> None:
     response = await turn(make(llm, dotnet), "שלום")
     assert response.reply_kind == "respond" and dotnet.calls == [] and response.products == []
     assert response.verification == "not_required" and llm.audit_messages == []  # no store facts, no audit
+    assert len(response.trace.llm_calls) == 1 and response.displayed_list == "keep"
+
+
+async def test_a_thank_you_keeps_the_active_search_and_the_list_the_customer_can_refer_to() -> None:
+    dotnet = StubDotnet()
+    llm = ScriptedLlm(final(respond("בשמחה! אם תרצו, אפשר לבדוק עוד משהו.")))
+    response = await turn(make(llm, dotnet), "תודה", active_search=SEARCH_ARGS, displayed_products=DISPLAYED)
+    assert dotnet.calls == [] and len(response.trace.llm_calls) == 1 and llm.audit_messages == []
+    assert response.active_search == SEARCH_ARGS and response.displayed_list == "keep"
 
 
 # ------------------------------------------------------------------------------------------------ validation
@@ -452,6 +462,7 @@ async def test_get_products_resolves_a_position_from_the_trusted_displayed_list(
                                            "position": 2, "origin": "presented"}]  # fmt: skip
     assert "productId" not in llm.started["user"]  # the model sees positions and refs, not ids
     assert response.products[0].product_id == "12"
+    assert response.displayed_list == "keep"  # details of one product never replace "the second one"
 
 
 async def test_a_reference_that_matches_nothing_shown_is_not_guessed() -> None:

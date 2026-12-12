@@ -226,6 +226,37 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         Assert.Equal(HttpStatusCode.OK, (await SendAsync(otherOwner, other, "m-1", "א", Ct)).StatusCode);
     }
 
+    private static AiProductCard Card(string productId, string name) =>
+        new(productId, $"p-{productId}", name, "sneakers", "199.90", null, "structured_pass", $"v{productId}", $"SKU-{productId}", "לבן", "38");
+
+    [Fact]
+    public async Task Only_a_new_search_list_replaces_the_products_the_customer_can_refer_to()
+    {
+        var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
+        var replies = new Queue<AiChatResponse>([
+            new("r1", "answer", "שתי אפשרויות", "verified", [Card("1", "ראשון"), Card("2", "שני")], "success", search, "replace"),
+            new("r2", "answer", "פרטי הראשון", "verified", [Card("1", "ראשון")], "success", search, "keep"), // get_products
+            new("r3", "respond", "בשמחה!", "not_required", [], null, search, "keep"),                          // thanks
+            new("r4", "answer", "פרטי השני", "verified", [Card("2", "שני")], "success", search, "keep"),
+            new("r5", "answer", "חיפוש חדש", "verified", [Card("9", "תשיעי"), Card("8", "שמיני")], "success", search, "replace"),
+            new("r6", "respond", "בשמחה!", "not_required", [], null, search, "keep"),
+        ]);
+        _ai.Respond = _ => replies.Dequeue();
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+        foreach (var (n, text) in new[] { (1, "נעלי ספורט"), (2, "מה המחיר של הראשון?"), (3, "תודה"), (4, "ושל השני?"), (5, "ומשהו בשחור?"), (6, "תודה") })
+            Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, $"m-{n}", text, Ct)).StatusCode);
+
+        var seen = _ai.Requests.Select(r => r.DisplayedProducts.Select(d => $"{d.Position}:{d.ProductId}").ToArray()).ToList();
+        Assert.Empty(seen[0]);
+        string[] firstList = ["1:1", "2:2"];
+        Assert.Equal(firstList, seen[1]);
+        Assert.Equal(firstList, seen[2]); // details of one product did not replace the list
+        Assert.Equal(firstList, seen[3]); // a thank-you did not clear it: "the second one" is still product 2
+        Assert.Equal(firstList, seen[4]);
+        Assert.Equal(["1:9", "2:8"], seen[5]); // a new search list replaced it, in the order shown
+    }
+
     /// <summary>Answers like the Python service would; records every request; can block or fail on demand.</summary>
     private sealed class StubAi : IAiServiceClient
     {
@@ -234,6 +265,7 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         public TaskCompletionSource? Gate { get; set; }
         public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public bool Fail { get; set; }
+        public Func<AiChatRequest, AiChatResponse>? Respond { get; set; }
 
         public async Task<AiChatResponse> ChatAsync(AiChatRequest request, string correlationId, CancellationToken ct)
         {
@@ -241,9 +273,10 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
             Queue.Enqueue(request);
             Started.TrySetResult();
             if (Gate is { } gate) await gate.Task.WaitAsync(ct);
+            if (Respond is { } respond) return respond(request);
             var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
             var card = new AiProductCard("7", "p-7", "סניקרס מגרש", "sneakers", "279.90", "359.90", "structured_pass", "12", "SKU-12", "לבן", "38");
-            return new AiChatResponse(request.RequestId, "answer", "מצאתי זוג אחד במחיר 279.90 ₪.", "verified", [card], "success", search);
+            return new AiChatResponse(request.RequestId, "answer", "מצאתי זוג אחד במחיר 279.90 ₪.", "verified", [card], "success", search, "replace");
         }
 
         public Task<AiServiceStatus> GetStatusAsync(string correlationId, CancellationToken ct) => throw new NotSupportedException();

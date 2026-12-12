@@ -104,6 +104,7 @@ class _Turn:
     book: FactBook = field(default_factory=FactBook)
     tool_views: list[dict[str, Any]] = field(default_factory=list)
     cards_by_ref: dict[str, ProductCard] = field(default_factory=dict)
+    search_refs: set[str] = field(default_factory=set)  # product refs issued by a search of this turn
     verification: str = "not_verified"
     guard: CallGuard | None = None
     schema_refreshed: bool = False
@@ -340,6 +341,7 @@ class ChatOrchestrator:
         turn.last_search_view = view
         turn.tool_views.append(view)
         turn.cards_by_ref |= {c.ref: c for c in cards if c.ref}
+        turn.search_refs |= {c.ref.split(".")[0] for c in cards if c.ref}
         turn.result_status = result["status"]
         turn.active_search = _strip_nulls(result["effectiveArguments"])
         self._trace_tool(
@@ -614,6 +616,7 @@ class ChatOrchestrator:
             verification=turn.verification if turn else "not_verified",
             result_status=turn.result_status if turn else None,
             active_search=turn.active_search if turn else None,
+            displayed_list=_displayed_list(turn),
             trace=trace,
         )
 
@@ -653,3 +656,12 @@ def _strip_nulls(value: Any) -> Any:
 
 def _ms(started: float) -> float:
     return round((time.perf_counter() - started) * 1000, 1)
+
+
+def _displayed_list(turn: "_Turn | None") -> str:
+    """Spec §10 (references): only a list shown from a search of this turn becomes the list the customer can
+    refer to ("the second one"); details of one product, a thank-you or a reply without cards keep the old list."""
+    if turn is None or not turn.cards:
+        return "keep"
+    shown_from_search = [c for c in turn.cards if c.ref and c.ref.split(".")[0] in turn.search_refs]
+    return "replace" if shown_from_search else "keep"

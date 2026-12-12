@@ -32,7 +32,11 @@ public sealed record AiProductCard(
     string? ColorName,
     string? SizeLabel);
 
-/// <summary>The fields .NET reads from Python's reply. The internal trace is deliberately not part of it: it never leaves .NET.</summary>
+/// <summary>
+/// The fields .NET reads from Python's reply. DisplayedList: "replace" = Products is a newly shown search list and becomes
+/// the reference list; anything else keeps the previous one.
+/// </summary>
+/// <remarks> The internal trace is deliberately not part of it: it never leaves .NET.</remarks>
 public sealed record AiChatResponse(
     string RequestId,
     string ReplyKind,
@@ -40,4 +44,5 @@ public sealed record AiChatResponse(
     string Verification,
     IReadOnlyList<AiProductCard>? Products,
     string? ResultStatus,
-    JsonElement? ActiveSearch);
+    JsonElement? ActiveSearch,
+    string? DisplayedList = null);

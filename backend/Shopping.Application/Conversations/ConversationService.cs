@@ -147,13 +147,14 @@ public sealed partial class ConversationService(
             json is null ? new ConversationState(null, []) : JsonSerializer.Deserialize<ConversationState>(json, Json)!;
 
         /// <summary>
-        /// The active search follows the AI's reply; the products the customer can refer to ("the second one") are the
-        /// last ones shown — a turn that shows none keeps the previous list.
+        /// The active search follows the AI's reply. The products the customer can refer to ("the second one") change
+        /// only when the reply shows a new search list (DisplayedList = "replace"), in the order it was shown; details
+        /// of one product, a thank-you or a reply without cards keep the previous list.
         /// </summary>
         public ConversationState After(AiChatResponse reply, Guid assistantMessageId)
         {
             var shown = (reply.Products ?? []).Where(p => !string.IsNullOrEmpty(p.NameHe)).Take(MaxDisplayed).ToList();
-            var displayed = shown.Count == 0
+            var displayed = shown.Count == 0 || reply.DisplayedList != "replace"
                 ? Displayed
                 : shown.Select((p, i) => new AiDisplayedProduct(i + 1, $"d{i + 1}", p.ProductId, p.VariantId, p.NameHe!, null,
                     p.EffectivePrice, assistantMessageId.ToString("N"))).ToList();
