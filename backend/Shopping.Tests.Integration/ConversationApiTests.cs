@@ -34,7 +34,12 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
 
     private ApiFactory Factory(string connection, int messagesPerMinute) => new(connection,
         overrides: new Dictionary<string, string?> { ["PublicApi:RateLimits:MessagesPerMinute"] = messagesPerMinute.ToString() },
-        services: s => s.AddSingleton<IAiServiceClient>(_ai));
+        services: s =>
+        {
+            s.AddSingleton<IAiServiceClient>(_ai);
+            s.AddSingleton<IProductImageLookup>(new StubImages());
+            s.AddSingleton<IImageUrlSigner>(new CountingSigner());
+        });
 
     private static async Task<Guid> CreateAsync(HttpClient client, CancellationToken ct)
     {
@@ -255,6 +260,38 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         Assert.Equal(firstList, seen[3]); // a thank-you did not clear it: "the second one" is still product 2
         Assert.Equal(firstList, seen[4]);
         Assert.Equal(["1:9", "2:8"], seen[5]); // a new search list replaced it, in the order shown
+    }
+
+    [Fact]
+    public async Task A_card_shows_its_sku_image_signed_on_every_read_and_no_url_when_there_is_none()
+    {
+        var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
+        _ai.Respond = r => new(r.RequestId, "answer", "שתי אפשרויות", "verified",
+            [Card("12", "עם תמונה") with { VariantId = "12" }, Card("13", "בלי תמונה") with { VariantId = "13" }], "success", search, "replace");
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+        var turn = (await (await SendAsync(client, id, "m-1", "נעליים", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!;
+        var cards = turn.AssistantMessage.Products;
+        Assert.Equal(new ProductImageDto("https://signed.test/p/white.webp?n=1", "נעל לבנה"), cards[0].Image);
+        Assert.Null(cards[1].Image); // no image of this SKU's color and no general one: the client shows a placeholder
+
+        var reread = (await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!;
+        Assert.Equal("https://signed.test/p/white.webp?n=2", reread.Messages[1].Products[0].Image!.Url); // a fresh URL per read
+        Assert.DoesNotContain("storageKey", await (await client.GetAsync($"/api/conversations/{id}", Ct)).Content.ReadAsStringAsync(Ct),
+            StringComparison.OrdinalIgnoreCase);
+    }
+
+    private sealed class StubImages : IProductImageLookup
+    {
+        public Task<IReadOnlyDictionary<long, CardImage>> ForVariantsAsync(IReadOnlyCollection<long> variantIds, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyDictionary<long, CardImage>>(variantIds.Where(v => v == 12)
+                .ToDictionary(v => v, _ => new CardImage("p/white.webp", "נעל לבנה")));
+    }
+
+    private sealed class CountingSigner : IImageUrlSigner
+    {
+        private int _n;
+        public string? Sign(string storageKey) => $"https://signed.test/{storageKey}?n={Interlocked.Increment(ref _n)}";
     }
 
     /// <summary>Answers like the Python service would; records every request; can block or fail on demand.</summary>

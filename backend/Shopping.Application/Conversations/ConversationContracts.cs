@@ -18,7 +18,14 @@ public sealed record ProductCardDto(
     string? EffectivePrice,
     string? RegularPrice,
     bool OnSale,
-    string? MatchClass);
+    string? MatchClass,
+    ProductImageDto? Image = null);
+
+/// <summary>
+/// The SKU's color image (or a general image of the product; never another color's). Url null = show a placeholder.
+/// Signed URLs expire (minutes): to refresh, read the conversation again.
+/// </summary>
+public sealed record ProductImageDto(string? Url, string AltText);
 
 /// <summary>
 /// kind: answer | respond | clarify | unsupported | fallback | technical_error.

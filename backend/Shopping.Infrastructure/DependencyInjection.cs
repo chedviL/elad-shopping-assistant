@@ -38,6 +38,8 @@ public static class DependencyInjection
         services.AddScoped<ISearchIndexQueries, SearchIndexQueries>();
         services.AddScoped<IDatabaseProbe, DatabaseProbe>();
         services.AddScoped<IConversationStore, ConversationStore>();
+        services.AddScoped<IProductImageLookup, ProductImageLookup>();
+        services.AddSingleton<IImageUrlSigner, NoImageUrlSigner>(); // GCS signing: after the IAM grant (docs/IMAGES.md)
 
         services.AddOptions<AiServiceOptions>()
             .BindConfiguration(AiServiceOptions.SectionName)

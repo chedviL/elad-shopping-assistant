@@ -20,7 +20,8 @@ public sealed class ConversationOptions
 /// One turn runs at a time per conversation; a retried send returns the stored turn; no transaction is held during the AI call.
 /// </summary>
 public sealed partial class ConversationService(
-    IConversationStore store, IAiServiceClient ai, TimeProvider clock, ConversationOptions options)
+    IConversationStore store, IAiServiceClient ai, TimeProvider clock, ConversationOptions options,
+    IProductImageLookup images, IImageUrlSigner signer)
 {
     public const int MaxMessageLength = 2000; // the AI service rejects longer messages
     private const int RecentMessages = 8;     // the AI service accepts at most 8
@@ -83,7 +84,8 @@ public sealed partial class ConversationService(
         var savedAt = clock.GetUtcNow();
         var sequence = conversation.MessageCount + 1;
         var user = ConversationMessage.FromUser(id, sequence, text, clientMessageId, savedAt);
-        var snapshot = new StoredReply(reply.ReplyKind, reply.Verification, reply.ResultStatus, PublicCards(reply.Products));
+        var cards = PublicCards(reply.Products);
+        var snapshot = new StoredReply(reply.ReplyKind, reply.Verification, reply.ResultStatus, cards, await ImagesAsync(cards, ct));
         var assistant = ConversationMessage.FromAssistant(id, sequence + 1, reply.Text, JsonSerializer.Serialize(snapshot, Json), savedAt);
         var next = reply.ReplyKind == "technical_error" ? state : state.After(reply, assistant.Id);
 
@@ -124,12 +126,24 @@ public sealed partial class ConversationService(
             c.ProductId, c.ProductSlug, c.NameHe!, c.Category, c.VariantId, c.Sku, c.ColorName, c.SizeLabel,
             c.EffectivePrice, c.RegularPrice, OnSale: c.RegularPrice is not null, c.MatchClass)).ToList();
 
-    private static MessageDto ToDto(ConversationMessage m)
+    /// <summary>Per card, the chosen image of its SKU (stored as a key; the URL is signed on every read).</summary>
+    private async Task<List<CardImage?>> ImagesAsync(List<ProductCardDto> cards, CancellationToken ct)
+    {
+        var ids = cards.Select(c => long.TryParse(c.VariantId, out var v) ? v : (long?)null).ToList();
+        var found = await images.ForVariantsAsync(ids.OfType<long>().Distinct().ToList(), ct);
+        return ids.Select(v => v is { } id && found.TryGetValue(id, out var image) ? image : null).ToList();
+    }
+
+    private MessageDto ToDto(ConversationMessage m)
     {
         if (m.Role == ConversationMessage.UserRole)
             return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, m.ClientMessageId, null, null, null, []);
         var reply = JsonSerializer.Deserialize<StoredReply>(m.ResponseJson!, Json)!;
-        return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, null, reply.Kind, reply.Verification, reply.ResultStatus, reply.Products);
+        var products = reply.Products.Select((card, i) =>
+            reply.Images is { } stored && i < stored.Count && stored[i] is { } image
+                ? card with { Image = new ProductImageDto(signer.Sign(image.StorageKey), image.AltText) }
+                : card with { Image = null }).ToList();
+        return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, null, reply.Kind, reply.Verification, reply.ResultStatus, products);
     }
 
     private static string Truncate(string text, int max) => text.Length > max ? text[..max] : text;
@@ -138,7 +152,8 @@ public sealed partial class ConversationService(
     private static partial Regex ClientId();
 
     /// <summary>The public snapshot stored with an assistant message (what the customer saw).</summary>
-    private sealed record StoredReply(string Kind, string Verification, string? ResultStatus, List<ProductCardDto> Products);
+    private sealed record StoredReply(
+        string Kind, string Verification, string? ResultStatus, List<ProductCardDto> Products, List<CardImage?>? Images = null);
 
     /// <summary>Server-side context between turns. Never sent to the browser.</summary>
     private sealed record ConversationState(JsonElement? ActiveSearch, List<AiDisplayedProduct> Displayed)
