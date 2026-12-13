@@ -377,6 +377,23 @@ public sealed class IntentNormalizerTests
     }
 
     [Fact]
+    public void A_variant_constraint_may_keep_a_size_quoted_from_an_earlier_customer_message()
+    {
+        // "coat in size L", then "in black?": the follow-up asks for black in the size the customer already gave.
+        var normalizer = Normalizer();
+        var asked = new[] { new WireClause("color", "eq", ["black"], "בשחור"), new WireClause("size", "eq", ["clothing_alpha:L"], "במידה L") };
+        var context = new[] { new ContextMessage("m1", "מעיל חם במידה L") };
+
+        var constraints = normalizer.NormalizeVariantConstraints(asked, "m2", "יש את זה בשחור?", context);
+        Assert.Equal([("m2", "explicit"), ("m1", "context")], constraints.Select(c => (c.Source.MessageId, c.Source.Origin)));
+
+        // Without the earlier message, or with words the customer never wrote, the size is still rejected.
+        Rejects("source_not_found", () => normalizer.NormalizeVariantConstraints(asked, "m2", "יש את זה בשחור?"));
+        var invented = new[] { new WireClause("size", "eq", ["clothing_alpha:M"], "במידה M") };
+        Rejects("source_not_found", () => normalizer.NormalizeVariantConstraints(invented, "m2", "יש את זה בשחור?", context));
+    }
+
+    [Fact]
     public void Typed_values_serialize_with_decimal_strings_and_size_objects()
     {
         var json = JsonSerializer.Serialize(new[] { TypedValue.Decimal(300.00m), TypedValue.Size(new SizeKey("footwear_eu", "38")), TypedValue.None, TypedValue.Integer(3) },

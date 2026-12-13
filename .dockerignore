@@ -16,4 +16,3 @@
 **/.pytest_cache
 **/.ruff_cache
 docs/
-frontend/

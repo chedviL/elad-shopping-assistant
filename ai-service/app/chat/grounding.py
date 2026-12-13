@@ -31,7 +31,13 @@ CLARIFY_FALLBACK_TEXT = (
     "לא הצלחתי להבין בדיוק מה לחפש. אפשר לכתוב איזה מוצר מחפשים, ואם יש גם מידה, צבע או תקציב?"
 )
 FALLBACK_TEXT = "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע."
-NO_MATCH_TEXT = "לא מצאתי מוצרים שעומדים בכל התנאים שזוהו. אפשר לשנות או להסיר אחד התנאים, ואחפש שוב."
+# A conversational answer (no product presented) that the audit did not accept: no error text and no product
+# list in its place. It states only what is true of the assistant (nothing verified on this) and declines.
+CONVERSATIONAL_FALLBACK_TEXT = (
+    "אין לי מידע מאומת על כך, ולכן לא אוכל לאשר את זה. אשמח לעזור לכם למצוא מוצר בקטלוג ולבדוק את המחיר,"
+    " הצבעים, המידות והזמינות שלו. מה תרצו לחפש?"
+)
+NO_MATCH_TEXT = "לא מצאתי משהו שמתאים לכל מה שביקשת. אפשר לשנות או לוותר על אחד הפרטים, ואבדוק שוב."
 # Fallback reasons that are technical (nothing is known about the catalog) or a failure to understand the
 # request (no search ran); everything else is a verification outcome on a real tool result.
 _TECHNICAL_REASONS = {
@@ -143,6 +149,7 @@ class GroundedReply:
     cards: list[ProductCard]
     verification: str  # verified | repaired | not_required | fallback
     trace: dict[str, Any] = field(default_factory=dict)
+    blocks: list[dict[str, Any]] | None = None  # verified/repaired answers: text interleaved with the cards
 
 
 AuditCall = Callable[[str], Awaitable[str | None]]  # returns raw text, or None if the call could not run
@@ -282,12 +289,14 @@ class Grounder:
 
         trace["route"] = "repaired" if bad else "verified"
         cards = self._cards(recommendations, data.cards, live.display, data.book)
+        cards, blocks = _interleave(keep, mentions, cards)
         return GroundedReply(
             action=draft.action,
             text="\n\n".join(s["text"] for s in keep),
             cards=cards,
             verification=trace["route"],
             trace=trace,
+            blocks=blocks if cards else None,
         )
 
     # -------------------------------------------------------------------------------------------
@@ -496,8 +505,10 @@ class Grounder:
         keep = [s for s in rendered if s["id"] not in bad]
         if not keep:
             return "nothing_left"
-        if draft.action == "answer" and rendered[0]["id"] in bad:
-            return "opening_removed"  # the opening states the outcome (found / not found / not verified)
+        if draft.action == "answer" and rendered[0]["id"] in bad and not mentions.get(rendered[0]["id"]):
+            # The opening states the outcome (found / not found / not verified). A first paragraph about a
+            # product is a product paragraph like the others: the rules below check its removal.
+            return "opening_removed"
         order = [s["id"] for s in rendered]
         for i, sid in enumerate(order):
             if sid in bad and i + 1 < len(order) and order[i + 1] not in bad:
@@ -544,6 +555,8 @@ class Grounder:
         trace["route"] = "fallback"
         trace["fallbackReason"] = reason
         view = data.search_view
+        if _conversational_fallback(trace, reason, view):
+            return GroundedReply("fallback", CONVERSATIONAL_FALLBACK_TEXT, [], "fallback", trace)
         if view is None:
             return await self._fallback_without_search(data, trace, reason)
         if view["status"] == "no_matches":
@@ -590,20 +603,23 @@ class Grounder:
             return GroundedReply("fallback", TECHNICAL_FALLBACK_TEXT, [], "fallback", trace)
         eligible = {i["ref"] for i in result["items"] if i["status"] == "eligible"}
         display = {v["ref"]: v["displayValue"] for v in result["values"] if v["status"] != "unavailable"}
-        lines, cards = [], []
+        # A product shown as a card is not repeated in the text (its card has name, color, size, price).
+        lines, cards, shown = [], [], 0
         for p in top:
             variant = data.book.variants.get(variant_refs[p["ref"]])
             price = display.get(f"{variant_refs[p['ref']]}.price")
             card = data.cards.get(p["ref"])
             if p["ref"] not in eligible or not price or variant is None:
                 continue
-            lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
+            shown += 1
             if card:
                 regular = display.get(f"{variant_refs[p['ref']]}.regularPrice")
                 cards.append(card.model_copy(update=_variant_card(variant, price, regular)))
-        if not lines:
+            else:  # no card to show it: the text carries its details
+                lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
+        if not shown:
             return GroundedReply("fallback", FALLBACK_TEXT, [], "fallback", trace)
-        text = _fallback_text(view, trace, lines, data.customer_message)
+        text = _fallback_text(view, trace, lines, data.customer_message, shown)
         return GroundedReply("fallback", text, cards, "fallback", trace)
 
     async def _fallback_without_search(
@@ -619,19 +635,26 @@ class Grounder:
             for p in view.get("items", [])
             if p.get("ref") in data.book.products and p.get("variants")
         ][:3]
-        if products and reason not in ("finalize_unavailable",):
+        # Which SKUs to show: the first of each product, or, when the asked color/size does not exist
+        # (variantScope other_options), up to three of the options the product does come in.
+        rows = [
+            (p, v["ref"])
+            for p in products
+            for v in (p["variants"][:3] if p.get("variantScope") == "other_options" else p["variants"][:1])
+        ][:3]
+        if rows and reason not in ("finalize_unavailable",):
             body = {
                 "search": None,
                 "items": [],
                 "values": [
                     {
-                        "ref": f"{p['variants'][0]['ref']}.price",
+                        "ref": f"{vref}.price",
                         "productId": data.book.products[p["ref"]].product_id,
-                        "variantId": data.book.products[p["ref"]].variants[p["variants"][0]["ref"]],
+                        "variantId": data.book.products[p["ref"]].variants[vref],
                         "field": "effective_price",
-                        "expected": data.book.values[f"{p['variants'][0]['ref']}.price"].seen,
+                        "expected": data.book.values[f"{vref}.price"].seen,
                     }
-                    for p in products
+                    for p, vref in rows
                 ],
                 "predicates": [],
             }
@@ -640,19 +663,47 @@ class Grounder:
                 display = {
                     v["ref"]: v["displayValue"] for v in result["values"] if v["status"] != "unavailable"
                 }
-                lines, cards = [], []
-                for p in products:
-                    variant = data.book.variants.get(p["variants"][0]["ref"])
-                    price = display.get(f"{p['variants'][0]['ref']}.price")
+                # The first SKU of each product is its card; only the other options (no card of their own)
+                # are listed in the text, so nothing appears twice.
+                lines, cards, carded = [], [], set()
+                for p, vref in rows:
+                    variant = data.book.variants.get(vref)
+                    price = display.get(f"{vref}.price")
                     if variant is None or price is None:
                         continue
-                    lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
-                    if card := data.cards.get(p["ref"]):
+                    if (card := data.cards.get(p["ref"])) and p["ref"] not in carded:
+                        carded.add(p["ref"])
                         cards.append(card.model_copy(update=_variant_card(variant, price, None)))
-                if lines:
-                    text = "לא הצלחתי לנסח תשובה מלאה, אבל אלה הפרטים העדכניים מהחנות:\n" + "\n".join(lines)
+                    else:
+                        lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
+                if cards or lines:
+                    bullets = "\n".join(lines)
+                    if any(p.get("variantScope") == "other_options" for p in products):
+                        if not lines:
+                            text = "את מה שביקשת אין בדגם הזה. זה מה שיש לו כרגע."
+                        elif cards:
+                            text = "את מה שביקשת אין בדגם הזה. יש אותו כרגע כמו בכרטיס, וגם:\n" + bullets
+                        else:
+                            text = "את מה שביקשת אין בדגם הזה. אלה האפשרויות שיש לו כרגע:\n" + bullets
+                    else:
+                        opening = "לא הצלחתי לנסח תשובה מלאה, אבל אלה הפרטים העדכניים מהחנות"
+                        text = opening + (":\n" + bullets if lines else ".")
                     return GroundedReply("fallback", text, cards, "fallback", trace)
         return GroundedReply("fallback", _quiet_text(reason), [], "fallback", trace)
+
+
+def _conversational_fallback(trace: dict[str, Any], reason: str, view: dict[str, Any] | None) -> bool:
+    """The rejected draft was a conversational answer: a reply, question or refusal (action other than
+    "answer"), or an answer that presented no product. Decided by the draft's structure, never by its words.
+    Not for technical failures or a request that was not understood (their own texts), and not when the
+    search itself has a verified outcome to report (no match, a requirement that could not be checked)."""
+    draft = trace.get("draft")
+    if draft is None or reason in _TECHNICAL_REASONS or reason in _UNDERSTANDING_REASONS:
+        return False
+    presents = draft["recommendations"] or any(s.get("products") for s in draft["segments"])
+    if draft["action"] == "answer" and presents:
+        return False
+    return view is None or (view["status"] == "success" and view["coverage"]["textRequirementsChecked"])
 
 
 def _customer_numbers(data: GroundingInput) -> set[str]:
@@ -687,8 +738,8 @@ def _no_match_text(view: dict[str, Any]) -> str:
     if not musts:
         return NO_MATCH_TEXT
     return (
-        f"לא מצאתי מוצרים שעומדים יחד בכל התנאים שזיהיתי ({_quotes(musts)}). "
-        "אפשר לשנות או להסיר אחד מהם, ואחפש שוב."
+        f"לא מצאתי משהו שמתאים יחד לכל מה שביקשת ({_quotes(musts)}). "
+        "אפשר לשנות או לוותר על אחד הפרטים, ואבדוק שוב."
     )
 
 
@@ -699,7 +750,7 @@ def _text_pending_text(view: dict[str, Any]) -> str:
     checked = [q for q in _musts(view) if q not in pending]
     count = view["coverage"]["eligibleProducts"]
     found = "מצאתי מוצר אחד" if count == 1 else f"מצאתי {count} מוצרים"
-    opening = f"{found} שעומדים בשאר התנאים" + (f" ({_quotes(checked)})" if checked else "")
+    opening = f"{found} שמתאימים לשאר מה שביקשת" + (f" ({_quotes(checked)})" if checked else "")
     what = _quotes(pending) if pending else "חלק ממה שביקשת"
     return (
         f"{opening}, אבל לא הצלחתי לאמת מול נתוני החנות את {what}, ולכן לא אציג אותם כהתאמה. "
@@ -713,7 +764,11 @@ def _identity(variant: VariantEntry) -> str:
 
 
 def _fallback_text(
-    view: dict[str, Any], trace: dict[str, Any], lines: list[str], customer_message: str = ""
+    view: dict[str, Any],
+    trace: dict[str, Any],
+    lines: list[str],
+    customer_message: str = "",
+    shown: int | None = None,
 ) -> str:
     """Says what was checked and what was not, each for what it is.
 
@@ -733,27 +788,31 @@ def _fallback_text(
     unsearched = sorted(numbers_in(customer_message) - quoted)
     need_flagged = any("need" in (f.get("code") or "") for f in trace.get("findings", []))
     count = view["coverage"]["eligibleProducts"]
-    opening = (
-        "מצאתי מוצר אחד שעומד בכל התנאים שבדקתי"
-        if count == 1
-        else f"מצאתי {count} מוצרים שעומדים בכל התנאים שבדקתי"
-    )
-    opening += f" ({_quotes(checked)})." if checked else "."
-    one = len(lines) == 1  # the notes speak about the listed products
+    shown = len(lines) if shown is None else shown  # products presented, as cards or as lines
+    one = shown == 1  # the notes speak about the presented products
+    # The total that matched and the number shown are different numbers: both are said as what they are.
+    # "Found by" what was checked, never "fits": a preference or a described need was not verified.
+    by = f" לפי {_quotes(checked)}" if checked else ""
+    if count == 1:
+        opening = f"זה המוצר שמצאתי{by}:"
+    elif shown >= count:
+        opening = f"אלה המוצרים שמצאתי{by}:"
+    else:
+        opening = f"הנה {shown} מתוך {count} המוצרים שמצאתי{by}:"
     notes = []
     if unsearched:
         fit = "הוא לא מתאים" if one else "הם לא מתאימים"
         asked = ", ".join(unsearched)
         notes.append(f"שימו לב: חלק ממה שביקשת ({asked}) לא נבדק בחיפוש, ולכן ייתכן ש{fit} לו.")
     if preferences:
-        notes.append(f"לא סיננתי לפי {_quotes(preferences)}, כי זו העדפה ולא תנאי.")
+        notes.append(f"את {_quotes(preferences)} לקחתי כהעדפה ולא כדרישה, ולכן לא כולם בהכרח עונים עליה.")
     if unverified:
         notes.append(f"את {_quotes(unverified)} לא אימתתי {'לגביו' if one else 'לגבי כל אחד מהם'}.")
     if not preferences and (view.get("semanticQuery") or need_flagged):
-        notes.append("ההתאמה למה שתיארת מבוססת על תיאור המוצרים, ולא בדקתי אותה כתנאי.")
-    tail = "הנה הוא:" if one else ("הנה הם:" if len(lines) >= count else "הנה כמה מהם:")
-    tail = f"כדאי להציץ בפרטים. {tail}" if notes else tail
-    return " ".join([opening, *notes, tail]) + "\n" + "\n".join(lines)
+        notes.append("ההתאמה למה שתיארת מבוססת על תיאור המוצרים.")
+    if not lines:  # every product is shown as a card: the opening introduces them, nothing is repeated
+        return " ".join(notes + [opening.removesuffix(":") + "."])
+    return " ".join(notes + [opening]) + "\n" + "\n".join(lines)
 
 
 def _mentions(draft: Draft, book: FactBook) -> dict[str, set[str]]:
@@ -820,10 +879,37 @@ def _numbers(
         nearby = bare[max(0, m.start() - 20) : m.end() + 20]
         if _DISCOUNT_WORD.search(nearby) and number_key(m.group(1)) not in customer_numbers:
             out.append(Finding(segment, "raw_discount", m.group()))
-    stock = _STOCK_CLAIM.search(bare)
+    # "נשארו {{count.eligible}} דגמים" / "נשארו רק שני דגמים" after a refine count matches, not stock
+    # (the count itself is checked above as raw_count); any other stock word needs a stock placeholder.
+    counted = re.sub(r"(?<![א-ת])(נשארו|נותרו)\s+(רק\s+)?\{\{count\.[a-z_]+\}\}", " ", text)
+    results = rf"(?<![א-ת])(נשארו|נותרו)\s+(רק\s+)?(\d+|{_WORD_ALTERNATION})\s+(?={_COUNT_NOUN})"
+    counted = re.sub(results, " ", counted)
+    stock = _STOCK_CLAIM.search(re.sub(r"\{\{[^{}]*\}\}", " ", counted))
     if stock and not any(r.endswith(".stock") for r in placeholders(text)):
         out.append(Finding(segment, "raw_stock", stock.group()))
     return out
+
+
+def _interleave(
+    keep: list[dict[str, str]], mentions: dict[str, set[str]], cards: list[ProductCard]
+) -> tuple[list[ProductCard], list[dict[str, Any]]]:
+    """Each card right before the first kept paragraph that talks about its product (by ref, never by
+    name), and the cards reordered the same way, so "the second one" is the second card the customer sees.
+    Text blocks are the published paragraphs unchanged."""
+    placed: list[ProductCard] = []
+    blocks: list[dict[str, Any]] = []
+    for segment in keep:
+        talked = mentions.get(segment["id"], set())
+        for card in cards:
+            if card not in placed and card.ref and card.ref.split(".")[0] in talked:
+                placed.append(card)
+                blocks.append({"kind": "product", "productId": card.product_id, "variantId": card.variant_id})
+        blocks.append({"kind": "text", "text": segment["text"]})
+    for card in cards:  # no paragraph names it (not expected: cards follow the text); shown last
+        if card not in placed:
+            placed.append(card)
+            blocks.append({"kind": "product", "productId": card.product_id, "variantId": card.variant_id})
+    return placed, blocks
 
 
 def _names_color(color: str, folded_text: str) -> bool:

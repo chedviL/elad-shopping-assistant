@@ -276,7 +276,34 @@ public sealed class SearchToolsApiTests(PostgresFixture postgres) : IAsyncLifeti
 
         var notCarried = await Get([Ref(id)], [new { field = "color", @operator = "eq", values = new[] { missingColor }, sourceText = "צבע" }]);
         Assert.Equal("not_carried", (string)notCarried["items"]![0]!["availability"]!);
-        Assert.Empty(notCarried["items"]![0]!["variants"]!.AsArray());
+        // Nothing matches: the product's other active SKUs are listed, marked as such, so the answer can say what exists.
+        Assert.Equal("other_options", (string)notCarried["items"]![0]!["variantScope"]!);
+        Assert.NotEmpty(notCarried["items"]![0]!["variants"]!.AsArray());
+        Assert.DoesNotContain(notCarried["items"]![0]!["variants"]!.AsArray(), v => Matches(Variant(product, (string)v!["sku"]!), missingColor));
+        Assert.Equal("requested", (string)colorQuestion["items"]![0]!["variantScope"]!);
+    }
+
+    private static R22Oracle.Variant Variant(R22Oracle.Product product, string sku) => product.Variants.Single(v => v.Sku == sku);
+
+    [Fact]
+    public async Task A_question_about_another_color_of_a_shown_product_checks_all_its_skus_not_only_the_shown_one()
+    {
+        // Deployed conversation: "יש את זה בשחור?" about a coat shown in sand. The reference carries the shown SKU; the
+        // color question must still see every SKU of the product (it answered "not carried" from the one shown SKU).
+        var product = _oracle.Products.First(p => _oracle.IsPublic(p)
+            && p.Variants.Where(v => v.Recommendable && v.Color is not null).Select(v => v.Color).Distinct().Count() >= 2);
+        var shown = product.Variants.First(v => v.Recommendable && v.Color is not null);
+        var other = product.Variants.First(v => v.Recommendable && v.Color is not null && v.Color != shown.Color);
+        var id = await ProductId(product.Slug);
+        var pinned = Ref(id, await VariantId(shown.Sku));
+
+        var asked = (await Get([pinned], [new { field = "color", @operator = "eq", values = new[] { other.Color }, sourceText = "צבע" }]))["items"]![0]!;
+        Assert.Equal(("available", "requested"), ((string)asked["availability"]!, (string)asked["variantScope"]!));
+        Assert.Contains(asked["variants"]!.AsArray(), v => (string)v!["sku"]! == other.Sku);
+
+        // Without a constraint the reference still means the shown SKU itself.
+        var itself = (await Get([pinned]))["items"]![0]!;
+        Assert.Equal(shown.Sku, (string)itself["variants"]!.AsArray().Single()!["sku"]!);
     }
 
     [Fact]

@@ -182,7 +182,7 @@ async def test_a_product_that_is_no_longer_eligible_is_dropped_with_its_paragrap
 async def test_without_the_audit_no_factual_prose_is_published() -> None:
     reply = await Grounder(Auditor(down=True), Live()).ground(_input(_draft(OPEN, PRICE1, claims=[PRICE1_CLAIM])))
     assert reply.verification == "fallback" and reply.trace["fallbackReason"] == "audit_unavailable"
-    assert reply.text.startswith("מצאתי")  # deterministic server text with live-rechecked products
+    assert "המוצרים שמצאתי" in reply.text.splitlines()[0]  # deterministic server text, live-rechecked products
 
 
 async def test_an_independent_flagged_paragraph_is_deleted_and_the_rest_kept_byte_for_byte() -> None:
@@ -202,6 +202,40 @@ async def test_the_opening_paragraph_is_never_deleted() -> None:
     draft = _draft(OPEN, PRICE1, claims=[PRICE1_CLAIM])
     reply = await Grounder(Auditor({"s1": (True, True)}), Live()).ground(_input(draft))
     assert reply.trace["fallbackReason"] == "opening_removed"
+
+
+async def test_each_card_comes_right_before_the_paragraph_that_first_talks_about_it_in_the_same_order() -> None:
+    """Fix 7: opening, card, short explanation, next card. The cards follow the text order (by ref), so "the
+    second one" is the second card on screen; the text blocks are exactly the published paragraphs."""
+    green = _claim("s2", "{{c2.v1.price}}", "commercial_fact", ["c2"], ["c2.v1.price"], "value", ["c2.v1.price"])
+    grey = _claim("s3", "{{c1.v1.price}}", "commercial_fact", ["c1"], ["c1.v1.price"], "value", ["c1.v1.price"])
+    draft = _draft("יש שני מעילים שמתאימים.", "מעיל גשם ירוק עולה {{c2.v1.price}}.", PRICE1, "איזה מהם?",
+                   claims=[green, grey], recs=["c1", "c2"])  # fmt: skip
+    reply = await Grounder(Auditor(), Live()).ground(_input(draft))
+    assert reply.verification == "verified"
+    assert [c.product_id for c in reply.cards] == ["2", "1"]
+    assert [(b["kind"], b.get("productId") or b["text"][:8]) for b in reply.blocks] == [
+        ("text", "יש שני מ"), ("product", "2"), ("text", "מעיל גשם"), ("product", "1"), ("text", "מעיל גשם"),
+        ("text", "איזה מהם"),
+    ]  # fmt: skip
+    assert "\n\n".join(b["text"] for b in reply.blocks if b["kind"] == "text") == reply.text
+    assert all(b["variantId"] for b in reply.blocks if b["kind"] == "product")
+
+
+async def test_fallbacks_and_replies_without_cards_carry_no_blocks() -> None:
+    fallback = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(_input(_draft(OPEN, PRICE1)))
+    assert fallback.verification == "fallback" and fallback.blocks is None
+
+
+async def test_a_first_paragraph_about_a_product_is_removed_like_any_product_paragraph() -> None:
+    """Measured G7 case: the answer began with a product paragraph the audit flagged; the other products stand."""
+    price2 = "מעיל גשם ירוק עולה {{c2.v1.price}}."
+    claim2 = _claim("s2", "{{c2.v1.price}}", "commercial_fact", ["c2"], ["c2.v1.price"], "value", ["c2.v1.price"])
+    first = _claim("s1", "{{c1.v1.price}}", "commercial_fact", ["c1"], ["c1.v1.price"], "value", ["c1.v1.price"])
+    draft = _draft(PRICE1, price2, claims=[first, claim2], recs=["c1", "c2"])
+    reply = await Grounder(Auditor({"s1": (True, True)}), Live()).ground(_input(draft))
+    assert reply.verification == "repaired" and reply.text == "מעיל גשם ירוק עולה 479.90 ₪."
+    assert [c.product_id for c in reply.cards] == ["2"]  # the card follows its paragraph out
 
 
 async def test_a_non_blocking_audit_point_does_not_change_the_answer() -> None:
@@ -452,6 +486,7 @@ async def test_the_fallback_never_presents_a_structured_match_as_a_fit_to_an_unv
     )
     assert reply.verification == "fallback" and "מתאימים." not in reply.text
     # The preference is named as a preference that was not filtered by, never as a verified fit.
-    assert "לא סיננתי לפי “נוחות ליום עבודה ארוך”, כי זו העדפה ולא תנאי" in reply.text
+    assert "את “נוחות ליום עבודה ארוך” לקחתי כהעדפה ולא כדרישה" in reply.text and "מתאים" not in reply.text
     assert "לא המלצות" not in reply.text
-    assert "(שחור, מידה 38) – 659.90 ₪" in reply.text and reply.cards[0].color_name == "שחור"
+    assert reply.cards[0].color_name == "שחור" and reply.cards[0].effective_price == "659.90"
+    assert "659.90" not in reply.text and "•" not in reply.text  # shown as its card, not repeated in the text

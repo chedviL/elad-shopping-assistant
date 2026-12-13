@@ -1,0 +1,21 @@
+{
+ "turns": 4,
+ "routes": {
+  "fallback": 1,
+  "verified": 3
+ },
+ "fallbackReasons": {
+  "finding_not_removable": 1
+ },
+ "findings": {
+  "code-signal:claim_span_missing": 2,
+  "audit:incomplete_scope": 2
+ },
+ "turnMsP50": 8970.7,
+ "turnMsMax": 21190.1,
+ "answerCharsMean": 135,
+ "costUsd": 0.1629,
+ "llm": "anthropic/claude-sonnet-5-5",
+ "prompt": "g7-p3",
+ "auditPrompt": "g6-a1"
+}

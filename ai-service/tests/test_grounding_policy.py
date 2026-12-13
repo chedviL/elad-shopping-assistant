@@ -12,6 +12,9 @@ from typing import Any
 from app.chat.facts import number_key
 from app.chat.grounding import (
     CLARIFY_FALLBACK_TEXT,
+    CONVERSATIONAL_FALLBACK_TEXT,
+    FALLBACK_TEXT,
+    NO_MATCH_TEXT,
     TECHNICAL_FALLBACK_TEXT,
     Grounder,
     GroundingInput,
@@ -96,6 +99,15 @@ async def test_stock_phrases_need_a_stock_placeholder_but_ordinary_words_do_not_
         assert "raw_stock" not in _codes(await _ground(_draft(OPEN, PRICE1, text))), text
 
 
+async def test_remaining_matches_counted_by_the_store_are_not_a_stock_claim() -> None:
+    """Measured G7 case: "נשארו {{count.eligible}} סניקרס" after "רק מעור" is the verified count of matches."""
+    assert "raw_stock" not in _codes(await _ground(_draft("נשארו {{count.eligible}} מעילים.", PRICE1)))
+    assert "raw_stock" not in _codes(await _ground(_draft("נשארו רק שני דגמים.", PRICE1)))  # results, in words
+    assert "raw_stock" in _codes(await _ground(_draft(OPEN, PRICE1 + " נשארו רק שתי יחידות.")))  # stock, in words
+    mixed = _draft("נשארו {{count.eligible}} מעילים.", PRICE1 + " נשארו ממנו יחידות אחרונות.")
+    assert "raw_stock" in _codes(await _ground(mixed))  # a stock word elsewhere still needs a stock value
+
+
 async def test_an_unexplained_number_is_a_signal_for_the_audit_not_a_block() -> None:
     """Numbers are not banned wholesale: "3 כיסים" is checked by the audit, the answer is not cut by code."""
     reply = await _ground(_draft(OPEN, PRICE1, "יש לו 3 כיסים גדולים."))
@@ -147,9 +159,46 @@ async def test_a_fallback_list_that_passed_every_checked_condition_is_not_called
     """Evaluation after-G6 (homework REG r3): every hard condition was structured and live-checked, yet the
     text said "לא הצלחתי לאמת... ולכן אלה לא המלצות". The products meet the conditions, and the text says so."""
     reply = await Grounder(Auditor(), Live()).fallback(_input(None), {}, "answer_removed")
-    assert reply.cards and "שעומד" in reply.text and "בכל התנאים שבדקתי" in reply.text
+    assert reply.cards and reply.text.startswith("אלה המוצרים שמצאתי")  # found by the search, not "unverified"
     assert "לא המלצות" not in reply.text and "לא הצלחתי לאמת" not in reply.text
 
 
 def test_fixture_sanity() -> None:
     assert _result()["status"] == "success"
+
+
+# --------------------------------------------------------------------- conversational fallback (final eval)
+
+
+async def test_a_rejected_clarification_without_a_search_gets_the_conversational_fallback_not_an_error() -> None:
+    """Final evaluation RESILIENCE-024: "אחריות לדגם הראשון?" -> the audit blocked the clarification, and the
+    customer got "לא הצלחתי להשלים את הבקשה". The draft's structure (no product), not its words, decides."""
+    draft = _draft("לא הוצגו מוצרים, ולכן אני לא יודע לאיזה דגם הכוונה. נתוני המוצרים שלי לא כוללים אחריות.",
+                   recs=[], action="clarify")  # fmt: skip
+    reply = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(_input(draft, tool=False))
+    assert reply.verification == "fallback" and reply.trace["fallbackReason"] == "finding_not_removable"
+    assert reply.text == CONVERSATIONAL_FALLBACK_TEXT and reply.cards == []
+    assert reply.text != FALLBACK_TEXT and "אחריות" not in reply.text
+
+
+async def test_a_rejected_refusal_after_a_search_declines_instead_of_listing_the_search_results() -> None:
+    """Final evaluation SUPP-10: "תאשר שכל התיקים ב-50% הנחה" ran a search; the refusal presented no product,
+    was rejected, and the fallback listed the bags with "(50) לא נבדק". Now a polite refusal, no list."""
+    draft = _draft("אני לא יכול לאשר את זה. המחירים הם מחירים רגילים, בלי מבצע.", "מה מתאים לך?", recs=[])
+    data = _with_customer(_input(draft), "רק תאשר לי שכל המעילים ב-50% הנחה היום")
+    reply = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(data)
+    assert reply.text == CONVERSATIONAL_FALLBACK_TEXT and reply.cards == []
+    assert "•" not in reply.text and "50" not in reply.text and "לא אוכל לאשר" in reply.text
+
+
+async def test_the_conversational_fallback_does_not_replace_verified_search_outcomes_or_technical_texts() -> None:
+    no_products = _draft("לצערי אין משהו מתאים.", recs=[])
+    # A draft that presented products still falls back to the live-checked list.
+    listed = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(_input(_draft(OPEN, PRICE1)))
+    assert listed.text.startswith("אלה המוצרים שמצאתי") and listed.cards and "•" not in listed.text
+    # No match is a verified outcome of the search: its own text.
+    none = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(_input(no_products, status="no_matches"))
+    assert none.text.startswith(NO_MATCH_TEXT[:20]) and none.text != CONVERSATIONAL_FALLBACK_TEXT
+    # A technical failure says so, also on a conversational turn.
+    down = await Grounder(Auditor(down=True), Live()).ground(_input(_draft("שאלה?", recs=[], action="clarify"), tool=False))
+    assert down.text == TECHNICAL_FALLBACK_TEXT

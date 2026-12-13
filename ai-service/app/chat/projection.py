@@ -266,8 +266,16 @@ def project_products(
                 "category": p.get("primaryCategoryCode"),
                 **item,
                 "variantCount": p["variantCount"],
+                # Whether variants are ALL the product's active SKUs (every size and color), so "not in
+                # black" or "in M only in green" can be read against the whole product.
+                "allVariantsListed": (
+                    not p.get("variantsTruncated") and len(variant_views) == p["variantCount"]
+                ),
                 "variants": variant_views,
             }
+            if p.get("variantScope") == "other_options":
+                # Nothing matches the asked color/size: these SKUs are what the product does come in instead.
+                item["variantScope"] = "other_options"
             if description:
                 item["description"] = description
             if attributes:

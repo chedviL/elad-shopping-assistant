@@ -108,10 +108,21 @@ class TurnTrace(_Camel):
     cost_usd: float | None = None
     finalize_ms: list[float] = Field(default_factory=list)  # live .NET rechecks of the answer
     stop_reason: str | None = None  # why the loop ended (final, budget, deadline, provider_error, ...)
+    corrections: list[str] = Field(default_factory=list)  # code corrections sent to the model this turn
     audit_prompt_version: str | None = None
     # Draft, deterministic/live/audit findings, removed paragraphs and the route
     # (spec §17.5 verificationReport).
     grounding: dict[str, Any] | None = None
+
+
+class AnswerBlock(_Camel):
+    """One piece of a verified answer, in display order: a paragraph of the published text, or the card of
+    one SKU (by product id + variant id, never by name). The text blocks joined by blank lines are `text`."""
+
+    kind: Literal["text", "product"]
+    text: str | None = None
+    product_id: str | None = None
+    variant_id: str | None = None
 
 
 class ChatResponse(_Camel):
@@ -125,4 +136,7 @@ class ChatResponse(_Camel):
     # replace = `products` is a newly shown search list and becomes the reference list for the next turns
     # (in this order); keep = the caller keeps the list it already has.
     displayed_list: Literal["replace", "keep"] = "keep"
+    # Verified answers only: the text interleaved with its cards (each card right before the paragraph that
+    # first talks about it; `products` is in the same order). None = show the text, then the cards.
+    blocks: list[AnswerBlock] | None = None
     trace: TurnTrace

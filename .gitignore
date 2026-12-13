@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+# Short-lived developer tokens (scripts/images-dev-token.ps1)
+.local/
 
 # ---- Local logs from scripts/run-guarded.ps1 ----
 .logs/

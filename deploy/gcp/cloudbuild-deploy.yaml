@@ -1,0 +1,85 @@
+# Builds both images from one commit (unpacked from the source image), pushes them and deploys both Cloud Run services.
+# Runs as shopping-build (no Cloud Storage source upload: deploy.ps1 explains why).
+# shopping-ai is private (only shopping-api may invoke it); shopping-api is public and serves the store and the API.
+# Service-to-service calls use Google ID tokens both ways; secrets come from Secret Manager, never from env literals.
+steps:
+  - id: unpack-source
+    name: ${_SOURCE_IMAGE}
+  - id: build-api
+    name: gcr.io/cloud-builders/docker:24.0.9
+    env: [DOCKER_BUILDKIT=1]
+    args: [build, -f, backend/Dockerfile, --label, "org.opencontainers.image.revision=${_COMMIT}",
+           -t, "${_REGISTRY}/${_API_SERVICE}:${_TAG}", .]
+  - id: build-ai
+    name: gcr.io/cloud-builders/docker:24.0.9
+    env: [DOCKER_BUILDKIT=1]
+    args: [build, -f, ai-service/Dockerfile, --label, "org.opencontainers.image.revision=${_COMMIT}",
+           -t, "${_REGISTRY}/${_AI_SERVICE}:${_TAG}", .]
+  - id: push
+    name: gcr.io/cloud-builders/docker:24.0.9
+    entrypoint: sh
+    args: [-c, "docker push -q ${_REGISTRY}/${_API_SERVICE}:${_TAG} && docker push -q ${_REGISTRY}/${_AI_SERVICE}:${_TAG}"]
+  - id: deploy-ai
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.0-slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_AI_SERVICE}
+      - --image=${_REGISTRY}/${_AI_SERVICE}:${_TAG}
+      - --region=${_REGION}
+      - --service-account=${_AI_SA}
+      - --no-allow-unauthenticated
+      - --port=8000
+      - --cpu=1
+      - --memory=1Gi
+      - --concurrency=20
+      - --min-instances=0
+      - --max-instances=2
+      - --timeout=60
+      - --set-env-vars=AI_PROVIDER=gemini,LLM_PROVIDER=anthropic,SERVICE_AUTH_MODE=google,SERVICE_AUTH_AUDIENCE=${_AI_URL},SERVICE_AUTH_ALLOWED_CALLER=${_API_SA},DOTNET_BASE_URL=${_API_URL}
+      - --set-secrets=GEMINI_API_KEY1=gemini-api-key-1:latest,ANTHROPIC_API_KEY=anthropic-api-key:latest
+      - --quiet
+  - id: ai-invoker
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.0-slim
+    entrypoint: gcloud
+    args: [run, services, add-iam-policy-binding, "${_AI_SERVICE}", "--region=${_REGION}",
+           "--member=serviceAccount:${_API_SA}", --role=roles/run.invoker, --quiet]
+  - id: deploy-api
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.0-slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_API_SERVICE}
+      - --image=${_REGISTRY}/${_API_SERVICE}:${_TAG}
+      - --region=${_REGION}
+      - --service-account=${_API_SA}
+      - --allow-unauthenticated
+      - --port=8080
+      - --cpu=1
+      - --memory=512Mi
+      - --concurrency=40
+      - --min-instances=0
+      - --max-instances=3
+      - --timeout=120
+      - --add-cloudsql-instances=${_SQL_CONNECTION}
+      - --set-env-vars=ASPNETCORE_ENVIRONMENT=Production,AiService__AuthMode=google,AiService__BaseUrl=${_AI_URL},AiService__Audience=${_AI_URL},InternalAuth__Mode=google,InternalAuth__Google__Audience=${_API_URL},InternalAuth__Google__AllowedServiceAccount=${_AI_SA},PublicApi__TrustForwardedHeaders=true,Images__Signer=gcs
+      - --set-secrets=ConnectionStrings__Shopping=shopping-db-connection:latest,PublicApi__OwnerCookieKey=shopping-owner-cookie-key:latest
+      - --quiet
+  - id: smoke
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.0-slim
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        set -eu
+        code() { curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$$@"; }
+        for i in $$(seq 1 20); do [ "$$(code ${_API_URL}/health/ready)" = "200" ] && break; sleep 3; done
+        ready=$$(code ${_API_URL}/health/ready); store=$$(code ${_API_URL}/); cats=$$(code ${_API_URL}/api/catalog/categories)
+        internal=$$(code ${_API_URL}/internal/catalog/schema); ai=$$(code ${_AI_URL}/health)
+        echo "health/ready=$$ready store=$$store categories=$$cats internal-without-token=$$internal ai-without-token=$$ai"
+        test "$$ready" = 200 && test "$$store" = 200 && test "$$cats" = 200 && test "$$internal" = 401 && test "$$ai" = 403
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 2400s

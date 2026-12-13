@@ -1,0 +1,17 @@
+# Local signed product images (docs/IMAGES.md), for the demo API only. Use together with the main file:
+#   ./scripts/images-dev-token.ps1     (a one-hour access token of YOUR gcloud login, never printed; rerun when it expires)
+#   docker compose -f docker-compose.yml -f docker-compose.images-local.yml --profile demo up -d --build api-demo
+# The API signs V4 URLs as shopping-api through IAM signBlob, calling it with your token (your account needs
+# roles/iam.serviceAccountTokenCreator on the shopping-api service account, not on the project). The bucket stays private.
+# StartupGuards refuses token-file / adc-file credentials outside Development.
+services:
+  api-demo:
+    environment:
+      Images__Signer: gcs
+      Images__Credentials: token-file
+      Images__TokenFile: /run/secrets/gcloud-access-token
+      # TLS-inspecting local networks only (certs/, scripts/collect-local-ca.ps1): trust that CA for calls to Google.
+      SSL_CERT_FILE: /run/certs/local-ca-bundle.crt
+    volumes:
+      - ./.local/gcloud-access-token:/run/secrets/gcloud-access-token:ro
+      - ./certs/local-ca-bundle.crt:/run/certs/local-ca-bundle.crt:ro

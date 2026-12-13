@@ -34,6 +34,9 @@
 | `POST /api/conversations` | יוצר שיחה ומנפיק את העוגייה. בלי גוף בקשה | ‏201 + `Conversation` |
 | `GET /api/conversations/{id}` | השיחה עם כל ההודעות. כאן מתרעננים גם קישורי התמונות | ‏200 + `Conversation` |
 | `POST /api/conversations/{id}/messages` | תור אחד: הודעת לקוח ותשובה מאומתת | ‏200 + `Turn` |
+| `GET /api/catalog/categories` | עץ הקטגוריות הגלויות, עם מספר המוצרים בכל תת-עץ | ‏200 + `CategoryTree` |
+| `GET /api/catalog/products?category&page&pageSize` | דף מוצרים, בכל הקטלוג או בתת-עץ של קטגוריה | ‏200 + `ProductPage` |
+| `GET /api/catalog/products/{slug}` | דף מוצר: צבעים, מידות, כל ה-SKU, תמונות ומפרט | ‏200 + `ProductDetails` |
 | `GET /health/live`, `GET /health/ready` | בריאות התהליך / מוכנות (DB) | ‏200 |
 
 ### שליחת הודעה
@@ -59,7 +62,7 @@ Content-Type: application/json
   "userMessage": {
     "id": "…", "role": "user", "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
     "createdAt": "2026-12-12T17:31:02.114+00:00", "clientMessageId": "c-7d0e2b9a",
-    "kind": null, "verification": null, "resultStatus": null, "products": []
+    "kind": null, "verification": null, "resultStatus": null, "products": [], "listUpdate": null, "blocks": null
   },
   "assistantMessage": {
     "id": "…", "role": "assistant",
@@ -73,16 +76,57 @@ Content-Type: application/json
         "effectivePrice": "279.90", "regularPrice": "359.90", "onSale": true, "matchClass": "structured_pass",
         "image": { "url": null, "altText": "נעל לבנה" }
       }
+    ],
+    "listUpdate": "replace",
+    "blocks": [
+      { "kind": "text", "text": "מצאתי זוג אחד במחיר 279.90 ₪.", "productId": null, "variantId": null },
+      { "kind": "product", "text": null, "productId": "7", "variantId": "12" }
     ]
-  }
+  },
+  "activeListMessageId": "…"
 }
 ```
+
+- `listUpdate` (בהודעות עוזר בלבד): ‏`replace` כשהתשובה הזו היא עכשיו הרשימה הפעילה, ‏`keep` כשהרשימה הקודמת
+  נשארת (פרטי מוצר, שאלה על "השני", "תודה", אין התאמות). בהודעות לקוח: ‏`null`.
+- `activeListMessageId`: ה-`id` של הודעת העוזר שהכרטיסים שלה הם הרשימה הפעילה כרגע, או `null`. זה אותו מצב
+  שהשרת משתמש בו כדי לפרש "השני". הלקוח לא מחליט מתי הרשימה מתחלפת ולא מנתח טקסט: הוא מציג את הכרטיסים של
+  ההודעה הזו בראש החנות. ‏`technical_error` אף פעם לא מחליף את הרשימה.
+- `blocks` (בהודעות עוזר בלבד, יכול להיות `null`): התשובה המאומתת כרצף של פסקאות וכרטיסים, לפי סדר התצוגה.
+  ‏`kind: "text"` הוא פסקה של טקסט פשוט, אף פעם לא HTML. ‏`kind: "product"` הוא הכרטיס מתוך `products` עם אותם
+  `productId` ו-`variantId`. הקישור הוא לפי מזהים, לא לפי שם. כל כרטיס מופיע לפני הפסקה הראשונה שמדברת עליו:
+  פתיח, כרטיס, הסבר קצר, הכרטיס הבא.
+  - **הבטחות השרת:** ‏.NET בודק אותן לפני השמירה, ואם אחת מהן לא מתקיימת הוא שומר `null`:
+    - בלוקי ה-text, מחוברים ב-`"\n\n"`, שווים בדיוק ל-`text`;
+    - כל כרטיס מ-`products` מופיע פעם אחת בדיוק, ובאותו סדר. לכן "השני" הוא הכרטיס השני גם על המסך.
+  - **מתי `null`:** בהודעות לקוח, בתשובות גיבוי, בתשובות בלי כרטיסים ובהודעות שנשמרו לפני ההרחבה. במקרים
+    האלה הלקוח מציג את הטקסט ואחריו את הכרטיסים, כמו קודם.
 
 ### `Conversation`
 
 ```json
-{ "id": "3f1c…", "createdAt": "…", "updatedAt": "…", "messages": [ /* Message, לפי הסדר */ ] }
+{ "id": "3f1c…", "createdAt": "…", "updatedAt": "…", "messages": [ /* Message, לפי הסדר */ ], "activeListMessageId": "…" }
 ```
+
+אחרי רענון דף, `activeListMessageId` מכאן משחזר את הרשימה בראש החנות (בדיקה:
+`The_browser_sees_which_reply_holds_the_active_list_and_it_survives_a_reload`).
+
+## קטלוג (חזית החנות)
+
+קריאה בלבד, בלי עוגייה ובלי AI. אותם כללים: מחירים כמחרוזות `"0.00"`, הלקוח לא מחשב כלום.
+
+- `CategoryTree`: ‏`{ roots: [{ slug, nameHe, productCount, children: [...] }] }`. קטגוריות נסתרות או ריקות לא מופיעות.
+  ‏`productCount` סופר מוצרים פעילים בכל תת-העץ.
+- `ProductPage`: ‏`{ items, page, pageSize, totalCount, category }`. ברירת מחדל `pageSize=24`, מקסימום 48.
+  שגיאות: ‏400 `invalid_page` / `invalid_page_size`, ‏404 `category_not_found`.
+- כל פריט (`ProductSummary`) מציג **SKU מייצג אחד** (`variant`): הזול ביותר שבמלאי וש**לצבע שלו יש תמונה**; אחרת
+  הזול שבמלאי; אחרת הזול הפעיל. ‏`priceFrom=true` כשזה המחיר הנמוך במלאי ויש SKU במחיר אחר (מציגים "החל מ־").
+  ‏`colors` הם כל הצבעים הפעילים (`code`, ‏`nameHe`, ‏`hex`), ‏`inStock` לפי כל ה-SKU.
+- `ProductDetails`: ‏`breadcrumb`, ‏`colors`, ‏`sizes` (לפי `sortOrder`), ‏`variants` (כל SKU פעיל: צבע, מידה, מחירים,
+  `inStock`), ‏`images` (כל אחת עם `colorCode` או `null` לתמונה כללית), ‏`attributes` (תוויות בעברית, לפי סדר
+  הרישום; המותג מוצג בנפרד), ו-`defaultVariantId`. בחירת צבע+מידה בלקוח היא **חיפוש של SKU קיים** ב-`variants`,
+  לא חישוב. ‏404 `product_not_found` למוצר לא פעיל או בקטגוריה נסתרת.
+- קישורי תמונות נחתמים בכל קריאה, כמו בשיחה. בשגיאת טעינה טוענים שוב את אותו משאב.
 
 ### כרטיס מוצר (`products[]`)
 
@@ -160,8 +204,8 @@ Content-Type: application/json
 ## הפניות בין הודעות
 
 הלקוח יכול לכתוב "השני", "מה המחיר של הראשון?". השרת מפרש לפי **רשימת המוצרים האחרונה שהוצגה מחיפוש**,
-בסדר שבו הוצגה. פרטי מוצר בודד, "תודה" או תשובה בלי כרטיסים לא מחליפים את הרשימה. ל-Angular אין חלק בזה:
-מציגים את הכרטיסים בסדר שהתקבל.
+בסדר שבו הוצגה. פרטי מוצר בודד, "תודה" או תשובה בלי כרטיסים לא מחליפים את הרשימה. ל-Angular אין חלק בפירוש:
+מציגים את הכרטיסים בסדר שהתקבל, וממספרים רק את הרשימה ש-`activeListMessageId` מצביע עליה.
 
 ## הרצה מקומית ובדיקה בלי Angular
 

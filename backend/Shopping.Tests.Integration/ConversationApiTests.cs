@@ -262,12 +262,13 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     {
         using var client = _factory.CreateClient();
         var created = JsonDocument.Parse(await (await client.PostAsync("/api/conversations", null, Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
-        Assert.Equal(["createdAt", "id", "messages", "updatedAt"], Names(created));
+        Assert.Equal(["activeListMessageId", "createdAt", "id", "messages", "updatedAt"], Names(created));
         var id = created.GetProperty("id").GetGuid();
 
         var turn = JsonDocument.Parse(await (await SendAsync(client, id, "m-1", "נעלי ספורט", Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
-        Assert.Equal(["assistantMessage", "conversationId", "userMessage"], Names(turn));
-        string[] message = ["clientMessageId", "createdAt", "id", "kind", "products", "resultStatus", "role", "text", "verification"];
+        Assert.Equal(["activeListMessageId", "assistantMessage", "conversationId", "userMessage"], Names(turn));
+        string[] message = ["blocks", "clientMessageId", "createdAt", "id", "kind", "listUpdate", "products", "resultStatus", "role", "text",
+            "verification"];
         Assert.Equal(message, Names(turn.GetProperty("userMessage")));
         Assert.Equal(message, Names(turn.GetProperty("assistantMessage")));
         var card = turn.GetProperty("assistantMessage").GetProperty("products")[0];
@@ -285,6 +286,44 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
 
     private static AiProductCard Card(string productId, string name) =>
         new(productId, $"p-{productId}", name, "sneakers", "199.90", null, "structured_pass", $"v{productId}", $"SKU-{productId}", "לבן", "38");
+
+    [Fact]
+    public async Task Answer_blocks_interleave_text_and_cards_and_are_kept_only_when_they_are_exactly_the_verified_reply()
+    {
+        var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
+        AiAnswerBlock T(string text) => new("text", text, null, null);
+        AiAnswerBlock P(string id) => new("product", null, id, $"v{id}");
+        const string text = "יש שתי אפשרויות.\n\nזו קלה יותר.\n\nוזו חמה יותר.";
+        AiAnswerBlock[] good = [T("יש שתי אפשרויות."), P("2"), T("זו קלה יותר."), P("1"), T("וזו חמה יותר.")];
+        AiChatResponse Reply(params AiAnswerBlock[] blocks) =>
+            new("r", "answer", text, "verified", [Card("2", "שני"), Card("1", "ראשון")], "success", search, "replace", blocks);
+        var replies = new Queue<AiChatResponse>([
+            Reply(good),
+            Reply([T("טקסט אחר"), P("2"), P("1")]),                                    // not the verified text
+            Reply([T("יש שתי אפשרויות."), P("1"), T("זו קלה יותר."), P("2"), T("וזו חמה יותר.")]), // not the cards' order
+            Reply([.. good, P("1")]),                                                   // a card twice
+            Reply([.. good.Take(4), new AiAnswerBlock("html", "<b>x</b>", null, null)]), // unknown kind
+        ]);
+        _ai.Respond = _ => replies.Dequeue();
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+
+        var first = (await (await SendAsync(client, id, "m-1", "נעלי ספורט", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!.AssistantMessage;
+        Assert.Equal(["text", "product", "text", "product", "text"], first.Blocks!.Select(b => b.Kind));
+        Assert.Equal(["2", "1"], first.Blocks!.Where(b => b.Kind == "product").Select(b => b.ProductId));
+        Assert.Equal(first.Products.Select(p => (p.ProductId, p.VariantId)), first.Blocks!.Where(b => b.Kind == "product").Select(b => (b.ProductId!, b.VariantId)));
+        Assert.Equal(first.Text, string.Join("\n\n", first.Blocks!.Where(b => b.Kind == "text").Select(b => b.Text)));
+        for (var n = 2; n <= 5; n++)
+        {
+            var turn = (await (await SendAsync(client, id, $"m-{n}", "עוד", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!.AssistantMessage;
+            Assert.Null(turn.Blocks);              // dropped: the client shows the text, then the cards
+            Assert.Equal(2, turn.Products.Count);  // the cards themselves are unaffected
+        }
+
+        var reloaded = (await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!;
+        Assert.Equal(first.Blocks!.Count, reloaded.Messages.First(m => m.Role == "assistant").Blocks!.Count); // kept with the history
+        Assert.All(reloaded.Messages.Where(m => m.Role == "user"), m => Assert.Null(m.Blocks));
+    }
 
     [Fact]
     public async Task Only_a_new_search_list_replaces_the_products_the_customer_can_refer_to()
@@ -315,6 +354,47 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     }
 
     [Fact]
+    public async Task The_browser_sees_which_reply_holds_the_active_list_and_it_survives_a_reload()
+    {
+        var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
+        var replies = new Queue<AiChatResponse>([
+            new("r1", "answer", "שתי אפשרויות", "verified", [Card("1", "ראשון"), Card("2", "שני")], "success", search, "replace"),
+            new("r2", "answer", "פרטי הראשון", "verified", [Card("1", "ראשון")], "success", search, "keep"),
+            new("r3", "fallback", "לא מצאתי", "fallback", [], "no_matches", search, "keep"),
+            new("r4", "technical_error", "תקלה", "not_verified", [Card("7", "שביעי")], null, null, "replace"), // never replaces
+            new("r5", "answer", "חיפוש חדש", "verified", [Card("9", "תשיעי")], "success", search, "replace"),
+        ]);
+        _ai.Respond = _ => replies.Dequeue();
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+
+        async Task<TurnDto> Send(int n) => (await (await SendAsync(client, id, $"m-{n}", $"הודעה {n}", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!;
+        var first = await Send(1);
+        Assert.Equal("replace", first.AssistantMessage.ListUpdate);
+        Assert.Null(first.UserMessage.ListUpdate);
+        Assert.Equal(first.AssistantMessage.Id, first.ActiveListMessageId);
+        foreach (var n in new[] { 2, 3, 4 })
+        {
+            var turn = await Send(n);
+            Assert.Equal("keep", turn.AssistantMessage.ListUpdate);
+            Assert.Equal(first.AssistantMessage.Id, turn.ActiveListMessageId); // details, no matches and a failure keep the list
+        }
+
+        var reloaded = (await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!;
+        Assert.Equal(first.AssistantMessage.Id, reloaded.ActiveListMessageId);
+        Assert.Equal(["replace", "keep", "keep", "keep"], reloaded.Messages.Where(m => m.Role == "assistant").Select(m => m.ListUpdate));
+
+        var fifth = await Send(5);
+        Assert.Equal("replace", fifth.AssistantMessage.ListUpdate);
+        Assert.Equal(fifth.AssistantMessage.Id, fifth.ActiveListMessageId);
+        var retried = (await (await SendAsync(client, id, "m-1", "הודעה 1", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!;
+        Assert.Equal(first.AssistantMessage.Id, retried.AssistantMessage.Id);       // the stored turn, unchanged
+        Assert.Equal(fifth.AssistantMessage.Id, retried.ActiveListMessageId);       // with the conversation's current list
+        Assert.Equal(fifth.AssistantMessage.Id,
+            (await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!.ActiveListMessageId);
+    }
+
+    [Fact]
     public async Task A_card_shows_its_sku_image_signed_on_every_read_and_no_url_when_there_is_none()
     {
         var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
@@ -340,10 +420,20 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
                 .ToDictionary(v => v, _ => new CardImage("p/white.webp", "נעל לבנה")));
     }
 
+    /// <summary>Strict like the real signer: only a key prepared first gets a URL, so a call site that skips PrepareAsync shows up.</summary>
     private sealed class CountingSigner : IImageUrlSigner
     {
         private int _n;
-        public string? Sign(string storageKey) => $"https://signed.test/{storageKey}?n={Interlocked.Increment(ref _n)}";
+        private readonly ConcurrentDictionary<string, bool> _prepared = new();
+
+        public Task PrepareAsync(IReadOnlyCollection<string> storageKeys, CancellationToken ct)
+        {
+            foreach (var key in storageKeys) _prepared[key] = true;
+            return Task.CompletedTask;
+        }
+
+        public string? Sign(string storageKey) =>
+            _prepared.ContainsKey(storageKey) ? $"https://signed.test/{storageKey}?n={Interlocked.Increment(ref _n)}" : null;
     }
 
     /// <summary>Answers like the Python service would; records every request; can block or fail on demand.</summary>

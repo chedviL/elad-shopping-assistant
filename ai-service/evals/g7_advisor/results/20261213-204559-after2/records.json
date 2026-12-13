@@ -1,0 +1,4412 @@
+[
+ {
+  "conversation": "C1",
+  "step": 1,
+  "message": "מעיל חם עם ברדס במידה L",
+  "response": {
+   "requestId": "req-9b5514f72ce9",
+   "replyKind": "answer",
+   "text": "יש שלוש אפשרויות חמות עם ברדס במידה L.\n\nמעיל חם לנשים עם ברדס, בטנה ועד הברך. בצבע חול הוא במבצע: 489.90 ₪ במקום 569.90 ₪.\n\nמעיל קווילט חם לגברים, בגזרה רפויה שמשאירה מקום לסריג.\n\nפארקה חמה לגברים דוחת מים, עם רצועה פנימית מתכווננת במותן.\n\nלנשים או לגברים אתם מחפשים? אוכל לצמצם בהתאם.",
+   "verification": "verified",
+   "products": [
+    {
+     "productId": "316",
+     "productSlug": "northline-quilted-parka",
+     "nameHe": "מעיל קווילט עם ברדס",
+     "category": "coats",
+     "effectivePrice": "489.90",
+     "regularPrice": "569.90",
+     "matchClass": "structured_pass",
+     "variantId": "2211",
+     "sku": "W-COT-0001-SND-L",
+     "colorName": "חול",
+     "sizeLabel": "L",
+     "ref": "c1"
+    },
+    {
+     "productId": "478",
+     "productSlug": "sela-classic-quilted-parka",
+     "nameHe": "מעיל קווילט עם ברדס בתיפורי שוליים",
+     "category": "coats",
+     "effectivePrice": "809.90",
+     "matchClass": "structured_pass",
+     "variantId": "3357",
+     "sku": "M-COT-0002-CHR-L",
+     "colorName": "אפור פחם",
+     "sizeLabel": "L",
+     "ref": "c2"
+    },
+    {
+     "productId": "477",
+     "productSlug": "northline-nylon-quilted-parka",
+     "nameHe": "פארקה עם חצאית פנימית מתכווננת",
+     "category": "coats",
+     "effectivePrice": "689.90",
+     "matchClass": "structured_pass",
+     "variantId": "3351",
+     "sku": "M-COT-0001-CRM-L",
+     "colorName": "קרם",
+     "sizeLabel": "L",
+     "ref": "c3"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "coats"
+        ],
+        "sourceText": "מעיל"
+       },
+       {
+        "field": "attribute.hood",
+        "operator": "eq",
+        "values": [
+         "true"
+        ],
+        "sourceText": "עם ברדס"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "clothing_alpha:L"
+        ],
+        "sourceText": "במידה L"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.warmth_level",
+      "operator": "in",
+      "values": [
+       "warm",
+       "very_warm"
+      ],
+      "sourceText": "חם"
+     }
+    ],
+    "semanticQuery": "מעיל חם"
+   },
+   "displayedList": "replace",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "יש שלוש אפשרויות חמות עם ברדס במידה L."
+    },
+    {
+     "kind": "product",
+     "productId": "316",
+     "variantId": "2211"
+    },
+    {
+     "kind": "text",
+     "text": "מעיל חם לנשים עם ברדס, בטנה ועד הברך. בצבע חול הוא במבצע: 489.90 ₪ במקום 569.90 ₪."
+    },
+    {
+     "kind": "product",
+     "productId": "478",
+     "variantId": "3357"
+    },
+    {
+     "kind": "text",
+     "text": "מעיל קווילט חם לגברים, בגזרה רפויה שמשאירה מקום לסריג."
+    },
+    {
+     "kind": "product",
+     "productId": "477",
+     "variantId": "3351"
+    },
+    {
+     "kind": "text",
+     "text": "פארקה חמה לגברים דוחת מים, עם רצועה פנימית מתכווננת במותן."
+    },
+    {
+     "kind": "text",
+     "text": "לנשים או לגברים אתם מחפשים? אוכל לצמצם בהתאם."
+    }
+   ],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p2",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2616.4,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 17451,
+      "outputTokens": 264,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 15369
+     },
+     {
+      "index": 2,
+      "durationMs": 6025.6,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 19468,
+      "outputTokens": 854,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 1207.3,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 6509,
+      "outputTokens": 48,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01SP2GhhiWp9eTeatkYNCSYe",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "מעיל",
+           "values": [
+            "coats"
+           ]
+          },
+          {
+           "field": "attribute.hood",
+           "operator": "eq",
+           "sourceText": "עם ברדס",
+           "values": [
+            "true"
+           ]
+          },
+          {
+           "field": "size",
+           "operator": "eq",
+           "sourceText": "במידה L",
+           "values": [
+            "clothing_alpha:L"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.warmth_level",
+         "operator": "in",
+         "sourceText": "חם",
+         "values": [
+          "warm",
+          "very_warm"
+         ]
+        }
+       ],
+       "semanticQuery": "מעיל חם"
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 28.7,
+       "embed_query": 1122.4,
+       "search": 44.5
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "מעיל",
+         "field": "category",
+         "operator": "eq",
+         "value": "coats",
+         "importance": "must"
+        },
+        {
+         "quote": "עם ברדס",
+         "field": "hood",
+         "operator": "eq",
+         "value": true,
+         "importance": "must"
+        },
+        {
+         "quote": "במידה L",
+         "field": "size",
+         "operator": "eq",
+         "value": "clothing_alpha:L",
+         "importance": "must"
+        },
+        {
+         "quote": "חם",
+         "field": "warmth_level",
+         "operator": "in",
+         "value": [
+          "warm",
+          "very_warm"
+         ],
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 3,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 3,
+        "allEligibleShown": true,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "used"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "מעיל קווילט עם ברדס",
+         "category": "coats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 2,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "חול",
+           "size": "L",
+           "price": "489.90",
+           "regularPrice": "569.90",
+           "stock": 6
+          },
+          {
+           "ref": "c1.v2",
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "569.90",
+           "stock": 4
+          }
+         ],
+         "attributes": {
+          "hood": true,
+          "warmth_level": "warm",
+          "brand": "northline",
+          "closure_type": "zipper",
+          "fabric_weight": "heavy",
+          "fit": "relaxed",
+          "garment_length": "knee",
+          "intended_use": [
+           "everyday"
+          ],
+          "lining": true,
+          "material": "nylon",
+          "pattern": "solid",
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "stretch": false,
+          "style": [
+           "casual"
+          ],
+          "target_audience": [
+           "women"
+          ],
+          "water_resistant": true,
+          "waterproof": false
+         },
+         "description": "בבוקר חורפי בדרך לתחנה, מעיל הקווילט לנשים עוטף עד הברך ומשאיר מקום לסוודר מתחתיו. הוא חם, מרופד בבטנה ודוחה נתזים. הברדס והכיסים הנגישים שימושיים כשהידיים והראש זקוקים לכיסוי."
+        },
+        {
+         "ref": "c2",
+         "name": "מעיל קווילט עם ברדס בתיפורי שוליים",
+         "category": "coats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 2,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "809.90",
+           "stock": 6
+          },
+          {
+           "ref": "c2.v2",
+           "color": "קאמל",
+           "size": "L",
+           "price": "809.90",
+           "stock": 4
+          }
+         ],
+         "attributes": {
+          "hood": true,
+          "warmth_level": "warm",
+          "brand": "sela_classic",
+          "closure_type": "zipper",
+          "fabric_weight": "heavy",
+          "fit": "relaxed",
+          "garment_length": "knee",
+          "intended_use": [
+           "everyday"
+          ],
+          "lining": true,
+          "material": "nylon",
+          "pattern": "solid",
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "stretch": false,
+          "style": [
+           "casual"
+          ],
+          "target_audience": [
+           "men"
+          ]
+         },
+         "description": "מעיל קווילט חם לגברים ליום חורפי בעיר, עם ברדס וכיסוי עד הברך. בגזרה הרפויה יש מקום לסריג, וכיסי הצד נגישים גם כשהרוכסן סגור. תעלות הריפוד לרוחב נותנות למעיל מראה מובנה."
+        },
+        {
+         "ref": "c3",
+         "name": "פארקה עם חצאית פנימית מתכווננת",
+         "category": "coats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 1,
+         "variants": [
+          {
+           "ref": "c3.v1",
+           "color": "קרם",
+           "size": "L",
+           "price": "689.90",
+           "stock": 36
+          }
+         ],
+         "attributes": {
+          "hood": true,
+          "warmth_level": "warm",
+          "brand": "northline",
+          "closure_type": "zipper",
+          "fabric_weight": "heavy",
+          "fit": "relaxed",
+          "garment_length": "knee",
+          "intended_use": [
+           "everyday"
+          ],
+          "lining": true,
+          "material": "nylon",
+          "pattern": "solid",
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "stretch": false,
+          "style": [
+           "casual"
+          ],
+          "target_audience": [
+           "men"
+          ],
+          "water_resistant": true,
+          "waterproof": false
+         },
+         "description": "פארקה חמה לגברים לנסיעת הבוקר, עם ברדס ומעטפת ניילון דוחה מים. אפשר לכוון את הרצועה הפנימית סביב המותן לפי השכבות שמתחת למעיל. כיס נפרד בשרוול משאיר את כרטיס הנסיעה בהישג יד."
+        }
+       ],
+       "semanticQuery": "מעיל חם"
+      },
+      "ranking": [
+       {
+        "name": "מעיל קווילט עם ברדס",
+        "category": "coats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.247322,
+        "semanticComponent": 1,
+        "preferenceComponent": 1,
+        "score": 1
+       },
+       {
+        "name": "מעיל קווילט עם ברדס בתיפורי שוליים",
+        "category": "coats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.251953,
+        "semanticComponent": 0.5,
+        "preferenceComponent": 1,
+        "score": 0.675
+       },
+       {
+        "name": "פארקה עם חצאית פנימית מתכווננת",
+        "category": "coats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.269579,
+        "semanticComponent": 0,
+        "preferenceComponent": 1,
+        "score": 0.35
+       }
+      ]
+     }
+    ],
+    "totalMs": 11732.0,
+    "catalogMs": 338.2,
+    "costUsd": 0.073281,
+    "finalizeMs": [
+     310.1,
+     34.2
+    ],
+    "stopReason": "final",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "pass",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "findings": []
+     },
+     "timingsMs": {
+      "checks": 1.6,
+      "finalize": 310.2,
+      "audit": 1207.5
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v1"
+       },
+       {
+        "product": "c2",
+        "variant": "c2.v1"
+       },
+       {
+        "product": "c3",
+        "variant": "c3.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "יש שלוש אפשרויות חמות עם ברדס במידה L.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "מעיל חם לנשים עם ברדס, בטנה ועד הברך. בצבע חול הוא במבצע: {{c1.v1.price}} במקום {{c1.v1.regularPrice}}.",
+        "products": [
+         "c1"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "מעיל קווילט חם לגברים, בגזרה רפויה שמשאירה מקום לסריג.",
+        "products": [
+         "c2"
+        ]
+       },
+       {
+        "id": "s4",
+        "text": "פארקה חמה לגברים דוחת מים, עם רצועה פנימית מתכווננת במותן.",
+        "products": [
+         "c3"
+        ]
+       },
+       {
+        "id": "s5",
+        "text": "לנשים או לגברים אתם מחפשים? אוכל לצמצם בהתאם.",
+        "products": []
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s2",
+        "surface": "מעיל חם לנשים עם ברדס",
+        "kind": "direct_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.warmth_level",
+         "c1.hood",
+         "c1.target_audience"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s2",
+        "surface": "{{c1.v1.price}} במקום {{c1.v1.regularPrice}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1.price",
+         "c1.v1.regularPrice"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c1.v1.price",
+         "c1.v1.regularPrice"
+        ],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "מעיל קווילט חם לגברים",
+        "kind": "direct_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.warmth_level",
+         "c2.target_audience"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s4",
+        "surface": "פארקה חמה לגברים דוחת מים",
+        "kind": "direct_fact",
+        "subjects": [
+         "c3"
+        ],
+        "facts": [
+         "c3.warmth_level",
+         "c3.target_audience",
+         "c3.water_resistant"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       }
+      ],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-9b5514f72ce9",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:44:53.5756587+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       },
+       {
+        "ref": "c2",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       },
+       {
+        "ref": "c3",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v1.price",
+        "status": "current",
+        "value": "489.90",
+        "displayValue": "489.90 ₪"
+       },
+       {
+        "ref": "c1.v1.regularPrice",
+        "status": "current",
+        "value": "569.90",
+        "displayValue": "569.90 ₪"
+       },
+       {
+        "ref": "c2.v1.price",
+        "status": "current",
+        "value": "809.90",
+        "displayValue": "809.90 ₪"
+       },
+       {
+        "ref": "c3.v1.price",
+        "status": "current",
+        "value": "689.90",
+        "displayValue": "689.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "finalizeAfterAudit": true
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C1",
+  "step": 2,
+  "message": "יש את זה בשחור?",
+  "response": {
+   "requestId": "req-fda93a5f8c57",
+   "replyKind": "answer",
+   "text": "לא ראיתי אף אחד משלושת המעילים בשחור, אבל לכל אחד יש גוונים אחרים.\n\nמעיל קווילט עם ברדס מגיע בחול, אפור פחם וירוק יער.\n\nמעיל קווילט עם ברדס בתיפורי שוליים מגיע באפור פחם, כחול נייבי וקאמל.\n\nפארקה עם חצאית פנימית מתכווננת מגיעה בקרם ואפור פחם.\n\nאפור פחם הוא הכי קרוב לשחור מבין האפשרויות. רוצה שאבדוק איזה מהם זמין במידה L?",
+   "verification": "verified",
+   "products": [
+    {
+     "productId": "316",
+     "productSlug": "northline-quilted-parka",
+     "nameHe": "מעיל קווילט עם ברדס",
+     "category": "coats",
+     "effectivePrice": "569.90",
+     "variantId": "2206",
+     "sku": "W-COT-0001-CHR-L",
+     "colorName": "אפור פחם",
+     "sizeLabel": "L",
+     "ref": "c1"
+    },
+    {
+     "productId": "478",
+     "productSlug": "sela-classic-quilted-parka",
+     "nameHe": "מעיל קווילט עם ברדס בתיפורי שוליים",
+     "category": "coats",
+     "effectivePrice": "809.90",
+     "variantId": "3356",
+     "sku": "M-COT-0002-CHR-M",
+     "colorName": "אפור פחם",
+     "sizeLabel": "M",
+     "ref": "c2"
+    },
+    {
+     "productId": "477",
+     "productSlug": "northline-nylon-quilted-parka",
+     "nameHe": "פארקה עם חצאית פנימית מתכווננת",
+     "category": "coats",
+     "effectivePrice": "689.90",
+     "variantId": "3350",
+     "sku": "M-COT-0001-CRM-M",
+     "colorName": "קרם",
+     "sizeLabel": "M",
+     "ref": "c3"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "coats"
+        ],
+        "sourceText": "מעיל"
+       },
+       {
+        "field": "attribute.hood",
+        "operator": "eq",
+        "values": [
+         "true"
+        ],
+        "sourceText": "עם ברדס"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "clothing_alpha:L"
+        ],
+        "sourceText": "במידה L"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.warmth_level",
+      "operator": "in",
+      "values": [
+       "warm",
+       "very_warm"
+      ],
+      "sourceText": "חם"
+     }
+    ],
+    "semanticQuery": "מעיל חם"
+   },
+   "displayedList": "keep",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "לא ראיתי אף אחד משלושת המעילים בשחור, אבל לכל אחד יש גוונים אחרים."
+    },
+    {
+     "kind": "product",
+     "productId": "316",
+     "variantId": "2206"
+    },
+    {
+     "kind": "text",
+     "text": "מעיל קווילט עם ברדס מגיע בחול, אפור פחם וירוק יער."
+    },
+    {
+     "kind": "product",
+     "productId": "478",
+     "variantId": "3356"
+    },
+    {
+     "kind": "text",
+     "text": "מעיל קווילט עם ברדס בתיפורי שוליים מגיע באפור פחם, כחול נייבי וקאמל."
+    },
+    {
+     "kind": "product",
+     "productId": "477",
+     "variantId": "3350"
+    },
+    {
+     "kind": "text",
+     "text": "פארקה עם חצאית פנימית מתכווננת מגיעה בקרם ואפור פחם."
+    },
+    {
+     "kind": "text",
+     "text": "אפור פחם הוא הכי קרוב לשחור מבין האפשרויות. רוצה שאבדוק איזה מהם זמין במידה L?"
+    }
+   ],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p2",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2687.6,
+      "outcome": "tool_call:get_products",
+      "finishReason": "tool_use",
+      "promptTokens": 18369,
+      "outputTokens": 270,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 5039.6,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 20636,
+      "outputTokens": 710,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 3827.0,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 7790,
+      "outputTokens": 451,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "get_products",
+      "toolCallId": "toolu_01V3e7mijX1Cz6ZDaVMK7TBg",
+      "arguments": {
+       "references": [
+        {
+         "kind": "position",
+         "value": "1"
+        },
+        {
+         "kind": "position",
+         "value": "2"
+        },
+        {
+         "kind": "position",
+         "value": "3"
+        }
+       ],
+       "questionKind": "availability",
+       "variantConstraints": [
+        {
+         "field": "color",
+         "operator": "eq",
+         "values": [
+          "black"
+         ],
+         "sourceText": "בשחור"
+        }
+       ]
+      },
+      "status": "ok",
+      "resultStatus": "success",
+      "timingsMs": {},
+      "modelView": {
+       "status": "success",
+       "items": [
+        {
+         "ref": "c1",
+         "name": "מעיל קווילט עם ברדס",
+         "category": "coats",
+         "availability": "not_carried",
+         "variantCount": 6,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "חול",
+           "size": "L",
+           "price": "489.90",
+           "regularPrice": "569.90",
+           "stock": 6
+          },
+          {
+           "ref": "c1.v2",
+           "color": "חול",
+           "size": "XL",
+           "price": "489.90",
+           "regularPrice": "569.90",
+           "stock": 59
+          },
+          {
+           "ref": "c1.v3",
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "569.90",
+           "stock": 4
+          },
+          {
+           "ref": "c1.v4",
+           "color": "ירוק יער",
+           "size": "XS",
+           "price": "569.90",
+           "stock": 5
+          },
+          {
+           "ref": "c1.v5",
+           "color": "ירוק יער",
+           "size": "S",
+           "price": "569.90",
+           "stock": 6
+          },
+          {
+           "ref": "c1.v6",
+           "color": "ירוק יער",
+           "size": "M",
+           "price": "569.90",
+           "stock": 16
+          }
+         ],
+         "variantScope": "other_options",
+         "description": "בבוקר חורפי בדרך לתחנה, מעיל הקווילט לנשים עוטף עד הברך ומשאיר מקום לסוודר מתחתיו. הוא חם, מרופד בבטנה ודוחה נתזים. הברדס והכיסים הנגישים שימושיים כשהידיים והראש זקוקים לכיסוי.",
+         "attributes": {
+          "brand": "northline",
+          "target_audience": [
+           "women"
+          ],
+          "material": "nylon",
+          "fit": "relaxed",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "intended_use": [
+           "everyday"
+          ],
+          "fabric_weight": "heavy",
+          "stretch": false,
+          "garment_length": "knee",
+          "warmth_level": "warm",
+          "hood": true,
+          "lining": true,
+          "waterproof": false,
+          "water_resistant": true,
+          "closure_type": "zipper"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "מעיל קווילט עם ברדס בתיפורי שוליים",
+         "category": "coats",
+         "availability": "not_carried",
+         "variantCount": 5,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "אפור פחם",
+           "size": "M",
+           "price": "809.90",
+           "stock": 14
+          },
+          {
+           "ref": "c2.v2",
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "809.90",
+           "stock": 6
+          },
+          {
+           "ref": "c2.v3",
+           "color": "כחול נייבי",
+           "size": "M",
+           "price": "809.90",
+           "stock": 6
+          },
+          {
+           "ref": "c2.v4",
+           "color": "קאמל",
+           "size": "L",
+           "price": "809.90",
+           "stock": 4
+          },
+          {
+           "ref": "c2.v5",
+           "color": "כחול נייבי",
+           "size": "L",
+           "price": "809.90",
+           "stock": 0,
+           "availability": "out_of_stock"
+          }
+         ],
+         "variantScope": "other_options",
+         "description": "מעיל קווילט חם לגברים ליום חורפי בעיר, עם ברדס וכיסוי עד הברך. בגזרה הרפויה יש מקום לסריג, וכיסי הצד נגישים גם כשהרוכסן סגור. תעלות הריפוד לרוחב נותנות למעיל מראה מובנה.",
+         "attributes": {
+          "brand": "sela_classic",
+          "target_audience": [
+           "men"
+          ],
+          "material": "nylon",
+          "fit": "relaxed",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "intended_use": [
+           "everyday"
+          ],
+          "fabric_weight": "heavy",
+          "stretch": false,
+          "garment_length": "knee",
+          "warmth_level": "warm",
+          "hood": true,
+          "lining": true,
+          "closure_type": "zipper"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "פארקה עם חצאית פנימית מתכווננת",
+         "category": "coats",
+         "availability": "not_carried",
+         "variantCount": 6,
+         "variants": [
+          {
+           "ref": "c3.v1",
+           "color": "קרם",
+           "size": "M",
+           "price": "689.90",
+           "stock": 29
+          },
+          {
+           "ref": "c3.v2",
+           "color": "קרם",
+           "size": "L",
+           "price": "689.90",
+           "stock": 36
+          },
+          {
+           "ref": "c3.v3",
+           "color": "קרם",
+           "size": "S",
+           "price": "689.90",
+           "stock": 25
+          },
+          {
+           "ref": "c3.v4",
+           "color": "אפור פחם",
+           "size": "S",
+           "price": "699.90",
+           "stock": 30
+          },
+          {
+           "ref": "c3.v5",
+           "color": "אפור פחם",
+           "size": "M",
+           "price": "699.90",
+           "stock": 31
+          },
+          {
+           "ref": "c3.v6",
+           "color": "אפור פחם",
+           "size": "L",
+           "price": "699.90",
+           "stock": 0,
+           "availability": "out_of_stock"
+          }
+         ],
+         "variantScope": "other_options",
+         "description": "פארקה חמה לגברים לנסיעת הבוקר, עם ברדס ומעטפת ניילון דוחה מים. אפשר לכוון את הרצועה הפנימית סביב המותן לפי השכבות שמתחת למעיל. כיס נפרד בשרוול משאיר את כרטיס הנסיעה בהישג יד.",
+         "attributes": {
+          "brand": "northline",
+          "target_audience": [
+           "men"
+          ],
+          "material": "nylon",
+          "fit": "relaxed",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "intended_use": [
+           "everyday"
+          ],
+          "fabric_weight": "heavy",
+          "stretch": false,
+          "garment_length": "knee",
+          "warmth_level": "warm",
+          "hood": true,
+          "lining": true,
+          "waterproof": false,
+          "water_resistant": true,
+          "closure_type": "zipper"
+         }
+        }
+       ],
+       "warnings": [],
+       "checked": "every SKU of each product, all sizes and colors, against the asked color/size"
+      }
+     }
+    ],
+    "totalMs": 11943.1,
+    "catalogMs": 0.1,
+    "costUsd": 0.04578,
+    "finalizeMs": [
+     302.1,
+     43.1
+    ],
+    "stopReason": "final",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [
+      {
+       "segment": "s1",
+       "code": "incomplete_scope",
+       "detail": "לא ראיתי אף אחד משלושת המעילים בשחור | The claim that none of the coats come in black holds only for the SKUs listed and the search conditions. The text does not say so, though the data covers every SKU of each product.",
+       "source": "audit-minor"
+      },
+      {
+       "segment": "s5",
+       "code": "unsupported",
+       "detail": "אפור פחם הוא הכי קרוב לשחור מבין האפשרויות. | That charcoal gray is the closest to black is a subjective judgment. The data gives no shade information, but it is a mild opinion.",
+       "source": "audit-minor"
+      },
+      {
+       "segment": "s5",
+       "code": "unsupported",
+       "detail": "רוצה שאבדוק איזה מהם זמין במידה L? | The data already shows which sizes are available, so the offer to check L implies the information is missing. Charcoal gray in L is available in c1 and c2 but out of stock in c3, so the offer slightly misleads. Low severity.",
+       "source": "audit-minor"
+      }
+     ],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "repair_required",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "findings": [
+       {
+        "segmentId": "s1",
+        "surfaceText": "לא ראיתי אף אחד משלושת המעילים בשחור",
+        "issueType": "incomplete_scope",
+        "reason": "The claim that none of the coats come in black holds only for the SKUs listed and the search conditions. The text does not say so, though the data covers every SKU of each product.",
+        "blocking": false,
+        "segmentRemovable": false
+       },
+       {
+        "segmentId": "s5",
+        "surfaceText": "אפור פחם הוא הכי קרוב לשחור מבין האפשרויות.",
+        "issueType": "unsupported",
+        "reason": "That charcoal gray is the closest to black is a subjective judgment. The data gives no shade information, but it is a mild opinion.",
+        "blocking": false,
+        "segmentRemovable": true
+       },
+       {
+        "segmentId": "s5",
+        "surfaceText": "רוצה שאבדוק איזה מהם זמין במידה L?",
+        "issueType": "unsupported",
+        "reason": "The data already shows which sizes are available, so the offer to check L implies the information is missing. Charcoal gray in L is available in c1 and c2 but out of stock in c3, so the offer slightly misleads. Low severity.",
+        "blocking": false,
+        "segmentRemovable": true
+       }
+      ]
+     },
+     "timingsMs": {
+      "checks": 1.1,
+      "finalize": 302.2,
+      "audit": 3827.3
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v3"
+       },
+       {
+        "product": "c2",
+        "variant": "c2.v1"
+       },
+       {
+        "product": "c3",
+        "variant": "c3.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "לא ראיתי אף אחד משלושת המעילים בשחור, אבל לכל אחד יש גוונים אחרים.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "מעיל קווילט עם ברדס מגיע בחול, אפור פחם וירוק יער.",
+        "products": [
+         "c1"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "מעיל קווילט עם ברדס בתיפורי שוליים מגיע באפור פחם, כחול נייבי וקאמל.",
+        "products": [
+         "c2"
+        ]
+       },
+       {
+        "id": "s4",
+        "text": "פארקה עם חצאית פנימית מתכווננת מגיעה בקרם ואפור פחם.",
+        "products": [
+         "c3"
+        ]
+       },
+       {
+        "id": "s5",
+        "text": "אפור פחם הוא הכי קרוב לשחור מבין האפשרויות. רוצה שאבדוק איזה מהם זמין במידה L?",
+        "products": []
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s2",
+        "surface": "חול, אפור פחם וירוק יער",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1",
+         "c1.v3",
+         "c1.v4"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "אפור פחם, כחול נייבי וקאמל",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.v1",
+         "c2.v3",
+         "c2.v4"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s4",
+        "surface": "קרם ואפור פחם",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c3"
+        ],
+        "facts": [
+         "c3.v1",
+         "c3.v4"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       }
+      ],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-fda93a5f8c57",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:45:02.8938776+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [],
+        "qualified": true
+       },
+       {
+        "ref": "c2",
+        "status": "eligible",
+        "branchIds": [],
+        "qualified": true
+       },
+       {
+        "ref": "c3",
+        "status": "eligible",
+        "branchIds": [],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v3.price",
+        "status": "current",
+        "value": "569.90",
+        "displayValue": "569.90 ₪"
+       },
+       {
+        "ref": "c2.v1.price",
+        "status": "current",
+        "value": "809.90",
+        "displayValue": "809.90 ₪"
+       },
+       {
+        "ref": "c3.v1.price",
+        "status": "current",
+        "value": "689.90",
+        "displayValue": "689.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "finalizeAfterAudit": true
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C1",
+  "step": 3,
+  "message": "ובמידה M?",
+  "response": {
+   "requestId": "req-109801e394c8",
+   "replyKind": "answer",
+   "text": "כל שלושת המעילים זמינים במידה M.\n\nמעיל קווילט עם ברדס: במידה M הוא קיים בירוק יער.\n\nמעיל קווילט עם ברדס בתיפורי שוליים: במידה M יש באפור פחם ובכחול נייבי.\n\nפארקה עם חצאית פנימית מתכווננת: במידה M יש בקרם ובאפור פחם, והאפור פחם הכי קרוב לשחור.",
+   "verification": "verified",
+   "products": [
+    {
+     "productId": "316",
+     "productSlug": "northline-quilted-parka",
+     "nameHe": "מעיל קווילט עם ברדס",
+     "category": "coats",
+     "effectivePrice": "569.90",
+     "variantId": "2210",
+     "sku": "W-COT-0001-FRS-M",
+     "colorName": "ירוק יער",
+     "sizeLabel": "M",
+     "ref": "c1"
+    },
+    {
+     "productId": "478",
+     "productSlug": "sela-classic-quilted-parka",
+     "nameHe": "מעיל קווילט עם ברדס בתיפורי שוליים",
+     "category": "coats",
+     "effectivePrice": "809.90",
+     "variantId": "3356",
+     "sku": "M-COT-0002-CHR-M",
+     "colorName": "אפור פחם",
+     "sizeLabel": "M",
+     "ref": "c2"
+    },
+    {
+     "productId": "477",
+     "productSlug": "northline-nylon-quilted-parka",
+     "nameHe": "פארקה עם חצאית פנימית מתכווננת",
+     "category": "coats",
+     "effectivePrice": "699.90",
+     "variantId": "3354",
+     "sku": "M-COT-0001-CHR-M",
+     "colorName": "אפור פחם",
+     "sizeLabel": "M",
+     "ref": "c3"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "coats"
+        ],
+        "sourceText": "מעיל"
+       },
+       {
+        "field": "attribute.hood",
+        "operator": "eq",
+        "values": [
+         "true"
+        ],
+        "sourceText": "עם ברדס"
+       },
+       {
+        "field": "size",
+        "operator": "eq",
+        "values": [
+         "clothing_alpha:L"
+        ],
+        "sourceText": "במידה L"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.warmth_level",
+      "operator": "in",
+      "values": [
+       "warm",
+       "very_warm"
+      ],
+      "sourceText": "חם"
+     }
+    ],
+    "semanticQuery": "מעיל חם"
+   },
+   "displayedList": "keep",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "כל שלושת המעילים זמינים במידה M."
+    },
+    {
+     "kind": "product",
+     "productId": "316",
+     "variantId": "2210"
+    },
+    {
+     "kind": "text",
+     "text": "מעיל קווילט עם ברדס: במידה M הוא קיים בירוק יער."
+    },
+    {
+     "kind": "product",
+     "productId": "478",
+     "variantId": "3356"
+    },
+    {
+     "kind": "text",
+     "text": "מעיל קווילט עם ברדס בתיפורי שוליים: במידה M יש באפור פחם ובכחול נייבי."
+    },
+    {
+     "kind": "product",
+     "productId": "477",
+     "variantId": "3354"
+    },
+    {
+     "kind": "text",
+     "text": "פארקה עם חצאית פנימית מתכווננת: במידה M יש בקרם ובאפור פחם, והאפור פחם הכי קרוב לשחור."
+    }
+   ],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p2",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1942.1,
+      "outcome": "tool_call:get_products",
+      "finishReason": "tool_use",
+      "promptTokens": 18685,
+      "outputTokens": 184,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 4336.4,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 20251,
+      "outputTokens": 623,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 2271.6,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 7247,
+      "outputTokens": 169,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "get_products",
+      "toolCallId": "toolu_01CbQmQXWUCVbrLidLM1Zi1h",
+      "arguments": {
+       "references": [
+        {
+         "kind": "position",
+         "value": "1"
+        },
+        {
+         "kind": "position",
+         "value": "2"
+        },
+        {
+         "kind": "position",
+         "value": "3"
+        }
+       ],
+       "questionKind": "availability",
+       "variantConstraints": [
+        {
+         "field": "size",
+         "operator": "eq",
+         "values": [
+          "clothing_alpha:M"
+         ],
+         "sourceText": "ובמידה M?"
+        }
+       ]
+      },
+      "status": "ok",
+      "resultStatus": "success",
+      "timingsMs": {},
+      "modelView": {
+       "status": "success",
+       "items": [
+        {
+         "ref": "c1",
+         "name": "מעיל קווילט עם ברדס",
+         "category": "coats",
+         "availability": "available",
+         "variantCount": 1,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "ירוק יער",
+           "size": "M",
+           "price": "569.90",
+           "stock": 16
+          }
+         ],
+         "description": "בבוקר חורפי בדרך לתחנה, מעיל הקווילט לנשים עוטף עד הברך ומשאיר מקום לסוודר מתחתיו. הוא חם, מרופד בבטנה ודוחה נתזים. הברדס והכיסים הנגישים שימושיים כשהידיים והראש זקוקים לכיסוי.",
+         "attributes": {
+          "brand": "northline",
+          "target_audience": [
+           "women"
+          ],
+          "material": "nylon",
+          "fit": "relaxed",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "intended_use": [
+           "everyday"
+          ],
+          "fabric_weight": "heavy",
+          "stretch": false,
+          "garment_length": "knee",
+          "warmth_level": "warm",
+          "hood": true,
+          "lining": true,
+          "waterproof": false,
+          "water_resistant": true,
+          "closure_type": "zipper"
+         }
+        },
+        {
+         "ref": "c2",
+         "name": "מעיל קווילט עם ברדס בתיפורי שוליים",
+         "category": "coats",
+         "availability": "available",
+         "variantCount": 2,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "אפור פחם",
+           "size": "M",
+           "price": "809.90",
+           "stock": 14
+          },
+          {
+           "ref": "c2.v2",
+           "color": "כחול נייבי",
+           "size": "M",
+           "price": "809.90",
+           "stock": 6
+          }
+         ],
+         "description": "מעיל קווילט חם לגברים ליום חורפי בעיר, עם ברדס וכיסוי עד הברך. בגזרה הרפויה יש מקום לסריג, וכיסי הצד נגישים גם כשהרוכסן סגור. תעלות הריפוד לרוחב נותנות למעיל מראה מובנה.",
+         "attributes": {
+          "brand": "sela_classic",
+          "target_audience": [
+           "men"
+          ],
+          "material": "nylon",
+          "fit": "relaxed",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "intended_use": [
+           "everyday"
+          ],
+          "fabric_weight": "heavy",
+          "stretch": false,
+          "garment_length": "knee",
+          "warmth_level": "warm",
+          "hood": true,
+          "lining": true,
+          "closure_type": "zipper"
+         }
+        },
+        {
+         "ref": "c3",
+         "name": "פארקה עם חצאית פנימית מתכווננת",
+         "category": "coats",
+         "availability": "available",
+         "variantCount": 2,
+         "variants": [
+          {
+           "ref": "c3.v1",
+           "color": "קרם",
+           "size": "M",
+           "price": "689.90",
+           "stock": 29
+          },
+          {
+           "ref": "c3.v2",
+           "color": "אפור פחם",
+           "size": "M",
+           "price": "699.90",
+           "stock": 31
+          }
+         ],
+         "description": "פארקה חמה לגברים לנסיעת הבוקר, עם ברדס ומעטפת ניילון דוחה מים. אפשר לכוון את הרצועה הפנימית סביב המותן לפי השכבות שמתחת למעיל. כיס נפרד בשרוול משאיר את כרטיס הנסיעה בהישג יד.",
+         "attributes": {
+          "brand": "northline",
+          "target_audience": [
+           "men"
+          ],
+          "material": "nylon",
+          "fit": "relaxed",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "intended_use": [
+           "everyday"
+          ],
+          "fabric_weight": "heavy",
+          "stretch": false,
+          "garment_length": "knee",
+          "warmth_level": "warm",
+          "hood": true,
+          "lining": true,
+          "waterproof": false,
+          "water_resistant": true,
+          "closure_type": "zipper"
+         }
+        }
+       ],
+       "warnings": [],
+       "checked": "every SKU of each product, all sizes and colors, against the asked color/size"
+      }
+     }
+    ],
+    "totalMs": 8660.8,
+    "catalogMs": 0.1,
+    "costUsd": 0.040005,
+    "finalizeMs": [
+     37.9,
+     38.1
+    ],
+    "stopReason": "final",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [
+      {
+       "segment": "s2",
+       "code": "incomplete_scope",
+       "detail": "במידה M הוא קיים בירוק יער. | The availability statement for each model holds only within the SKUs checked in this search, and the text does not say so. Mild, since the tool checked every SKU of these three products.",
+       "source": "audit-minor"
+      }
+     ],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "repair_required",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "findings": [
+       {
+        "segmentId": "s2",
+        "surfaceText": "במידה M הוא קיים בירוק יער.",
+        "issueType": "incomplete_scope",
+        "reason": "The availability statement for each model holds only within the SKUs checked in this search, and the text does not say so. Mild, since the tool checked every SKU of these three products.",
+        "blocking": false,
+        "segmentRemovable": true
+       }
+      ]
+     },
+     "timingsMs": {
+      "checks": 0.5,
+      "finalize": 37.9,
+      "audit": 2271.9
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v1"
+       },
+       {
+        "product": "c2",
+        "variant": "c2.v1"
+       },
+       {
+        "product": "c3",
+        "variant": "c3.v2"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "כל שלושת המעילים זמינים במידה M.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "מעיל קווילט עם ברדס: במידה M הוא קיים בירוק יער.",
+        "products": [
+         "c1"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "מעיל קווילט עם ברדס בתיפורי שוליים: במידה M יש באפור פחם ובכחול נייבי.",
+        "products": [
+         "c2"
+        ]
+       },
+       {
+        "id": "s4",
+        "text": "פארקה עם חצאית פנימית מתכווננת: במידה M יש בקרם ובאפור פחם, והאפור פחם הכי קרוב לשחור.",
+        "products": [
+         "c3"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s2",
+        "surface": "במידה M הוא קיים בירוק יער",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "במידה M יש באפור פחם ובכחול נייבי",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.v1",
+         "c2.v2"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s4",
+        "surface": "במידה M יש בקרם ובאפור פחם",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c3"
+        ],
+        "facts": [
+         "c3.v1",
+         "c3.v2"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       }
+      ],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-109801e394c8",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:45:13.1158222+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [],
+        "qualified": true
+       },
+       {
+        "ref": "c2",
+        "status": "eligible",
+        "branchIds": [],
+        "qualified": true
+       },
+       {
+        "ref": "c3",
+        "status": "eligible",
+        "branchIds": [],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v1.price",
+        "status": "current",
+        "value": "569.90",
+        "displayValue": "569.90 ₪"
+       },
+       {
+        "ref": "c2.v1.price",
+        "status": "current",
+        "value": "809.90",
+        "displayValue": "809.90 ₪"
+       },
+       {
+        "ref": "c3.v2.price",
+        "status": "current",
+        "value": "699.90",
+        "displayValue": "699.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "finalizeAfterAudit": true
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C4",
+  "step": 1,
+  "message": "סניקרס לבנים לנשים, עדיף מעור",
+  "response": {
+   "requestId": "req-b3ce43b9e817",
+   "replyKind": "answer",
+   "text": "יש כמה סניקרס לבנות לנשים, ושתיים מהן עשויות עור אמיתי.\n\nהדגם הזה עשוי עור, בסגנון נעלי מגרש יומיומיות, והוא במבצע: במחיר 279.90 ₪ במקום 359.90 ₪.\n\nגם הדגם הזה מעור, והוא רחב יותר, אז הוא יכול להתאים אם צריך יותר מקום לרגל. המחיר 289.90 ₪.\n\nיש גם דגמים מדמוי עור ומרשת. רוצה שאראה אותם, או שאבדוק מידה מסוימת?",
+   "verification": "verified",
+   "products": [
+    {
+     "productId": "301",
+     "productSlug": "stride-lab-leather-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם תפר קשת – עור",
+     "category": "casual-sneakers",
+     "effectivePrice": "279.90",
+     "regularPrice": "359.90",
+     "matchClass": "structured_pass",
+     "variantId": "2069",
+     "sku": "F-SNK-0001-WHT-37",
+     "colorName": "לבן",
+     "sizeLabel": "37",
+     "ref": "c1"
+    },
+    {
+     "productId": "305",
+     "productSlug": "stride-lab-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם לשון מחוברת",
+     "category": "casual-sneakers",
+     "effectivePrice": "289.90",
+     "regularPrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "2104",
+     "sku": "F-SNK-0005-WHT-37",
+     "colorName": "לבן",
+     "sizeLabel": "37",
+     "ref": "c2"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "casual-sneakers"
+        ],
+        "sourceText": "סניקרס"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "white"
+        ],
+        "sourceText": "לבנים"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains",
+        "values": [
+         "women"
+        ],
+        "sourceText": "לנשים"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.material",
+      "operator": "eq",
+      "values": [
+       "leather"
+      ],
+      "sourceText": "עדיף מעור"
+     }
+    ]
+   },
+   "displayedList": "replace",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "יש כמה סניקרס לבנות לנשים, ושתיים מהן עשויות עור אמיתי."
+    },
+    {
+     "kind": "product",
+     "productId": "301",
+     "variantId": "2069"
+    },
+    {
+     "kind": "text",
+     "text": "הדגם הזה עשוי עור, בסגנון נעלי מגרש יומיומיות, והוא במבצע: במחיר 279.90 ₪ במקום 359.90 ₪."
+    },
+    {
+     "kind": "product",
+     "productId": "305",
+     "variantId": "2104"
+    },
+    {
+     "kind": "text",
+     "text": "גם הדגם הזה מעור, והוא רחב יותר, אז הוא יכול להתאים אם צריך יותר מקום לרגל. המחיר 289.90 ₪."
+    },
+    {
+     "kind": "text",
+     "text": "יש גם דגמים מדמוי עור ומרשת. רוצה שאראה אותם, או שאבדוק מידה מסוימת?"
+    }
+   ],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p2",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2089.8,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 17456,
+      "outputTokens": 228,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 5012.1,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 20791,
+      "outputTokens": 384,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 2006.6,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 8101,
+      "outputTokens": 172,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01Jq7iLhuy8nZXUZ1YYrGomu",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "סניקרס",
+           "values": [
+            "casual-sneakers"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "לבנים",
+           "values": [
+            "white"
+           ]
+          },
+          {
+           "field": "attribute.target_audience",
+           "operator": "contains",
+           "sourceText": "לנשים",
+           "values": [
+            "women"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.material",
+         "operator": "eq",
+         "sourceText": "עדיף מעור",
+         "values": [
+          "leather"
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 25.4,
+       "search": 37.2
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "סניקרס",
+         "field": "category",
+         "operator": "eq",
+         "value": "casual-sneakers",
+         "importance": "must"
+        },
+        {
+         "quote": "לבנים",
+         "field": "color_family",
+         "operator": "eq",
+         "value": "white",
+         "importance": "must"
+        },
+        {
+         "quote": "לנשים",
+         "field": "target_audience",
+         "operator": "contains",
+         "value": "women",
+         "importance": "must"
+        },
+        {
+         "quote": "עדיף מעור",
+         "field": "material",
+         "operator": "eq",
+         "value": "leather",
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 8,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 5,
+        "allEligibleShown": false,
+        "hasMore": true,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "סניקרס מגרש עם תפר קשת – עור",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 2,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 30
+          },
+          {
+           "ref": "c1.v2",
+           "color": "לבן",
+           "size": "38",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 32
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "leather",
+          "brand": "stride_lab",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "water_resistant": false,
+          "waterproof": false,
+          "weight_g": "270 g"
+         },
+         "description": "סניקרס עור לנשים שאוהבות את המראה של נעלי מגרש גם עם ג׳ינס או חצאית. החרטום המעוגל והתפר הקשתי נותנים להן אופי ספורטיבי עדין, עם סוליית גומי שטוחה וריפוד בינוני ליום בעיר."
+        },
+        {
+         "ref": "c2",
+         "name": "סניקרס מגרש עם לשון מחוברת",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 4,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 25
+          },
+          {
+           "ref": "c2.v2",
+           "color": "לבן",
+           "size": "39",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 32
+          },
+          {
+           "ref": "c2.v3",
+           "color": "לבן",
+           "size": "40",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 23
+          },
+          {
+           "ref": "c2.v4",
+           "color": "לבן",
+           "size": "41",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 22
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "leather",
+          "brand": "stride_lab",
+          "care_instructions": "לנקות במטלית רכה ולחה קלות ולהניח לייבוש בצל.",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "wide",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "weight_g": "306 g"
+         },
+         "description": "המראה הנמוך של נעלי מגרש מגיע כאן עם יותר מקום לרגל. סניקרס העור לנשים משלבות שפה מרופדת ולשון מחוברת שנשארת מתחת לשרוכים, לבחירה יומיומית שמשתלבת יפה עם מכנסיים ישרים."
+        },
+        {
+         "ref": "c3",
+         "name": "סניקרס מגרש עם תפר קשת – דמוי עור",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 4,
+         "variants": [
+          {
+           "ref": "c3.v1",
+           "color": "לבן",
+           "size": "38",
+           "price": "300.00",
+           "stock": 13
+          },
+          {
+           "ref": "c3.v2",
+           "color": "לבן",
+           "size": "39",
+           "price": "300.00",
+           "stock": 16
+          },
+          {
+           "ref": "c3.v3",
+           "color": "לבן",
+           "size": "40",
+           "price": "300.00",
+           "stock": 15
+          },
+          {
+           "ref": "c3.v4",
+           "color": "לבן",
+           "size": "41",
+           "price": "300.00",
+           "stock": 16
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "faux_leather",
+          "brand": "stride_lab",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "water_resistant": false,
+          "waterproof": false,
+          "weight_g": "270 g"
+         },
+         "description": "למי שמחפשת נעלי יום־יום במראה של נעלי מגרש, בגרסה הזו הגפה עשויה דמוי עור. הקו הקשתי בחזית מוסיף עניין גם לצד מכנסיים חלקים, והשרוכים השטוחים מאפשרים לכוון את הסגירה לקראת היציאה."
+        },
+        {
+         "ref": "c4",
+         "name": "סניקרס עם לשונית אחיזה",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 3,
+         "variants": [
+          {
+           "ref": "c4.v1",
+           "color": "לבן",
+           "size": "38",
+           "price": "299.90",
+           "stock": 27
+          },
+          {
+           "ref": "c4.v2",
+           "color": "לבן",
+           "size": "39",
+           "price": "299.90",
+           "stock": 34
+          },
+          {
+           "ref": "c4.v3",
+           "color": "לבן",
+           "size": "40",
+           "price": "299.90",
+           "stock": 35
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "mesh",
+          "brand": "stride_lab",
+          "breathable": true,
+          "closure_type": "laces",
+          "cushioning": "high",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "wide",
+          "sole_material": "eva",
+          "style": [
+           "casual"
+          ],
+          "weight_g": "288 g"
+         },
+         "description": "כשמחפשים סניקרס מרווחות לסיבוב בעיר, הרשת הנושמת והריפוד הגבוה הם העיקר בדגם הנשים הזה. אפשר לאחוז בלולאת העקב בזמן הנעילה ולכוון את השרוכים מעל קדמת הנעל הרחבה."
+        },
+        {
+         "ref": "c5",
+         "name": "סניקרס עם שתי רצועות סגירה",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 5,
+         "variants": [
+          {
+           "ref": "c5.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "300.01",
+           "stock": 4
+          },
+          {
+           "ref": "c5.v2",
+           "color": "לבן",
+           "size": "38",
+           "price": "300.01",
+           "stock": 3
+          },
+          {
+           "ref": "c5.v3",
+           "color": "לבן",
+           "size": "39",
+           "price": "300.01",
+           "stock": 1
+          },
+          {
+           "ref": "c5.v4",
+           "color": "לבן",
+           "size": "40",
+           "price": "300.01",
+           "stock": 3
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "faux_leather",
+          "brand": "stride_lab",
+          "care_instructions": "לנגב במטלית לחה ולייבש הרחק ממקור חום.",
+          "closure_type": "velcro",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "weight_g": "297 g"
+         },
+         "description": "נעלי יום־יום לנשים שמעדיפות לסגור רצועה ולצאת. שתי רצועות הסקוץ׳ מתכווננות בנפרד, כך שאפשר לשחרר מעט את העליונה בלבד. דמוי העור והחרטום העגול משתלבים גם עם ג׳ינס וגם עם שמלת יום."
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "סניקרס מגרש עם תפר קשת – עור",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס מגרש עם תפר קשת – דמוי עור",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס עם לשונית אחיזה",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס עם שתי רצועות סגירה",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 9519.8,
+    "catalogMs": 0.1,
+    "costUsd": 0.038415,
+    "finalizeMs": [
+     314.9,
+     30.2
+    ],
+    "stopReason": "final",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [
+      {
+       "segment": "s1",
+       "code": "incomplete_scope",
+       "detail": "ושתיים מהן עשויות עור אמיתי | The draft says two are real leather, but only 5 of 8 eligible products are shown, and the other 3 are unknown. The claim holds only for the products listed.",
+       "source": "audit-minor"
+      }
+     ],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "repair_required",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "findings": [
+       {
+        "segmentId": "s1",
+        "surfaceText": "ושתיים מהן עשויות עור אמיתי",
+        "issueType": "incomplete_scope",
+        "reason": "The draft says two are real leather, but only 5 of 8 eligible products are shown, and the other 3 are unknown. The claim holds only for the products listed.",
+        "blocking": false,
+        "segmentRemovable": false
+       }
+      ]
+     },
+     "timingsMs": {
+      "checks": 0.9,
+      "finalize": 315.0,
+      "audit": 2006.9
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v1"
+       },
+       {
+        "product": "c2",
+        "variant": "c2.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "יש כמה סניקרס לבנות לנשים, ושתיים מהן עשויות עור אמיתי.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "הדגם הזה עשוי עור, בסגנון נעלי מגרש יומיומיות, והוא במבצע: במחיר {{c1.v1.price}} במקום {{c1.v1.regularPrice}}.",
+        "products": [
+         "c1"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "גם הדגם הזה מעור, והוא רחב יותר, אז הוא יכול להתאים אם צריך יותר מקום לרגל. המחיר {{c2.v1.price}}.",
+        "products": [
+         "c2"
+        ]
+       },
+       {
+        "id": "s4",
+        "text": "יש גם דגמים מדמוי עור ומרשת. רוצה שאראה אותם, או שאבדוק מידה מסוימת?",
+        "products": []
+       }
+      ],
+      "claims": [],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-b3ce43b9e817",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:45:22.906858+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       },
+       {
+        "ref": "c2",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v1.price",
+        "status": "current",
+        "value": "279.90",
+        "displayValue": "279.90 ₪"
+       },
+       {
+        "ref": "c1.v1.regularPrice",
+        "status": "current",
+        "value": "359.90",
+        "displayValue": "359.90 ₪"
+       },
+       {
+        "ref": "c2.v1.price",
+        "status": "current",
+        "value": "289.90",
+        "displayValue": "289.90 ₪"
+       },
+       {
+        "ref": "c2.v1.regularPrice",
+        "status": "current",
+        "value": "349.90",
+        "displayValue": "349.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "finalizeAfterAudit": true
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C4",
+  "step": 2,
+  "message": "רק מעור",
+  "response": {
+   "requestId": "req-5114852e6bbb",
+   "replyKind": "fallback",
+   "text": "מצאתי 2 מוצרים שעומדים בכל התנאים שבדקתי (“סניקרס”, “לבנים”, “לנשים”, “רק מעור”). הנה הם:\n• סניקרס מגרש עם תפר קשת – עור (לבן, מידה 37) – 279.90 ₪\n• סניקרס מגרש עם לשון מחוברת (לבן, מידה 37) – 289.90 ₪",
+   "verification": "fallback",
+   "products": [
+    {
+     "productId": "301",
+     "productSlug": "stride-lab-leather-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם תפר קשת – עור",
+     "category": "casual-sneakers",
+     "effectivePrice": "279.90",
+     "regularPrice": "359.90",
+     "matchClass": "structured_pass",
+     "variantId": "2069",
+     "sku": "F-SNK-0001-WHT-37",
+     "colorName": "לבן",
+     "sizeLabel": "37",
+     "ref": "c1"
+    },
+    {
+     "productId": "305",
+     "productSlug": "stride-lab-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם לשון מחוברת",
+     "category": "casual-sneakers",
+     "effectivePrice": "289.90",
+     "regularPrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "2104",
+     "sku": "F-SNK-0005-WHT-37",
+     "colorName": "לבן",
+     "sizeLabel": "37",
+     "ref": "c2"
+    }
+   ],
+   "resultStatus": "incomplete_search",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "casual-sneakers"
+        ],
+        "sourceText": "סניקרס"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "white"
+        ],
+        "sourceText": "לבנים"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains",
+        "values": [
+         "women"
+        ],
+        "sourceText": "לנשים"
+       },
+       {
+        "field": "attribute.material",
+        "operator": "eq",
+        "values": [
+         "leather"
+        ],
+        "sourceText": "רק מעור"
+       }
+      ]
+     }
+    ],
+    "preferences": []
+   },
+   "displayedList": "replace",
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p2",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2268.9,
+      "outcome": "tool_call:refine_search",
+      "finishReason": "tool_use",
+      "promptTokens": 18292,
+      "outputTokens": 159,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 5264.8,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 19895,
+      "outputTokens": 692,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 1204.4,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 6888,
+      "outputTokens": 42,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "refine_search",
+      "toolCallId": "toolu_01UAqtkL9fxhZD3ipeTVzP2N",
+      "arguments": {
+       "changes": [
+        {
+         "operation": "add",
+         "field": "attribute.material",
+         "clauses": [
+          {
+           "field": "attribute.material",
+           "operator": "eq",
+           "values": [
+            "leather"
+           ],
+           "sourceText": "רק מעור"
+          }
+         ],
+         "sourceText": "רק מעור"
+        }
+       ],
+       "removePreferenceFields": [
+        "attribute.material"
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 26.6,
+       "search": 32.1
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "סניקרס",
+         "field": "category",
+         "operator": "eq",
+         "value": "casual-sneakers",
+         "importance": "must"
+        },
+        {
+         "quote": "לבנים",
+         "field": "color_family",
+         "operator": "eq",
+         "value": "white",
+         "importance": "must"
+        },
+        {
+         "quote": "לנשים",
+         "field": "target_audience",
+         "operator": "contains",
+         "value": "women",
+         "importance": "must"
+        },
+        {
+         "quote": "רק מעור",
+         "field": "material",
+         "operator": "eq",
+         "value": "leather",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 2,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 2,
+        "allEligibleShown": true,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "סניקרס מגרש עם תפר קשת – עור",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 2,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 30
+          },
+          {
+           "ref": "c1.v2",
+           "color": "לבן",
+           "size": "38",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 32
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "leather",
+          "brand": "stride_lab",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "water_resistant": false,
+          "waterproof": false,
+          "weight_g": "270 g"
+         },
+         "description": "סניקרס עור לנשים שאוהבות את המראה של נעלי מגרש גם עם ג׳ינס או חצאית. החרטום המעוגל והתפר הקשתי נותנים להן אופי ספורטיבי עדין, עם סוליית גומי שטוחה וריפוד בינוני ליום בעיר."
+        },
+        {
+         "ref": "c2",
+         "name": "סניקרס מגרש עם לשון מחוברת",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 4,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 25
+          },
+          {
+           "ref": "c2.v2",
+           "color": "לבן",
+           "size": "39",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 32
+          },
+          {
+           "ref": "c2.v3",
+           "color": "לבן",
+           "size": "40",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 23
+          },
+          {
+           "ref": "c2.v4",
+           "color": "לבן",
+           "size": "41",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 22
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "leather",
+          "brand": "stride_lab",
+          "care_instructions": "לנקות במטלית רכה ולחה קלות ולהניח לייבוש בצל.",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "wide",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "weight_g": "306 g"
+         },
+         "description": "המראה הנמוך של נעלי מגרש מגיע כאן עם יותר מקום לרגל. סניקרס העור לנשים משלבות שפה מרופדת ולשון מחוברת שנשארת מתחת לשרוכים, לבחירה יומיומית שמשתלבת יפה עם מכנסיים ישרים."
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "סניקרס מגרש עם תפר קשת – עור",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 9179.5,
+    "catalogMs": 0.1,
+    "costUsd": 0.036959,
+    "finalizeMs": [
+     286.4,
+     93.8
+    ],
+    "stopReason": "fallback:opening_removed",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "fallback",
+     "findings": [
+      {
+       "segment": "s1",
+       "code": "raw_stock",
+       "detail": "נשארו",
+       "source": "code"
+      }
+     ],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "pass",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "findings": []
+     },
+     "timingsMs": {
+      "checks": 0.6,
+      "finalize": 286.4,
+      "audit": 1204.6
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v1"
+       },
+       {
+        "product": "c2",
+        "variant": "c2.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "בסדר, נשארו רק שני דגמים לבנים לנשים מעור.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "הדגם הזה עשוי עור, והוא במבצע: {{c1.v1.price}} במקום {{c1.v1.regularPrice}}.",
+        "products": [
+         "c1"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "הדגם הזה בגזרה רחבה, מתאים אם צריך יותר מקום לרגל. המחיר {{c2.v1.price}}. יש מידה מסוימת שתרצי שאבדוק?",
+        "products": [
+         "c2"
+        ]
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s2",
+        "surface": "עשוי עור",
+        "kind": "direct_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.material"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s2",
+        "surface": "{{c1.v1.price}} במקום {{c1.v1.regularPrice}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1.price",
+         "c1.v1.regularPrice"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c1.v1.price",
+         "c1.v1.regularPrice"
+        ],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "בגזרה רחבה",
+        "kind": "direct_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.shoe_width"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "{{c2.v1.price}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.v1.price"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c2.v1.price"
+        ],
+        "scope": "explicit_items"
+       }
+      ],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-5114852e6bbb",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:45:32.8313115+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       },
+       {
+        "ref": "c2",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v1.price",
+        "status": "current",
+        "value": "279.90",
+        "displayValue": "279.90 ₪"
+       },
+       {
+        "ref": "c1.v1.regularPrice",
+        "status": "current",
+        "value": "359.90",
+        "displayValue": "359.90 ₪"
+       },
+       {
+        "ref": "c2.v1.price",
+        "status": "current",
+        "value": "289.90",
+        "displayValue": "289.90 ₪"
+       },
+       {
+        "ref": "c2.v1.regularPrice",
+        "status": "current",
+        "value": "349.90",
+        "displayValue": "349.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "fallbackReason": "opening_removed"
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C8",
+  "step": 1,
+  "message": "כובע לילדים לחורף",
+  "response": {
+   "requestId": "req-8581655cb2df",
+   "replyKind": "fallback",
+   "text": "מצאתי 3 מוצרים שעומדים בכל התנאים שבדקתי (“כובע”). לא סיננתי לפי “לילדים”, “לחורף”, כי זו העדפה ולא תנאי. כדאי להציץ בפרטים. הנה הם:\n• כובע סרוג עם קיפול רחב (אפור פחם) – 109.90 ₪\n• כובע שוליים בתיפורים מעגליים (חמרה, מידה S) – 139.90 ₪\n• כובע מצחייה משישה חלקים (חול, מידה S) – 139.90 ₪",
+   "verification": "fallback",
+   "products": [
+    {
+     "productId": "584",
+     "productSlug": "ofek-active-rib-beanie",
+     "nameHe": "כובע סרוג עם קיפול רחב",
+     "category": "hats",
+     "effectivePrice": "109.90",
+     "matchClass": "structured_pass",
+     "variantId": "4074",
+     "sku": "A-HAT-0004-CHR",
+     "colorName": "אפור פחם",
+     "ref": "c1"
+    },
+    {
+     "productId": "582",
+     "productSlug": "aravah-outdoor-stitched-brim-hat",
+     "nameHe": "כובע שוליים בתיפורים מעגליים",
+     "category": "hats",
+     "effectivePrice": "139.90",
+     "matchClass": "structured_pass",
+     "variantId": "4061",
+     "sku": "A-HAT-0002-RST-S",
+     "colorName": "חמרה",
+     "sizeLabel": "S",
+     "ref": "c2"
+    },
+    {
+     "productId": "583",
+     "productSlug": "aravah-outdoor-six-panel-cap",
+     "nameHe": "כובע מצחייה משישה חלקים",
+     "category": "hats",
+     "effectivePrice": "139.90",
+     "matchClass": "structured_pass",
+     "variantId": "4065",
+     "sku": "A-HAT-0003-SND-S",
+     "colorName": "חול",
+     "sizeLabel": "S",
+     "ref": "c3"
+    }
+   ],
+   "resultStatus": "incomplete_search",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "hats"
+        ],
+        "sourceText": "כובע"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.target_audience",
+      "operator": "contains_any",
+      "values": [
+       "girls",
+       "boys"
+      ],
+      "sourceText": "לילדים"
+     },
+     {
+      "field": "attribute.season",
+      "operator": "contains_any",
+      "values": [
+       "winter"
+      ],
+      "sourceText": "לחורף"
+     }
+    ],
+    "semanticQuery": "כובע חם לילדים לחורף"
+   },
+   "displayedList": "replace",
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p2",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2265.5,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 17446,
+      "outputTokens": 232,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 4002.4,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 19314,
+      "outputTokens": 358,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 3205.9,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 6228,
+      "outputTokens": 342,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_01E9FS7ZVU8YzCvPewXjNJxc",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "כובע",
+           "values": [
+            "hats"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.target_audience",
+         "operator": "contains_any",
+         "sourceText": "לילדים",
+         "values": [
+          "girls",
+          "boys"
+         ]
+        },
+        {
+         "field": "attribute.season",
+         "operator": "contains_any",
+         "sourceText": "לחורף",
+         "values": [
+          "winter"
+         ]
+        }
+       ],
+       "semanticQuery": "כובע חם לילדים לחורף"
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 27.6,
+       "embed_query": 1871.2,
+       "search": 50.0
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "כובע",
+         "field": "category",
+         "operator": "eq",
+         "value": "hats",
+         "importance": "must"
+        },
+        {
+         "quote": "לילדים",
+         "field": "target_audience",
+         "operator": "contains_any",
+         "value": [
+          "girls",
+          "boys"
+         ],
+         "importance": "preference"
+        },
+        {
+         "quote": "לחורף",
+         "field": "supports_season",
+         "operator": "eq",
+         "value": "winter",
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 3,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 3,
+        "allEligibleShown": true,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "used"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "כובע סרוג עם קיפול רחב",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 1,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "אפור פחם",
+           "price": "109.90",
+           "stock": 20
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women",
+           "men"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "brand": "ofek_active",
+          "care_instructions": "לכבס ביד במים קרירים ולייבש בפרישה.",
+          "material": "wool",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ]
+         },
+         "description": "כובע צמר סרוג לנשים ולגברים לבוקר קר או להליכה בערב. הקיפול הרחב יוצר שכבה כפולה סביב פתח הכובע, והריב נותן לו מרקם שגם מעיל חלק וצעיף פשוט משאירים במוקד."
+        },
+        {
+         "ref": "c2",
+         "name": "כובע שוליים בתיפורים מעגליים",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 4,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "חמרה",
+           "size": "S",
+           "price": "139.90",
+           "stock": 12
+          },
+          {
+           "ref": "c2.v2",
+           "color": "חמרה",
+           "size": "M",
+           "price": "139.90",
+           "stock": 13
+          },
+          {
+           "ref": "c2.v3",
+           "color": "חאקי",
+           "size": "S",
+           "price": "139.90",
+           "stock": 10
+          },
+          {
+           "ref": "c2.v4",
+           "color": "חאקי",
+           "size": "M",
+           "price": "139.90",
+           "stock": 6
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "season": [
+           "all_season"
+          ],
+          "brand": "aravah_outdoor",
+          "care_instructions": "לכבס בעדינות ב־30 מעלות עם גוונים דומים.",
+          "material": "cotton",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ]
+         },
+         "description": "כובע שוליים מכותנה לנשים, ליום בעיר או לאריזה בתיק לחופשה. השוליים מקיפים את הראש מכל הכיוונים והתיפורים העגולים מבליטים את צורתם, בעוד שאת החלק העליון הרך אפשר לקפל לדרך."
+        },
+        {
+         "ref": "c3",
+         "name": "כובע מצחייה משישה חלקים",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 5,
+         "variants": [
+          {
+           "ref": "c3.v1",
+           "color": "חול",
+           "size": "S",
+           "price": "139.90",
+           "stock": 4
+          },
+          {
+           "ref": "c3.v2",
+           "color": "ירוק זית",
+           "size": "L",
+           "price": "139.90",
+           "stock": 8
+          },
+          {
+           "ref": "c3.v3",
+           "color": "ירוק זית",
+           "size": "S",
+           "price": "139.90",
+           "stock": 13
+          },
+          {
+           "ref": "c3.v4",
+           "color": "חמרה",
+           "size": "S",
+           "price": "139.90",
+           "stock": 13
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "men"
+          ],
+          "season": [
+           "all_season"
+          ],
+          "brand": "aravah_outdoor",
+          "care_instructions": "לכבס בעדינות ב־30 מעלות עם גוונים דומים.",
+          "material": "cotton",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ]
+         },
+         "description": "כובע מצחייה לגברים ליציאה יומיומית, עם מצחייה מעוגלת שבולטת מעל המצח. שישה חלקי כותנה נותנים לכיפה את צורתה, והמראה החלק משתלב עם חולצה מודפסת או עם ז׳קט עבודה פשוט."
+        }
+       ],
+       "semanticQuery": "כובע חם לילדים לחורף"
+      },
+      "ranking": [
+       {
+        "name": "כובע סרוג עם קיפול רחב",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.266665,
+        "semanticComponent": 1,
+        "preferenceComponent": 0.5,
+        "score": 0.825
+       },
+       {
+        "name": "כובע שוליים בתיפורים מעגליים",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.318487,
+        "semanticComponent": 0.5,
+        "preferenceComponent": 0.5,
+        "score": 0.5
+       },
+       {
+        "name": "כובע מצחייה משישה חלקים",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.330514,
+        "semanticComponent": 0,
+        "preferenceComponent": 0.5,
+        "score": 0.175
+       }
+      ]
+     }
+    ],
+    "totalMs": 11507.2,
+    "catalogMs": 0.1,
+    "costUsd": 0.033175,
+    "finalizeMs": [
+     44.7,
+     37.1
+    ],
+    "stopReason": "fallback:finding_not_removable",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "fallback",
+     "findings": [
+      {
+       "segment": "s1",
+       "code": "incomplete_scope",
+       "detail": "בחנות יש רק כובעים למבוגרים | The claim that the store has only adult hats goes beyond the search. Only 3 eligible products were checked, and the store's whole catalog is not covered. Also, none of the 3 is marked for children, but 'adults' is an inference and the statement is about the whole store.",
+       "source": "audit"
+      },
+      {
+       "segment": "s3",
+       "code": "catalog_fact_without_tool",
+       "detail": "רוצה שאבדוק פריטי חורף אחרים לילדים, כמו צעיפים או כפפות? | The offer implies that the store carries scarves or gloves for children. No data about such products exists, and nothing guarantees they can be found.",
+       "source": "audit-minor"
+      }
+     ],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "repair_required",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "findings": [
+       {
+        "segmentId": "s1",
+        "surfaceText": "בחנות יש רק כובעים למבוגרים",
+        "issueType": "incomplete_scope",
+        "reason": "The claim that the store has only adult hats goes beyond the search. Only 3 eligible products were checked, and the store's whole catalog is not covered. Also, none of the 3 is marked for children, but 'adults' is an inference and the statement is about the whole store.",
+        "blocking": true,
+        "segmentRemovable": false
+       },
+       {
+        "segmentId": "s3",
+        "surfaceText": "רוצה שאבדוק פריטי חורף אחרים לילדים, כמו צעיפים או כפפות?",
+        "issueType": "catalog_fact_without_tool",
+        "reason": "The offer implies that the store carries scarves or gloves for children. No data about such products exists, and nothing guarantees they can be found.",
+        "blocking": false,
+        "segmentRemovable": true
+       }
+      ]
+     },
+     "timingsMs": {
+      "checks": 0.5,
+      "finalize": 44.7,
+      "audit": 3206.2
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "לא מצאתי כובע שמיועד לילדים. בחנות יש רק כובעים למבוגרים, ואף אחד מהם לא מסומן לבנות או לבנים.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "הכובע הסרוג הזה מיועד לנשים ולגברים והוא מתאים לחורף, אבל הוא לא כובע ילדים.",
+        "products": [
+         "c1"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "רוצה שאבדוק פריטי חורף אחרים לילדים, כמו צעיפים או כפפות?",
+        "products": []
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s2",
+        "surface": "מיועד לנשים ולגברים",
+        "kind": "direct_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.target_audience"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       }
+      ],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-8581655cb2df",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:45:42.3813755+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v1.price",
+        "status": "current",
+        "value": "109.90",
+        "displayValue": "109.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "fallbackReason": "finding_not_removable"
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C8",
+  "step": 2,
+  "message": "גם צעיף",
+  "response": {
+   "requestId": "req-180646c485a7",
+   "replyKind": "answer",
+   "text": "הוספתי צעיפים לחיפוש. שימו לב: אלה מוצרים למבוגרים, ולא מצאתי כאן צעיף או כובע שמסומנים במפורש לילדים.\n\nצעיף צמר לחורף, לנשים ולגברים, רחב ומתאים לכרוך או לפרוש על הכתפיים.\n\nצעיף צמר משובץ במחיר של 99.90 ₪, אפשרות זולה יותר, מיועד לנשים.\n\nרוצים שאחפש דגמים מסוימים, למשל לפי צבע?",
+   "verification": "verified",
+   "products": [
+    {
+     "productId": "587",
+     "productSlug": "northline-fringe-stole",
+     "nameHe": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+     "category": "scarves",
+     "effectivePrice": "189.90",
+     "matchClass": "structured_pass",
+     "variantId": "4081",
+     "sku": "A-SCF-0003-SND",
+     "colorName": "חול",
+     "ref": "c4"
+    },
+    {
+     "productId": "585",
+     "productSlug": "sahar-accessories-fringe-stole",
+     "nameHe": "צעיף אריג עם גדילים קצרים",
+     "category": "scarves",
+     "effectivePrice": "99.90",
+     "matchClass": "structured_pass",
+     "variantId": "4077",
+     "sku": "A-SCF-0001-MST",
+     "colorName": "חרדל",
+     "ref": "c5"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "in",
+        "values": [
+         "hats",
+         "scarves"
+        ],
+        "sourceText": "גם צעיף"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.target_audience",
+      "operator": "contains_any",
+      "values": [
+       "girls",
+       "boys"
+      ],
+      "sourceText": "לילדים"
+     },
+     {
+      "field": "attribute.season",
+      "operator": "contains_any",
+      "values": [
+       "winter"
+      ],
+      "sourceText": "לחורף"
+     }
+    ],
+    "semanticQuery": "כובע חם לילדים לחורף"
+   },
+   "displayedList": "replace",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "הוספתי צעיפים לחיפוש. שימו לב: אלה מוצרים למבוגרים, ולא מצאתי כאן צעיף או כובע שמסומנים במפורש לילדים."
+    },
+    {
+     "kind": "product",
+     "productId": "587",
+     "variantId": "4081"
+    },
+    {
+     "kind": "text",
+     "text": "צעיף צמר לחורף, לנשים ולגברים, רחב ומתאים לכרוך או לפרוש על הכתפיים."
+    },
+    {
+     "kind": "product",
+     "productId": "585",
+     "variantId": "4077"
+    },
+    {
+     "kind": "text",
+     "text": "צעיף צמר משובץ במחיר של 99.90 ₪, אפשרות זולה יותר, מיועד לנשים."
+    },
+    {
+     "kind": "text",
+     "text": "רוצים שאחפש דגמים מסוימים, למשל לפי צבע?"
+    }
+   ],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p2",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 4075.9,
+      "outcome": "tool_call:refine_search",
+      "finishReason": "tool_use",
+      "promptTokens": 18295,
+      "outputTokens": 259,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 5295.8,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 20985,
+      "outputTokens": 628,
+      "cacheReadTokens": 15369,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 3095.6,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 8109,
+      "outputTokens": 307,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "refine_search",
+      "toolCallId": "toolu_018qnExVWNGnjqUUq23f3M2d",
+      "arguments": {
+       "changes": [
+        {
+         "operation": "expand",
+         "field": "category",
+         "clauses": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "values": [
+            "scarves"
+           ],
+           "sourceText": "גם צעיף"
+          }
+         ],
+         "sourceText": "גם צעיף"
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 22.2,
+       "embed_query": 1256.6,
+       "search": 35.9
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "גם צעיף",
+         "field": "category",
+         "operator": "in",
+         "value": [
+          "hats",
+          "scarves"
+         ],
+         "importance": "must"
+        },
+        {
+         "quote": "לילדים",
+         "field": "target_audience",
+         "operator": "contains_any",
+         "value": [
+          "girls",
+          "boys"
+         ],
+         "importance": "preference"
+        },
+        {
+         "quote": "לחורף",
+         "field": "supports_season",
+         "operator": "eq",
+         "value": "winter",
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 6,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 5,
+        "allEligibleShown": false,
+        "hasMore": true,
+        "textRequirementsChecked": true,
+        "semanticRanking": "used"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "כובע סרוג עם קיפול רחב",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 1,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "אפור פחם",
+           "price": "109.90",
+           "stock": 20
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women",
+           "men"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "brand": "ofek_active",
+          "care_instructions": "לכבס ביד במים קרירים ולייבש בפרישה.",
+          "material": "wool",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ]
+         },
+         "description": "כובע צמר סרוג לנשים ולגברים לבוקר קר או להליכה בערב. הקיפול הרחב יוצר שכבה כפולה סביב פתח הכובע, והריב נותן לו מרקם שגם מעיל חלק וצעיף פשוט משאירים במוקד."
+        },
+        {
+         "ref": "c2",
+         "name": "כובע שוליים בתיפורים מעגליים",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 4,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "חמרה",
+           "size": "S",
+           "price": "139.90",
+           "stock": 12
+          },
+          {
+           "ref": "c2.v2",
+           "color": "חמרה",
+           "size": "M",
+           "price": "139.90",
+           "stock": 13
+          },
+          {
+           "ref": "c2.v3",
+           "color": "חאקי",
+           "size": "S",
+           "price": "139.90",
+           "stock": 10
+          },
+          {
+           "ref": "c2.v4",
+           "color": "חאקי",
+           "size": "M",
+           "price": "139.90",
+           "stock": 6
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "season": [
+           "all_season"
+          ],
+          "brand": "aravah_outdoor",
+          "care_instructions": "לכבס בעדינות ב־30 מעלות עם גוונים דומים.",
+          "material": "cotton",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ]
+         },
+         "description": "כובע שוליים מכותנה לנשים, ליום בעיר או לאריזה בתיק לחופשה. השוליים מקיפים את הראש מכל הכיוונים והתיפורים העגולים מבליטים את צורתם, בעוד שאת החלק העליון הרך אפשר לקפל לדרך."
+        },
+        {
+         "ref": "c3",
+         "name": "כובע מצחייה משישה חלקים",
+         "category": "hats",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 5,
+         "variants": [
+          {
+           "ref": "c3.v1",
+           "color": "חול",
+           "size": "S",
+           "price": "139.90",
+           "stock": 4
+          },
+          {
+           "ref": "c3.v2",
+           "color": "ירוק זית",
+           "size": "L",
+           "price": "139.90",
+           "stock": 8
+          },
+          {
+           "ref": "c3.v3",
+           "color": "ירוק זית",
+           "size": "S",
+           "price": "139.90",
+           "stock": 13
+          },
+          {
+           "ref": "c3.v4",
+           "color": "חמרה",
+           "size": "S",
+           "price": "139.90",
+           "stock": 13
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "men"
+          ],
+          "season": [
+           "all_season"
+          ],
+          "brand": "aravah_outdoor",
+          "care_instructions": "לכבס בעדינות ב־30 מעלות עם גוונים דומים.",
+          "material": "cotton",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ]
+         },
+         "description": "כובע מצחייה לגברים ליציאה יומיומית, עם מצחייה מעוגלת שבולטת מעל המצח. שישה חלקי כותנה נותנים לכיפה את צורתה, והמראה החלק משתלב עם חולצה מודפסת או עם ז׳קט עבודה פשוט."
+        },
+        {
+         "ref": "c4",
+         "name": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+         "category": "scarves",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 2,
+         "variants": [
+          {
+           "ref": "c4.v1",
+           "color": "חול",
+           "price": "189.90",
+           "stock": 14
+          },
+          {
+           "ref": "c4.v2",
+           "color": "אפור פחם",
+           "price": "189.90",
+           "stock": 28
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women",
+           "men"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "brand": "northline",
+          "care_instructions": "לכבס ביד במים קרירים ולייבש בפרישה.",
+          "length_cm": "174 cm",
+          "material": "wool",
+          "pattern": "solid",
+          "style": [
+           "casual"
+          ],
+          "warmth_level": "warm",
+          "width_cm": "34 cm"
+         },
+         "description": "צעיף צמר חלק לנשים ולגברים, רחב מספיק כדי לפרוש על הכתפיים או לכרוך סביב הצוואר. השפה המובלטת והגדילים הקצרים נותנים לו מרקם עדין שמתאים גם לצד מעיל משובץ."
+        },
+        {
+         "ref": "c5",
+         "name": "צעיף אריג עם גדילים קצרים",
+         "category": "scarves",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 2,
+         "variants": [
+          {
+           "ref": "c5.v1",
+           "color": "חרדל",
+           "price": "99.90",
+           "stock": 47
+          },
+          {
+           "ref": "c5.v2",
+           "color": "פוקסיה",
+           "price": "99.90",
+           "stock": 46
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "season": [
+           "autumn",
+           "winter"
+          ],
+          "brand": "sahar_accessories",
+          "care_instructions": "לכבס ביד במים קרירים ולייבש בפרישה.",
+          "length_cm": "162 cm",
+          "material": "wool",
+          "pattern": "checked",
+          "style": [
+           "casual"
+          ],
+          "warmth_level": "warm",
+          "width_cm": "28 cm"
+         },
+         "description": "צעיף צמר משובץ לנשים לדרך לעבודה בבוקר חורפי. אפשר לכרוך אותו סביב הצוואר או לפרוש על הכתפיים כשהמעיל נשאר פתוח. הגדילים הקצרים ממשיכים את המשבצות עד לקצות האריג."
+        }
+       ],
+       "semanticQuery": "כובע חם לילדים לחורף"
+      },
+      "ranking": [
+       {
+        "name": "כובע סרוג עם קיפול רחב",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.266665,
+        "semanticComponent": 1,
+        "preferenceComponent": 0.5,
+        "score": 0.825
+       },
+       {
+        "name": "כובע שוליים בתיפורים מעגליים",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.318487,
+        "semanticComponent": 0.8,
+        "preferenceComponent": 0.5,
+        "score": 0.695
+       },
+       {
+        "name": "כובע מצחייה משישה חלקים",
+        "category": "hats",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.330514,
+        "semanticComponent": 0.6,
+        "preferenceComponent": 0.5,
+        "score": 0.565
+       },
+       {
+        "name": "צעיף אריג עם גדילים קצרים בשוליים מובלטים",
+        "category": "scarves",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.36413,
+        "semanticComponent": 0.4,
+        "preferenceComponent": 0.5,
+        "score": 0.435
+       },
+       {
+        "name": "צעיף אריג עם גדילים קצרים",
+        "category": "scarves",
+        "matchClass": "structured_pass",
+        "basis": "semantic+preferences",
+        "semanticStatus": "ranked",
+        "semanticDistance": 0.36694,
+        "semanticComponent": 0.2,
+        "preferenceComponent": 0.5,
+        "score": 0.305
+       }
+      ]
+     }
+    ],
+    "totalMs": 14112.6,
+    "catalogMs": 0.1,
+    "costUsd": 0.044597,
+    "finalizeMs": [
+     299.3,
+     27.0
+    ],
+    "stopReason": "final",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [
+      {
+       "segment": "s1",
+       "code": "incomplete_scope",
+       "detail": "ולא מצאתי כאן צעיף או כובע שמסומנים במפורש לילדים | The claim that no scarf or hat is marked for children holds only within the products listed (5 of 6 eligible shown), so it is stated beyond what the data covers.",
+       "source": "audit-minor"
+      },
+      {
+       "segment": "s3",
+       "code": "wrong_number",
+       "detail": "אפשרות זולה יותר | \"אפשרות זולה יותר\" is true: 99.90 is below 189.90, the price of the other scarf. It is a borderline comparison and is acceptable.",
+       "source": "audit-minor"
+      }
+     ],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "repair_required",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "findings": [
+       {
+        "segmentId": "s1",
+        "surfaceText": "ולא מצאתי כאן צעיף או כובע שמסומנים במפורש לילדים",
+        "issueType": "incomplete_scope",
+        "reason": "The claim that no scarf or hat is marked for children holds only within the products listed (5 of 6 eligible shown), so it is stated beyond what the data covers.",
+        "blocking": false,
+        "segmentRemovable": false
+       },
+       {
+        "segmentId": "s3",
+        "surfaceText": "אפשרות זולה יותר",
+        "issueType": "wrong_number",
+        "reason": "\"אפשרות זולה יותר\" is true: 99.90 is below 189.90, the price of the other scarf. It is a borderline comparison and is acceptable.",
+        "blocking": false,
+        "segmentRemovable": true
+       }
+      ]
+     },
+     "timingsMs": {
+      "checks": 1.0,
+      "finalize": 299.3,
+      "audit": 3095.9
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c4",
+        "variant": "c4.v1"
+       },
+       {
+        "product": "c5",
+        "variant": "c5.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "הוספתי צעיפים לחיפוש. שימו לב: אלה מוצרים למבוגרים, ולא מצאתי כאן צעיף או כובע שמסומנים במפורש לילדים.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "צעיף צמר לחורף, לנשים ולגברים, רחב ומתאים לכרוך או לפרוש על הכתפיים.",
+        "products": [
+         "c4"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "צעיף צמר משובץ במחיר של {{c5.v1.price}}, אפשרות זולה יותר, מיועד לנשים.",
+        "products": [
+         "c5"
+        ]
+       },
+       {
+        "id": "s4",
+        "text": "רוצים שאחפש דגמים מסוימים, למשל לפי צבע?",
+        "products": []
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s2",
+        "surface": "צעיף צמר לחורף",
+        "kind": "direct_fact",
+        "subjects": [
+         "c4"
+        ],
+        "facts": [
+         "c4.material",
+         "c4.season"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "{{c5.v1.price}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c5"
+        ],
+        "facts": [
+         "c5.v1.price"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c5.v1.price"
+        ],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "צעיף צמר משובץ",
+        "kind": "direct_fact",
+        "subjects": [
+         "c5"
+        ],
+        "facts": [
+         "c5.material",
+         "c5.pattern"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       }
+      ],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-180646c485a7",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:45:56.6231366+00:00",
+      "items": [
+       {
+        "ref": "c4",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       },
+       {
+        "ref": "c5",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c5.v1.price",
+        "status": "current",
+        "value": "99.90",
+        "displayValue": "99.90 ₪"
+       },
+       {
+        "ref": "c4.v1.price",
+        "status": "current",
+        "value": "189.90",
+        "displayValue": "189.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "finalizeAfterAudit": true
+    }
+   }
+  }
+ }
+]

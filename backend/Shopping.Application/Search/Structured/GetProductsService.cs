@@ -29,7 +29,8 @@ public sealed class GetProductsService(ICatalogStore store, IStructuredSearchQue
         ToolEnvelope.CheckSchemaVersion(request.SchemaVersion, schema.SchemaVersion);
 
         var constraints = new IntentNormalizer(catalog, schema.SchemaVersion)
-            .NormalizeVariantConstraints(request.VariantConstraints ?? [], request.OriginalMessageId, request.OriginalMessage);
+            .NormalizeVariantConstraints(request.VariantConstraints ?? [], request.OriginalMessageId, request.OriginalMessage,
+                request.ContextMessages);
         var emptyIntent = new NormalizedIntent(schema.SchemaVersion, SearchFields.SemanticRulesVersion, [], [], null,
             new IntentSort("relevance", null), new SearchPolicy("recommendable", "public", 1), [], "");
         var plan = SearchPlan.Create(emptyIntent, catalog, constraints);
@@ -60,9 +61,11 @@ public sealed class GetProductsService(ICatalogStore store, IStructuredSearchQue
             var rows = product.Variants.Select(x => x).ToList();
             if (variantId is not null)
             {
-                rows = rows.Where(x => x.Facts.VariantId == variantId).ToList();
-                if (rows.Count == 0)
+                if (rows.All(x => x.Facts.VariantId != variantId))
                     throw new UnprocessableRequestException("ambiguous_reference", path + ".variantId", "The variant does not belong to this product.");
+                // The reference carries the SKU that was shown. Without constraints the question is about that SKU; with
+                // constraints ("is it in black?", "size M?") it is about the product's other SKUs, so every SKU is checked.
+                if (constraints.Count == 0) rows = rows.Where(x => x.Facts.VariantId == variantId).ToList();
             }
             var matching = rows.Where(x => constraints.All(c =>
                 EligibilityEvaluator.Evaluate(c, plan, product.Facts, x.Facts).Status == TruthStatuses.Verified)).ToList();
@@ -74,6 +77,13 @@ public sealed class GetProductsService(ICatalogStore store, IStructuredSearchQue
                 : constraints.Count > 0 ? Availabilities.NotCarried
                 : Availabilities.Unavailable;
 
+            // Nothing matches the asked combination: list what the product does come in (its active SKUs), marked as such.
+            var scope = VariantScopes.Requested;
+            if (availability == Availabilities.NotCarried)
+            {
+                active = rows.Where(x => x.Facts.IsActive).ToList();
+                scope = VariantScopes.OtherOptions;
+            }
             // Inactive SKUs are not listed: their stock must not be presented as available.
             var shown = active.OrderBy(x => x.Facts.StockQuantity > 0 ? 0 : 1).ThenBy(x => x.Facts.EffectivePrice).ThenBy(x => x.Facts.VariantId)
                 .Take(MaxVariants).ToList();
@@ -82,7 +92,7 @@ public sealed class GetProductsService(ICatalogStore store, IStructuredSearchQue
             var facts = ResultViews.Facts(product, null, keys, plan.Definitions, productVersion);
             items.Add(new ProductItem(reference.ProductId, productVersion, product.Facts.Slug, product.NameHe, product.DescriptionHe,
                 product.PrimaryCategorySlug, availability, active.Count, active.Count > shown.Count,
-                shown.Select(x => ResultViews.Variant(x.Facts, x.ColorNameHe, [])).ToList(), facts));
+                shown.Select(x => ResultViews.Variant(x.Facts, x.ColorNameHe, [])).ToList(), facts, scope));
         }
 
         return new GetProductsResult(SearchFields.ContractVersion, request.RequestId, request.ToolCallId, "g-" + Guid.NewGuid().ToString("N")[..12],

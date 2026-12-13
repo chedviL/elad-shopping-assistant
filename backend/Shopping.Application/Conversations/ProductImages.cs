@@ -13,14 +13,23 @@ public interface IProductImageLookup
 /// Turns a storage key into a URL the browser can load (GCS V4 signed GET URL, docs/IMAGES.md). Null = no URL can be
 /// issued here (the client shows its placeholder). Signing happens on every read, so stored messages never hold an
 /// expired URL: re-reading the conversation returns fresh ones.
+/// <para>
+/// Two steps, because a real signature is a network call (IAM <c>signBlob</c>): a service first awaits
+/// <see cref="PrepareAsync"/> with every key the response needs, then maps synchronously with <see cref="Sign"/>.
+/// A key that was not prepared, or failed to sign, yields null: a placeholder, never a failed request.
+/// </para>
 /// </summary>
 public interface IImageUrlSigner
 {
+    Task PrepareAsync(IReadOnlyCollection<string> storageKeys, CancellationToken ct);
+
     string? Sign(string storageKey);
 }
 
-/// <summary>Default until GCS signing is configured (needs the IAM grant in docs/IMAGES.md): no URL, placeholder.</summary>
+/// <summary>Signing is off (Images:Signer=none): no URL, the client shows its placeholder.</summary>
 public sealed class NoImageUrlSigner : IImageUrlSigner
 {
+    public Task PrepareAsync(IReadOnlyCollection<string> storageKeys, CancellationToken ct) => Task.CompletedTask;
+
     public string? Sign(string storageKey) => null;
 }

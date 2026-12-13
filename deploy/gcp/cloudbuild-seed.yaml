@@ -1,0 +1,28 @@
+# Restores the catalog into Cloud SQL as shopping-build (no source upload: the dump travels in the private seed image).
+steps:
+  - id: unpack-dump
+    name: ${_SEED_IMAGE}
+  - id: unpack-proxy
+    name: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.14.0-alpine
+    entrypoint: sh
+    args: ["-c", "cp /cloud-sql-proxy /etc/ssl/certs/ca-certificates.crt /workspace/ && chmod 755 /workspace/cloud-sql-proxy"]
+  - id: seed
+    name: pgvector/pgvector:1.0.0-pg17
+    entrypoint: sh
+    args: ["/workspace/seed.sh"]
+    env:
+      - SQL_CONNECTION=${_SQL_CONNECTION}
+      - DATABASE=${_DATABASE}
+      - OWNER_USER=${_OWNER_USER}
+      - APP_USER=${_APP_USER}
+      - SSL_CERT_FILE=/workspace/ca-certificates.crt   # the PostgreSQL image ships no CA roots for the proxy
+    secretEnv: [OWNER_PASSWORD, APP_PASSWORD]
+availableSecrets:
+  secretManager:
+    - versionName: projects/${PROJECT_ID}/secrets/shopping-db-owner-password/versions/latest
+      env: OWNER_PASSWORD
+    - versionName: projects/${PROJECT_ID}/secrets/shopping-db-app-password/versions/latest
+      env: APP_PASSWORD
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 900s

@@ -30,7 +30,8 @@ public sealed record SearchArguments(
     string? RelativePrice = null,
     string? RelativePriceSource = null);
 
-/// <summary>A product reference as the model writes it (position / previous_ref). Accepted on the wire, not yet executed.</summary>
+/// <summary>A product reference as the model writes it (position / previous_ref). Python resolves it from trusted context
+/// and sends the result as <see cref="SearchToolRequest.RelativeTo"/>; .NET never resolves the model's words itself.</summary>
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record WireReference(string Kind, string Value);
 
@@ -68,7 +69,8 @@ public sealed record SearchToolRequest(
     SearchArguments? ActiveSearch,
     int? Limit = null,
     IReadOnlyList<QueryEmbedding>? QueryEmbeddings = null,
-    IReadOnlyList<ContextMessage>? ContextMessages = null);
+    IReadOnlyList<ContextMessage>? ContextMessages = null,
+    ResolvedReference? RelativeTo = null);
 
 /// <summary>
 /// An earlier CUSTOMER message of the same conversation, from the trusted context (spec §5.2: a quote is checked against the
@@ -333,7 +335,8 @@ public sealed record GetProductsRequest(
     string? SchemaVersion,
     IReadOnlyList<ResolvedReference> ResolvedReferences,
     string QuestionKind,
-    IReadOnlyList<WireClause>? VariantConstraints = null);
+    IReadOnlyList<WireClause>? VariantConstraints = null,
+    IReadOnlyList<ContextMessage>? ContextMessages = null);
 
 public static class Availabilities
 {
@@ -341,6 +344,14 @@ public static class Availabilities
     public const string OutOfStock = "out_of_stock";
     public const string NotCarried = "not_carried";
     public const string Unavailable = "unavailable";
+}
+
+/// <summary>What the variants of a get_products item are: the SKUs that answer the question, or, when no SKU matches the
+/// asked combination (not_carried), the product's other active SKUs, so the answer can say what it does come in.</summary>
+public static class VariantScopes
+{
+    public const string Requested = "requested";
+    public const string OtherOptions = "other_options";
 }
 
 public sealed record ProductItem(
@@ -354,7 +365,8 @@ public sealed record ProductItem(
     int VariantCount,
     bool VariantsTruncated,
     IReadOnlyList<VariantView> Variants,
-    IReadOnlyList<Fact> Facts);
+    IReadOnlyList<Fact> Facts,
+    string VariantScope = VariantScopes.Requested);
 
 public sealed record GetProductsResult(
     string ContractVersion,

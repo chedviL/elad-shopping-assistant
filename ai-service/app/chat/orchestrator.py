@@ -27,7 +27,7 @@ from app.chat import contract
 from app.chat.audit import AUDIT_PROMPT_VERSION, AUDIT_SCHEMA, AUDIT_SYSTEM
 from app.chat.catalog import CatalogContext, CatalogSchemaCache
 from app.chat.costs import llm_cost_usd
-from app.chat.draft import DRAFT_SCHEMA
+from app.chat.draft import DRAFT_SCHEMA, parse_draft
 from app.chat.facts import FactBook
 from app.chat.grounding import FALLBACK_TEXT, Grounder, GroundingInput  # noqa: F401 - re-exported
 from app.chat.projection import RefBook, project_products, project_search, tool_error
@@ -49,6 +49,16 @@ from app.search.semantic import search_with_semantics
 
 CONTRACT_VERSION = "1.0"
 _MIN_TIME_FOR_LLM_CALL = 1.0  # seconds; no model call is started with less time left
+# A reply about products written before any tool ran in this turn has no store data behind it (deployed log:
+# "fallback:answer_without_tool_result" after a no-match turn, tools=none). The model gets one correction;
+# after a tool error it already got a typed error to repair, so this applies only when no tool was called.
+_NO_TOOL_RESULT_NOTE = (
+    'Your reply has action "answer", but no tool ran in this turn, so it has no store data. '
+    "Facts from earlier turns are not current. Call the right tool now: search_products for a new request, "
+    "refine_search to change the active search, get_products about a shown product. "
+    "If no store data is needed, reply with action "
+    '"clarify" or "respond" instead.'
+)
 _FINALIZE_RESERVE = 1.5  # seconds kept for the live .NET recheck after the audit (spec §18.2 final reserve)
 
 TECHNICAL_TEXT = "מצטער, יש כרגע תקלה טכנית ולא הצלחתי לבדוק את הקטלוג. אפשר לנסות שוב בעוד רגע."
@@ -100,6 +110,7 @@ class _Turn:
     search_ran: bool = False
     last_search_view: dict[str, Any] | None = None
     cards: list[ProductCard] = field(default_factory=list)
+    blocks: list[dict[str, Any]] | None = None  # the verified text interleaved with `cards`
     result_status: str | None = None
     book: FactBook = field(default_factory=FactBook)
     tool_views: list[dict[str, Any]] = field(default_factory=list)
@@ -165,7 +176,7 @@ class ChatOrchestrator:
             kind, text = await self._loop(turn)
         except _Terminal as ex:
             trace.stop_reason = ex.code
-            turn.cards, turn.result_status = [], None  # a failed turn shows no products
+            turn.cards, turn.blocks, turn.result_status = [], None, None  # a failed turn shows no products
             kind, text = "technical_error", TECHNICAL_TEXT
         response = self._finish(request_id, kind, text, turn, trace, started)
         return response
@@ -182,6 +193,8 @@ class ChatOrchestrator:
         guard = CallGuard(self._s.max_llm_calls, self._s.max_tool_calls)
         turn.guard = guard
         tool_results: list[ToolResult] | None = None
+        note: str | None = None
+        corrected = False
         rounds = 0
         while True:
             if turn.remaining() < _MIN_TIME_FOR_LLM_CALL:
@@ -190,13 +203,20 @@ class ChatOrchestrator:
                 guard.before_llm_call()
             except BudgetExceededError:
                 return await self._fallback(turn, "llm_budget")
-            turn_out = await self._call_llm(turn, conversation, tool_results, len(turn.trace.llm_calls) + 1)
+            turn_out = await self._call_llm(
+                turn, conversation, tool_results, len(turn.trace.llm_calls) + 1, note=note
+            )
+            note = None
             if turn_out is None:  # provider failure or timeout (already traced)
                 if not turn.search_ran and len(turn.trace.llm_calls) == 1:
                     raise _Terminal(turn.trace.llm_calls[-1].outcome.replace("error:", "llm_"))
                 return await self._fallback(turn, "llm_failed_after_tool")
 
             if not turn_out.tool_calls:
+                if not corrected and not turn.trace.tool_calls and _is_product_answer(turn_out.text):
+                    corrected, note, tool_results = True, _NO_TOOL_RESULT_NOTE, None
+                    turn.trace.corrections.append("answer_without_tool_result")
+                    continue
                 turn.trace.stop_reason = "final"
                 return await self._ground(turn, turn_out.text)
 
@@ -219,11 +239,20 @@ class ChatOrchestrator:
                     continue
                 tool_results.append(ToolResult(call=call, response=await self._execute(turn, call)))
 
-    async def _call_llm(self, turn: _Turn, conversation: Any, results: list[ToolResult] | None, index: int):
+    async def _call_llm(
+        self,
+        turn: _Turn,
+        conversation: Any,
+        results: list[ToolResult] | None,
+        index: int,
+        *,
+        note: str | None = None,
+    ):
         started = time.perf_counter()
+        extra = {"note": note} if note else {}
         try:
             out: LlmTurn = await self._bounded(
-                conversation.next(results, allow_tools=_may_call_again(results)),
+                conversation.next(results, allow_tools=_may_call_again(results), **extra),
                 self._s.chat_llm_timeout_seconds,
                 turn.deadline,
             )
@@ -312,6 +341,15 @@ class ChatOrchestrator:
             body |= {"refine": contract.wire(args), "activeSearch": turn.active_search}
         else:
             body["search"] = contract.wire(args)
+        if args.reference is not None:
+            # "Cheaper than the first one": the reference is resolved here from the trusted displayed list,
+            # never from the model's words; .NET reads that SKU's live price.
+            bound = turn.refs.resolve(args.reference.kind, args.reference.value)
+            if bound is None:
+                error = _unmatched_reference(args.reference)
+                self._trace_tool(turn, call, "rejected", error)
+                return error
+            body["relativeTo"] = _resolved(bound)
         if context_messages := self._context_messages(turn):
             body["contextMessages"] = context_messages
 
@@ -367,24 +405,10 @@ class ChatOrchestrator:
         for reference in args.references:
             bound = turn.refs.resolve(reference.kind, reference.value)
             if bound is None:
-                error = tool_error(
-                    "ambiguous_reference",
-                    f"{reference.kind}={reference.value!r} does not match a product shown to the customer. "
-                    "Ask the "
-                    "customer which product they mean; do not guess.",
-                    recoverable=False,
-                )
+                error = _unmatched_reference(reference)
                 self._trace_tool(turn, call, "rejected", error)
                 return error
-            resolved.append(
-                {
-                    "productId": bound.product_id,
-                    "variantId": bound.variant_id,
-                    "sourceMessageId": bound.source_message_id,
-                    "position": bound.position,
-                    "origin": bound.origin,
-                }
-            )
+            resolved.append(_resolved(bound))
         body = {
             **self._envelope(turn, tool_call_id),
             "resolvedReferences": resolved,
@@ -394,6 +418,9 @@ class ChatOrchestrator:
             body["variantConstraints"] = [
                 c.model_dump(mode="json", exclude_none=True) for c in args.variantConstraints
             ]
+            # A color/size asked earlier ("size L", then "in black?") is quoted from that customer message.
+            if context_messages := self._context_messages(turn):
+                body["contextMessages"] = context_messages
         try:
             result = await self._with_schema_retry(
                 turn,
@@ -408,6 +435,10 @@ class ChatOrchestrator:
             self._trace_tool(turn, call, "error", tool_error(ex.code, "technical failure", recoverable=False))
             raise
         view, cards = project_products(result, turn.refs, turn.book)
+        if args.variantConstraints:
+            # What .NET checked (GetProductsService): with a color/size condition, every SKU of the product,
+            # not only the one shown. Stated in the view so the answer and the audit read the same scope.
+            view["checked"] = "every SKU of each product, all sizes and colors, against the asked color/size"
         turn.tool_views.append(view)
         turn.cards_by_ref |= {c.ref: c for c in cards if c.ref}
         turn.result_status = result["status"]
@@ -549,7 +580,7 @@ class ChatOrchestrator:
 
     def _apply(self, turn: _Turn, reply: Any) -> tuple[ReplyKind, str]:
         turn.trace.grounding = reply.trace
-        turn.cards = reply.cards
+        turn.cards, turn.blocks = reply.cards, reply.blocks
         turn.verification = reply.verification
         if reply.action == "fallback":
             turn.trace.stop_reason = f"fallback:{reply.trace.get('fallbackReason')}"
@@ -617,6 +648,7 @@ class ChatOrchestrator:
             result_status=turn.result_status if turn else None,
             active_search=turn.active_search if turn else None,
             displayed_list=_displayed_list(turn),
+            blocks=turn.blocks if turn else None,
             trace=trace,
         )
 
@@ -666,3 +698,28 @@ def _displayed_list(turn: "_Turn | None") -> str:
         return "keep"
     shown_from_search = [c for c in turn.cards if c.ref and c.ref.split(".")[0] in turn.search_refs]
     return "replace" if shown_from_search else "keep"
+
+
+def _unmatched_reference(reference: Any) -> dict[str, Any]:
+    return tool_error(
+        "ambiguous_reference",
+        f"{reference.kind}={reference.value!r} does not match a product shown to the customer. "
+        "Ask the customer which product they mean; do not guess.",
+        recoverable=False,
+    )
+
+
+def _resolved(bound: Any) -> dict[str, Any]:
+    return {
+        "productId": bound.product_id,
+        "variantId": bound.variant_id,
+        "sourceMessageId": bound.source_message_id,
+        "position": bound.position,
+        "origin": bound.origin,
+    }
+
+
+def _is_product_answer(text: str | None) -> bool:
+    """A parsed draft that answers with store data (action "answer"). Anything else is grounded as it is."""
+    draft, _ = parse_draft(text)
+    return draft is not None and draft.action == "answer"
