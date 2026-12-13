@@ -31,6 +31,12 @@ CLARIFY_FALLBACK_TEXT = (
     "לא הצלחתי להבין בדיוק מה לחפש. אפשר לכתוב איזה מוצר מחפשים, ואם יש גם מידה, צבע או תקציב?"
 )
 FALLBACK_TEXT = "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע."
+# A conversational answer (no product presented) that the audit did not accept: no error text and no product
+# list in its place. It states only what is true of the assistant (nothing verified on this) and declines.
+CONVERSATIONAL_FALLBACK_TEXT = (
+    "אין לי מידע מאומת על כך, ולכן לא אוכל לאשר את זה. אשמח לעזור לכם למצוא מוצר בקטלוג ולבדוק את המחיר,"
+    " הצבעים, המידות והזמינות שלו. מה תרצו לחפש?"
+)
 NO_MATCH_TEXT = "לא מצאתי מוצרים שעומדים בכל התנאים שזוהו. אפשר לשנות או להסיר אחד התנאים, ואחפש שוב."
 # Fallback reasons that are technical (nothing is known about the catalog) or a failure to understand the
 # request (no search ran); everything else is a verification outcome on a real tool result.
@@ -544,6 +550,8 @@ class Grounder:
         trace["route"] = "fallback"
         trace["fallbackReason"] = reason
         view = data.search_view
+        if _conversational_fallback(trace, reason, view):
+            return GroundedReply("fallback", CONVERSATIONAL_FALLBACK_TEXT, [], "fallback", trace)
         if view is None:
             return await self._fallback_without_search(data, trace, reason)
         if view["status"] == "no_matches":
@@ -653,6 +661,20 @@ class Grounder:
                     text = "לא הצלחתי לנסח תשובה מלאה, אבל אלה הפרטים העדכניים מהחנות:\n" + "\n".join(lines)
                     return GroundedReply("fallback", text, cards, "fallback", trace)
         return GroundedReply("fallback", _quiet_text(reason), [], "fallback", trace)
+
+
+def _conversational_fallback(trace: dict[str, Any], reason: str, view: dict[str, Any] | None) -> bool:
+    """The rejected draft was a conversational answer: a reply, question or refusal (action other than
+    "answer"), or an answer that presented no product. Decided by the draft's structure, never by its words.
+    Not for technical failures or a request that was not understood (their own texts), and not when the
+    search itself has a verified outcome to report (no match, a requirement that could not be checked)."""
+    draft = trace.get("draft")
+    if draft is None or reason in _TECHNICAL_REASONS or reason in _UNDERSTANDING_REASONS:
+        return False
+    presents = draft["recommendations"] or any(s.get("products") for s in draft["segments"])
+    if draft["action"] == "answer" and presents:
+        return False
+    return view is None or (view["status"] == "success" and view["coverage"]["textRequirementsChecked"])
 
 
 def _customer_numbers(data: GroundingInput) -> set[str]:
