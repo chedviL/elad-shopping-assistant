@@ -173,7 +173,10 @@ async def test_a_rejected_answer_about_another_color_falls_back_to_what_exists_n
 
     assert response.verification == "fallback" and GENERIC_ERROR not in response.text
     assert response.text.startswith("את מה שביקשת אין בדגם הזה")
-    assert "אפור פחם" in response.text and "ירוק יער" in response.text and "489.90 ₪" in response.text
+    # The first option is the card (live price); the other one, which has no card, is listed once in the text.
+    assert response.products[0].color_name == "אפור פחם" and response.products[0].effective_price == "489.90"
+    assert "אפור פחם" not in response.text
+    assert "• מעיל קווילט עם ברדס (ירוק יער, מידה L) – 489.90 ₪" in response.text
     assert "צבעי הקשת" not in response.text  # nothing of the rejected draft is published
 
 

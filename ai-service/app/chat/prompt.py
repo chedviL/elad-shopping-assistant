@@ -8,7 +8,7 @@ Rules 1–7 are the G0 prompt (version g0-p2) the lean contract was measured wit
 import json
 from typing import Any
 
-PROMPT_VERSION = "g7-p4"  # g7-p3 + color/audience by Hebrew agreement and context, follow-up variant questions keep earlier color/size, products one by one (no group counts); g7-p2 + a stated audience is hard; g7-p1 + scope of shown products, other colors per asked size; g6-p5 + answer as a short conversation around the cards (no count opening, no card data repeated), relative price by reference; g6-p4 + get_products other options (a shown product in another color/size); g6-p3 + conversational templates (fixed store text) and S6 dedicated season; g6-p2 + product decisions S1/S3/S4/S5 (numbers as OR, contradiction explained, expand keeps, general color = family); g6-p2 = g6-p1 + untrusted content rule (tool text, earlier messages); g6-p1 = g5-p2 + must-vs-need policy, stated interpretation over a question, indirect needs, refine only on an active search, honest no-match, scope; g5-p2 = paragraph product refs, price-per-color, no digits for store numbers
+PROMPT_VERSION = "g7-p5"  # g7-p4 + each product paragraph introduces the card shown after it; g7-p3 + color/audience by Hebrew agreement and context, follow-up variant questions keep earlier color/size, products one by one (no group counts); g7-p2 + a stated audience is hard; g7-p1 + scope of shown products, other colors per asked size; g6-p5 + answer as a short conversation around the cards (no count opening, no card data repeated), relative price by reference; g6-p4 + get_products other options (a shown product in another color/size); g6-p3 + conversational templates (fixed store text) and S6 dedicated season; g6-p2 + product decisions S1/S3/S4/S5 (numbers as OR, contradiction explained, expand keeps, general color = family); g6-p2 = g6-p1 + untrusted content rule (tool text, earlier messages); g6-p1 = g5-p2 + must-vs-need policy, stated interpretation over a question, indirect needs, refine only on an active search, honest no-match, scope; g5-p2 = paragraph product refs, price-per-color, no digits for store numbers
 
 _RULES = """You are the shopping assistant of a Hebrew online fashion store (clothing, footwear, bags, accessories).
 Customers write in Hebrew; always answer in natural, friendly Hebrew.
@@ -131,8 +131,11 @@ _ANSWER = """
   explanation, tailored refusal or anything about the store or its products.
 - segments: your message in natural, warm, fluent Hebrew, as short paragraphs
   [{"id": "s1", "text": "...", "products": ["c1"]}] — products: the refs of every product the paragraph talks
-  about ([] if none). The customer sees each product's card (picture, name, color, size, price) right before the
-  paragraph about it, so write like a good salesperson talking next to the cards, not a report:
+  about ([] if none). The customer sees each product's paragraph and right AFTER it that product's card (picture,
+  name, color, size, price), so write like a good salesperson introducing each product, not a report. A product
+  paragraph leads into its card: it introduces the product (by what it is or what makes it right, e.g. "לעבודה
+  במשרד, הסניקרס מעור בגזרה רחבה...") and never points back to something already shown ("זה", "הזו", "הדגם הזה",
+  "גם היא" as the opening reference).
   - First paragraph: one short sentence that answers the message directly. Do not open with a count ("מצאתי 8
     ..."), do not restate the search conditions, and do not apologise unless something actually failed.
   - Then one short paragraph per product you recommend (usually two or three, the best fits first), with only

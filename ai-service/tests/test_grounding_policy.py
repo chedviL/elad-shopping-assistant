@@ -195,7 +195,7 @@ async def test_the_conversational_fallback_does_not_replace_verified_search_outc
     no_products = _draft("לצערי אין משהו מתאים.", recs=[])
     # A draft that presented products still falls back to the live-checked list.
     listed = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(_input(_draft(OPEN, PRICE1)))
-    assert "•" in listed.text and listed.cards
+    assert listed.text.startswith("אלה המוצרים שמצאתי") and listed.cards and "•" not in listed.text
     # No match is a verified outcome of the search: its own text.
     none = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(_input(no_products, status="no_matches"))
     assert none.text.startswith(NO_MATCH_TEXT[:20]) and none.text != CONVERSATIONAL_FALLBACK_TEXT

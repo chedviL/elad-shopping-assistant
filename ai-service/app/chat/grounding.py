@@ -603,20 +603,23 @@ class Grounder:
             return GroundedReply("fallback", TECHNICAL_FALLBACK_TEXT, [], "fallback", trace)
         eligible = {i["ref"] for i in result["items"] if i["status"] == "eligible"}
         display = {v["ref"]: v["displayValue"] for v in result["values"] if v["status"] != "unavailable"}
-        lines, cards = [], []
+        # A product shown as a card is not repeated in the text (its card has name, color, size, price).
+        lines, cards, shown = [], [], 0
         for p in top:
             variant = data.book.variants.get(variant_refs[p["ref"]])
             price = display.get(f"{variant_refs[p['ref']]}.price")
             card = data.cards.get(p["ref"])
             if p["ref"] not in eligible or not price or variant is None:
                 continue
-            lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
+            shown += 1
             if card:
                 regular = display.get(f"{variant_refs[p['ref']]}.regularPrice")
                 cards.append(card.model_copy(update=_variant_card(variant, price, regular)))
-        if not lines:
+            else:  # no card to show it: the text carries its details
+                lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
+        if not shown:
             return GroundedReply("fallback", FALLBACK_TEXT, [], "fallback", trace)
-        text = _fallback_text(view, trace, lines, data.customer_message)
+        text = _fallback_text(view, trace, lines, data.customer_message, shown)
         return GroundedReply("fallback", text, cards, "fallback", trace)
 
     async def _fallback_without_search(
@@ -660,22 +663,31 @@ class Grounder:
                 display = {
                     v["ref"]: v["displayValue"] for v in result["values"] if v["status"] != "unavailable"
                 }
+                # The first SKU of each product is its card; only the other options (no card of their own)
+                # are listed in the text, so nothing appears twice.
                 lines, cards, carded = [], [], set()
                 for p, vref in rows:
                     variant = data.book.variants.get(vref)
                     price = display.get(f"{vref}.price")
                     if variant is None or price is None:
                         continue
-                    lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
                     if (card := data.cards.get(p["ref"])) and p["ref"] not in carded:
                         carded.add(p["ref"])
                         cards.append(card.model_copy(update=_variant_card(variant, price, None)))
-                if lines:
-                    if any(p.get("variantScope") == "other_options" for p in products):
-                        opening = "את מה שביקשת אין בדגם הזה. אלה האפשרויות שיש לו כרגע:"
                     else:
-                        opening = "לא הצלחתי לנסח תשובה מלאה, אבל אלה הפרטים העדכניים מהחנות:"
-                    text = opening + "\n" + "\n".join(lines)
+                        lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
+                if cards or lines:
+                    bullets = "\n".join(lines)
+                    if any(p.get("variantScope") == "other_options" for p in products):
+                        if not lines:
+                            text = "את מה שביקשת אין בדגם הזה. זה מה שיש לו כרגע."
+                        elif cards:
+                            text = "את מה שביקשת אין בדגם הזה. יש אותו כרגע כמו בכרטיס, וגם:\n" + bullets
+                        else:
+                            text = "את מה שביקשת אין בדגם הזה. אלה האפשרויות שיש לו כרגע:\n" + bullets
+                    else:
+                        opening = "לא הצלחתי לנסח תשובה מלאה, אבל אלה הפרטים העדכניים מהחנות"
+                        text = opening + (":\n" + bullets if lines else ".")
                     return GroundedReply("fallback", text, cards, "fallback", trace)
         return GroundedReply("fallback", _quiet_text(reason), [], "fallback", trace)
 
@@ -752,7 +764,11 @@ def _identity(variant: VariantEntry) -> str:
 
 
 def _fallback_text(
-    view: dict[str, Any], trace: dict[str, Any], lines: list[str], customer_message: str = ""
+    view: dict[str, Any],
+    trace: dict[str, Any],
+    lines: list[str],
+    customer_message: str = "",
+    shown: int | None = None,
 ) -> str:
     """Says what was checked and what was not, each for what it is.
 
@@ -772,16 +788,17 @@ def _fallback_text(
     unsearched = sorted(numbers_in(customer_message) - quoted)
     need_flagged = any("need" in (f.get("code") or "") for f in trace.get("findings", []))
     count = view["coverage"]["eligibleProducts"]
-    one = len(lines) == 1  # the notes speak about the listed products
+    shown = len(lines) if shown is None else shown  # products presented, as cards or as lines
+    one = shown == 1  # the notes speak about the presented products
     # The total that matched and the number shown are different numbers: both are said as what they are.
     # "Found by" what was checked, never "fits": a preference or a described need was not verified.
     by = f" לפי {_quotes(checked)}" if checked else ""
     if count == 1:
         opening = f"זה המוצר שמצאתי{by}:"
-    elif len(lines) >= count:
+    elif shown >= count:
         opening = f"אלה המוצרים שמצאתי{by}:"
     else:
-        opening = f"הנה {len(lines)} מתוך {count} המוצרים שמצאתי{by}:"
+        opening = f"הנה {shown} מתוך {count} המוצרים שמצאתי{by}:"
     notes = []
     if unsearched:
         fit = "הוא לא מתאים" if one else "הם לא מתאימים"
@@ -793,6 +810,8 @@ def _fallback_text(
         notes.append(f"את {_quotes(unverified)} לא אימתתי {'לגביו' if one else 'לגבי כל אחד מהם'}.")
     if not preferences and (view.get("semanticQuery") or need_flagged):
         notes.append("ההתאמה למה שתיארת מבוססת על תיאור המוצרים.")
+    if not lines:  # every product is shown as a card: the opening introduces them, nothing is repeated
+        return " ".join(notes + [opening.removesuffix(":") + "."])
     return " ".join(notes + [opening]) + "\n" + "\n".join(lines)
 
 

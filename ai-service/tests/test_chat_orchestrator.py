@@ -367,7 +367,9 @@ async def test_provider_failure_after_a_verified_search_returns_labelled_structu
     llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
     response = await turn(make(llm, dotnet))
     assert response.reply_kind == "fallback" and response.result_status == "incomplete_search"
-    assert "זה המוצר שמצאתי לפי “סניקרס”" in response.text and "279.90 ₪" in response.text
+    assert "זה המוצר שמצאתי לפי “סניקרס”" in response.text
+    # The product is shown once, as its card with the live price; the text does not repeat its details.
+    assert response.products[0].effective_price == "279.90" and "279.90" not in response.text
     assert "ייתכן שהוא לא מתאים לו" in response.text  # the unsearched part of the request is named
     assert response.verification == "fallback"
     assert response.products[0].product_id == "11"

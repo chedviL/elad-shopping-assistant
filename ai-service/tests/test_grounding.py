@@ -488,4 +488,5 @@ async def test_the_fallback_never_presents_a_structured_match_as_a_fit_to_an_unv
     # The preference is named as a preference that was not filtered by, never as a verified fit.
     assert "את “נוחות ליום עבודה ארוך” לקחתי כהעדפה ולא כדרישה" in reply.text and "מתאים" not in reply.text
     assert "לא המלצות" not in reply.text
-    assert "(שחור, מידה 38) – 659.90 ₪" in reply.text and reply.cards[0].color_name == "שחור"
+    assert reply.cards[0].color_name == "שחור" and reply.cards[0].effective_price == "659.90"
+    assert "659.90" not in reply.text and "•" not in reply.text  # shown as its card, not repeated in the text
