@@ -89,7 +89,7 @@ public sealed partial class ConversationService(
         var cards = PublicCards(reply.Products);
         var replacesList = reply.ReplyKind != "technical_error" && ConversationState.ReplacesList(reply);
         var snapshot = new StoredReply(reply.ReplyKind, reply.Verification, reply.ResultStatus, cards, await ImagesAsync(cards, ct),
-            replacesList ? ListReplace : ListKeep);
+            replacesList ? ListReplace : ListKeep, ValidBlocks(reply, cards));
         var assistant = ConversationMessage.FromAssistant(id, sequence + 1, reply.Text, JsonSerializer.Serialize(snapshot, Json), savedAt);
         var next = reply.ReplyKind == "technical_error" ? state : state.After(reply, assistant.Id);
 
@@ -164,7 +164,37 @@ public sealed partial class ConversationService(
                 ? card with { Image = new ProductImageDto(signer.Sign(image.StorageKey), image.AltText) }
                 : card with { Image = null }).ToList();
         return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, null, reply.Kind, reply.Verification, reply.ResultStatus, products,
-            reply.ListUpdate ?? ListKeep);
+            reply.ListUpdate ?? ListKeep, reply.Blocks);
+    }
+
+    /// <summary>
+    /// The blocks are only a layout of the verified reply, never new content: kept when their text is exactly the reply's
+    /// text and their cards are exactly the public cards, each once and in the same order (so "the second one" is the
+    /// second card on screen). Anything else is dropped and the client shows the text, then the cards.
+    /// </summary>
+    private static List<AnswerBlockDto>? ValidBlocks(AiChatResponse reply, List<ProductCardDto> cards)
+    {
+        if (reply.Blocks is not { Count: > 0 } blocks || cards.Count == 0 || reply.ReplyKind == "technical_error"
+            || reply.Text.Length > ConversationMessage.TextMaxLength)
+            return null;
+        var texts = new List<string>();
+        var shown = new List<(string, string?)>();
+        var result = new List<AnswerBlockDto>();
+        foreach (var block in blocks)
+        {
+            if (block is { Kind: "text", Text: { Length: > 0 } text })
+            {
+                texts.Add(text);
+                result.Add(new AnswerBlockDto("text", text, null, null));
+            }
+            else if (block is { Kind: "product", ProductId: { Length: > 0 } productId })
+            {
+                shown.Add((productId, block.VariantId));
+                result.Add(new AnswerBlockDto("product", null, productId, block.VariantId));
+            }
+            else return null;
+        }
+        return string.Join("\n\n", texts) == reply.Text && shown.SequenceEqual(cards.Select(c => (c.ProductId, c.VariantId))) ? result : null;
     }
 
     private static string Truncate(string text, int max) => text.Length > max ? text[..max] : text;
@@ -175,7 +205,7 @@ public sealed partial class ConversationService(
     /// <summary>The public snapshot stored with an assistant message (what the customer saw).</summary>
     private sealed record StoredReply(
         string Kind, string Verification, string? ResultStatus, List<ProductCardDto> Products, List<CardImage?>? Images = null,
-        string? ListUpdate = null);
+        string? ListUpdate = null, List<AnswerBlockDto>? Blocks = null);
 
     private const string ListReplace = "replace";
     private const string ListKeep = "keep";

@@ -32,6 +32,9 @@ public sealed record AiProductCard(
     string? ColorName,
     string? SizeLabel);
 
+/// <summary>One piece of a verified answer in display order: a paragraph (text) or one card (product id + variant id).</summary>
+public sealed record AiAnswerBlock(string Kind, string? Text, string? ProductId, string? VariantId);
+
 /// <summary>
 /// The fields .NET reads from Python's reply. DisplayedList: "replace" = Products is a newly shown search list and becomes
 /// the reference list; anything else keeps the previous one.
@@ -45,4 +48,5 @@ public sealed record AiChatResponse(
     IReadOnlyList<AiProductCard>? Products,
     string? ResultStatus,
     JsonElement? ActiveSearch,
-    string? DisplayedList = null);
+    string? DisplayedList = null,
+    IReadOnlyList<AiAnswerBlock>? Blocks = null);

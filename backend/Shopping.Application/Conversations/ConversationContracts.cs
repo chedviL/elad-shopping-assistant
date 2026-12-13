@@ -28,11 +28,20 @@ public sealed record ProductCardDto(
 public sealed record ProductImageDto(string? Url, string AltText);
 
 /// <summary>
+/// One piece of an assistant answer, in display order. kind text: a paragraph of <c>text</c> (plain text, never HTML);
+/// kind product: the card in <c>products</c> with this productId + variantId. Guarantees: the text blocks joined with a
+/// blank line ("\n\n") are exactly the message text, and every card appears exactly once, in the order of <c>products</c>.
+/// </summary>
+public sealed record AnswerBlockDto(string Kind, string? Text, string? ProductId, string? VariantId);
+
+/// <summary>
 /// kind: answer | respond | clarify | unsupported | fallback | technical_error.
 /// verification: verified | repaired | not_required | fallback | not_verified (how the text was checked before it was shown).
 /// listUpdate (assistant only): replace = these products became the conversation's active list (the list the customer
 /// refers to with "the second one", in this order); keep = the active list did not change (details of one product, a
 /// thank-you, a clarification, no matches, a technical error). The server's own decision, never inferred from the text.
+/// blocks (assistant only, may be null): the answer as paragraphs interleaved with its cards (opening, card, short
+/// explanation, next card). Null = show the text, then the cards (older messages, fallbacks, replies without cards).
 /// </summary>
 public sealed record MessageDto(
     Guid Id,
@@ -44,7 +53,8 @@ public sealed record MessageDto(
     string? Verification,
     string? ResultStatus,
     IReadOnlyList<ProductCardDto> Products,
-    string? ListUpdate = null);
+    string? ListUpdate = null,
+    IReadOnlyList<AnswerBlockDto>? Blocks = null);
 
 /// <summary>activeListMessageId: the assistant message whose products are the active list now; null = none yet.</summary>
 public sealed record ConversationDto(

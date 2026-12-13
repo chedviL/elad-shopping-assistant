@@ -267,7 +267,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
 
         var turn = JsonDocument.Parse(await (await SendAsync(client, id, "m-1", "נעלי ספורט", Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
         Assert.Equal(["activeListMessageId", "assistantMessage", "conversationId", "userMessage"], Names(turn));
-        string[] message = ["clientMessageId", "createdAt", "id", "kind", "listUpdate", "products", "resultStatus", "role", "text", "verification"];
+        string[] message = ["blocks", "clientMessageId", "createdAt", "id", "kind", "listUpdate", "products", "resultStatus", "role", "text",
+            "verification"];
         Assert.Equal(message, Names(turn.GetProperty("userMessage")));
         Assert.Equal(message, Names(turn.GetProperty("assistantMessage")));
         var card = turn.GetProperty("assistantMessage").GetProperty("products")[0];
@@ -285,6 +286,44 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
 
     private static AiProductCard Card(string productId, string name) =>
         new(productId, $"p-{productId}", name, "sneakers", "199.90", null, "structured_pass", $"v{productId}", $"SKU-{productId}", "לבן", "38");
+
+    [Fact]
+    public async Task Answer_blocks_interleave_text_and_cards_and_are_kept_only_when_they_are_exactly_the_verified_reply()
+    {
+        var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
+        AiAnswerBlock T(string text) => new("text", text, null, null);
+        AiAnswerBlock P(string id) => new("product", null, id, $"v{id}");
+        const string text = "יש שתי אפשרויות.\n\nזו קלה יותר.\n\nוזו חמה יותר.";
+        AiAnswerBlock[] good = [T("יש שתי אפשרויות."), P("2"), T("זו קלה יותר."), P("1"), T("וזו חמה יותר.")];
+        AiChatResponse Reply(params AiAnswerBlock[] blocks) =>
+            new("r", "answer", text, "verified", [Card("2", "שני"), Card("1", "ראשון")], "success", search, "replace", blocks);
+        var replies = new Queue<AiChatResponse>([
+            Reply(good),
+            Reply([T("טקסט אחר"), P("2"), P("1")]),                                    // not the verified text
+            Reply([T("יש שתי אפשרויות."), P("1"), T("זו קלה יותר."), P("2"), T("וזו חמה יותר.")]), // not the cards' order
+            Reply([.. good, P("1")]),                                                   // a card twice
+            Reply([.. good.Take(4), new AiAnswerBlock("html", "<b>x</b>", null, null)]), // unknown kind
+        ]);
+        _ai.Respond = _ => replies.Dequeue();
+        using var client = _factory.CreateClient();
+        var id = await CreateAsync(client, Ct);
+
+        var first = (await (await SendAsync(client, id, "m-1", "נעלי ספורט", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!.AssistantMessage;
+        Assert.Equal(["text", "product", "text", "product", "text"], first.Blocks!.Select(b => b.Kind));
+        Assert.Equal(["2", "1"], first.Blocks!.Where(b => b.Kind == "product").Select(b => b.ProductId));
+        Assert.Equal(first.Products.Select(p => (p.ProductId, p.VariantId)), first.Blocks!.Where(b => b.Kind == "product").Select(b => (b.ProductId!, b.VariantId)));
+        Assert.Equal(first.Text, string.Join("\n\n", first.Blocks!.Where(b => b.Kind == "text").Select(b => b.Text)));
+        for (var n = 2; n <= 5; n++)
+        {
+            var turn = (await (await SendAsync(client, id, $"m-{n}", "עוד", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!.AssistantMessage;
+            Assert.Null(turn.Blocks);              // dropped: the client shows the text, then the cards
+            Assert.Equal(2, turn.Products.Count);  // the cards themselves are unaffected
+        }
+
+        var reloaded = (await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!;
+        Assert.Equal(first.Blocks!.Count, reloaded.Messages.First(m => m.Role == "assistant").Blocks!.Count); // kept with the history
+        Assert.All(reloaded.Messages.Where(m => m.Role == "user"), m => Assert.Null(m.Blocks));
+    }
 
     [Fact]
     public async Task Only_a_new_search_list_replaces_the_products_the_customer_can_refer_to()

@@ -62,7 +62,7 @@ Content-Type: application/json
   "userMessage": {
     "id": "…", "role": "user", "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
     "createdAt": "2026-12-12T17:31:02.114+00:00", "clientMessageId": "c-7d0e2b9a",
-    "kind": null, "verification": null, "resultStatus": null, "products": [], "listUpdate": null
+    "kind": null, "verification": null, "resultStatus": null, "products": [], "listUpdate": null, "blocks": null
   },
   "assistantMessage": {
     "id": "…", "role": "assistant",
@@ -77,7 +77,11 @@ Content-Type: application/json
         "image": { "url": null, "altText": "נעל לבנה" }
       }
     ],
-    "listUpdate": "replace"
+    "listUpdate": "replace",
+    "blocks": [
+      { "kind": "text", "text": "מצאתי זוג אחד במחיר 279.90 ₪.", "productId": null, "variantId": null },
+      { "kind": "product", "text": null, "productId": "7", "variantId": "12" }
+    ]
   },
   "activeListMessageId": "…"
 }
@@ -88,6 +92,15 @@ Content-Type: application/json
 - `activeListMessageId`: ה-`id` של הודעת העוזר שהכרטיסים שלה הם הרשימה הפעילה כרגע, או `null`. זה אותו מצב
   שהשרת משתמש בו כדי לפרש "השני". הלקוח לא מחליט מתי הרשימה מתחלפת ולא מנתח טקסט: הוא מציג את הכרטיסים של
   ההודעה הזו בראש החנות. ‏`technical_error` אף פעם לא מחליף את הרשימה.
+- `blocks` (בהודעות עוזר בלבד, יכול להיות `null`): התשובה המאומתת כרצף של פסקאות וכרטיסים, לפי סדר התצוגה.
+  ‏`kind: "text"` הוא פסקה של טקסט פשוט, אף פעם לא HTML. ‏`kind: "product"` הוא הכרטיס מתוך `products` עם אותם
+  `productId` ו-`variantId`. הקישור הוא לפי מזהים, לא לפי שם. כל כרטיס מופיע לפני הפסקה הראשונה שמדברת עליו:
+  פתיח, כרטיס, הסבר קצר, הכרטיס הבא.
+  - **הבטחות השרת:** ‏.NET בודק אותן לפני השמירה, ואם אחת מהן לא מתקיימת הוא שומר `null`:
+    - בלוקי ה-text, מחוברים ב-`"\n\n"`, שווים בדיוק ל-`text`;
+    - כל כרטיס מ-`products` מופיע פעם אחת בדיוק, ובאותו סדר. לכן "השני" הוא הכרטיס השני גם על המסך.
+  - **מתי `null`:** בהודעות לקוח, בתשובות גיבוי, בתשובות בלי כרטיסים ובהודעות שנשמרו לפני ההרחבה. במקרים
+    האלה הלקוח מציג את הטקסט ואחריו את הכרטיסים, כמו קודם.
 
 ### `Conversation`
 
