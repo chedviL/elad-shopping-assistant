@@ -27,7 +27,7 @@ from app.chat import contract
 from app.chat.audit import AUDIT_PROMPT_VERSION, AUDIT_SCHEMA, AUDIT_SYSTEM
 from app.chat.catalog import CatalogContext, CatalogSchemaCache
 from app.chat.costs import llm_cost_usd
-from app.chat.draft import DRAFT_SCHEMA
+from app.chat.draft import DRAFT_SCHEMA, parse_draft
 from app.chat.facts import FactBook
 from app.chat.grounding import FALLBACK_TEXT, Grounder, GroundingInput  # noqa: F401 - re-exported
 from app.chat.projection import RefBook, project_products, project_search, tool_error
@@ -49,6 +49,16 @@ from app.search.semantic import search_with_semantics
 
 CONTRACT_VERSION = "1.0"
 _MIN_TIME_FOR_LLM_CALL = 1.0  # seconds; no model call is started with less time left
+# A reply about products written before any tool ran in this turn has no store data behind it (deployed log:
+# "fallback:answer_without_tool_result" after a no-match turn, tools=none). The model gets one correction;
+# after a tool error it already got a typed error to repair, so this applies only when no tool was called.
+_NO_TOOL_RESULT_NOTE = (
+    'Your reply has action "answer", but no tool ran in this turn, so it has no store data. '
+    "Facts from earlier turns are not current. Call the right tool now: search_products for a new request, "
+    "refine_search to change the active search, get_products about a shown product. "
+    "If no store data is needed, reply with action "
+    '"clarify" or "respond" instead.'
+)
 _FINALIZE_RESERVE = 1.5  # seconds kept for the live .NET recheck after the audit (spec §18.2 final reserve)
 
 TECHNICAL_TEXT = "מצטער, יש כרגע תקלה טכנית ולא הצלחתי לבדוק את הקטלוג. אפשר לנסות שוב בעוד רגע."
@@ -182,6 +192,8 @@ class ChatOrchestrator:
         guard = CallGuard(self._s.max_llm_calls, self._s.max_tool_calls)
         turn.guard = guard
         tool_results: list[ToolResult] | None = None
+        note: str | None = None
+        corrected = False
         rounds = 0
         while True:
             if turn.remaining() < _MIN_TIME_FOR_LLM_CALL:
@@ -190,13 +202,20 @@ class ChatOrchestrator:
                 guard.before_llm_call()
             except BudgetExceededError:
                 return await self._fallback(turn, "llm_budget")
-            turn_out = await self._call_llm(turn, conversation, tool_results, len(turn.trace.llm_calls) + 1)
+            turn_out = await self._call_llm(
+                turn, conversation, tool_results, len(turn.trace.llm_calls) + 1, note=note
+            )
+            note = None
             if turn_out is None:  # provider failure or timeout (already traced)
                 if not turn.search_ran and len(turn.trace.llm_calls) == 1:
                     raise _Terminal(turn.trace.llm_calls[-1].outcome.replace("error:", "llm_"))
                 return await self._fallback(turn, "llm_failed_after_tool")
 
             if not turn_out.tool_calls:
+                if not corrected and not turn.trace.tool_calls and _is_product_answer(turn_out.text):
+                    corrected, note, tool_results = True, _NO_TOOL_RESULT_NOTE, None
+                    turn.trace.corrections.append("answer_without_tool_result")
+                    continue
                 turn.trace.stop_reason = "final"
                 return await self._ground(turn, turn_out.text)
 
@@ -219,11 +238,20 @@ class ChatOrchestrator:
                     continue
                 tool_results.append(ToolResult(call=call, response=await self._execute(turn, call)))
 
-    async def _call_llm(self, turn: _Turn, conversation: Any, results: list[ToolResult] | None, index: int):
+    async def _call_llm(
+        self,
+        turn: _Turn,
+        conversation: Any,
+        results: list[ToolResult] | None,
+        index: int,
+        *,
+        note: str | None = None,
+    ):
         started = time.perf_counter()
+        extra = {"note": note} if note else {}
         try:
             out: LlmTurn = await self._bounded(
-                conversation.next(results, allow_tools=_may_call_again(results)),
+                conversation.next(results, allow_tools=_may_call_again(results), **extra),
                 self._s.chat_llm_timeout_seconds,
                 turn.deadline,
             )
@@ -666,3 +694,9 @@ def _displayed_list(turn: "_Turn | None") -> str:
         return "keep"
     shown_from_search = [c for c in turn.cards if c.ref and c.ref.split(".")[0] in turn.search_refs]
     return "replace" if shown_from_search else "keep"
+
+
+def _is_product_answer(text: str | None) -> bool:
+    """A parsed draft that answers with store data (action "answer"). Anything else is grounded as it is."""
+    draft, _ = parse_draft(text)
+    return draft is not None and draft.action == "answer"

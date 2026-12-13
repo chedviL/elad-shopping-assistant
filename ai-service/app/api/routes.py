@@ -57,7 +57,8 @@ async def chat(body: ChatRequest, request: Request, cid: str = Depends(correlati
     # One structured summary line per turn; never the user's message or the model's answer.
     trace = result.trace
     logger.info(
-        "chat.turn correlation=%s llm=%s/%s kind=%s verification=%s stop=%s llm_calls=%s tools=%s "
+        "chat.turn correlation=%s llm=%s/%s kind=%s verification=%s stop=%s corrections=%s llm_calls=%s "
+        "tools=%s "
         "grounding_ms=%s finalize_ms=%s tokens_in=%s tokens_out=%s cache_read=%s total_ms=%.0f cost_usd=%s",
         cid,
         trace.llm_provider,
@@ -65,6 +66,7 @@ async def chat(body: ChatRequest, request: Request, cid: str = Depends(correlati
         result.reply_kind,
         result.verification,
         trace.stop_reason,
+        ",".join(trace.corrections) or "none",
         ",".join(f"{c.outcome}:{c.duration_ms:.0f}" for c in trace.llm_calls) or "none",
         ",".join(
             f"{t.name}:{t.status}:{t.result_status or '-'}"

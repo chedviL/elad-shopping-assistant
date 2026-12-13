@@ -128,8 +128,14 @@ class AnthropicConversation:
         self._messages: list[dict[str, Any]] = [{"role": "user", "content": user_message}]
 
     async def next(
-        self, tool_results: list[ToolResult] | None = None, *, allow_tools: bool = True
+        self,
+        tool_results: list[ToolResult] | None = None,
+        *,
+        allow_tools: bool = True,
+        note: str | None = None,
     ) -> LlmTurn:
+        if note:
+            self._messages.append({"role": "user", "content": note})
         if tool_results:
             self._messages.append(
                 {

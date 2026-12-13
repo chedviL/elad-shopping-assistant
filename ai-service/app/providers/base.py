@@ -70,11 +70,16 @@ class LlmConversation(Protocol):
     thought signatures) internally; the orchestrator owns the loop and the budget."""
 
     async def next(
-        self, tool_results: list[ToolResult] | None = None, *, allow_tools: bool = True
+        self,
+        tool_results: list[ToolResult] | None = None,
+        *,
+        allow_tools: bool = True,
+        note: str | None = None,
     ) -> LlmTurn:
         """`allow_tools=False`: this call must answer (the tools stay declared because the history refers to
         them, but the provider is told not to call one). Code decides this, e.g. after a successful
-        tool result."""
+        tool result. `note`: a short correction from the code, sent as the next user message (for example
+        "you answered without a tool result")."""
         ...
 
 

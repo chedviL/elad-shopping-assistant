@@ -108,6 +108,7 @@ class TurnTrace(_Camel):
     cost_usd: float | None = None
     finalize_ms: list[float] = Field(default_factory=list)  # live .NET rechecks of the answer
     stop_reason: str | None = None  # why the loop ended (final, budget, deadline, provider_error, ...)
+    corrections: list[str] = Field(default_factory=list)  # code corrections sent to the model this turn
     audit_prompt_version: str | None = None
     # Draft, deterministic/live/audit findings, removed paragraphs and the route
     # (spec §17.5 verificationReport).

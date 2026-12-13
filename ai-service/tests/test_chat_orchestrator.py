@@ -146,7 +146,7 @@ class Auditor:
     def __init__(self, llm: "ScriptedLlm", message: str) -> None:
         self.llm, self.message = llm, message
 
-    async def next(self, tool_results=None, *, allow_tools: bool = True) -> LlmTurn:
+    async def next(self, tool_results=None, *, allow_tools: bool = True, note: str | None = None) -> LlmTurn:
         self.llm.audit_messages.append(self.message)
         if self.llm.audits:
             item = self.llm.audits.pop(0)
@@ -169,6 +169,7 @@ class ScriptedLlm:
         self.audits = list(audits or [])
         self.audit_messages: list[str] = []
         self.received: list[list[ToolResult] | None] = []
+        self.notes: list[str | None] = []
         self.started: dict | None = None
 
     def start(self, *, system: str, user_message: str, tools, response_schema=None):
@@ -177,8 +178,9 @@ class ScriptedLlm:
         self.started = {"system": system, "user": user_message, "tools": [t.name for t in tools]}
         return self
 
-    async def next(self, tool_results=None, *, allow_tools: bool = True) -> LlmTurn:
+    async def next(self, tool_results=None, *, allow_tools: bool = True, note: str | None = None) -> LlmTurn:
         self.received.append(tool_results)
+        self.notes.append(note)
         item = self.script.pop(0)
         if isinstance(item, Exception):
             raise item
@@ -320,7 +322,9 @@ async def test_business_validation_error_from_dotnet_goes_back_to_the_model_with
 
 async def test_contradictory_conditions_end_in_a_natural_question_not_an_error() -> None:
     """Product decision S3: the internal 422 stays; the customer gets the model's plain explanation."""
-    rejected = DotnetToolError("422", 422, "contradiction", "search.branches[0]", "color eq black and eq white")
+    rejected = DotnetToolError(
+        "422", 422, "contradiction", "search.branches[0]", "color eq black and eq white"
+    )
     dotnet = StubDotnet(search=[rejected])
     question = "ביקשת גם שחור וגם לבן לאותו פריט. איזה מהם להשאיר?"
     llm = ScriptedLlm(call("search_products", SEARCH_ARGS), final(respond(question, action="clarify")))
@@ -381,7 +385,39 @@ async def test_fallback_never_shows_products_when_a_text_requirement_is_pending(
 
 async def test_a_reply_outside_the_frame_is_never_shown_as_an_answer() -> None:
     response = await turn(make(ScriptedLlm(final("סתם טקסט חופשי")), StubDotnet()))
-    assert response.reply_kind == "fallback" and response.trace.stop_reason == "fallback:invalid_draft:not_json"
+    assert (
+        response.reply_kind == "fallback" and response.trace.stop_reason == "fallback:invalid_draft:not_json"
+    )
+
+
+async def test_a_product_answer_written_without_any_tool_result_gets_one_correction_then_uses_the_tool() -> (
+    None
+):
+    """Deployed finding: after a no-match turn the model answered about products without calling a tool."""
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(final(), call("search_products", SEARCH_ARGS), final())
+    response = await turn(make(llm, dotnet))
+    assert llm.notes[0] is None and llm.notes[1] and "tool" in llm.notes[1]  # the correction, sent once
+    assert llm.received[1] is None  # the note is a new user message, not a fake tool result
+    assert response.reply_kind == "answer" and response.verification == "verified"
+    assert (
+        response.trace.corrections == ["answer_without_tool_result"] and response.trace.stop_reason == "final"
+    )
+
+
+async def test_a_second_product_answer_without_a_tool_still_ends_in_the_safe_fallback() -> None:
+    llm = ScriptedLlm(final(), final())
+    response = await turn(make(llm, StubDotnet()))
+    assert [n is not None for n in llm.notes] == [False, True]  # corrected once, never looped
+    assert response.reply_kind != "answer" and response.products == []
+    assert "answer_without_tool_result" in response.trace.stop_reason
+
+
+@pytest.mark.parametrize("action", ["respond", "clarify"])
+async def test_a_reply_that_states_no_store_facts_is_not_corrected(action: str) -> None:
+    llm = ScriptedLlm(final(respond("באיזו מידה?", action=action)))
+    response = await turn(make(llm, StubDotnet()), "מעיל")
+    assert llm.notes == [None] and response.trace.corrections == []
 
 
 async def test_empty_turn_from_the_provider_is_a_fallback() -> None:
@@ -526,7 +562,9 @@ async def test_after_a_successful_result_the_model_must_answer_and_after_an_erro
             super().__init__(*script)
             self.allow: list[bool] = []
 
-        async def next(self, tool_results=None, *, allow_tools: bool = True) -> LlmTurn:
+        async def next(
+            self, tool_results=None, *, allow_tools: bool = True, note: str | None = None
+        ) -> LlmTurn:
             self.allow.append(allow_tools)
             return await super().next(tool_results)
 
@@ -548,9 +586,7 @@ async def test_earlier_customer_messages_go_to_dotnet_as_context_for_the_source_
     recent = [RecentMessage(role="user", text="סניקרס עד 300", message_id="m1"),
               RecentMessage(role="assistant", text="בצבע לבן או לבנות?")]  # fmt: skip
     await turn(make(llm, dotnet), "התכוונתי לצבע לבן", recent_messages=recent)
-    assert sent_to(dotnet)["contextMessages"] == [
-        {"messageId": "m1", "text": "סניקרס עד 300"}
-    ]  # user only
+    assert sent_to(dotnet)["contextMessages"] == [{"messageId": "m1", "text": "סניקרס עד 300"}]  # user only
 
 
 async def test_a_technical_tool_failure_is_traced() -> None:
