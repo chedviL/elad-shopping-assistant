@@ -27,12 +27,16 @@ $aiImage = "$($Gcp.Registry)/$($Gcp.AiService):$tag"
 
 if (-not $SkipBuild) {
     Write-Host "== Build $apiImage"
-    & $guard -TimeoutSeconds 1800 -MinAvailableMB 500 -WorkingDirectory $root -LogName deploy-api-build -FilePath docker `
-        -Arguments "build -f backend/Dockerfile --build-arg INCLUDE_LOCAL_CA=true -t $apiImage ."
-    if ($LASTEXITCODE -ne 0) { throw "API image build failed ($LASTEXITCODE)." }
+    # One stage at a time (BuildKit would run the Angular and .NET stages in parallel: too much memory on a small
+    # machine); each later step reuses the cached stages.
+    foreach ($target in @('web', 'build', 'runtime')) {
+        & $guard -TimeoutSeconds 1800 -WorkingDirectory $root -LogName "deploy-api-$target" -FilePath docker `
+            -Arguments "build -f backend/Dockerfile --build-arg INCLUDE_LOCAL_CA=true --target $target -t $apiImage ."
+        if ($LASTEXITCODE -ne 0) { throw "API image build failed at stage $target ($LASTEXITCODE)." }
+    }
 
     Write-Host "== Build $aiImage"
-    & $guard -TimeoutSeconds 1200 -MinAvailableMB 500 -WorkingDirectory $root -LogName deploy-ai-build -FilePath docker `
+    & $guard -TimeoutSeconds 1200 -WorkingDirectory $root -LogName deploy-ai-build -FilePath docker `
         -Arguments "build -f ai-service/Dockerfile --build-arg INCLUDE_LOCAL_CA=true --build-arg RUNTIME_LOCAL_CA=false -t $aiImage ."
     if ($LASTEXITCODE -ne 0) { throw "AI image build failed ($LASTEXITCODE)." }
 
