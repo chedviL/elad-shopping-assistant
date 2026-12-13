@@ -211,12 +211,37 @@ async def test_a_non_blocking_audit_point_does_not_change_the_answer() -> None:
     assert [f["source"] for f in reply.trace["findings"]] == ["audit-minor"]
 
 
-async def test_conversation_without_store_facts_needs_no_audit_but_store_facts_without_a_tool_do() -> None:
+async def test_only_a_code_template_skips_the_audit_and_its_text_is_the_stores_not_the_models() -> None:
+    """Evaluation after G6: no keyword list decides what is safe. A conversational kind gets fixed store text."""
     audit = Auditor()
-    thanks = _draft("בשמחה! אם תרצי עוד משהו, אני כאן.", recs=[], action="respond")
+    thanks = _draft("בשמחה! והמשלוח אצלנו חינם.", recs=[], action="respond") | {"conversational": "thanks"}
     reply = await Grounder(audit, Live()).ground(_input(thanks, tool=False))
-    assert reply.verification == "not_required" and audit.messages == []
+    assert reply.verification == "not_required" and audit.messages == [] and reply.trace["template"] == "thanks"
+    assert reply.text == "בשמחה! אם תרצו לחפש עוד משהו, אני כאן." and "משלוח" not in reply.text
 
+    refusal = _draft("לא אוכל לעזור בזה.", recs=[], action="unsupported") | {"conversational": "out_of_scope"}
+    reply = await Grounder(audit, Live()).ground(_input(refusal, tool=False))
+    assert reply.action == "unsupported" and reply.verification == "not_required" and audit.messages == []
+
+
+async def test_free_conversational_text_is_audited_even_without_any_store_word() -> None:
+    audit = Auditor()
+    free = _draft("בשמחה! כל הפריטים שלנו נתפרים בעבודת יד.", recs=[], action="respond")
+    reply = await Grounder(audit, Live()).ground(_input(free, tool=False))
+    assert len(audit.messages) == 1 and reply.verification == "verified"
+
+
+async def test_a_template_kind_on_a_turn_that_is_not_pure_conversation_is_ignored_and_audited() -> None:
+    audit = Auditor()
+    mismatched = _draft("שלום! אגב, יש לנו מבצע.", recs=[], action="unsupported") | {"conversational": "greeting"}
+    reply = await Grounder(audit, Live()).ground(_input(mismatched, tool=False))
+    assert len(audit.messages) == 1 and reply.trace["templateIgnored"] == "greeting"
+    after_search = _draft(OPEN, PRICE1, claims=[PRICE1_CLAIM]) | {"conversational": "thanks"}
+    reply = await Grounder(audit, Live()).ground(_input(after_search))
+    assert len(audit.messages) == 2 and "329.90 ₪" in reply.text
+
+
+async def test_store_facts_without_a_tool_are_audited() -> None:
     sizes = _draft("המידות אצלנו מגיעות עד 46.", recs=[], action="respond")
     audit = Auditor({"s1": (True, True)})
     reply = await Grounder(audit, Live()).ground(_input(sizes, tool=False))
@@ -324,6 +349,27 @@ async def test_deleting_a_product_paragraph_under_a_count_falls_back() -> None:
     assert reply.verification == "fallback" and reply.trace["fallbackReason"] == "count_after_removal"
 
 
+async def test_deleting_a_product_paragraph_under_the_eligible_count_placeholder_keeps_the_answer() -> None:
+    """Evaluation after G6: {{count.eligible}} is the search's count, true after a removal; checked on the draft."""
+    draft = {"action": "answer",
+             "recommendations": [{"product": "c1", "variant": "c1.v1"}, {"product": "c2", "variant": "c2.v1"}],
+             "segments": [{"id": "s1", "text": "מצאתי {{count.eligible}} אפשרויות.", "products": []},
+                          {"id": "s2", "text": f"{SHORT}: נוחות לכל היום, {{{{c1.v1.price}}}}.", "products": ["c1"]},
+                          {"id": "s3", "text": f"{LONG}: עור, {{{{c2.v1.price}}}}.", "products": ["c2"]}],
+             "claims": []}  # fmt: skip
+    reply = await Grounder(Auditor({"s2": (True, True)}), Live()).ground(_names_input(draft))
+    assert reply.verification == "repaired" and [c.ref for c in reply.cards] == ["c2"]
+
+
+async def test_a_claim_citing_the_product_category_as_evidence_is_not_an_unknown_ref() -> None:
+    """Evaluation after G6: c1.category is in every projected product, yet was flagged unknown_ref (7 of 8)."""
+    fit = _claim("s2", "מעיל גשם", "subjective_judgment", ["c1"], [])
+    fit["evidence"] = ["c1.category", "c1.name"]
+    reply = await Grounder(Auditor(), Live()).ground(_input(_draft(OPEN, PRICE1, claims=[PRICE1_CLAIM, fit])))
+    assert not any(f["code"] == "unknown_ref" for f in reply.trace["findings"])
+    assert reply.verification == "verified"
+
+
 async def test_an_ineligible_product_is_traced_to_its_paragraph_by_ref_not_by_name() -> None:
     """Review C2: the long-named paragraph was flagged for the short-named product (name containment)."""
     draft = {"action": "answer",
@@ -405,5 +451,7 @@ async def test_the_fallback_never_presents_a_structured_match_as_a_fit_to_an_unv
         _custom(_draft("מצאתי.", recs=[]), candidates, preferences=[preference])
     )
     assert reply.verification == "fallback" and "מתאימים." not in reply.text
-    assert "לא הצלחתי לאמת שהם מתאימים גם ל“נוחות ליום עבודה ארוך”" in reply.text
+    # The preference is named as a preference that was not filtered by, never as a verified fit.
+    assert "לא סיננתי לפי “נוחות ליום עבודה ארוך”, כי זו העדפה ולא תנאי" in reply.text
+    assert "לא המלצות" not in reply.text
     assert "(שחור, מידה 38) – 659.90 ₪" in reply.text and reply.cards[0].color_name == "שחור"

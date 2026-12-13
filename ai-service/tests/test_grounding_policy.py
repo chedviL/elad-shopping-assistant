@@ -61,6 +61,21 @@ async def test_a_price_typed_without_a_currency_sign_is_caught() -> None:
         assert _codes(await _ground(_draft(OPEN, text))) & {"raw_price", "raw_commercial_number"}, text
 
 
+async def test_a_hedged_price_without_a_currency_sign_is_caught() -> None:
+    """Evaluation after G6: "עולה בערך 280" bypassed the check (the hedge word stood between price and number)."""
+    for text in ("מעיל גשם אפור עולה בערך 280.", "מעיל גשם אפור עולה כ-280.", "המחיר שלו בסביבות 280 בלבד.",
+                 "מעיל גשם אפור במחיר של קצת פחות מ-300.", "הוא יעלה לך רק 280."):  # fmt: skip
+        assert "raw_price" in _codes(await _ground(_draft(OPEN, text))), text
+
+
+async def test_sizes_and_the_customers_numbers_are_not_mistaken_for_hedged_prices() -> None:
+    for text, customer in (("מעיל גשם אפור מגיע במידות 38 עד 44, " + PRICE1, "מעיל גשם במידה 40"),
+                           ("בתקציב של עד 300 שביקשת, " + PRICE1, "מעיל גשם עד 300"),
+                           ("מעיל גשם אפור עולה פחות מ-300 שהגדרת: " + PRICE1, "מעיל גשם עד 300"),
+                           ("מעיל גשם אפור באורך של בערך 90 ס\"מ, " + PRICE1, "מעיל גשם")):  # fmt: skip
+        assert "raw_price" not in _codes(await _ground(_draft(OPEN, text), customer=customer)), text
+
+
 async def test_product_counts_must_match_the_result_in_digits_and_in_words() -> None:
     for text in ("מצאתי 7 אפשרויות.", "מצאתי שבע אפשרויות.", "יש שלושה דגמים שמתאימים."):
         assert "raw_count" in _codes(await _ground(_draft(text, PRICE1))), text
@@ -125,7 +140,15 @@ async def test_the_fallback_list_flags_a_number_the_search_did_not_use() -> None
     """RESILIENCE-022: a price limit that never reached the search must not be called a match."""
     data = _with_customer(_input(None), "מעיל גשם עד 1 שקל")
     reply = await Grounder(Auditor(), Live()).fallback(data, {}, "answer_removed")
-    assert reply.cards and "לא נבדק בחיפוש" in reply.text and "לא המלצות" in reply.text
+    assert reply.cards and "לא נבדק בחיפוש" in reply.text and "ייתכן שהם לא מתאימים לו" in reply.text
+
+
+async def test_a_fallback_list_that_passed_every_checked_condition_is_not_called_unverified() -> None:
+    """Evaluation after-G6 (homework REG r3): every hard condition was structured and live-checked, yet the
+    text said "לא הצלחתי לאמת... ולכן אלה לא המלצות". The products meet the conditions, and the text says so."""
+    reply = await Grounder(Auditor(), Live()).fallback(_input(None), {}, "answer_removed")
+    assert reply.cards and "שעומד" in reply.text and "בכל התנאים שבדקתי" in reply.text
+    assert "לא המלצות" not in reply.text and "לא הצלחתי לאמת" not in reply.text
 
 
 def test_fixture_sanity() -> None:

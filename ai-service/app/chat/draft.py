@@ -25,6 +25,9 @@ ClaimKind = Literal[
 ]
 ClaimOp = Literal["none", "value", "eq", "neq", "lt", "lte", "gt", "gte"]
 ClaimScope = Literal["explicit_items", "displayed_items", "all_eligible", "entire_catalog"]
+# A reply the code writes itself (fixed text, no store facts): the only conversational route that skips the
+# audit.
+Conversational = Literal["none", "greeting", "thanks", "capabilities", "out_of_scope"]
 
 MAX_SEGMENTS = 8
 MAX_CLAIMS = 20
@@ -43,6 +46,14 @@ DRAFT_SCHEMA: dict = {
             "enum": ["answer", "clarify", "respond", "unsupported"],
             "description": "answer = after a tool result; clarify = one question, no tool; "
             "respond = greeting, thanks or what you can do; unsupported = a request the store cannot handle.",
+        },
+        "conversational": {
+            "type": "string",
+            "enum": ["none", "greeting", "thanks", "capabilities", "out_of_scope"],
+            "description": "Set only when the whole reply is a plain greeting, a thank-you answer, what you "
+            "can do, or a polite refusal of a request outside shopping: the store then sends its own fixed "
+            "text. "
+            '"none" for anything else (any answer, question, explanation or fact).',
         },
         "recommendations": {
             "type": "array",
@@ -105,7 +116,7 @@ DRAFT_SCHEMA: dict = {
             },
         },
     },
-    "required": ["action", "recommendations", "segments", "claims"],
+    "required": ["action", "conversational", "recommendations", "segments", "claims"],
     "additionalProperties": False,
 }
 
@@ -140,6 +151,7 @@ class Claim(_Strict):
 
 class Draft(_Strict):
     action: DraftAction
+    conversational: Conversational = "none"
     recommendations: list[Recommendation] = Field(default_factory=list, max_length=5)
     segments: list[Segment] = Field(max_length=MAX_SEGMENTS)
     claims: list[Claim] = Field(default_factory=list, max_length=MAX_CLAIMS)
