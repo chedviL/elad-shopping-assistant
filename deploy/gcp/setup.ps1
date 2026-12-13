@@ -20,7 +20,7 @@ foreach ($sa in $Gcp.ApiSa, $Gcp.AiSa) {
     Invoke-Gcloud iam service-accounts add-iam-policy-binding $sa "--member=serviceAccount:$($Gcp.BuildSa)" --role=roles/iam.serviceAccountUser --condition=None --format=none | Out-Null
 }
 # ...and pull the seed image from this repository only.
-Invoke-Gcloud artifacts repositories add-iam-policy-binding $Gcp.Repo "--location=$($Gcp.Region)" "--member=serviceAccount:$($Gcp.BuildSa)" --role=roles/artifactregistry.reader --format=none | Out-Null
+Invoke-Gcloud artifacts repositories add-iam-policy-binding $Gcp.Repo "--location=$($Gcp.Region)" "--member=serviceAccount:$($Gcp.BuildSa)" --role=roles/artifactregistry.writer --format=none | Out-Null   # Cloud Build builds and pushes the service images
 # API: Cloud SQL client (project-level role, already granted); signs image URLs as itself (docs/IMAGES.md).
 Invoke-Gcloud projects add-iam-policy-binding $Gcp.Project "--member=serviceAccount:$($Gcp.ApiSa)" --role=roles/cloudsql.client --condition=None --format=none | Out-Null
 Invoke-Gcloud iam service-accounts add-iam-policy-binding $Gcp.ApiSa "--member=serviceAccount:$($Gcp.ApiSa)" --role=roles/iam.serviceAccountTokenCreator --condition=None --format=none | Out-Null

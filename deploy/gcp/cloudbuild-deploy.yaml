@@ -1,7 +1,24 @@
-# Deploys both Cloud Run services from images already in Artifact Registry (no source upload). Runs as shopping-build.
+# Builds both images from one commit (unpacked from the source image), pushes them and deploys both Cloud Run services.
+# Runs as shopping-build (no Cloud Storage source upload: deploy.ps1 explains why).
 # shopping-ai is private (only shopping-api may invoke it); shopping-api is public and serves the store and the API.
 # Service-to-service calls use Google ID tokens both ways; secrets come from Secret Manager, never from env literals.
 steps:
+  - id: unpack-source
+    name: ${_SOURCE_IMAGE}
+  - id: build-api
+    name: gcr.io/cloud-builders/docker:24.0.9
+    env: [DOCKER_BUILDKIT=1]
+    args: [build, -f, backend/Dockerfile, --label, "org.opencontainers.image.revision=${_COMMIT}",
+           -t, "${_REGISTRY}/${_API_SERVICE}:${_TAG}", .]
+  - id: build-ai
+    name: gcr.io/cloud-builders/docker:24.0.9
+    env: [DOCKER_BUILDKIT=1]
+    args: [build, -f, ai-service/Dockerfile, --label, "org.opencontainers.image.revision=${_COMMIT}",
+           -t, "${_REGISTRY}/${_AI_SERVICE}:${_TAG}", .]
+  - id: push
+    name: gcr.io/cloud-builders/docker:24.0.9
+    entrypoint: sh
+    args: [-c, "docker push -q ${_REGISTRY}/${_API_SERVICE}:${_TAG} && docker push -q ${_REGISTRY}/${_AI_SERVICE}:${_TAG}"]
   - id: deploy-ai
     name: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.0-slim
     entrypoint: gcloud
@@ -9,7 +26,7 @@ steps:
       - run
       - deploy
       - ${_AI_SERVICE}
-      - --image=${_AI_IMAGE}
+      - --image=${_REGISTRY}/${_AI_SERVICE}:${_TAG}
       - --region=${_REGION}
       - --service-account=${_AI_SA}
       - --no-allow-unauthenticated
@@ -35,7 +52,7 @@ steps:
       - run
       - deploy
       - ${_API_SERVICE}
-      - --image=${_API_IMAGE}
+      - --image=${_REGISTRY}/${_API_SERVICE}:${_TAG}
       - --region=${_REGION}
       - --service-account=${_API_SA}
       - --allow-unauthenticated
@@ -65,4 +82,4 @@ steps:
         test "$$ready" = 200 && test "$$store" = 200 && test "$$cats" = 200 && test "$$internal" = 401 && test "$$ai" = 403
 options:
   logging: CLOUD_LOGGING_ONLY
-timeout: 1200s
+timeout: 2400s
