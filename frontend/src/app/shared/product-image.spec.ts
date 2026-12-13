@@ -37,4 +37,22 @@ describe('ProductImage', () => {
     fixture.detectChanges();
     expect(el().querySelector('img')).not.toBeNull();
   });
+
+  it('stays visible when the same photo arrives again as a new object (e.g. the list is re-set after a cancel)', () => {
+    fixture.componentRef.setInput('image', { url: 'https://img.test/b.webp', altText: 'נעל' });
+    fixture.detectChanges();
+    el().querySelector('img')!.dispatchEvent(new Event('load'));
+    fixture.detectChanges();
+    expect(el().querySelector('img')!.classList).toContain('is-loaded');
+
+    // Same URL, new object: the browser fires no new load event, so the photo must not be hidden again.
+    fixture.componentRef.setInput('image', { url: 'https://img.test/b.webp', altText: 'נעל' });
+    fixture.detectChanges();
+    expect(el().querySelector('img')!.classList).toContain('is-loaded');
+
+    // A different URL fades in again once it has loaded.
+    fixture.componentRef.setInput('image', { url: 'https://img.test/c.webp', altText: 'נעל' });
+    fixture.detectChanges();
+    expect(el().querySelector('img')!.classList).not.toContain('is-loaded');
+  });
 });

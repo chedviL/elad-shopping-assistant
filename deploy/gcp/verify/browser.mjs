@@ -19,10 +19,12 @@ const shot = async (p, name) => {
   await p.screenshot({ path: `${out}/${name}.png` });
   const imgs = await p.$$eval('img', (els) => els
     .filter((e) => e.src.includes('storage.googleapis.com') && e.getBoundingClientRect().top < innerHeight && e.complete)
-    .map((e) => e.naturalWidth));
-  const broken = imgs.filter((w) => w === 0).length;
+    .map((e) => ({ width: e.naturalWidth, opacity: getComputedStyle(e).opacity })));
+  const broken = imgs.filter((i) => i.width === 0).length;
+  const hidden = imgs.filter((i) => i.width > 0 && i.opacity === '0').length; // loaded but never faded in
   if (broken) problems.push(`${name}: ${broken} visible product images failed to load`);
-  log(`shot ${name} (visible product images: ${imgs.length}, broken: ${broken})`);
+  if (hidden) problems.push(`${name}: ${hidden} loaded product images stayed invisible`);
+  log(`shot ${name} (visible product images: ${imgs.length}, broken: ${broken}, invisible: ${hidden})`);
 };
 const answers = (p) => p.$$eval('.msg--assistant', (e) => e.length);
 const ask = async (p, text) => {

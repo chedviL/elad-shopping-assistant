@@ -55,9 +55,11 @@ export class ProductImage {
   protected readonly alt = computed(() => this.image()?.altText || this.fallbackAlt());
 
   constructor() {
-    // A new URL (e.g. after a refresh) gets a fresh chance to load.
+    // A new URL (e.g. after a refresh) fades in again once it loads. Keyed on the URL string, not the input object:
+    // the same photo arriving as a new object (the list re-set after a cancel or a reload) fires no new load event,
+    // so resetting then would leave it invisible.
     effect(() => {
-      this.image();
+      this.src();
       this.loaded.set(false);
     });
   }
