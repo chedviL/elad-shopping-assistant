@@ -1,0 +1,71 @@
+import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
+
+import { ImageRef } from '../core/api/catalog.models';
+
+/**
+ * A catalog photo in a fixed 4:5 frame (space reserved before it loads, never stretched, never cropped: the product
+ * photos already have a 4:5 studio background). No URL, or a URL that fails, shows a quiet placeholder tinted with the
+ * SKU's real color — never a photo of another color or another product. A failed URL is reported once (it may be an
+ * expired signed URL) so the owner can fetch fresh data.
+ */
+@Component({
+  selector: 'app-product-image',
+  template: `
+    @if (src(); as url) {
+      <img
+        [src]="url"
+        [alt]="alt()"
+        [attr.loading]="priority() ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="priority() ? 'high' : null"
+        decoding="async"
+        width="1200"
+        height="1500"
+        [class.is-loaded]="loaded()"
+        (load)="loaded.set(true)"
+        (error)="failed()"
+      />
+    } @else {
+      <div class="pimg__placeholder" role="img" [attr.aria-label]="alt() || 'אין תמונה זמינה'">
+        <span class="pimg__swatch" [style.background]="hex() || null" aria-hidden="true"></span>
+        @if (caption()) {
+          <span class="pimg__caption" aria-hidden="true">{{ caption() }}</span>
+        }
+      </div>
+    }
+  `,
+  host: { class: 'pimg', '[class.pimg--plain]': '!src()', '[style.--tint]': 'hex()' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ProductImage {
+  readonly image = input<ImageRef | null>(null);
+  /** The SKU's color, for the placeholder tint. */
+  readonly hex = input<string | null>(null);
+  readonly caption = input<string | null>(null);
+  readonly fallbackAlt = input('');
+  readonly priority = input(false);
+  readonly expired = output<void>();
+
+  protected readonly loaded = signal(false);
+  private readonly broken = signal<string | null>(null);
+
+  protected readonly src = computed(() => {
+    const url = this.image()?.url ?? null;
+    return url && url !== this.broken() ? url : null;
+  });
+  protected readonly alt = computed(() => this.image()?.altText || this.fallbackAlt());
+
+  constructor() {
+    // A new URL (e.g. after a refresh) gets a fresh chance to load.
+    effect(() => {
+      this.image();
+      this.loaded.set(false);
+    });
+  }
+
+  protected failed(): void {
+    const url = this.image()?.url ?? null;
+    if (!url || this.broken() === url) return;
+    this.broken.set(url);
+    this.expired.emit();
+  }
+}
