@@ -11,7 +11,7 @@ lists what the product does come in (variantScope other_options). These tests pi
 import json
 from typing import Any
 
-from app.chat.schemas import DisplayedProduct
+from app.chat.schemas import DisplayedProduct, RecentMessage
 from tests.test_chat_orchestrator import ScriptedLlm, StubDotnet, call, final, make, sent_to, turn
 
 COAT = [
@@ -121,9 +121,48 @@ async def test_another_color_of_the_shown_product_is_asked_with_get_products_and
     view = llm.received[1][0].response["items"][0]
     assert view["availability"] == "not_carried" and view["variantScope"] == "other_options"
     assert [v["color"] for v in view["variants"]] == ["אפור פחם", "ירוק יער"]  # the model sees what exists
+    assert view["allVariantsListed"] is True  # ...and that this is every size and color of the product
     assert response.verification == "verified" and GENERIC_ERROR not in response.text
     assert "489.90 ₪" in response.text and response.products[0].color_name == "אפור פחם"
     assert response.displayed_list == "keep"  # a question about one product keeps "the first one"
+
+
+async def test_a_follow_up_keeps_the_size_asked_earlier_quoted_from_the_earlier_customer_message() -> None:
+    """A coat in size L, then "in black?": black AND L. The size is quoted from the customer's own earlier
+    message (never the assistant's), so .NET can trace it."""
+    dotnet = StubDotnet(get=[OTHER_OPTIONS])
+    ask = {
+        **ASK_BLACK,
+        "variantConstraints": [
+            *ASK_BLACK["variantConstraints"],
+            {"field": "size", "operator": "eq", "values": ["clothing_alpha:L"], "sourceText": "במידה L"},
+        ],
+    }
+    answer = _draft("בשחור במידה L אין.", ["c1"], [{"product": "c1", "variant": "c1.v1"}])
+    llm = ScriptedLlm(call("get_products", ask), final(answer))
+    history = [
+        RecentMessage(role="user", text="מעיל חם במידה L", message_id="m1"),
+        RecentMessage(role="assistant", text="במידה L יש מעיל קווילט", message_id="m1-a"),
+    ]
+    await turn(make(llm, dotnet), "יש את זה בשחור?", displayed_products=COAT, recent_messages=history)
+
+    sent = sent_to(dotnet)
+    assert [c["sourceText"] for c in sent["variantConstraints"]] == ["בשחור", "במידה L"]
+    assert sent["contextMessages"] == [{"messageId": "m1", "text": "מעיל חם במידה L"}]
+
+
+async def test_a_truncated_variant_list_is_marked_as_not_every_size_and_color() -> None:
+    """A statement Not in X" holds for the whole product only when every SKU is listed (allVariantsListed)."""
+    truncated = json.loads(json.dumps(OTHER_OPTIONS))
+    truncated["items"][0]["variantCount"] = 14
+    truncated["items"][0]["variantsTruncated"] = True
+    dotnet = StubDotnet(get=[truncated])
+    answer = _draft("את המעיל הזה אין בשחור.", ["c1"], [{"product": "c1", "variant": "c1.v1"}])
+    llm = ScriptedLlm(call("get_products", ASK_BLACK), final(answer))
+    await turn(make(llm, dotnet), "יש את זה בשחור?", displayed_products=COAT)
+
+    view = llm.received[1][0].response["items"][0]
+    assert view["variantCount"] == 14 and view["allVariantsListed"] is False
 
 
 async def test_a_rejected_answer_about_another_color_falls_back_to_what_exists_not_an_error() -> None:

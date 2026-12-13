@@ -93,13 +93,17 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
         return unsigned with { Fingerprint = Fingerprint(unsigned) };
     }
 
-    /// <summary>get_products variant constraints: SKU-level color/size only, normalized with the same rules as search.</summary>
-    public IReadOnlyList<Requirement> NormalizeVariantConstraints(IReadOnlyList<WireClause> clauses, string? messageId, string? originalMessage)
+    /// <summary>get_products variant constraints: SKU-level color/size only, normalized with the same rules as search.
+    /// A color or size the customer asked for earlier in the conversation ("size L", then "in black?") is quoted from one
+    /// of <paramref name="contextMessages"/>, exactly as in search.</summary>
+    public IReadOnlyList<Requirement> NormalizeVariantConstraints(IReadOnlyList<WireClause> clauses, string? messageId, string? originalMessage,
+        IReadOnlyList<ContextMessage>? contextMessages = null)
     {
         const int MaxConstraints = 6;
         if (clauses.Count > MaxConstraints)
             throw new UnprocessableRequestException("too_many_conditions", "variantConstraints", $"At most {MaxConstraints} constraints.");
-        var context = new ClauseContext(messageId, originalMessage is null ? null : NormalizeForQuote(originalMessage), null);
+        var context = new ClauseContext(messageId, originalMessage is null ? null : NormalizeForQuote(originalMessage), null,
+            ContextQuotes(contextMessages));
         var result = new List<Requirement>();
         for (var i = 0; i < clauses.Count; i++)
         {

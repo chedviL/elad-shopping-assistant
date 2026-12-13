@@ -418,6 +418,9 @@ class ChatOrchestrator:
             body["variantConstraints"] = [
                 c.model_dump(mode="json", exclude_none=True) for c in args.variantConstraints
             ]
+            # A color/size asked earlier ("size L", then "in black?") is quoted from that customer message.
+            if context_messages := self._context_messages(turn):
+                body["contextMessages"] = context_messages
         try:
             result = await self._with_schema_retry(
                 turn,

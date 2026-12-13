@@ -29,7 +29,8 @@ public sealed class GetProductsService(ICatalogStore store, IStructuredSearchQue
         ToolEnvelope.CheckSchemaVersion(request.SchemaVersion, schema.SchemaVersion);
 
         var constraints = new IntentNormalizer(catalog, schema.SchemaVersion)
-            .NormalizeVariantConstraints(request.VariantConstraints ?? [], request.OriginalMessageId, request.OriginalMessage);
+            .NormalizeVariantConstraints(request.VariantConstraints ?? [], request.OriginalMessageId, request.OriginalMessage,
+                request.ContextMessages);
         var emptyIntent = new NormalizedIntent(schema.SchemaVersion, SearchFields.SemanticRulesVersion, [], [], null,
             new IntentSort("relevance", null), new SearchPolicy("recommendable", "public", 1), [], "");
         var plan = SearchPlan.Create(emptyIntent, catalog, constraints);

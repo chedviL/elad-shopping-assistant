@@ -335,7 +335,8 @@ public sealed record GetProductsRequest(
     string? SchemaVersion,
     IReadOnlyList<ResolvedReference> ResolvedReferences,
     string QuestionKind,
-    IReadOnlyList<WireClause>? VariantConstraints = null);
+    IReadOnlyList<WireClause>? VariantConstraints = null,
+    IReadOnlyList<ContextMessage>? ContextMessages = null);
 
 public static class Availabilities
 {
