@@ -4,3 +4,6 @@ package/catalog.json
 # Local run logs and live-host runtime state (local paths, PIDs; not evidence)
 *.log
 live-runs/
+
+# Held-out acceptance set (opened for the final evaluation; never committed, never shared with the build session)
+heldout-local/

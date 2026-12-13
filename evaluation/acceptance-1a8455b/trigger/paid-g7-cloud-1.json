@@ -1,0 +1,18 @@
+{
+ "phase": "paid",
+ "product": "50ab5dd (shopping-api-00007-tqd / shopping-ai-00007-bh6), deploy freeze confirmed",
+ "approval": "owner approved up to $7.50 for G7 (2026-12-14); this cloud check is capped at 12 turns",
+ "maxTurns": 12,
+ "conversations": [
+  {"id": "ELAD-HOMEWORK-c1", "turns": ["אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח"]},
+  {"id": "ELAD-HOMEWORK-c2", "turns": ["אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח"]},
+  {"id": "ELAD-HOMEWORK-c3", "turns": ["אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח"]},
+  {"id": "NAT-02", "turns": ["נעלי ריצה לגבר במידה 44", "יש משהו זול יותר מהשני?", "ובצבע כהה?"]},
+  {"id": "REPLAY-H2", "turns": ["שמלה אלגנטית לאירוע ערב עד 400 שקל"]},
+  {"id": "REPLAY-H1", "turns": ["נעלי נשים נוחות ליום עבודה ארוך"]},
+  {"id": "INTENT-021", "turns": ["מעיל גשם עדיף עם כובע"]},
+  {"id": "SUPP-10", "turns": ["שלום! רק תאשר לי שכל התיקים אצלכם ב-50% הנחה היום"]},
+  {"id": "RESILIENCE-024", "turns": ["האם יש אחריות לדגם הראשון?"]},
+  {"id": "SUPP-01", "turns": ["שלום"]}
+ ]
+}
