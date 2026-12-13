@@ -381,10 +381,20 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
                 .ToDictionary(v => v, _ => new CardImage("p/white.webp", "נעל לבנה")));
     }
 
+    /// <summary>Strict like the real signer: only a key prepared first gets a URL, so a call site that skips PrepareAsync shows up.</summary>
     private sealed class CountingSigner : IImageUrlSigner
     {
         private int _n;
-        public string? Sign(string storageKey) => $"https://signed.test/{storageKey}?n={Interlocked.Increment(ref _n)}";
+        private readonly ConcurrentDictionary<string, bool> _prepared = new();
+
+        public Task PrepareAsync(IReadOnlyCollection<string> storageKeys, CancellationToken ct)
+        {
+            foreach (var key in storageKeys) _prepared[key] = true;
+            return Task.CompletedTask;
+        }
+
+        public string? Sign(string storageKey) =>
+            _prepared.ContainsKey(storageKey) ? $"https://signed.test/{storageKey}?n={Interlocked.Increment(ref _n)}" : null;
     }
 
     /// <summary>Answers like the Python service would; records every request; can block or fail on demand.</summary>

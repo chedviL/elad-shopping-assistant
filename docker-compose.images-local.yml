@@ -1,0 +1,14 @@
+# Local signed product images (docs/IMAGES.md), for the demo API only. Use together with the main file:
+#   docker compose -f docker-compose.yml -f docker-compose.images-local.yml --profile demo up -d --build api-demo
+# The API signs V4 URLs as shopping-api through IAM signBlob, authenticated with YOUR gcloud login (impersonation):
+#   - once: gcloud auth application-default login   (creates the ADC file below; never copy it into the repo)
+#   - your account needs roles/iam.serviceAccountTokenCreator on the shopping-api service account (not on the project).
+# The bucket stays private. StartupGuards refuses adc-file credentials outside Development.
+services:
+  api-demo:
+    environment:
+      Images__Signer: gcs
+      Images__Credentials: adc-file
+      Images__AdcFile: /run/secrets/gcloud-adc.json
+    volumes:
+      - ${APPDATA:?APPDATA is not set}/gcloud/application_default_credentials.json:/run/secrets/gcloud-adc.json:ro

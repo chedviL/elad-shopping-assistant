@@ -42,7 +42,7 @@ public sealed partial class ConversationService(
         var conversation = await store.FindAsync(id, ownerId, ct);
         if (conversation is null) return null;
         var messages = await store.MessagesAsync(id, ct);
-        return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, messages.Select(ToDto).ToList(),
+        return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, await ToDtosAsync(messages, ct),
             ConversationState.Parse(conversation.StateJson).ActiveListMessageId);
     }
 
@@ -57,7 +57,7 @@ public sealed partial class ConversationService(
         // Idempotent retry: the same client id returns the turn that was already saved.
         var stored = await store.FindTurnAsync(id, clientMessageId, ct);
         if (stored is { } done)
-            return new TurnDto(id, ToDto(done.User), ToDto(done.Assistant), ConversationState.Parse(conversation.StateJson).ActiveListMessageId);
+            return await TurnAsync(id, done.User, done.Assistant, ConversationState.Parse(conversation.StateJson).ActiveListMessageId, ct);
 
         var now = clock.GetUtcNow();
         var token = Guid.NewGuid();
@@ -95,7 +95,13 @@ public sealed partial class ConversationService(
 
         if (!await store.SaveTurnAsync(id, token, conversation.Version, user, assistant, next.ToJson(), savedAt, ct))
             throw new ConflictException("turn_expired", "The conversation changed while the message was being answered. Please send it again.");
-        return new TurnDto(id, ToDto(user), ToDto(assistant), next.ActiveListMessageId);
+        return await TurnAsync(id, user, assistant, next.ActiveListMessageId, ct);
+    }
+
+    private async Task<TurnDto> TurnAsync(Guid id, ConversationMessage user, ConversationMessage assistant, Guid? activeList, CancellationToken ct)
+    {
+        var dtos = await ToDtosAsync([user, assistant], ct);
+        return new TurnDto(id, dtos[0], dtos[1], activeList);
     }
 
     private static (string ClientMessageId, string Text) Validate(SendMessageRequest request)
@@ -138,11 +144,21 @@ public sealed partial class ConversationService(
         return ids.Select(v => v is { } id && found.TryGetValue(id, out var image) ? image : null).ToList();
     }
 
-    private MessageDto ToDto(ConversationMessage m)
+    /// <summary>Maps messages for the browser; every image key they hold is signed first, in one batch.</summary>
+    private async Task<List<MessageDto>> ToDtosAsync(IReadOnlyList<ConversationMessage> messages, CancellationToken ct)
     {
-        if (m.Role == ConversationMessage.UserRole)
+        var replies = messages
+            .Select(m => m.Role == ConversationMessage.UserRole ? null : JsonSerializer.Deserialize<StoredReply>(m.ResponseJson!, Json)!)
+            .ToList();
+        var keys = replies.SelectMany(r => r?.Images ?? []).OfType<CardImage>().Select(i => i.StorageKey).Distinct().ToList();
+        await signer.PrepareAsync(keys, ct);
+        return messages.Select((m, i) => ToDto(m, replies[i])).ToList();
+    }
+
+    private MessageDto ToDto(ConversationMessage m, StoredReply? reply)
+    {
+        if (reply is null)
             return new MessageDto(m.Id, m.Role, m.Text, m.CreatedAt, m.ClientMessageId, null, null, null, []);
-        var reply = JsonSerializer.Deserialize<StoredReply>(m.ResponseJson!, Json)!;
         var products = reply.Products.Select((card, i) =>
             reply.Images is { } stored && i < stored.Count && stored[i] is { } image
                 ? card with { Image = new ProductImageDto(signer.Sign(image.StorageKey), image.AltText) }

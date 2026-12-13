@@ -33,6 +33,8 @@ internal static class StartupGuards
             throw new InvalidOperationException("Outside Development, internal routes must use Google-signed ID tokens (InternalAuth:Mode=google).");
         if (app.Configuration["AiService:AuthMode"] != "google" || !string.IsNullOrEmpty(app.Configuration["AiService:ServiceToken"]))
             throw new InvalidOperationException("Outside Development, calls to the AI service must use Google-signed ID tokens (AiService:AuthMode=google).");
+        if (app.Configuration["Images:Credentials"] == "adc-file")
+            throw new InvalidOperationException("Images:Credentials=adc-file (a developer's own login) is development-only; Cloud Run uses metadata.");
         if (string.IsNullOrEmpty(app.Configuration["PublicApi:OwnerCookieKey"]))
             throw new InvalidOperationException("PublicApi:OwnerCookieKey is required outside Development (Secret Manager).");
     }

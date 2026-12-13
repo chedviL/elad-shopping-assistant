@@ -74,7 +74,9 @@ public sealed class StorefrontService(IStorefrontQueries queries, IImageUrlSigne
         }
 
         var (items, total) = await queries.ListProductsAsync(visible, subtree, (number - 1) * size, size, ct);
-        var summaries = items.Select(p => Summary(p, snapshot)).ToList();
+        var shown = items.Select(p => (Product: p, Card: ShownCard(p))).ToList();
+        await signer.PrepareAsync(shown.Select(x => x.Card.Image?.StorageKey).OfType<string>().Distinct().ToList(), ct);
+        var summaries = shown.Select(x => Summary(x.Product, x.Card, snapshot)).ToList();
         return new ProductPageDto(summaries, number, size, total, category);
     }
 
@@ -104,8 +106,11 @@ public sealed class StorefrontService(IStorefrontQueries queries, IImageUrlSigne
             .ToList();
 
         var colorCodes = variants.Where(v => v.Color is not null).Select(v => v.Color!).DistinctBy(c => c.Id).ToDictionary(c => c.Id, c => c.Code);
-        var images = ProductImageSelection.Ordered(product.Images)
+        var gallery = ProductImageSelection.Ordered(product.Images)
             .Where(i => i.ColorId is null || colorCodes.ContainsKey(i.ColorId.Value)) // never an image of a color not on sale
+            .ToList();
+        await signer.PrepareAsync(gallery.Select(i => i.StorageKey).Distinct().ToList(), ct);
+        var images = gallery
             .Select(i => new ProductImageEntryDto(i.ColorId is { } c ? colorCodes[c] : null, signer.Sign(i.StorageKey), i.AltText, i.IsPrimary))
             .ToList();
 
@@ -117,15 +122,22 @@ public sealed class StorefrontService(IStorefrontQueries queries, IImageUrlSigne
             variantDtos, images, Attributes(product, snapshot), Id(shown.Id));
     }
 
-    private ProductSummaryDto Summary(Product product, CatalogSnapshot snapshot)
+    /// <summary>The SKU a card shows and that SKU's image (chosen before signing, so the keys can be signed in one batch).</summary>
+    private static (IReadOnlyList<ProductVariant> Variants, ProductVariant Shown, ProductImage? Image) ShownCard(Product product)
     {
         var variants = ActiveVariants(product);
         var shown = Representative(product, variants);
+        return (variants, shown, ProductImageSelection.ForColor(product.Images, shown.ColorId).FirstOrDefault());
+    }
+
+    private ProductSummaryDto Summary(Product product, (IReadOnlyList<ProductVariant> Variants, ProductVariant Shown, ProductImage? Image) card,
+        CatalogSnapshot snapshot)
+    {
+        var (variants, shown, image) = card;
         var available = variants.Where(v => v.IsAvailable).ToList();
         var priceFrom = available.Count > 0 && shown.IsAvailable
             && shown.EffectivePrice == available.Min(v => v.EffectivePrice)
             && available.Any(v => v.EffectivePrice != shown.EffectivePrice);
-        var image = ProductImageSelection.ForColor(product.Images, shown.ColorId).FirstOrDefault();
         var primary = snapshot.Tree.Get(product.PrimaryCategoryId);
         return new ProductSummaryDto(
             Id(product.Id), product.Slug, product.NameHe, Brand(product, snapshot), product.DescriptionHe,

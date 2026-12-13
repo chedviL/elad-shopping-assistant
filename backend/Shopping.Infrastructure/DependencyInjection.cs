@@ -10,11 +10,12 @@ using Shopping.Application.Conversations;
 using Shopping.Application.Search;
 using Shopping.Application.Search.Structured;
 using Shopping.Infrastructure.AiService;
+using Shopping.Infrastructure.Images;
 using Shopping.Infrastructure.Persistence;
 
 namespace Shopping.Infrastructure;
 
-public static class DependencyInjection
+public static partial class DependencyInjection
 {
     public const string DatabaseHealthCheckName = "database";
 
@@ -41,7 +42,7 @@ public static class DependencyInjection
         services.AddScoped<IDatabaseProbe, DatabaseProbe>();
         services.AddScoped<IConversationStore, ConversationStore>();
         services.AddScoped<IProductImageLookup, ProductImageLookup>();
-        services.AddSingleton<IImageUrlSigner, NoImageUrlSigner>(); // GCS signing: after the IAM grant (docs/IMAGES.md)
+        AddImageSigning(services);
 
         services.AddOptions<AiServiceOptions>()
             .BindConfiguration(AiServiceOptions.SectionName)
@@ -70,6 +71,39 @@ public static class DependencyInjection
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>(DatabaseHealthCheckName, tags: ["ready"]);
         return services;
     }
+
+    /// <summary>Images:Signer=none (placeholders) or gcs (V4 signed URLs through IAM signBlob, docs/IMAGES.md).</summary>
+    private static void AddImageSigning(IServiceCollection services)
+    {
+        services.AddOptions<ImageSigningOptions>()
+            .BindConfiguration(ImageSigningOptions.SectionName)
+            .Validate(o => o.Signer is ImageSigningOptions.SignerNone or ImageSigningOptions.SignerGcs, "Images:Signer must be none or gcs.")
+            .Validate(o => o.Signer != ImageSigningOptions.SignerGcs || BucketName().IsMatch(o.Bucket), "Images:Bucket must be a bucket name.")
+            .Validate(o => o.Signer != ImageSigningOptions.SignerGcs || o.ServiceAccount.EndsWith(".iam.gserviceaccount.com", StringComparison.Ordinal),
+                "Images:ServiceAccount must be a service account email.")
+            .Validate(o => o.Credentials is ImageSigningOptions.CredentialsMetadata or ImageSigningOptions.CredentialsAdcFile,
+                "Images:Credentials must be metadata or adc-file.")
+            .Validate(o => o.Signer != ImageSigningOptions.SignerGcs || o.Credentials != ImageSigningOptions.CredentialsAdcFile
+                || !string.IsNullOrWhiteSpace(o.AdcFile), "Images:AdcFile is required with adc-file credentials.")
+            .Validate(o => o.UrlLifetimeMinutes is >= 5 and <= 720, "Images:UrlLifetimeMinutes must be 5..720.")
+            .Validate(o => o.TimeoutSeconds is > 0 and <= 60, "Images:TimeoutSeconds must be 1..60.")
+            .Validate(o => o.MaxParallelSignatures is > 0 and <= 32, "Images:MaxParallelSignatures must be 1..32.")
+            .ValidateOnStart();
+        services.AddHttpClient(GcsImageUrlSigner.HttpClientName, (sp, client) =>
+            client.Timeout = TimeSpan.FromSeconds(sp.GetRequiredService<IOptions<ImageSigningOptions>>().Value.TimeoutSeconds));
+        services.AddSingleton<IImageUrlSigner>(sp =>
+        {
+            var options = sp.GetRequiredService<IOptions<ImageSigningOptions>>().Value;
+            if (options.Signer != ImageSigningOptions.SignerGcs) return new NoImageUrlSigner();
+            var http = sp.GetRequiredService<IHttpClientFactory>().CreateClient(GcsImageUrlSigner.HttpClientName);
+            var clock = sp.GetRequiredService<TimeProvider>();
+            return new GcsImageUrlSigner(http, new GoogleAccessTokenSource(http, options, clock), options, clock,
+                sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<GcsImageUrlSigner>>());
+        });
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex("^[a-z0-9][a-z0-9._-]{1,220}[a-z0-9]$")]
+    private static partial System.Text.RegularExpressions.Regex BucketName();
 }
 
 /// <summary>No-op handler (static mode): keeps one client pipeline for both modes.</summary>

@@ -146,8 +146,17 @@ public sealed class StorefrontApiTests(PostgresFixture postgres) : IAsyncLifetim
 
     private static string[] Names(JsonElement e) => e.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal).ToArray();
 
+    /// <summary>Strict like the real signer: only a key prepared first gets a URL, so a call site that skips PrepareAsync shows up.</summary>
     private sealed class PrefixSigner : IImageUrlSigner
     {
-        public string? Sign(string storageKey) => $"https://signed.test/{storageKey}";
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _prepared = new();
+
+        public Task PrepareAsync(IReadOnlyCollection<string> storageKeys, CancellationToken ct)
+        {
+            foreach (var key in storageKeys) _prepared[key] = true;
+            return Task.CompletedTask;
+        }
+
+        public string? Sign(string storageKey) => _prepared.ContainsKey(storageKey) ? $"https://signed.test/{storageKey}" : null;
     }
 }

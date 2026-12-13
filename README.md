@@ -87,6 +87,11 @@ cd frontend; npm run start:demo                        # http://localhost:4200, 
 
 The advisor needs the AI service and spends real model calls; UI tests mock the conversation API instead.
 
+**Product images (signed URLs).** Images are off by default (`Images:Signer=none`, the UI shows placeholders). To see the
+real images locally, after `gcloud auth application-default login` and the IAM grant described in
+[docs/PROGRESS.md](docs/PROGRESS.md) (Phase 5, image signing), add the overlay:
+`docker compose -f docker-compose.yml -f docker-compose.images-local.yml --profile demo up -d --build api-demo`.
+
 To browse the database read-only (DBeaver or `psql`, no credentials on the command line) see
 [docs/DATABASE.md §10](docs/DATABASE.md#10-צפייה-ב-db-לקריאה-בלבד-dbeaver--psql).
 
