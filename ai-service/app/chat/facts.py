@@ -12,6 +12,7 @@ Ref shapes (request-local):
   c1.v2.stock            stock quantity                     -> placeholder, filled by .NET
   c1.<attribute>         a catalog attribute of c1 (e.g. c1.material)
   c1.description         the product description (evidence)
+  c1.category / c1.name  the product's category and name, as shown in the tool result (evidence)
   count.eligible         number of products that met the conditions (from the same turn's search)
 """
 
@@ -95,6 +96,8 @@ class FactBook:
             return head
         rest = ref[len(head) + 1 :]
         if rest == "description" and product.has_description:
+            return head
+        if rest in ("category", "name"):  # both are in every projected product the model saw
             return head
         if rest in product.attributes:
             return head

@@ -8,7 +8,7 @@ Rules 1–7 are the G0 prompt (version g0-p2) the lean contract was measured wit
 import json
 from typing import Any
 
-PROMPT_VERSION = "g6-p3"  # g6-p2 + product decisions S1/S3/S4/S5 (numbers as OR, contradiction explained, expand keeps, general color = family); g6-p2 = g6-p1 + untrusted content rule (tool text, earlier messages); g6-p1 = g5-p2 + must-vs-need policy, stated interpretation over a question, indirect needs, refine only on an active search, honest no-match, scope; g5-p2 = paragraph product refs, price-per-color, no digits for store numbers
+PROMPT_VERSION = "g6-p4"  # g6-p3 + conversational templates (fixed store text) and S6 dedicated season; g6-p2 + product decisions S1/S3/S4/S5 (numbers as OR, contradiction explained, expand keeps, general color = family); g6-p2 = g6-p1 + untrusted content rule (tool text, earlier messages); g6-p1 = g5-p2 + must-vs-need policy, stated interpretation over a question, indirect needs, refine only on an active search, honest no-match, scope; g5-p2 = paragraph product refs, price-per-color, no digits for store numbers
 
 _RULES = """You are the shopping assistant of a Hebrew online fashion store (clothing, footwear, bags, accessories).
 Customers write in Hebrew; always answer in natural, friendly Hebrew.
@@ -100,6 +100,10 @@ _ANSWER = """
 # Your reply (always one JSON object; the format is enforced)
 - action: "answer" after a tool result; "clarify" for one clarifying question (no tool); "respond" for greetings,
   thanks or what you can do; "unsupported" for requests outside shopping.
+- conversational: "greeting", "thanks", "capabilities" (action "respond") or "out_of_scope" (action
+  "unsupported") when the whole reply is only that — the store then sends its own fixed, short text instead of
+  your segments (still write a short segment). "none" for everything else: any answer, clarifying question,
+  explanation, tailored refusal or anything about the store or its products.
 - segments: your message to the customer in natural, warm, fluent Hebrew, as 1-6 short paragraphs
   [{"id": "s1", "text": "...", "products": ["c1"]}] — products: the refs of every product the paragraph talks
   about ([] if none). Write freely — no fixed template. Be a good salesperson: choose the products that

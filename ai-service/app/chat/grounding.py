@@ -19,7 +19,7 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.chat.audit import AuditReport, audit_message, parse_audit
+from app.chat.audit import audit_message, parse_audit
 from app.chat.draft import Draft, parse_draft, placeholders, render
 from app.chat.facts import NUMBER, FactBook, VariantEntry, number_key, numbers_in
 from app.chat.schemas import ProductCard
@@ -31,6 +31,12 @@ CLARIFY_FALLBACK_TEXT = (
     "לא הצלחתי להבין בדיוק מה לחפש. אפשר לכתוב איזה מוצר מחפשים, ואם יש גם מידה, צבע או תקציב?"
 )
 FALLBACK_TEXT = "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע."
+# A conversational answer (no product presented) that the audit did not accept: no error text and no product
+# list in its place. It states only what is true of the assistant (nothing verified on this) and declines.
+CONVERSATIONAL_FALLBACK_TEXT = (
+    "אין לי מידע מאומת על כך, ולכן לא אוכל לאשר את זה. אשמח לעזור לכם למצוא מוצר בקטלוג ולבדוק את המחיר,"
+    " הצבעים, המידות והזמינות שלו. מה תרצו לחפש?"
+)
 NO_MATCH_TEXT = "לא מצאתי מוצרים שעומדים בכל התנאים שזוהו. אפשר לשנות או להסיר אחד התנאים, ואחפש שוב."
 # Fallback reasons that are technical (nothing is known about the catalog) or a failure to understand the
 # request (no search ran); everything else is a verification outcome on a real tool result.
@@ -48,7 +54,13 @@ _CURRENCY = re.compile(r"(₪|ש\"ח|ש״ח|שקל)")
 _LIST_MARKER = re.compile(r"(?m)^\s*\d{1,2}[.)]\s")
 # Words before a number that make it the customer's budget, not a product's price ("עד 300 ₪").
 # Words right before a number that make it a price even without a currency sign ("עולה 249").
-_PRICE_WORDS = re.compile(r"(עולה|עולות|עולים|במחיר|מחירו|מחירה|מחירם|מחירן|תמורת|ב-|ב־)\s*$")
+# A price word, then any hedge ("עולה בערך 280", "במחיר של כ-300"): the number after it is a price even
+# without a currency sign.
+_HEDGE_WORDS = "בערך|בסביבות|סביב|רק|כמעט|אפילו|בסך הכל|שלו|שלה|שלהם|שלהן|של|הוא|היא|לך|לכם|קצת|יותר|פחות"
+_HEDGE = rf"(?:(?:{_HEDGE_WORDS}|מ-|מ־|מ|עד|כ-|כ־|כ)\s*)*"
+_PRICE_WORDS = re.compile(
+    rf"(עולה|עולות|עולים|יעלה|תעלה|במחיר|המחיר|מחירו|מחירה|מחירם|מחירן|עלותו|עלותה|תמורת|ב-|ב־)\s*{_HEDGE}$"
+)
 _BUDGET_WORDS = re.compile(r"(עד|מתחת ל|פחות מ|תקציב|בתקציב|מעל|יותר מ|בין|לא יותר מ|מקסימום|בטווח)\s*-?\s*$")
 # A stock statement must come from a {{...stock}} placeholder; these phrases state stock without one.
 _STOCK_CLAIM = re.compile(
@@ -100,16 +112,22 @@ _DEPENDENT_START = re.compile(
     r"^\s*(לכן|ולכן|בגלל|לעומת|לעומתו|לעומתה|לעומתם|בנוסף|אבל|אך|ואילו|מצד שני"
     r"|גם הוא|גם היא|הוא |היא |הם |הן |זה |זו |שניהם|שתיהן)"
 )
-# Store-fact signals in a reply written without any tool result (spec §17.4 route: such text is audited).
-# Generic words about what the assistant can do ("מחיר", "זמינות") are not store facts; a number the customer
-# wrote is not one either (checked separately). Anything that states what the store has, costs or
-# discounts is.
-_CATALOG_SIGNAL = re.compile(
-    r"₪|במלאי|אין לנו|יש לנו|יש אצלנו|אין אצלנו|מוכרים|קיים|קיימות|קיימים|קיימת|מגיע ב|מגיעות ב|מגיעים ב"
-    r"|זמינ(ה|ים|ות)? (ב|רק|במידה|בצבע)|הנחה|מבצע|מוזל|עולה|עולות|עולים|במחיר של|המחיר הוא|מחירו|מחירה"
-    # Store policies have no tool behind them: a conversational reply that mentions one goes to the audit.
-    r"|משלוח|החזר|החלפ|אחריות|תשלומים|קופון|מועדון|סניף|שעות פתיחה|איסוף עצמי"
-)
+# The only conversational replies that skip the audit: the text is fixed here, never the model's (spec §17.4).
+# The model only chooses the kind; any other conversational text (a question, an explanation, a policy, a fact
+# about the store) is free text and goes to the audit. No keyword list decides what is safe.
+_TEMPLATES: dict[str, tuple[str, str]] = {
+    "greeting": ("respond", "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג."),
+    "thanks": ("respond", "בשמחה! אם תרצו לחפש עוד משהו, אני כאן."),
+    "capabilities": (
+        "respond",
+        "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים,"
+        " ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
+    ),
+    "out_of_scope": (
+        "unsupported",
+        "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
+    ),
+}
 
 
 @dataclass
@@ -169,6 +187,17 @@ class Grounder:
             trace["normalized"] = normalized
         trace["draft"] = draft.model_dump()
 
+        template = self._template(draft, data.book)
+        if template is not None:
+            trace["route"] = "not_required"
+            trace["template"] = draft.conversational
+            return GroundedReply(
+                action=draft.action, text=template, cards=[], verification="not_required", trace=trace
+            )
+        if draft.conversational != "none":
+            # Not a pure conversational turn: the model's own text is kept and audited.
+            trace["templateIgnored"] = draft.conversational
+
         fatal = self._fatal(draft, data.book)
         if fatal:
             trace["findings"] = [f.as_dict() for f in fatal]
@@ -194,42 +223,40 @@ class Grounder:
             else:  # an unknown placeholder never reaches the customer; the paragraph is already flagged
                 rendered.append({"id": s.id, "text": re_mark_unknown(s.text, live.display)})
 
-        needs_audit = self._needs_audit(draft, data.book, _customer_numbers(data))
-        report: AuditReport | None = None
-        if needs_audit:
-            started = time.perf_counter()
-            raw = await self._audit(
-                audit_message(
-                    customer_message=data.customer_message,
-                    earlier_customer_messages=data.earlier_customer_messages,
-                    conversation=data.conversation,
-                    tool_views=data.tool_views,
-                    segments=rendered,
-                    recommendations=[data.book.products[r.product].name for r in draft.recommendations],
-                    deterministic_findings=[f.as_dict() for f in findings],
-                )
+        # Every model-written text is audited; only the fixed templates above skip it.
+        started = time.perf_counter()
+        raw = await self._audit(
+            audit_message(
+                customer_message=data.customer_message,
+                earlier_customer_messages=data.earlier_customer_messages,
+                conversation=data.conversation,
+                tool_views=data.tool_views,
+                segments=rendered,
+                recommendations=[data.book.products[r.product].name for r in draft.recommendations],
+                deterministic_findings=[f.as_dict() for f in findings],
             )
-            timings["audit"] = _elapsed(started)
-            report = parse_audit(raw, [s.id for s in draft.segments])
-            if report is None:
-                trace["findings"] = [f.as_dict() for f in findings]
-                trace["audit"] = {"status": "unavailable" if raw is None else "invalid", "raw": raw}
-                return await self.fallback(data, trace, "audit_unavailable")
-            trace["audit"] = report.model_dump()
-            if report.verdict == "reject":
-                trace["findings"] = [f.as_dict() for f in findings]
-                return await self.fallback(data, trace, "audit_reject")
-            # Non-blocking points are kept in the trace (calibration data); they do not change the answer.
-            findings += [
-                Finding(
-                    f.segmentId,
-                    f.issueType,
-                    f"{f.surfaceText} | {f.reason}",
-                    "audit" if f.blocking else "audit-minor",
-                    f.segmentRemovable,
-                )
-                for f in report.findings
-            ]
+        )
+        timings["audit"] = _elapsed(started)
+        report = parse_audit(raw, [s.id for s in draft.segments])
+        if report is None:
+            trace["findings"] = [f.as_dict() for f in findings]
+            trace["audit"] = {"status": "unavailable" if raw is None else "invalid", "raw": raw}
+            return await self.fallback(data, trace, "audit_unavailable")
+        trace["audit"] = report.model_dump()
+        if report.verdict == "reject":
+            trace["findings"] = [f.as_dict() for f in findings]
+            return await self.fallback(data, trace, "audit_reject")
+        # Non-blocking points are kept in the trace (calibration data); they do not change the answer.
+        findings += [
+            Finding(
+                f.segmentId,
+                f.issueType,
+                f"{f.surfaceText} | {f.reason}",
+                "audit" if f.blocking else "audit-minor",
+                f.segmentRemovable,
+            )
+            for f in report.findings
+        ]
         trace["findings"] = [f.as_dict() for f in findings]
 
         blocking = [f for f in findings if f.source not in ("code-signal", "audit-minor")]
@@ -251,16 +278,15 @@ class Grounder:
             trace["cardsWithoutText"] = unreferenced
         recommendations = [r for r in recommendations if r.product in kept_products]
 
-        if needs_audit:
-            # The audit took seconds: the commercial values are checked once more right before publishing.
-            again = await self._live(draft, data.book, mentions)
-            if again is None:
-                return await self.fallback(data, trace, "finalize_unavailable")
-            trace["finalizeAfterAudit"] = _live_signature(again) == _live_signature(live)
-            if not trace["finalizeAfterAudit"]:
-                return await self.fallback(data, trace, "changed_during_verification")
+        # The audit took seconds: the commercial values are checked once more right before publishing.
+        again = await self._live(draft, data.book, mentions)
+        if again is None:
+            return await self.fallback(data, trace, "finalize_unavailable")
+        trace["finalizeAfterAudit"] = _live_signature(again) == _live_signature(live)
+        if not trace["finalizeAfterAudit"]:
+            return await self.fallback(data, trace, "changed_during_verification")
 
-        trace["route"] = "repaired" if bad else ("verified" if needs_audit else "not_required")
+        trace["route"] = "repaired" if bad else "verified"
         cards = self._cards(recommendations, data.cards, live.display, data.book)
         return GroundedReply(
             action=draft.action,
@@ -359,19 +385,16 @@ class Grounder:
         ]
 
     @staticmethod
-    def _needs_audit(draft: Draft, book: FactBook, customer_numbers: set[str] | None = None) -> bool:
-        """The short conversational route (greeting, thanks, scope, refusal, clarifying question) skips
-        the audit
-        only when its text states no store fact: no store signal word and no number the customer did
-        not write."""
-        if draft.action == "answer" or draft.claims or book.products or book.counts:
-            return True
-        for s in draft.segments:
-            if placeholders(s.text) or _CATALOG_SIGNAL.search(s.text):
-                return True
-            if numbers_in(s.text) - (customer_numbers or set()):
-                return True
-        return False
+    def _template(draft: Draft, book: FactBook) -> str | None:
+        """The fixed text for a pure conversational turn: its kind matches the action, no tool ran this turn,
+        and the draft presents no product and declares no claim. Otherwise None: the draft goes to the
+        audit."""
+        if draft.conversational == "none":
+            return None
+        action, text = _TEMPLATES[draft.conversational]
+        if draft.action != action or draft.recommendations or draft.claims or book.products or book.counts:
+            return None
+        return text
 
     # -------------------------------------------------------------------------------------------- live (.NET)
 
@@ -492,10 +515,12 @@ class Grounder:
         recommended = {r.product for r in recommendations}
         if draft.action == "answer" and recommended and not recommended & kept_products:
             return "answer_removed"
+        drafted = {s.id: s.text for s in draft.segments}
         if removed & {r.product for r in draft.recommendations} and any(
-            _QUANTITY.search(s["text"]) for s in keep
+            _QUANTITY.search(drafted[s["id"]]) for s in keep
         ):
-            # "מצאתי שתי אפשרויות" would now introduce fewer products than it says.
+            # "מצאתי שתי אפשרויות" would now introduce fewer products than it says. Checked on the draft,
+            # not the rendered text: {{count.eligible}} is the search's eligible count, true after a removal.
             return "count_after_removal"
         return None
 
@@ -525,6 +550,8 @@ class Grounder:
         trace["route"] = "fallback"
         trace["fallbackReason"] = reason
         view = data.search_view
+        if _conversational_fallback(trace, reason, view):
+            return GroundedReply("fallback", CONVERSATIONAL_FALLBACK_TEXT, [], "fallback", trace)
         if view is None:
             return await self._fallback_without_search(data, trace, reason)
         if view["status"] == "no_matches":
@@ -636,6 +663,20 @@ class Grounder:
         return GroundedReply("fallback", _quiet_text(reason), [], "fallback", trace)
 
 
+def _conversational_fallback(trace: dict[str, Any], reason: str, view: dict[str, Any] | None) -> bool:
+    """The rejected draft was a conversational answer: a reply, question or refusal (action other than
+    "answer"), or an answer that presented no product. Decided by the draft's structure, never by its words.
+    Not for technical failures or a request that was not understood (their own texts), and not when the
+    search itself has a verified outcome to report (no match, a requirement that could not be checked)."""
+    draft = trace.get("draft")
+    if draft is None or reason in _TECHNICAL_REASONS or reason in _UNDERSTANDING_REASONS:
+        return False
+    presents = draft["recommendations"] or any(s.get("products") for s in draft["segments"])
+    if draft["action"] == "answer" and presents:
+        return False
+    return view is None or (view["status"] == "success" and view["coverage"]["textRequirementsChecked"])
+
+
 def _customer_numbers(data: GroundingInput) -> set[str]:
     return set().union(
         *(numbers_in(text) for text in [data.customer_message, *data.earlier_customer_messages])
@@ -696,36 +737,45 @@ def _identity(variant: VariantEntry) -> str:
 def _fallback_text(
     view: dict[str, Any], trace: dict[str, Any], lines: list[str], customer_message: str = ""
 ) -> str:
-    """Says what was checked and what was not: a structured match is never presented as a fit to the need."""
+    """Says what was checked and what was not, each for what it is.
+
+    The listed products passed the live recheck of every hard condition, so they are presented as meeting
+    them. What was not checked is named as such: a preference (not a filter), a condition not verified for
+    every listed product, a description-based fit, or a number from the message that never reached the
+    search. Nothing here calls an unchecked fit verified, and nothing calls a verified match "not a match"."""
     understood = view.get("understood") or []
     checked = _musts(view)
-    unchecked = [u["quote"] for u in understood if u.get("importance") != "must"]
+    preferences = [u["quote"] for u in understood if u.get("importance") != "must"]
+    unverified: list[str] = []
     for p in view["products"]:
-        unchecked += [q for q in p.get("notVerified", []) if q not in unchecked]
+        unverified += [q for q in p.get("notVerified", []) if q not in unverified and q not in preferences]
     # A number the customer wrote that no understood condition quotes (e.g. a price limit that was not
-    # searched) means part of the request was not checked: never call the list a match then.
+    # searched) means part of the request was not checked.
     quoted = numbers_in(" ".join(u["quote"] for u in understood))
     unsearched = sorted(numbers_in(customer_message) - quoted)
     need_flagged = any("need" in (f.get("code") or "") for f in trace.get("findings", []))
     count = view["coverage"]["eligibleProducts"]
     opening = (
-        "מצאתי מוצר אחד שעומד בתנאים שזיהיתי"
+        "מצאתי מוצר אחד שעומד בכל התנאים שבדקתי"
         if count == 1
-        else f"מצאתי {count} מוצרים שעומדים בתנאים שזיהיתי"
+        else f"מצאתי {count} מוצרים שעומדים בכל התנאים שבדקתי"
     )
     opening += f" ({_quotes(checked)})." if checked else "."
-    caveat = ""
+    one = len(lines) == 1  # the notes speak about the listed products
+    notes = []
     if unsearched:
-        caveat = f"שימו לב: חלק ממה שביקשת ({', '.join(unsearched)}) לא נבדק בחיפוש"
-    elif unchecked:
-        caveat = f"לא הצלחתי לאמת שהם מתאימים גם ל{_quotes(unchecked)}"
-    elif view.get("semanticQuery") or need_flagged:
-        caveat = "לא הצלחתי לאמת שהם מתאימים לכל מה שתיארת"
-    if caveat:
-        caveat += ", ולכן אלה לא המלצות. כדאי לבדוק את הפרטים לפני שבוחרים:"
-    else:
-        caveat = "הנה כמה מהם:"
-    return f"{opening} {caveat}\n" + "\n".join(lines)
+        fit = "הוא לא מתאים" if one else "הם לא מתאימים"
+        asked = ", ".join(unsearched)
+        notes.append(f"שימו לב: חלק ממה שביקשת ({asked}) לא נבדק בחיפוש, ולכן ייתכן ש{fit} לו.")
+    if preferences:
+        notes.append(f"לא סיננתי לפי {_quotes(preferences)}, כי זו העדפה ולא תנאי.")
+    if unverified:
+        notes.append(f"את {_quotes(unverified)} לא אימתתי {'לגביו' if one else 'לגבי כל אחד מהם'}.")
+    if not preferences and (view.get("semanticQuery") or need_flagged):
+        notes.append("ההתאמה למה שתיארת מבוססת על תיאור המוצרים, ולא בדקתי אותה כתנאי.")
+    tail = "הנה הוא:" if one else ("הנה הם:" if len(lines) >= count else "הנה כמה מהם:")
+    tail = f"כדאי להציץ בפרטים. {tail}" if notes else tail
+    return " ".join([opening, *notes, tail]) + "\n" + "\n".join(lines)
 
 
 def _mentions(draft: Draft, book: FactBook) -> dict[str, set[str]]:
@@ -764,7 +814,7 @@ def _numbers(
         if bare[m.end() : m.end() + 1] == "/" or bare[max(0, m.start() - 1) : m.start()] == "/":
             continue  # a fraction such as "שרוולים 3/4" is a measure, never a price or stock
         window = bare[max(0, m.start() - 4) : m.end() + 6]
-        before = bare[max(0, m.start() - 14) : m.start()]
+        before = bare[max(0, m.start() - 30) : m.start()]
         if _CURRENCY.search(window) or (_PRICE_WORDS.search(before) and key not in book.data_numbers):
             # The customer's own budget may be repeated ("עד 300 ₪"); the same number as a product's price
             # ("עולה 300 ₪") may not: prices come only from placeholders.
