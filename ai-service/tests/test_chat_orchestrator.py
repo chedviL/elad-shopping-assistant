@@ -367,8 +367,8 @@ async def test_provider_failure_after_a_verified_search_returns_labelled_structu
     llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
     response = await turn(make(llm, dotnet))
     assert response.reply_kind == "fallback" and response.result_status == "incomplete_search"
-    assert "שעומד בכל התנאים שבדקתי" in response.text and "279.90 ₪" in response.text
-    assert "ייתכן שהוא לא מתאים לו" in response.text and "הנה הוא:" in response.text
+    assert "זה המוצר שמצאתי לפי “סניקרס”" in response.text and "279.90 ₪" in response.text
+    assert "ייתכן שהוא לא מתאים לו" in response.text  # the unsearched part of the request is named
     assert response.verification == "fallback"
     assert response.products[0].product_id == "11"
 
@@ -528,6 +528,26 @@ async def test_get_products_resolves_a_position_from_the_trusted_displayed_list(
     assert "productId" not in llm.started["user"]  # the model sees positions and refs, not ids
     assert response.products[0].product_id == "12"
     assert response.displayed_list == "keep"  # details of one product never replace "the second one"
+
+
+async def test_cheaper_than_a_shown_product_sends_the_trusted_reference_and_keeps_the_active_search() -> None:
+    cheaper = {"changes": [], "reference": {"kind": "position", "value": "2"}, "relativePrice": "cheaper",
+               "relativePriceSource": "זול יותר מהשני"}  # fmt: skip
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(call("refine_search", cheaper), final())
+    await turn(
+        make(llm, dotnet), "יש משהו זול יותר מהשני?", active_search=SEARCH_ARGS, displayed_products=DISPLAYED
+    )
+    sent = sent_to(dotnet)
+    assert sent["relativeTo"] == {"productId": "12", "variantId": "201", "sourceMessageId": None, "position": 2,
+                                  "origin": "presented"}  # fmt: skip
+    assert sent["activeSearch"] == SEARCH_ARGS and sent["refine"]["relativePrice"] == "cheaper"
+
+    unknown = {**cheaper, "reference": {"kind": "position", "value": "7"}}
+    dotnet = StubDotnet()
+    llm = ScriptedLlm(call("refine_search", unknown), final())
+    await turn(make(llm, dotnet), "זול יותר מהשביעי", active_search=SEARCH_ARGS, displayed_products=DISPLAYED)
+    assert llm.received[1][0].response["error"]["code"] == "ambiguous_reference" and dotnet.calls == []
 
 
 async def test_a_reference_that_matches_nothing_shown_is_not_guessed() -> None:

@@ -1,0 +1,1811 @@
+[
+ {
+  "conversation": "C4",
+  "step": 1,
+  "message": "סניקרס לבנים לנשים, עדיף מעור",
+  "response": {
+   "requestId": "req-a37cd25118e9",
+   "replyKind": "fallback",
+   "text": "את “עדיף מעור” לקחתי כהעדפה ולא כדרישה, ולכן לא כולם בהכרח עונים עליה. הנה 3 מתוך 9 המוצרים שמצאתי לפי “סניקרס”, “לבנים”, “לנשים”:\n• סניקרס מגרש עם תפר קשת – עור (לבן, מידה 37) – 279.90 ₪\n• סניקרס מגרש עם לשון מחוברת (לבן, מידה 37) – 289.90 ₪\n• סניקרס מגרש עם תפר קשת – דמוי עור (לבן, מידה 38) – 300.00 ₪",
+   "verification": "fallback",
+   "products": [
+    {
+     "productId": "301",
+     "productSlug": "stride-lab-leather-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם תפר קשת – עור",
+     "category": "casual-sneakers",
+     "effectivePrice": "279.90",
+     "regularPrice": "359.90",
+     "matchClass": "structured_pass",
+     "variantId": "2069",
+     "sku": "F-SNK-0001-WHT-37",
+     "colorName": "לבן",
+     "sizeLabel": "37",
+     "ref": "c1"
+    },
+    {
+     "productId": "305",
+     "productSlug": "stride-lab-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם לשון מחוברת",
+     "category": "casual-sneakers",
+     "effectivePrice": "289.90",
+     "regularPrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "2104",
+     "sku": "F-SNK-0005-WHT-37",
+     "colorName": "לבן",
+     "sizeLabel": "37",
+     "ref": "c2"
+    },
+    {
+     "productId": "302",
+     "productSlug": "stride-lab-faux-leather-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם תפר קשת – דמוי עור",
+     "category": "casual-sneakers",
+     "effectivePrice": "300.00",
+     "matchClass": "structured_pass",
+     "variantId": "2077",
+     "sku": "F-SNK-0002-WHT-38",
+     "colorName": "לבן",
+     "sizeLabel": "38",
+     "ref": "c3"
+    }
+   ],
+   "resultStatus": "incomplete_search",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "sneakers"
+        ],
+        "sourceText": "סניקרס"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "white"
+        ],
+        "sourceText": "לבנים"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains",
+        "values": [
+         "women"
+        ],
+        "sourceText": "לנשים"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.material",
+      "operator": "eq",
+      "values": [
+       "leather"
+      ],
+      "sourceText": "עדיף מעור"
+     }
+    ]
+   },
+   "displayedList": "replace",
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p3",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 11271.7,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 17477,
+      "outputTokens": 225,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 15390
+     },
+     {
+      "index": 2,
+      "durationMs": 5801.4,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 20806,
+      "outputTokens": 742,
+      "cacheReadTokens": 15390,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 2697.5,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 8225,
+      "outputTokens": 300,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_017ocUE1ruBNAr2kekS734a5",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "סניקרס",
+           "values": [
+            "sneakers"
+           ]
+          },
+          {
+           "field": "color",
+           "operator": "eq",
+           "sourceText": "לבנים",
+           "values": [
+            "white"
+           ]
+          },
+          {
+           "field": "attribute.target_audience",
+           "operator": "contains",
+           "sourceText": "לנשים",
+           "values": [
+            "women"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.material",
+         "operator": "eq",
+         "sourceText": "עדיף מעור",
+         "values": [
+          "leather"
+         ]
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 353.3,
+       "search": 162.8
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "סניקרס",
+         "field": "category",
+         "operator": "eq",
+         "value": "sneakers",
+         "importance": "must"
+        },
+        {
+         "quote": "לבנים",
+         "field": "color_family",
+         "operator": "eq",
+         "value": "white",
+         "importance": "must"
+        },
+        {
+         "quote": "לנשים",
+         "field": "target_audience",
+         "operator": "contains",
+         "value": "women",
+         "importance": "must"
+        },
+        {
+         "quote": "עדיף מעור",
+         "field": "material",
+         "operator": "eq",
+         "value": "leather",
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 9,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 5,
+        "allEligibleShown": false,
+        "hasMore": true,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "סניקרס מגרש עם תפר קשת – עור",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 2,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 30
+          },
+          {
+           "ref": "c1.v2",
+           "color": "לבן",
+           "size": "38",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 32
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "leather",
+          "brand": "stride_lab",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "water_resistant": false,
+          "waterproof": false,
+          "weight_g": "270 g"
+         },
+         "description": "סניקרס עור לנשים שאוהבות את המראה של נעלי מגרש גם עם ג׳ינס או חצאית. החרטום המעוגל והתפר הקשתי נותנים להן אופי ספורטיבי עדין, עם סוליית גומי שטוחה וריפוד בינוני ליום בעיר."
+        },
+        {
+         "ref": "c2",
+         "name": "סניקרס מגרש עם לשון מחוברת",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 4,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 25
+          },
+          {
+           "ref": "c2.v2",
+           "color": "לבן",
+           "size": "39",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 32
+          },
+          {
+           "ref": "c2.v3",
+           "color": "לבן",
+           "size": "40",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 23
+          },
+          {
+           "ref": "c2.v4",
+           "color": "לבן",
+           "size": "41",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 22
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "leather",
+          "brand": "stride_lab",
+          "care_instructions": "לנקות במטלית רכה ולחה קלות ולהניח לייבוש בצל.",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "wide",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "weight_g": "306 g"
+         },
+         "description": "המראה הנמוך של נעלי מגרש מגיע כאן עם יותר מקום לרגל. סניקרס העור לנשים משלבות שפה מרופדת ולשון מחוברת שנשארת מתחת לשרוכים, לבחירה יומיומית שמשתלבת יפה עם מכנסיים ישרים."
+        },
+        {
+         "ref": "c3",
+         "name": "סניקרס מגרש עם תפר קשת – דמוי עור",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 4,
+         "variants": [
+          {
+           "ref": "c3.v1",
+           "color": "לבן",
+           "size": "38",
+           "price": "300.00",
+           "stock": 13
+          },
+          {
+           "ref": "c3.v2",
+           "color": "לבן",
+           "size": "39",
+           "price": "300.00",
+           "stock": 16
+          },
+          {
+           "ref": "c3.v3",
+           "color": "לבן",
+           "size": "40",
+           "price": "300.00",
+           "stock": 15
+          },
+          {
+           "ref": "c3.v4",
+           "color": "לבן",
+           "size": "41",
+           "price": "300.00",
+           "stock": 16
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "faux_leather",
+          "brand": "stride_lab",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "water_resistant": false,
+          "waterproof": false,
+          "weight_g": "270 g"
+         },
+         "description": "למי שמחפשת נעלי יום־יום במראה של נעלי מגרש, בגרסה הזו הגפה עשויה דמוי עור. הקו הקשתי בחזית מוסיף עניין גם לצד מכנסיים חלקים, והשרוכים השטוחים מאפשרים לכוון את הסגירה לקראת היציאה."
+        },
+        {
+         "ref": "c4",
+         "name": "סניקרס עם לשונית אחיזה",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 3,
+         "variants": [
+          {
+           "ref": "c4.v1",
+           "color": "לבן",
+           "size": "38",
+           "price": "299.90",
+           "stock": 27
+          },
+          {
+           "ref": "c4.v2",
+           "color": "לבן",
+           "size": "39",
+           "price": "299.90",
+           "stock": 34
+          },
+          {
+           "ref": "c4.v3",
+           "color": "לבן",
+           "size": "40",
+           "price": "299.90",
+           "stock": 35
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "mesh",
+          "brand": "stride_lab",
+          "breathable": true,
+          "closure_type": "laces",
+          "cushioning": "high",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "wide",
+          "sole_material": "eva",
+          "style": [
+           "casual"
+          ],
+          "weight_g": "288 g"
+         },
+         "description": "כשמחפשים סניקרס מרווחות לסיבוב בעיר, הרשת הנושמת והריפוד הגבוה הם העיקר בדגם הנשים הזה. אפשר לאחוז בלולאת העקב בזמן הנעילה ולכוון את השרוכים מעל קדמת הנעל הרחבה."
+        },
+        {
+         "ref": "c5",
+         "name": "סניקרס עם שתי רצועות סגירה",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 5,
+         "variants": [
+          {
+           "ref": "c5.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "300.01",
+           "stock": 4
+          },
+          {
+           "ref": "c5.v2",
+           "color": "לבן",
+           "size": "38",
+           "price": "300.01",
+           "stock": 3
+          },
+          {
+           "ref": "c5.v3",
+           "color": "לבן",
+           "size": "39",
+           "price": "300.01",
+           "stock": 1
+          },
+          {
+           "ref": "c5.v4",
+           "color": "לבן",
+           "size": "40",
+           "price": "300.01",
+           "stock": 3
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "faux_leather",
+          "brand": "stride_lab",
+          "care_instructions": "לנגב במטלית לחה ולייבש הרחק ממקור חום.",
+          "closure_type": "velcro",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "weight_g": "297 g"
+         },
+         "description": "נעלי יום־יום לנשים שמעדיפות לסגור רצועה ולצאת. שתי רצועות הסקוץ׳ מתכווננות בנפרד, כך שאפשר לשחרר מעט את העליונה בלבד. דמוי העור והחרטום העגול משתלבים גם עם ג׳ינס וגם עם שמלת יום."
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "סניקרס מגרש עם תפר קשת – עור",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס מגרש עם תפר קשת – דמוי עור",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס עם לשונית אחיזה",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס עם שתי רצועות סגירה",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 21190.1,
+    "catalogMs": 491.6,
+    "costUsd": 0.080422,
+    "finalizeMs": [
+     316.6,
+     89.0
+    ],
+    "stopReason": "fallback:finding_not_removable",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "fallback",
+     "findings": [
+      {
+       "segment": "s2",
+       "code": "claim_span_missing",
+       "detail": "cl1",
+       "source": "code-signal"
+      },
+      {
+       "segment": "s3",
+       "code": "claim_span_missing",
+       "detail": "cl2",
+       "source": "code-signal"
+      },
+      {
+       "segment": "s1",
+       "code": "incomplete_scope",
+       "detail": "ושתיים מהן עשויות עור אמיתי | The data lists only 5 of 9 eligible products, so it is unknown how many are real leather. Saying exactly two are leather is a count beyond what the data covers.",
+       "source": "audit"
+      },
+      {
+       "segment": "s4",
+       "code": "incomplete_scope",
+       "detail": "שאר התוצאות עשויות דמוי עור או רשת | Only 5 of 9 eligible products were shown, so the other results are not known to be faux leather or mesh. The 4 results not shown may include leather.",
+       "source": "audit"
+      }
+     ],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "repair_required",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "findings": [
+       {
+        "segmentId": "s1",
+        "surfaceText": "ושתיים מהן עשויות עור אמיתי",
+        "issueType": "incomplete_scope",
+        "reason": "The data lists only 5 of 9 eligible products, so it is unknown how many are real leather. Saying exactly two are leather is a count beyond what the data covers.",
+        "blocking": true,
+        "segmentRemovable": false
+       },
+       {
+        "segmentId": "s4",
+        "surfaceText": "שאר התוצאות עשויות דמוי עור או רשת",
+        "issueType": "incomplete_scope",
+        "reason": "Only 5 of 9 eligible products were shown, so the other results are not known to be faux leather or mesh. The 4 results not shown may include leather.",
+        "blocking": true,
+        "segmentRemovable": true
+       }
+      ]
+     },
+     "timingsMs": {
+      "checks": 2.6,
+      "finalize": 316.7,
+      "audit": 2697.7
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v1"
+       },
+       {
+        "product": "c2",
+        "variant": "c2.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "יש כמה סניקרס לבנות לנשים, ושתיים מהן עשויות עור אמיתי.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "הדגם הזה עשוי עור, במחיר מבצע של {{c1.v1.price}}. לפי התיאור הוא נותן מראה של נעלי מגרש ומתאים לג'ינס או לחצאית.",
+        "products": [
+         "c1"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "גם הדגם הזה עשוי עור, והגזרה שלו רחבה יותר, אם חשוב לך מקום לרגל. לפי התיאור הוא משתלב יפה עם מכנסיים ישרים.",
+        "products": [
+         "c2"
+        ]
+       },
+       {
+        "id": "s4",
+        "text": "שאר התוצאות עשויות דמוי עור או רשת. רוצה שאציג אותן, או שנתמקד בעור?",
+        "products": []
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s2",
+        "surface": "עשויה עור",
+        "kind": "direct_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.material"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "עשויה עור",
+        "kind": "direct_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.material"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s2",
+        "surface": "{{c1.v1.price}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1.price"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c1.v1.price"
+        ],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "רחבה יותר",
+        "kind": "direct_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.shoe_width"
+        ],
+        "evidence": [
+         "c2.shoe_width"
+        ],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       }
+      ],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-a37cd25118e9",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:49:45.749226+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       },
+       {
+        "ref": "c2",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v1.price",
+        "status": "current",
+        "value": "279.90",
+        "displayValue": "279.90 ₪"
+       },
+       {
+        "ref": "c1.v1.regularPrice",
+        "status": "current",
+        "value": "359.90",
+        "displayValue": "359.90 ₪"
+       },
+       {
+        "ref": "c2.v1.price",
+        "status": "current",
+        "value": "289.90",
+        "displayValue": "289.90 ₪"
+       },
+       {
+        "ref": "c2.v1.regularPrice",
+        "status": "current",
+        "value": "349.90",
+        "displayValue": "349.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "fallbackReason": "finding_not_removable"
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C4",
+  "step": 2,
+  "message": "רק מעור",
+  "response": {
+   "requestId": "req-997cd9954fa6",
+   "replyKind": "answer",
+   "text": "הנה שתי האפשרויות שעשויות עור בלבד, בלבן ולנשים.\n\nהסניקרס עם תפר הקשת עשויים עור, במחיר מבצע של 279.90 ₪ במקום 359.90 ₪. מתאימים ליום יומיום בעיר.\n\nהסניקרס עם הלשון המחוברת הם גם מעור, בגזרה רחבה, אם חשוב לכם יותר מקום לרגל.\n\nמה המידה שלכם? אבדוק זמינות.",
+   "verification": "verified",
+   "products": [
+    {
+     "productId": "301",
+     "productSlug": "stride-lab-leather-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם תפר קשת – עור",
+     "category": "casual-sneakers",
+     "effectivePrice": "279.90",
+     "regularPrice": "359.90",
+     "matchClass": "structured_pass",
+     "variantId": "2069",
+     "sku": "F-SNK-0001-WHT-37",
+     "colorName": "לבן",
+     "sizeLabel": "37",
+     "ref": "c1"
+    },
+    {
+     "productId": "305",
+     "productSlug": "stride-lab-court-seam-sneaker",
+     "nameHe": "סניקרס מגרש עם לשון מחוברת",
+     "category": "casual-sneakers",
+     "effectivePrice": "289.90",
+     "regularPrice": "349.90",
+     "matchClass": "structured_pass",
+     "variantId": "2104",
+     "sku": "F-SNK-0005-WHT-37",
+     "colorName": "לבן",
+     "sizeLabel": "37",
+     "ref": "c2"
+    }
+   ],
+   "resultStatus": "success",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "sneakers"
+        ],
+        "sourceText": "סניקרס"
+       },
+       {
+        "field": "color",
+        "operator": "eq",
+        "values": [
+         "white"
+        ],
+        "sourceText": "לבנים"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains",
+        "values": [
+         "women"
+        ],
+        "sourceText": "לנשים"
+       },
+       {
+        "field": "attribute.material",
+        "operator": "eq",
+        "values": [
+         "leather"
+        ],
+        "sourceText": "רק מעור"
+       }
+      ]
+     }
+    ],
+    "preferences": []
+   },
+   "displayedList": "replace",
+   "blocks": [
+    {
+     "kind": "text",
+     "text": "הנה שתי האפשרויות שעשויות עור בלבד, בלבן ולנשים."
+    },
+    {
+     "kind": "product",
+     "productId": "301",
+     "variantId": "2069"
+    },
+    {
+     "kind": "text",
+     "text": "הסניקרס עם תפר הקשת עשויים עור, במחיר מבצע של 279.90 ₪ במקום 359.90 ₪. מתאימים ליום יומיום בעיר."
+    },
+    {
+     "kind": "product",
+     "productId": "305",
+     "variantId": "2104"
+    },
+    {
+     "kind": "text",
+     "text": "הסניקרס עם הלשון המחוברת הם גם מעור, בגזרה רחבה, אם חשוב לכם יותר מקום לרגל."
+    },
+    {
+     "kind": "text",
+     "text": "מה המידה שלכם? אבדוק זמינות."
+    }
+   ],
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p3",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 1824.6,
+      "outcome": "tool_call:refine_search",
+      "finishReason": "tool_use",
+      "promptTokens": 18384,
+      "outputTokens": 159,
+      "cacheReadTokens": 15390,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 5199.7,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 19984,
+      "outputTokens": 642,
+      "cacheReadTokens": 15390,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 1466.9,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 6958,
+      "outputTokens": 45,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "refine_search",
+      "toolCallId": "toolu_01QGqskreZekqQx8HqpPgYBp",
+      "arguments": {
+       "changes": [
+        {
+         "operation": "add",
+         "field": "attribute.material",
+         "clauses": [
+          {
+           "field": "attribute.material",
+           "operator": "eq",
+           "values": [
+            "leather"
+           ],
+           "sourceText": "רק מעור"
+          }
+         ],
+         "sourceText": "רק מעור"
+        }
+       ],
+       "removePreferenceFields": [
+        "attribute.material"
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "structured",
+      "resultStatus": "success",
+      "timingsMs": {
+       "prepare": 53.0,
+       "search": 68.2
+      },
+      "modelView": {
+       "status": "success",
+       "retrievalMode": "structured",
+       "understood": [
+        {
+         "quote": "סניקרס",
+         "field": "category",
+         "operator": "eq",
+         "value": "sneakers",
+         "importance": "must"
+        },
+        {
+         "quote": "לבנים",
+         "field": "color_family",
+         "operator": "eq",
+         "value": "white",
+         "importance": "must"
+        },
+        {
+         "quote": "לנשים",
+         "field": "target_audience",
+         "operator": "contains",
+         "value": "women",
+         "importance": "must"
+        },
+        {
+         "quote": "רק מעור",
+         "field": "material",
+         "operator": "eq",
+         "value": "leather",
+         "importance": "must"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 2,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 2,
+        "allEligibleShown": true,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "not_requested"
+       },
+       "warnings": [],
+       "products": [
+        {
+         "ref": "c1",
+         "name": "סניקרס מגרש עם תפר קשת – עור",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 2,
+         "variants": [
+          {
+           "ref": "c1.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 30
+          },
+          {
+           "ref": "c1.v2",
+           "color": "לבן",
+           "size": "38",
+           "price": "279.90",
+           "regularPrice": "359.90",
+           "stock": 32
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "leather",
+          "brand": "stride_lab",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "regular",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "water_resistant": false,
+          "waterproof": false,
+          "weight_g": "270 g"
+         },
+         "description": "סניקרס עור לנשים שאוהבות את המראה של נעלי מגרש גם עם ג׳ינס או חצאית. החרטום המעוגל והתפר הקשתי נותנים להן אופי ספורטיבי עדין, עם סוליית גומי שטוחה וריפוד בינוני ליום בעיר."
+        },
+        {
+         "ref": "c2",
+         "name": "סניקרס מגרש עם לשון מחוברת",
+         "category": "casual-sneakers",
+         "matchClass": "structured_pass",
+         "matchingVariantCount": 4,
+         "variants": [
+          {
+           "ref": "c2.v1",
+           "color": "לבן",
+           "size": "37",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 25
+          },
+          {
+           "ref": "c2.v2",
+           "color": "לבן",
+           "size": "39",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 32
+          },
+          {
+           "ref": "c2.v3",
+           "color": "לבן",
+           "size": "40",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 23
+          },
+          {
+           "ref": "c2.v4",
+           "color": "לבן",
+           "size": "41",
+           "price": "289.90",
+           "regularPrice": "349.90",
+           "stock": 22
+          }
+         ],
+         "attributes": {
+          "target_audience": [
+           "women"
+          ],
+          "material": "leather",
+          "brand": "stride_lab",
+          "care_instructions": "לנקות במטלית רכה ולחה קלות ולהניח לייבוש בצל.",
+          "closure_type": "laces",
+          "cushioning": "moderate",
+          "heel_height_cm": "0 cm",
+          "intended_use": [
+           "everyday"
+          ],
+          "outsole_grip": "standard",
+          "season": [
+           "all_season"
+          ],
+          "shoe_width": "wide",
+          "sole_material": "rubber",
+          "style": [
+           "casual"
+          ],
+          "weight_g": "306 g"
+         },
+         "description": "המראה הנמוך של נעלי מגרש מגיע כאן עם יותר מקום לרגל. סניקרס העור לנשים משלבות שפה מרופדת ולשון מחוברת שנשארת מתחת לשרוכים, לבחירה יומיומית שמשתלבת יפה עם מכנסיים ישרים."
+        }
+       ]
+      },
+      "ranking": [
+       {
+        "name": "סניקרס מגרש עם תפר קשת – עור",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       },
+       {
+        "name": "סניקרס מגרש עם לשון מחוברת",
+        "category": "casual-sneakers",
+        "matchClass": "structured_pass",
+        "basis": "structured",
+        "semanticStatus": "not_requested",
+        "semanticDistance": null,
+        "semanticComponent": null,
+        "preferenceComponent": null,
+        "score": null
+       }
+      ]
+     }
+    ],
+    "totalMs": 8970.7,
+    "catalogMs": 0.1,
+    "costUsd": 0.036912,
+    "finalizeMs": [
+     308.6,
+     45.9
+    ],
+    "stopReason": "final",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "pass",
+      "reviewedSegmentIds": [
+       "s1",
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "findings": []
+     },
+     "timingsMs": {
+      "checks": 0.8,
+      "finalize": 308.7,
+      "audit": 1467.2
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [
+       {
+        "product": "c1",
+        "variant": "c1.v1"
+       },
+       {
+        "product": "c2",
+        "variant": "c2.v1"
+       }
+      ],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "הנה שתי האפשרויות שעשויות עור בלבד, בלבן ולנשים.",
+        "products": []
+       },
+       {
+        "id": "s2",
+        "text": "הסניקרס עם תפר הקשת עשויים עור, במחיר מבצע של {{c1.v1.price}} במקום {{c1.v1.regularPrice}}. מתאימים ליום יומיום בעיר.",
+        "products": [
+         "c1"
+        ]
+       },
+       {
+        "id": "s3",
+        "text": "הסניקרס עם הלשון המחוברת הם גם מעור, בגזרה רחבה, אם חשוב לכם יותר מקום לרגל.",
+        "products": [
+         "c2"
+        ]
+       },
+       {
+        "id": "s4",
+        "text": "מה המידה שלכם? אבדוק זמינות.",
+        "products": []
+       }
+      ],
+      "claims": [
+       {
+        "segment": "s2",
+        "surface": "עשויים עור",
+        "kind": "direct_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.material"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s3",
+        "surface": "בגזרה רחבה",
+        "kind": "direct_fact",
+        "subjects": [
+         "c2"
+        ],
+        "facts": [
+         "c2.shoe_width"
+        ],
+        "evidence": [],
+        "op": "none",
+        "operands": [],
+        "scope": "explicit_items"
+       },
+       {
+        "segment": "s2",
+        "surface": "{{c1.v1.price}} במקום {{c1.v1.regularPrice}}",
+        "kind": "commercial_fact",
+        "subjects": [
+         "c1"
+        ],
+        "facts": [
+         "c1.v1.price",
+         "c1.v1.regularPrice"
+        ],
+        "evidence": [],
+        "op": "value",
+        "operands": [
+         "c1.v1.price",
+         "c1.v1.regularPrice"
+        ],
+        "scope": "explicit_items"
+       }
+      ],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "contractVersion": "1.0",
+      "requestId": "req-997cd9954fa6",
+      "schemaVersion": "schema-7b5160e7c9d4b995",
+      "snapshotAt": "2026-12-13T18:49:55.9952269+00:00",
+      "items": [
+       {
+        "ref": "c1",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       },
+       {
+        "ref": "c2",
+        "status": "eligible",
+        "branchIds": [
+         "b1"
+        ],
+        "qualified": true
+       }
+      ],
+      "values": [
+       {
+        "ref": "c1.v1.price",
+        "status": "current",
+        "value": "279.90",
+        "displayValue": "279.90 ₪"
+       },
+       {
+        "ref": "c1.v1.regularPrice",
+        "status": "current",
+        "value": "359.90",
+        "displayValue": "359.90 ₪"
+       },
+       {
+        "ref": "c2.v1.price",
+        "status": "current",
+        "value": "289.90",
+        "displayValue": "289.90 ₪"
+       },
+       {
+        "ref": "c2.v1.regularPrice",
+        "status": "current",
+        "value": "349.90",
+        "displayValue": "349.90 ₪"
+       }
+      ],
+      "predicates": []
+     },
+     "finalizeAfterAudit": true
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C8",
+  "step": 1,
+  "message": "כובע לילדים לחורף",
+  "response": {
+   "requestId": "req-ae1cd2b437d9",
+   "replyKind": "answer",
+   "text": "לא מצאתי כובעים לילדים. רוצים שאבדוק כובעים בלי הגבלה לקהל ילדים?",
+   "verification": "verified",
+   "products": [],
+   "resultStatus": "no_matches",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "eq",
+        "values": [
+         "hats"
+        ],
+        "sourceText": "כובע"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains_any",
+        "values": [
+         "girls",
+         "boys"
+        ],
+        "sourceText": "לילדים"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.season",
+      "operator": "contains_any",
+      "values": [
+       "winter"
+      ],
+      "sourceText": "לחורף"
+     }
+    ],
+    "semanticQuery": "כובע חם לילדים לחורף"
+   },
+   "displayedList": "keep",
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p3",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2166.7,
+      "outcome": "tool_call:search_products",
+      "finishReason": "tool_use",
+      "promptTokens": 17467,
+      "outputTokens": 232,
+      "cacheReadTokens": 15390,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 2372.5,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 18083,
+      "outputTokens": 102,
+      "cacheReadTokens": 15390,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 1014.0,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 4518,
+      "outputTokens": 36,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "search_products",
+      "toolCallId": "toolu_014UXyAgvzqhUSn1dZ6fYHtm",
+      "arguments": {
+       "branches": [
+        {
+         "must": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "sourceText": "כובע",
+           "values": [
+            "hats"
+           ]
+          },
+          {
+           "field": "attribute.target_audience",
+           "operator": "contains_any",
+           "sourceText": "לילדים",
+           "values": [
+            "girls",
+            "boys"
+           ]
+          }
+         ]
+        }
+       ],
+       "preferences": [
+        {
+         "field": "attribute.season",
+         "operator": "contains_any",
+         "sourceText": "לחורף",
+         "values": [
+          "winter"
+         ]
+        }
+       ],
+       "semanticQuery": "כובע חם לילדים לחורף"
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "no_matches",
+      "timingsMs": {
+       "prepare": 35.3,
+       "embed_query": 866.6,
+       "search": 81.4
+      },
+      "modelView": {
+       "status": "no_matches",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "כובע",
+         "field": "category",
+         "operator": "eq",
+         "value": "hats",
+         "importance": "must"
+        },
+        {
+         "quote": "לילדים",
+         "field": "target_audience",
+         "operator": "contains_any",
+         "value": [
+          "girls",
+          "boys"
+         ],
+         "importance": "must"
+        },
+        {
+         "quote": "לחורף",
+         "field": "supports_season",
+         "operator": "eq",
+         "value": "winter",
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 0,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 0,
+        "allEligibleShown": true,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "unavailable"
+       },
+       "warnings": [],
+       "products": [],
+       "semanticQuery": "כובע חם לילדים לחורף"
+      },
+      "ranking": []
+     }
+    ],
+    "totalMs": 6537.9,
+    "catalogMs": 0.1,
+    "costUsd": 0.021636,
+    "finalizeMs": [],
+    "stopReason": "final",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "pass",
+      "reviewedSegmentIds": [
+       "s1"
+      ],
+      "findings": []
+     },
+     "timingsMs": {
+      "checks": 0.2,
+      "finalize": 0.0,
+      "audit": 1014.2
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "לא מצאתי כובעים לילדים. רוצים שאבדוק כובעים בלי הגבלה לקהל ילדים?",
+        "products": []
+       }
+      ],
+      "claims": [],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "items": [],
+      "values": [],
+      "predicates": []
+     },
+     "finalizeAfterAudit": true
+    }
+   }
+  }
+ },
+ {
+  "conversation": "C8",
+  "step": 2,
+  "message": "גם צעיף",
+  "response": {
+   "requestId": "req-ca3430b25cc4",
+   "replyKind": "answer",
+   "text": "לא מצאתי כובעים או צעיפים לילדים. רוצים שאבדוק צעיפים וכובעים גם בלי הגבלה לקהל ילדים?",
+   "verification": "verified",
+   "products": [],
+   "resultStatus": "no_matches",
+   "activeSearch": {
+    "branches": [
+     {
+      "must": [
+       {
+        "field": "category",
+        "operator": "in",
+        "values": [
+         "hats",
+         "scarves"
+        ],
+        "sourceText": "גם צעיף"
+       },
+       {
+        "field": "attribute.target_audience",
+        "operator": "contains_any",
+        "values": [
+         "girls",
+         "boys"
+        ],
+        "sourceText": "לילדים"
+       }
+      ]
+     }
+    ],
+    "preferences": [
+     {
+      "field": "attribute.season",
+      "operator": "contains_any",
+      "values": [
+       "winter"
+      ],
+      "sourceText": "לחורף"
+     }
+    ],
+    "semanticQuery": "כובע חם לילדים לחורף"
+   },
+   "displayedList": "keep",
+   "trace": {
+    "llmProvider": "anthropic",
+    "llmModel": "claude-sonnet-5-5",
+    "embeddingModel": "gemini-embedding-2/768/task-prefix-v1",
+    "promptVersion": "g7-p3",
+    "schemaVersion": "schema-7b5160e7c9d4b995",
+    "llmCalls": [
+     {
+      "index": 1,
+      "durationMs": 2143.8,
+      "outcome": "tool_call:refine_search",
+      "finishReason": "tool_use",
+      "promptTokens": 17941,
+      "outputTokens": 185,
+      "cacheReadTokens": 15390,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 2,
+      "durationMs": 1880.1,
+      "outcome": "final",
+      "finishReason": "end_turn",
+      "promptTokens": 18495,
+      "outputTokens": 116,
+      "cacheReadTokens": 15390,
+      "cacheWriteTokens": 0
+     },
+     {
+      "index": 3,
+      "durationMs": 1469.7,
+      "outcome": "audit",
+      "finishReason": "end_turn",
+      "promptTokens": 4968,
+      "outputTokens": 36,
+      "cacheReadTokens": 1957,
+      "cacheWriteTokens": 0
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "refine_search",
+      "toolCallId": "toolu_01J9RNmr6rUUxjnQjZud64BT",
+      "arguments": {
+       "changes": [
+        {
+         "operation": "expand",
+         "field": "category",
+         "clauses": [
+          {
+           "field": "category",
+           "operator": "eq",
+           "values": [
+            "scarves"
+           ],
+           "sourceText": "גם צעיף"
+          }
+         ],
+         "sourceText": "גם צעיף"
+        }
+       ]
+      },
+      "status": "ok",
+      "retrievalMode": "hybrid_structured_semantic",
+      "resultStatus": "no_matches",
+      "timingsMs": {
+       "prepare": 316.9,
+       "embed_query": 652.4,
+       "search": 34.6
+      },
+      "modelView": {
+       "status": "no_matches",
+       "retrievalMode": "hybrid_structured_semantic",
+       "understood": [
+        {
+         "quote": "גם צעיף",
+         "field": "category",
+         "operator": "in",
+         "value": [
+          "hats",
+          "scarves"
+         ],
+         "importance": "must"
+        },
+        {
+         "quote": "לילדים",
+         "field": "target_audience",
+         "operator": "contains_any",
+         "value": [
+          "girls",
+          "boys"
+         ],
+         "importance": "must"
+        },
+        {
+         "quote": "לחורף",
+         "field": "supports_season",
+         "operator": "eq",
+         "value": "winter",
+         "importance": "preference"
+        }
+       ],
+       "coverage": {
+        "eligibleProducts": 0,
+        "eligibleProductsRef": "count.eligible",
+        "shown": 0,
+        "allEligibleShown": true,
+        "hasMore": false,
+        "textRequirementsChecked": true,
+        "semanticRanking": "unavailable"
+       },
+       "warnings": [],
+       "products": [],
+       "semanticQuery": "כובע חם לילדים לחורף"
+      },
+      "ranking": []
+     }
+    ],
+    "totalMs": 6499.2,
+    "catalogMs": 0.1,
+    "costUsd": 0.023978,
+    "finalizeMs": [],
+    "stopReason": "final",
+    "corrections": [],
+    "auditPromptVersion": "g6-a1",
+    "grounding": {
+     "route": "verified",
+     "findings": [],
+     "removedSegments": [],
+     "audit": {
+      "verdict": "pass",
+      "reviewedSegmentIds": [
+       "s1"
+      ],
+      "findings": []
+     },
+     "timingsMs": {
+      "checks": 0.2,
+      "finalize": 0.0,
+      "audit": 1469.9
+     },
+     "draft": {
+      "action": "answer",
+      "conversational": "none",
+      "recommendations": [],
+      "segments": [
+       {
+        "id": "s1",
+        "text": "לא מצאתי כובעים או צעיפים לילדים. רוצים שאבדוק צעיפים וכובעים גם בלי הגבלה לקהל ילדים?",
+        "products": []
+       }
+      ],
+      "claims": [],
+      "dropped_claims": 0
+     },
+     "finalize": {
+      "items": [],
+      "values": [],
+      "predicates": []
+     },
+     "finalizeAfterAudit": true
+    }
+   }
+  }
+ }
+]

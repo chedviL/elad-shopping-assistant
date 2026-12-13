@@ -1,0 +1,31 @@
+{
+ "turns": 17,
+ "routes": {
+  "verified": 11,
+  "fallback": 5,
+  "not_required": 1
+ },
+ "fallbackReasons": {
+  "opening_removed": 2,
+  "nothing_left": 1,
+  "finding_not_removable": 2
+ },
+ "findings": {
+  "audit-minor:incomplete_scope": 6,
+  "audit:incomplete_scope": 2,
+  "audit-minor:catalog_fact_without_tool": 3,
+  "audit:catalog_fact_without_tool": 1,
+  "code:raw_stock": 1,
+  "code-signal:value_not_in_text": 3,
+  "audit-minor:unsupported": 2,
+  "code-signal:raw_number": 1,
+  "audit:wrong_number": 1
+ },
+ "turnMsP50": 11417.7,
+ "turnMsMax": 15762.1,
+ "answerCharsMean": 258,
+ "costUsd": 0.6311,
+ "llm": "anthropic/claude-sonnet-5-5",
+ "prompt": "g6-p5",
+ "auditPrompt": "g6-a1"
+}

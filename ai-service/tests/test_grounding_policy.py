@@ -99,6 +99,15 @@ async def test_stock_phrases_need_a_stock_placeholder_but_ordinary_words_do_not_
         assert "raw_stock" not in _codes(await _ground(_draft(OPEN, PRICE1, text))), text
 
 
+async def test_remaining_matches_counted_by_the_store_are_not_a_stock_claim() -> None:
+    """Measured G7 case: "נשארו {{count.eligible}} סניקרס" after "רק מעור" is the verified count of matches."""
+    assert "raw_stock" not in _codes(await _ground(_draft("נשארו {{count.eligible}} מעילים.", PRICE1)))
+    assert "raw_stock" not in _codes(await _ground(_draft("נשארו רק שני דגמים.", PRICE1)))  # results, in words
+    assert "raw_stock" in _codes(await _ground(_draft(OPEN, PRICE1 + " נשארו רק שתי יחידות.")))  # stock, in words
+    mixed = _draft("נשארו {{count.eligible}} מעילים.", PRICE1 + " נשארו ממנו יחידות אחרונות.")
+    assert "raw_stock" in _codes(await _ground(mixed))  # a stock word elsewhere still needs a stock value
+
+
 async def test_an_unexplained_number_is_a_signal_for_the_audit_not_a_block() -> None:
     """Numbers are not banned wholesale: "3 כיסים" is checked by the audit, the answer is not cut by code."""
     reply = await _ground(_draft(OPEN, PRICE1, "יש לו 3 כיסים גדולים."))
@@ -150,7 +159,7 @@ async def test_a_fallback_list_that_passed_every_checked_condition_is_not_called
     """Evaluation after-G6 (homework REG r3): every hard condition was structured and live-checked, yet the
     text said "לא הצלחתי לאמת... ולכן אלה לא המלצות". The products meet the conditions, and the text says so."""
     reply = await Grounder(Auditor(), Live()).fallback(_input(None), {}, "answer_removed")
-    assert reply.cards and "שעומד" in reply.text and "בכל התנאים שבדקתי" in reply.text
+    assert reply.cards and reply.text.startswith("אלה המוצרים שמצאתי")  # found by the search, not "unverified"
     assert "לא המלצות" not in reply.text and "לא הצלחתי לאמת" not in reply.text
 
 

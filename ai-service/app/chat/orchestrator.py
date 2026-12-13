@@ -110,6 +110,7 @@ class _Turn:
     search_ran: bool = False
     last_search_view: dict[str, Any] | None = None
     cards: list[ProductCard] = field(default_factory=list)
+    blocks: list[dict[str, Any]] | None = None  # the verified text interleaved with `cards`
     result_status: str | None = None
     book: FactBook = field(default_factory=FactBook)
     tool_views: list[dict[str, Any]] = field(default_factory=list)
@@ -175,7 +176,7 @@ class ChatOrchestrator:
             kind, text = await self._loop(turn)
         except _Terminal as ex:
             trace.stop_reason = ex.code
-            turn.cards, turn.result_status = [], None  # a failed turn shows no products
+            turn.cards, turn.blocks, turn.result_status = [], None, None  # a failed turn shows no products
             kind, text = "technical_error", TECHNICAL_TEXT
         response = self._finish(request_id, kind, text, turn, trace, started)
         return response
@@ -340,6 +341,15 @@ class ChatOrchestrator:
             body |= {"refine": contract.wire(args), "activeSearch": turn.active_search}
         else:
             body["search"] = contract.wire(args)
+        if args.reference is not None:
+            # "Cheaper than the first one": the reference is resolved here from the trusted displayed list,
+            # never from the model's words; .NET reads that SKU's live price.
+            bound = turn.refs.resolve(args.reference.kind, args.reference.value)
+            if bound is None:
+                error = _unmatched_reference(args.reference)
+                self._trace_tool(turn, call, "rejected", error)
+                return error
+            body["relativeTo"] = _resolved(bound)
         if context_messages := self._context_messages(turn):
             body["contextMessages"] = context_messages
 
@@ -395,24 +405,10 @@ class ChatOrchestrator:
         for reference in args.references:
             bound = turn.refs.resolve(reference.kind, reference.value)
             if bound is None:
-                error = tool_error(
-                    "ambiguous_reference",
-                    f"{reference.kind}={reference.value!r} does not match a product shown to the customer. "
-                    "Ask the "
-                    "customer which product they mean; do not guess.",
-                    recoverable=False,
-                )
+                error = _unmatched_reference(reference)
                 self._trace_tool(turn, call, "rejected", error)
                 return error
-            resolved.append(
-                {
-                    "productId": bound.product_id,
-                    "variantId": bound.variant_id,
-                    "sourceMessageId": bound.source_message_id,
-                    "position": bound.position,
-                    "origin": bound.origin,
-                }
-            )
+            resolved.append(_resolved(bound))
         body = {
             **self._envelope(turn, tool_call_id),
             "resolvedReferences": resolved,
@@ -436,6 +432,10 @@ class ChatOrchestrator:
             self._trace_tool(turn, call, "error", tool_error(ex.code, "technical failure", recoverable=False))
             raise
         view, cards = project_products(result, turn.refs, turn.book)
+        if args.variantConstraints:
+            # What .NET checked (GetProductsService): with a color/size condition, every SKU of the product,
+            # not only the one shown. Stated in the view so the answer and the audit read the same scope.
+            view["checked"] = "every SKU of each product, all sizes and colors, against the asked color/size"
         turn.tool_views.append(view)
         turn.cards_by_ref |= {c.ref: c for c in cards if c.ref}
         turn.result_status = result["status"]
@@ -577,7 +577,7 @@ class ChatOrchestrator:
 
     def _apply(self, turn: _Turn, reply: Any) -> tuple[ReplyKind, str]:
         turn.trace.grounding = reply.trace
-        turn.cards = reply.cards
+        turn.cards, turn.blocks = reply.cards, reply.blocks
         turn.verification = reply.verification
         if reply.action == "fallback":
             turn.trace.stop_reason = f"fallback:{reply.trace.get('fallbackReason')}"
@@ -645,6 +645,7 @@ class ChatOrchestrator:
             result_status=turn.result_status if turn else None,
             active_search=turn.active_search if turn else None,
             displayed_list=_displayed_list(turn),
+            blocks=turn.blocks if turn else None,
             trace=trace,
         )
 
@@ -694,6 +695,25 @@ def _displayed_list(turn: "_Turn | None") -> str:
         return "keep"
     shown_from_search = [c for c in turn.cards if c.ref and c.ref.split(".")[0] in turn.search_refs]
     return "replace" if shown_from_search else "keep"
+
+
+def _unmatched_reference(reference: Any) -> dict[str, Any]:
+    return tool_error(
+        "ambiguous_reference",
+        f"{reference.kind}={reference.value!r} does not match a product shown to the customer. "
+        "Ask the customer which product they mean; do not guess.",
+        recoverable=False,
+    )
+
+
+def _resolved(bound: Any) -> dict[str, Any]:
+    return {
+        "productId": bound.product_id,
+        "variantId": bound.variant_id,
+        "sourceMessageId": bound.source_message_id,
+        "position": bound.position,
+        "origin": bound.origin,
+    }
 
 
 def _is_product_answer(text: str | None) -> bool:
