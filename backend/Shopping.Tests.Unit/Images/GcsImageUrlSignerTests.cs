@@ -164,6 +164,30 @@ public sealed class GcsImageUrlSignerTests
         }
     }
 
+    [Fact]
+    public async Task A_token_file_is_read_on_every_use_so_refreshing_the_file_is_enough()
+    {
+        var file = Path.GetTempFileName();
+        try
+        {
+            var options = new ImageSigningOptions { Credentials = ImageSigningOptions.CredentialsTokenFile, TokenFile = file };
+            var source = new GoogleAccessTokenSource(new HttpClient(new FakeIam(null)), options, new ManualClock(T0));
+
+            await File.WriteAllTextAsync(file, "first-token\n", Ct);
+            Assert.Equal("first-token", await source.GetAsync(Ct));
+            await File.WriteAllTextAsync(file, "second-token", Ct);
+            Assert.Equal("second-token", await source.GetAsync(Ct));
+            Assert.Null(source.QuotaProject);
+
+            await File.WriteAllTextAsync(file, "  ", Ct);
+            await Assert.ThrowsAsync<ImageSigningException>(() => source.GetAsync(Ct));
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
     private static GcsImageUrlSigner Signer(FakeIam iam, ManualClock clock) =>
         new(new HttpClient(iam), new StaticToken(),
             new ImageSigningOptions { Signer = "gcs", Bucket = Bucket, ServiceAccount = Account, UrlLifetimeMinutes = 60, MaxParallelSignatures = 1 },

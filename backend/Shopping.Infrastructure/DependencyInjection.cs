@@ -81,8 +81,11 @@ public static partial class DependencyInjection
             .Validate(o => o.Signer != ImageSigningOptions.SignerGcs || BucketName().IsMatch(o.Bucket), "Images:Bucket must be a bucket name.")
             .Validate(o => o.Signer != ImageSigningOptions.SignerGcs || o.ServiceAccount.EndsWith(".iam.gserviceaccount.com", StringComparison.Ordinal),
                 "Images:ServiceAccount must be a service account email.")
-            .Validate(o => o.Credentials is ImageSigningOptions.CredentialsMetadata or ImageSigningOptions.CredentialsAdcFile,
-                "Images:Credentials must be metadata or adc-file.")
+            .Validate(o => o.Credentials is ImageSigningOptions.CredentialsMetadata or ImageSigningOptions.CredentialsAdcFile
+                    or ImageSigningOptions.CredentialsTokenFile,
+                "Images:Credentials must be metadata, adc-file or token-file.")
+            .Validate(o => o.Signer != ImageSigningOptions.SignerGcs || o.Credentials != ImageSigningOptions.CredentialsTokenFile
+                || !string.IsNullOrWhiteSpace(o.TokenFile), "Images:TokenFile is required with token-file credentials.")
             .Validate(o => o.Signer != ImageSigningOptions.SignerGcs || o.Credentials != ImageSigningOptions.CredentialsAdcFile
                 || !string.IsNullOrWhiteSpace(o.AdcFile), "Images:AdcFile is required with adc-file credentials.")
             .Validate(o => o.UrlLifetimeMinutes is >= 5 and <= 720, "Images:UrlLifetimeMinutes must be 5..720.")

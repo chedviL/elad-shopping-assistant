@@ -1,6 +1,19 @@
 # syntax=docker/dockerfile:1
 # Build context: repository root  (docker compose sets this; see docker-compose.yml)
 
+# ---------- storefront (Angular) ----------
+FROM node:24.20.0-bookworm-slim AS web
+ARG INCLUDE_LOCAL_CA=false
+COPY certs/ /tmp/certs/
+# Local TLS-inspecting networks only (npm registry); off in the cloud build.
+RUN if [ "$INCLUDE_LOCAL_CA" = "true" ] && ls /tmp/certs/*.crt >/dev/null 2>&1; then cat /tmp/certs/*.crt > /tmp/local-ca.pem; fi
+ENV NODE_EXTRA_CA_CERTS=/tmp/local-ca.pem
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json ./
+RUN touch /tmp/local-ca.pem && npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build -- --configuration production
+
 # ---------- build ----------
 FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS build
 # Extra root CAs for a TLS-inspecting LOCAL network (NuGet restore). Build stage only: the runtime image
@@ -33,6 +46,8 @@ RUN dotnet publish Shopping.Api/Shopping.Api.csproj -c Release -o /app --no-rest
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS runtime
 WORKDIR /app
 COPY --from=build /app .
+# The storefront is served by ASP.NET Core from wwwroot (StorefrontHosting: SPA fallback, cache and security headers).
+COPY --from=web /web/dist/frontend/browser ./wwwroot
 ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
 # Non-root user provided by the official image.

@@ -158,13 +158,15 @@ public sealed class ApiFactory(
     string environment = "Development",
     IReadOnlyDictionary<string, string?>? overrides = null,
     ILoggerProvider? extraLogger = null,
-    Action<IServiceCollection>? services = null) : WebApplicationFactory<Program>
+    Action<IServiceCollection>? services = null,
+    string? webRoot = null) : WebApplicationFactory<Program>
 {
     public const string ToolsToken = "integration-test-tools-token";
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment(environment);
+        if (webRoot is not null) builder.UseWebRoot(webRoot);
 
         var settings = new Dictionary<string, string?>
         {

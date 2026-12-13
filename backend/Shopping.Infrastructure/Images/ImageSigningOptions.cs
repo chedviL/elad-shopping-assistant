@@ -17,15 +17,24 @@ public sealed class ImageSigningOptions
     /// The developer's account calls signBlob on <see cref="ServiceAccount"/>, so the URL is still signed as that account.
     /// </summary>
     public const string CredentialsAdcFile = "adc-file";
+    /// <summary>
+    /// Local development only (StartupGuards): a short-lived access token of the developer (<c>gcloud auth print-access-token</c>,
+    /// one hour), written by <c>scripts/images-dev-token.ps1</c> and mounted read-only. Re-read on every use, so refreshing the
+    /// file is enough. Nothing long-lived enters the container.
+    /// </summary>
+    public const string CredentialsTokenFile = "token-file";
 
     /// <summary><c>none</c> (placeholders) or <c>gcs</c>.</summary>
     public string Signer { get; set; } = SignerNone;
     public string Bucket { get; set; } = "";
     /// <summary>The account whose identity signs, e.g. <c>shopping-api@&lt;project&gt;.iam.gserviceaccount.com</c>.</summary>
     public string ServiceAccount { get; set; } = "";
+    /// <summary><c>metadata</c> (Cloud Run), or for local development only <c>adc-file</c> / <c>token-file</c>.</summary>
     public string Credentials { get; set; } = CredentialsMetadata;
     /// <summary>Path of the ADC file inside the container (adc-file only).</summary>
     public string AdcFile { get; set; } = "";
+    /// <summary>Path of the access-token file inside the container (token-file only).</summary>
+    public string TokenFile { get; set; } = "";
     /// <summary>How long a signed URL is valid. A URL is reused for the first three quarters of that time.</summary>
     public int UrlLifetimeMinutes { get; set; } = 60;
     public int TimeoutSeconds { get; set; } = 10;

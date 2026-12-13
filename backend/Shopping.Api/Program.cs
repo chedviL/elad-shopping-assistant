@@ -73,7 +73,9 @@ StartupGuards.Validate(app);
 // ---- HTTP pipeline ----
 if (app.Configuration.GetValue<bool>("PublicApi:TrustForwardedHeaders")) app.UseForwardedHeaders();
 app.UseExceptionHandler();
+app.UseSecurityHeaders();
 app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseStorefrontFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
@@ -84,6 +86,7 @@ if (app.Environment.IsDevelopment()) app.MapOpenApi();
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = c => c.Tags.Contains("ready") });
 app.MapControllers();
+app.MapStorefrontFallback();
 
 // Local development convenience only. Cloud deployments run migrations as a separate, controlled step.
 if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))

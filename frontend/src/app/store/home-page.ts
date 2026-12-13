@@ -12,50 +12,53 @@ import { CategoryStore } from './category.store';
 import { Recommendations } from './recommendations';
 
 /**
- * The store's front page: a compact editorial opening built from real catalog photos, the advisor's recommendations
- * (when there are any), more from the recommended category, and a short preview of every main category.
+ * The store's front page: the advisor's recommendations first when there are any (otherwise a compact editorial opening
+ * built from real catalog photos), more from the recommended category, and a short preview of every main category.
  */
 @Component({
   selector: 'app-home-page',
   imports: [RouterLink, Icon, ProductImage, CatalogGrid, Recommendations],
   template: `
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__copy enter-rise">
-        <p class="eyebrow">אופנה, הנעלה, תיקים ואביזרים</p>
-        <h1 id="hero-title" class="hero__title">מוצאים את מה שמתאים.<br />בלי לחפש לבד.</h1>
-        <p class="hero__lead">
-          גלשו בקטלוג בקצב שלכם, או ספרו ליועץ מה אתם מחפשים: מידה, תקציב, אירוע או סתם תחושה. כל המלצה מגיעה מהפריטים
-          שבחנות.
-        </p>
-        <div class="hero__actions">
-          <button type="button" class="btn btn--primary" (click)="layout.openAdvisor()">
-            <app-icon name="chat" [size]="18" />
-            לשאול את היועץ
-          </button>
-          <a class="btn btn--secondary" routerLink="/catalog">לכל הקטלוג</a>
-        </div>
-        @if (totalCount()) {
-          <p class="hero__meta">{{ totalCount() }} פריטים · {{ categories.roots().length }} מחלקות</p>
-        }
-      </div>
-      <div class="hero__collage" aria-hidden="true">
-        @for (p of heroProducts(); track p.productId; let i = $index) {
-          <a class="hero__tile hero__tile--{{ i }}" [routerLink]="['/p', p.slug]" tabindex="-1">
-            <app-product-image
-              [image]="p.variant.image"
-              [hex]="hexOf(p)"
-              [caption]="p.category.nameHe"
-              [fallbackAlt]="p.nameHe"
-              [priority]="true"
-            />
-          </a>
-        } @empty {
-          @for (s of [0, 1, 2]; track s) {
-            <div class="hero__tile hero__tile--{{ s }} skeleton"></div>
+    <!-- With an active list the recommendations lead the page; the opening returns when the conversation starts over. -->
+    @if (!hasList()) {
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy enter-rise">
+          <p class="eyebrow">אופנה, הנעלה, תיקים ואביזרים</p>
+          <h1 id="hero-title" class="hero__title">מוצאים את מה שמתאים.<br />בלי לחפש לבד.</h1>
+          <p class="hero__lead">
+            גלשו בקטלוג בקצב שלכם, או ספרו ליועץ מה אתם מחפשים: מידה, תקציב, אירוע או סתם תחושה. כל המלצה מגיעה מהפריטים
+            שבחנות.
+          </p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" (click)="layout.openAdvisor()">
+              <app-icon name="chat" [size]="18" />
+              לשאול את היועץ
+            </button>
+            <a class="btn btn--secondary" routerLink="/catalog">לכל הקטלוג</a>
+          </div>
+          @if (totalCount()) {
+            <p class="hero__meta">{{ totalCount() }} פריטים · {{ categories.roots().length }} מחלקות</p>
           }
-        }
-      </div>
-    </section>
+        </div>
+        <div class="hero__collage" aria-hidden="true">
+          @for (p of heroProducts(); track p.productId; let i = $index) {
+            <a class="hero__tile hero__tile--{{ i }}" [routerLink]="['/p', p.slug]" tabindex="-1">
+              <app-product-image
+                [image]="p.variant.image"
+                [hex]="hexOf(p)"
+                [caption]="p.category.nameHe"
+                [fallbackAlt]="p.nameHe"
+                [priority]="true"
+              />
+            </a>
+          } @empty {
+            @for (s of [0, 1, 2]; track s) {
+              <div class="hero__tile hero__tile--{{ s }} skeleton"></div>
+            }
+          }
+        </div>
+      </section>
+    }
 
     <app-recommendations />
 
@@ -132,6 +135,7 @@ export class HomePage {
     const slug = [...slugs][0];
     return this.categories.find(slug)?.node ?? null;
   });
+  protected readonly hasList = computed(() => !!this.conversation.activeList());
   protected readonly recommendedIds = computed(() => this.conversation.activeList()?.products.map((p) => p.productId) ?? []);
 
   constructor() {

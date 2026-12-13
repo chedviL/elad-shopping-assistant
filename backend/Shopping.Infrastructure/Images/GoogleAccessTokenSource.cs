@@ -31,6 +31,11 @@ public sealed class GoogleAccessTokenSource(HttpClient http, ImageSigningOptions
 
     public async Task<string> GetAsync(CancellationToken ct)
     {
+        if (options.Credentials == ImageSigningOptions.CredentialsTokenFile)
+        {
+            var fromFile = (await File.ReadAllTextAsync(options.TokenFile, ct)).Trim();
+            return fromFile.Length > 0 ? fromFile : throw new ImageSigningException("The access-token file is empty: run scripts/images-dev-token.ps1.");
+        }
         if (_token is not null && clock.GetUtcNow() < _expires) return _token;
         await _gate.WaitAsync(ct);
         try

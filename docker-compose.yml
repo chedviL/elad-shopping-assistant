@@ -65,7 +65,7 @@ services:
       Database__ApplyMigrationsOnStartup: "false"
       Database__SeedDevelopmentCatalog: "false"
       Diagnostics__Enabled: "false"
-      AiService__BaseUrl: http://ai-service:8000
+      AiService__BaseUrl: http://ai-service-demo:8000
       AiService__ServiceToken: ${AI_SERVICE_TOKEN:?set AI_SERVICE_TOKEN in .env}
       InternalAuth__StaticToken: ${TOOLS_SERVICE_TOKEN:?set TOOLS_SERVICE_TOKEN in .env}
     ports:
@@ -99,6 +99,9 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
       GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-2}
       EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-768}
+      # Chat model override (anthropic | gemini | fake); empty = AI_PROVIDER. Embeddings never change with it.
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     # No published port: only .NET talks to Python (Angular → .NET only).
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
@@ -109,6 +112,15 @@ services:
       resources:
         limits:
           memory: 512m
+
+  # The demo AI service: same image, talks to api-demo (the R2.2 catalog), primary chat model = Claude.
+  ai-service-demo:
+    extends:
+      service: ai-service
+    profiles: ["demo"]
+    environment:
+      DOTNET_BASE_URL: http://api-demo:8080
+      LLM_PROVIDER: ${DEMO_LLM_PROVIDER:-anthropic}
 
 volumes:
   pgdata:
