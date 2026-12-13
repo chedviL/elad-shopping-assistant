@@ -42,7 +42,7 @@ Browser ── Angular (frontend/) ──/api, /health──► .NET API (backen
 |---|---|
 | `backend/` | `Shopping.Domain`, `Shopping.Application`, `Shopping.Infrastructure`, `Shopping.Api`, `Shopping.CatalogTool`, unit + integration tests (`Shopping.slnx`) |
 | `ai-service/` | FastAPI app: `api/`, `orchestration/`, `providers/` (gemini, fake), `tools/` (allowlist), `clients/` (.NET), tests |
-| `frontend/` | Angular 21 app: `core/api` (the only HTTP gateway), `features/skeleton` (temporary diagnostics page) |
+| `frontend/` | Angular 21 storefront + shopping advisor: `core/api` (the only HTTP gateway), `core/layout`, `advisor/` (conversation store, panel, composer), `store/` (home, category, product pages), `shared/`, `features/skeleton` (temporary diagnostics page) |
 | `scripts/` | `init-env.ps1`, `dotnet.ps1`, `run-guarded.ps1`, `smoke.ps1`, `collect-local-ca.ps1`, `demo-db.ps1`, `catalog-tool.ps1`, `catalog/` (registry generator) |
 | `catalog-data/` | Catalog releases and generated registry — local only, git-ignored |
 | `docker-compose.yml` | postgres, api, ai-service (local development only) |
@@ -76,6 +76,16 @@ docker compose down                             # add -v to also delete the data
 Migrations are applied automatically on API startup in Development (`Database:ApplyMigrationsOnStartup`), followed by
 the idempotent development catalog seed (`Database:SeedDevelopmentCatalog`; existing entries are skipped, never
 overwritten). Outside Development the API refuses to start with either setting enabled.
+
+**Storefront on the real catalog (R2.2).** The development database holds only the small seed. To browse the demo
+catalog, run the read-only demo API and point the dev server at it:
+
+```powershell
+docker compose --profile demo up -d --build api-demo   # http://localhost:5081, over shopping_demo
+cd frontend; npm run start:demo                        # http://localhost:4200, proxies /api and /health to 5081
+```
+
+The advisor needs the AI service and spends real model calls; UI tests mock the conversation API instead.
 
 To browse the database read-only (DBeaver or `psql`, no credentials on the command line) see
 [docs/DATABASE.md §10](docs/DATABASE.md#10-צפייה-ב-db-לקריאה-בלבד-dbeaver--psql).

@@ -1924,8 +1924,12 @@ app-icon {
 .ready-pill {
   position: absolute;
   bottom: 24px;
-  left: 50%;
+  inset-inline: 0;
   z-index: 25;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1935,7 +1939,6 @@ app-icon {
   color: #fff;
   font-size: 14px;
   box-shadow: var(--shadow-pop);
-  transform: translateX(-50%);
   animation: pill-in var(--dur-3) var(--ease-out) both;
 }
 .ready-pill > span {
@@ -2019,11 +2022,11 @@ app-icon {
 @keyframes pill-in {
   from {
     opacity: 0;
-    transform: translate(-50%, 12px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
   }
 }
 @keyframes pulse {
@@ -2088,8 +2091,9 @@ app-icon {
   .hero {
     grid-template-columns: 1fr;
   }
+  /* Stacked, the collage would push the departments below the fold: the copy carries the hero alone. */
   .hero__collage {
-    justify-self: start;
+    display: none;
   }
 }
 
@@ -2143,9 +2147,6 @@ app-icon {
     gap: 24px;
     padding-bottom: 28px;
     margin-bottom: 28px;
-  }
-  .hero__collage {
-    height: 240px;
   }
   .hero__lead {
     font-size: 15.5px;

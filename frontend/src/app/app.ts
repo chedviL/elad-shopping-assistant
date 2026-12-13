@@ -106,6 +106,8 @@ export class App {
 
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe((e) => {
       this.onProductPage.set(e.urlAfterRedirects.startsWith('/p/'));
+      // The customer moved on (the product page has its own way back to the list): the notice is stale.
+      this.readyPill.set(false);
     });
 
     let seen = this.store.listVersion();
@@ -116,6 +118,13 @@ export class App {
       untracked(() => {
         const visibleNow = !this.onProductPage() && this.scroll.isNearTop() && !this.compactSheet();
         this.readyPill.set(!visibleNow);
+      });
+    });
+    // Closing the mobile sheet over a listing that already shows the list at the top: nothing to point at.
+    effect(() => {
+      if (this.compactSheet()) return;
+      untracked(() => {
+        if (!this.onProductPage() && this.scroll.isNearTop()) this.readyPill.set(false);
       });
     });
     // A new conversation clears the list: nothing is "ready" any more.
