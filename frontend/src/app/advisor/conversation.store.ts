@@ -10,6 +10,8 @@ const STORAGE_KEY = 'forma.conversationId';
 const BUSY_RETRY_DELAY_MS = 2500;
 const BUSY_RETRY_LIMIT = 8;
 const IMAGE_REFRESH_INTERVAL_MS = 60_000;
+/** Longer than the whole reveal (at most ~600ms), so the mark is gone before anything could re-render the message. */
+const REVEAL_CLEAR_MS = 1500;
 
 /** A product the customer chose in the store to ask about. Only names travel: the server reads all facts itself. */
 export interface ProductContext {
@@ -83,6 +85,11 @@ export class ConversationStore {
   readonly productContext = signal<ProductContext | null>(null);
   /** Increments every time a reply replaced the active list (the store reacts to it, not to every message). */
   readonly listVersion = signal(0);
+  /**
+   * The reply that just arrived in this tab: only it is revealed block by block (a client-side effect on a reply that
+   * is already complete and verified). History, a reload or a restored conversation always shows at once.
+   */
+  readonly revealMessageId = signal<string | null>(null);
 
   readonly busy = computed(() => this.outgoing()?.status === 'sending');
   readonly isEmpty = computed(() => this.messages().length === 0 && this.outgoing() === null);
@@ -110,11 +117,13 @@ export class ConversationStore {
   /** After a cancel or an unclear failure: sending the same text again reuses its id, so no turn is ever doubled. */
   private reusable: { text: string; clientMessageId: string } | null = null;
   private lastImageRefresh = 0;
+  private revealTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Reads the saved conversation (after a reload). A conversation the server does not know is dropped quietly. */
   restore(): void {
     const id = this.conversationId();
     if (!id || this.restoring()) return;
+    this.reveal(null);
     this.restoring.set(true);
     this.restoreFailed.set(null);
     this.api.get(id).subscribe({
@@ -228,6 +237,7 @@ export class ConversationStore {
   /** A clean start: new context, no recommendations. The server conversation is created on the first message. */
   startNew(): void {
     this.stopInFlight();
+    this.reveal(null);
     this.forget();
     this.messages.set([]);
     this.activeListMessageId.set(null);
@@ -269,6 +279,15 @@ export class ConversationStore {
     this.outgoing.set(null);
     this.failure.set(null);
     if (turn.assistantMessage.listUpdate === 'replace') this.listVersion.update((v) => v + 1);
+    this.reveal(turn.assistantMessage.id);
+  }
+
+  /** Marks the new reply for the reveal, then clears the mark so a re-rendered message never animates again. */
+  private reveal(messageId: string | null): void {
+    if (this.revealTimer) clearTimeout(this.revealTimer);
+    this.revealTimer = null;
+    this.revealMessageId.set(messageId);
+    if (messageId) this.revealTimer = setTimeout(() => this.reveal(null), REVEAL_CLEAR_MS);
   }
 
   private fail(outgoing: OutgoingMessage, failure: ApiFailure, attempt: number): void {
@@ -300,6 +319,7 @@ export class ConversationStore {
   }
 
   private applyConversation(conversation: Conversation): void {
+    this.reveal(null);
     this.messages.set(conversation.messages);
     const before = this.activeListMessageId();
     this.activeListMessageId.set(conversation.activeListMessageId);
@@ -315,6 +335,7 @@ export class ConversationStore {
   }
 
   private loseConversation(): void {
+    this.reveal(null);
     this.forget();
     this.messages.set([]);
     this.activeListMessageId.set(null);

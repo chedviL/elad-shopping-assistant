@@ -1661,6 +1661,29 @@ app-icon {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+/* A reply that just arrived (complete and verified) appears block by block; history never animates. */
+@keyframes msg-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.msg__flow app-compact-card {
+  display: block;
+}
+.msg__flow.is-revealing > :is(p, app-compact-card) {
+  animation: msg-reveal 160ms ease-out both;
+  animation-delay: calc(var(--n, 0) * var(--reveal-step, 0ms));
+}
+@media (prefers-reduced-motion: reduce) {
+  .msg__flow.is-revealing > :is(p, app-compact-card) {
+    animation: none !important;
+  }
+}
 .msg__flow.is-previous app-compact-card {
   opacity: 0.8;
 }

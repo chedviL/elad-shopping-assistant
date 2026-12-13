@@ -96,6 +96,24 @@ describe('AdvisorPanel', () => {
     expect(el().querySelector('.msg__store-link')).not.toBeNull();
   });
 
+  it('the reply that just arrived is revealed block by block; history shows at once with the full text in the DOM', () => {
+    const blocks = [
+      { kind: 'text' as const, text: 'פתיח', productId: null, variantId: null },
+      { kind: 'product' as const, text: null, productId: '1', variantId: '11' },
+    ];
+    const old = assistantMessage('פתיח', { products: [card('1', '11', 'א')], blocks });
+    const fresh = assistantMessage('פתיח', { products: [card('1', '11', 'א')], blocks });
+    store.messages.set([userMessage('1'), old, userMessage('2'), fresh]);
+    store.revealMessageId.set(fresh.id);
+    fixture.detectChanges();
+    const flows = el().querySelectorAll<HTMLElement>('.msg__flow');
+    expect(flows[0].classList).not.toContain('is-revealing');
+    expect(flows[1].classList).toContain('is-revealing');
+    expect(flows[1].style.getPropertyValue('--reveal-step')).toBe('80ms');
+    expect(flows[1].querySelector('p')?.textContent).toBe('פתיח');
+    expect(flows[1].querySelector('app-compact-card')).not.toBeNull();
+  });
+
   it('renders the reply as text, never as HTML', () => {
     store.messages.set([userMessage('x'), assistantMessage('<img src=x onerror=alert(1)> שלום', { kind: 'respond' })]);
     fixture.detectChanges();

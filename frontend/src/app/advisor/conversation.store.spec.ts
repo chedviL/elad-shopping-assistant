@@ -181,6 +181,22 @@ describe('ConversationStore', () => {
     second.flush(turn(userMessage('ארנק'), assistantMessage('הנה'), null));
   });
 
+  it('only the reply that just arrived is marked for the reveal, briefly; a restored conversation never is', () => {
+    vi.useFakeTimers();
+    setup(CONVERSATION_ID);
+    const reply = assistantMessage('תשובה');
+    sendAndExpect('שאלה').flush(turn(userMessage('שאלה'), reply, null));
+    expect(store.revealMessageId()).toBe(reply.id);
+    vi.advanceTimersByTime(1500);
+    expect(store.revealMessageId()).toBeNull();
+
+    sendAndExpect('עוד').flush(turn(userMessage('עוד'), assistantMessage('שנייה'), null));
+    store.restore();
+    expect(store.revealMessageId()).toBeNull(); // reloading mid-reveal leaves no partial state
+    http.expectOne(`/api/conversations/${CONVERSATION_ID}`).flush(conversation([userMessage('שאלה'), reply], null));
+    expect(store.revealMessageId()).toBeNull();
+  });
+
   it('restores the conversation and its active list after a reload', () => {
     setup(CONVERSATION_ID);
     const list = assistantMessage('אפשרויות', { listUpdate: 'replace', products: [card('1', '11', 'א'), card('2', '21', 'ב')] });

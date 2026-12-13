@@ -42,6 +42,11 @@ export function layoutBlocks(message: Message): FlowItem[] | null {
   return next === message.products.length ? items : null;
 }
 
+/** Each block starts this much after the previous one; the last starts by 440ms, so with its 160ms fade the reply is whole by ~600ms. */
+export function revealStepMs(blockCount: number): number {
+  return blockCount > 1 ? Math.min(80, Math.floor(440 / (blockCount - 1))) : 0;
+}
+
 @Component({
   selector: 'app-advisor-message',
   imports: [CompactCard, Icon],
@@ -55,15 +60,20 @@ export function layoutBlocks(message: Message): FlowItem[] | null {
       <div class="msg msg--assistant" [class.msg--error]="m.kind === 'technical_error'">
         @if (flow(); as items) {
           <!-- The verified answer with each card above the paragraph that talks about it (server order kept). -->
-          <div class="msg__flow" [class.is-previous]="isPreviousList()">
+          <div
+            class="msg__flow"
+            [class.is-previous]="isPreviousList()"
+            [class.is-revealing]="revealing()"
+            [style.--reveal-step]="revealStepMs(items.length) + 'ms'"
+          >
             @if (isPreviousList()) {
               <p class="msg__cards-note">רשימה קודמת</p>
             }
-            @for (item of items; track $index) {
+            @for (item of items; track $index; let n = $index) {
               @if (item.kind === 'text') {
-                <p class="msg__flow-text">{{ item.text }}</p>
+                <p class="msg__flow-text" [style.--n]="n">{{ item.text }}</p>
               } @else {
-                <app-compact-card [card]="item.card" [number]="isActiveList() ? item.index + 1 : null" />
+                <app-compact-card [card]="item.card" [number]="isActiveList() ? item.index + 1 : null" [style.--n]="n" />
               }
             }
           </div>
@@ -114,6 +124,9 @@ export class AdvisorMessage {
       .filter(Boolean),
   );
   protected readonly flow = computed(() => layoutBlocks(this.message()));
+  /** Only the reply that just arrived; the whole message is in the DOM from the start, the effect is CSS only. */
+  protected readonly revealing = computed(() => this.store.revealMessageId() === this.message().id);
+  protected readonly revealStepMs = revealStepMs;
   protected readonly isActiveList = computed(() => this.message().id === this.store.activeListMessageId());
   protected readonly isPreviousList = computed(() => this.message().listUpdate === 'replace' && !this.isActiveList());
 

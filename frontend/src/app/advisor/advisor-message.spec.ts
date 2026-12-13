@@ -1,6 +1,6 @@
 import { MessageBlock } from '../core/api/conversation.models';
 import { assistantMessage, card } from '../testing/fixtures';
-import { layoutBlocks } from './advisor-message';
+import { layoutBlocks, revealStepMs } from './advisor-message';
 
 const text = (t: string): MessageBlock => ({ kind: 'text', text: t, productId: null, variantId: null });
 const product = (productId: string, variantId: string): MessageBlock => ({ kind: 'product', text: null, productId, variantId });
@@ -34,5 +34,13 @@ describe('layoutBlocks', () => {
       [product('9', '31'), product('7', '12')], // out of order
     ];
     for (const blocks of cases) expect(layoutBlocks(assistantMessage('x', { products, blocks }))).toBeNull();
+  });
+});
+
+describe('revealStepMs', () => {
+  it('keeps the whole reveal within ~600ms (last block starts by 440ms, fades 160ms)', () => {
+    expect(revealStepMs(1)).toBe(0);
+    expect(revealStepMs(3)).toBe(80);
+    for (const n of [2, 5, 7, 12, 30]) expect(revealStepMs(n) * (n - 1)).toBeLessThanOrEqual(440);
   });
 });
