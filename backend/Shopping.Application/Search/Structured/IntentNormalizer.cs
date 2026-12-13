@@ -186,6 +186,7 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
 
         var (scope, key, canonicalOp, value) = Resolve(field, op, values, clause.Unit, path);
         (key, value) = GeneralColorAsFamily(key, value, source);
+        (scope, key, canonicalOp, value) = SeasonAsSuitability(scope, key, canonicalOp, value, source);
         // Same scope as the quote check above: only where the original message is known (always in production).
         if (!isInherited && context.NormalizedMessage is not null) CheckQuoteSupportsValue(source, key, canonicalOp, value, path);
         var origin = isInherited ? "inherited" : fromContext ? "context" : "explicit";
@@ -252,6 +253,24 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
 
     [GeneratedRegex(@"(^|\s)(בדיוק|דווקא|ספציפי|ספציפית)(\s|$)")]
     private static partial Regex ExactShade();
+
+    /// <summary>
+    /// Product decision S6 (evaluation S6 / review C7): "a hat for summer" asks for a product that suits summer, and an
+    /// all-season product does. attribute.season contains &lt;season&gt; is therefore the same requirement as
+    /// capability.supports_season. Two cases keep the exact catalog tag: "contains all_season", and a quote that asks
+    /// for a dedicated seasonal product ("ייעודי לקיץ", "רק לחורף", "דווקא לקיץ"), which an all-season one is not.
+    /// </summary>
+    private (string Scope, string Key, string Op, TypedValue Value) SeasonAsSuitability(
+        string scope, string key, string op, TypedValue value, string source)
+    {
+        if (key == "season" && op == "contains" && value.Value is string season && season != "all_season"
+            && _capabilities.Contains(SearchFields.SupportsSeason) && !DedicatedSeason().IsMatch(NormalizeForQuote(source)))
+            return (RequirementScopes.Derived, SearchFields.SupportsSeason, "eq", TypedValue.Code(season));
+        return (scope, key, op, value);
+    }
+
+    [GeneratedRegex(@"(^|\s)(ייעודי|ייעודית|ייעודיים|ייעודיות|עונתי|עונתית|עונתיים|עונתיות|מיוחד|מיוחדת|במיוחד|רק|דווקא|בדיוק)(\s|$)")]
+    private static partial Regex DedicatedSeason();
 
     private (string Scope, string Key, string Op, TypedValue Value) Resolve(string field, string op, List<string> values, string? unit, string path)
     {
@@ -359,14 +378,7 @@ public sealed partial class IntentNormalizer(CatalogSnapshot catalog, string sch
                     if (!definition.IsAllowedValue(code))
                         throw new UnprocessableRequestException("unknown_value", path + ".values",
                             $"'{code}' is not a value of '{key}'. Allowed: {string.Join(", ", definition.AllowedValues!.Select(v => v.Value))}.");
-                var resolved = CodeValue(RequirementScopes.Product, key, op, values, path);
-                // One meaning, one route (evaluation S6 / review C7): "a hat for summer" asks for a product that suits
-                // summer, and an all-season product does. attribute.season contains <season> is therefore the same
-                // requirement as capability.supports_season; only "contains all_season" keeps the exact tag.
-                if (key == "season" && resolved.Item3 == "contains" && resolved.Item4.Value is string season
-                    && season != "all_season" && _capabilities.Contains(SearchFields.SupportsSeason))
-                    return (RequirementScopes.Derived, SearchFields.SupportsSeason, "eq", TypedValue.Code(season));
-                return resolved;
+                return CodeValue(RequirementScopes.Product, key, op, values, path);
             default:
                 throw new UnprocessableRequestException("unsupported_requirement", path + ".field", $"Attribute '{key}' cannot be filtered.");
         }

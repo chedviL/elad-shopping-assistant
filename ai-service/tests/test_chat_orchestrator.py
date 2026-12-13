@@ -50,9 +50,9 @@ REPLY = json.dumps(
 )  # fmt: skip
 
 
-def respond(text: str, action: str = "respond") -> str:
-    return json.dumps({"action": action, "recommendations": [], "segments": [{"id": "s1", "text": text}],
-                       "claims": []}, ensure_ascii=False)  # fmt: skip
+def respond(text: str, action: str = "respond", conversational: str = "none") -> str:
+    return json.dumps({"action": action, "conversational": conversational, "recommendations": [],
+                       "segments": [{"id": "s1", "text": text}], "claims": []}, ensure_ascii=False)  # fmt: skip
 
 
 def search_result(
@@ -259,19 +259,21 @@ async def test_search_then_answer_uses_the_real_result_and_returns_the_new_activ
 
 async def test_greeting_needs_no_tool_and_no_database_call() -> None:
     dotnet = StubDotnet()
-    llm = ScriptedLlm(final(respond("שלום! במה אפשר לעזור?")))
+    llm = ScriptedLlm(final(respond("שלום! במה אפשר לעזור?", conversational="greeting")))
     response = await turn(make(llm, dotnet), "שלום")
     assert response.reply_kind == "respond" and dotnet.calls == [] and response.products == []
-    assert response.verification == "not_required" and llm.audit_messages == []  # no store facts, no audit
+    assert response.verification == "not_required" and llm.audit_messages == []  # a store template, no audit
+    assert response.text.startswith("שלום! אני היועץ לקניות של החנות")
     assert len(response.trace.llm_calls) == 1 and response.displayed_list == "keep"
 
 
 @pytest.mark.parametrize(
     "text",
-    ["המשלוח אצלנו חינם לכל הארץ.", "אפשר להחזיר כל פריט תוך 30 יום.", "יש לנו מגוון גדול של תיקים.", "זה עולה פחות ממה שחשבת."],
-)
-async def test_a_conversational_reply_with_a_store_fact_or_policy_still_goes_to_the_audit(text: str) -> None:
-    """The critic is skipped only for pure conversation; store facts and policies have no tool behind them."""
+    ["המשלוח אצלנו חינם לכל הארץ.", "אפשר להחזיר כל פריט תוך 30 יום.", "יש לנו מגוון גדול של תיקים.",
+     "זה עולה פחות ממה שחשבת.", "כל הפריטים נתפרים בעבודת יד.", "באיזו מידה?"],
+)  # fmt: skip
+async def test_a_conversational_reply_written_by_the_model_goes_to_the_audit(text: str) -> None:
+    """The critic is skipped only for a fixed store template; any free text, with or without store words."""
     dotnet = StubDotnet()
     llm = ScriptedLlm(final(respond(text)))
     await turn(make(llm, dotnet), "שאלה")
@@ -280,7 +282,7 @@ async def test_a_conversational_reply_with_a_store_fact_or_policy_still_goes_to_
 
 async def test_a_thank_you_keeps_the_active_search_and_the_list_the_customer_can_refer_to() -> None:
     dotnet = StubDotnet()
-    llm = ScriptedLlm(final(respond("בשמחה! אם תרצו, אפשר לבדוק עוד משהו.")))
+    llm = ScriptedLlm(final(respond("בשמחה!", conversational="thanks")))
     response = await turn(make(llm, dotnet), "תודה", active_search=SEARCH_ARGS, displayed_products=DISPLAYED)
     assert dotnet.calls == [] and len(response.trace.llm_calls) == 1 and llm.audit_messages == []
     assert response.active_search == SEARCH_ARGS and response.displayed_list == "keep"
@@ -361,7 +363,8 @@ async def test_provider_failure_after_a_verified_search_returns_labelled_structu
     llm = ScriptedLlm(call("search_products", SEARCH_ARGS), ProviderError("down", code="unavailable"))
     response = await turn(make(llm, dotnet))
     assert response.reply_kind == "fallback" and response.result_status == "incomplete_search"
-    assert "שעומד בתנאים שזיהיתי" in response.text and "279.90 ₪" in response.text
+    assert "שעומד בכל התנאים שבדקתי" in response.text and "279.90 ₪" in response.text
+    assert "ייתכן שהוא לא מתאים לו" in response.text and "הנה הוא:" in response.text
     assert response.verification == "fallback"
     assert response.products[0].product_id == "11"
 

@@ -181,7 +181,12 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         _ai.Fail = true;
         var failed = await SendAsync(client, id, "m-1", "שלום", Ct);
         Assert.Equal(HttpStatusCode.ServiceUnavailable, failed.StatusCode);
-        Assert.Contains("ai_service_unavailable", await failed.Content.ReadAsStringAsync(Ct));
+        var problem = await failed.Content.ReadFromJsonAsync<JsonElement>(Ct);
+        Assert.Equal("ai_service_unavailable", problem.GetProperty("code").GetString());
+        // Evaluation after G6: the dependency's own message reached the client as the title.
+        Assert.Equal("The service is temporarily unavailable. Please try again.", problem.GetProperty("title").GetString());
+        Assert.DoesNotContain(StubAi.InternalFailure, await failed.Content.ReadAsStringAsync(Ct));
+        Assert.Equal(failed.Headers.GetValues("X-Correlation-Id").Single(), problem.GetProperty("correlationId").GetString());
         Assert.Empty((await client.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!.Messages);
 
         _ai.Fail = false;
@@ -348,12 +353,13 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         public IReadOnlyList<AiChatRequest> Requests => Queue.ToList();
         public TaskCompletionSource? Gate { get; set; }
         public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public const string InternalFailure = "AI service returned HTTP 500 from 10.0.0.7.";
         public bool Fail { get; set; }
         public Func<AiChatRequest, AiChatResponse>? Respond { get; set; }
 
         public async Task<AiChatResponse> ChatAsync(AiChatRequest request, string correlationId, CancellationToken ct)
         {
-            if (Fail) throw new DependencyUnavailableException("ai_service", "down");
+            if (Fail) throw new DependencyUnavailableException("ai_service", InternalFailure);
             Queue.Enqueue(request);
             Started.TrySetResult();
             if (Gate is { } gate) await gate.Task.WaitAsync(ct);

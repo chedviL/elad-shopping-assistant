@@ -256,6 +256,26 @@ public sealed class IntentNormalizerTests
         Assert.Equal(("season", "contains"), (exact.Key, exact.Operator));
     }
 
+    [Theory]
+    [InlineData("כובע ייעודי לקיץ", "ייעודי לקיץ")]
+    [InlineData("מעיל רק לחורף", "רק לחורף")]
+    [InlineData("נעליים דווקא לקיץ", "דווקא לקיץ")]
+    [InlineData("קולקציה עונתית לחורף", "עונתית לחורף")]
+    public void A_request_for_a_dedicated_seasonal_product_keeps_the_exact_season_tag(string message, string quote)
+    {
+        // Product decision S6: suiting a season (all_season included) differs from a product made for that season.
+        var season = quote.Contains("קיץ") ? "summer" : "winter";
+        var r = FromMessage(message, new WireClause("attribute.season", "contains", [season], quote)).Branches[0].Requirements[0];
+        Assert.Equal(("product", "season", "contains"), (r.Scope, r.Key, r.Operator));
+        var plan = SearchPlan.Create(FromMessage(message, new WireClause("attribute.season", "contains", [season], quote)), Snapshot());
+        Assert.NotEqual("verified", EligibilityEvaluator.Evaluate(r, plan, Product("""{"season":["all_season"]}"""), Variant()).Status);
+        Assert.Equal("verified", EligibilityEvaluator.Evaluate(r, plan, Product($$"""{"season":["{{season}}"]}"""), Variant()).Status);
+
+        // The same season without such a word means "suits it": all-season products match.
+        var suits = FromMessage("כובע לקיץ", new WireClause("attribute.season", "contains", ["summer"], "לקיץ")).Branches[0].Requirements[0];
+        Assert.Equal(("supports_season", "eq"), (suits.Key, suits.Operator));
+    }
+
     [Fact]
     public void Size_neq_is_allowed_with_one_value_and_a_sku_without_a_size_is_unknown()
     {
