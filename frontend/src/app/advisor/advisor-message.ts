@@ -39,7 +39,20 @@ export function layoutBlocks(message: Message): FlowItem[] | null {
       return null;
     }
   }
-  return next === message.products.length ? items : null;
+  if (next !== message.products.length) return null;
+  // Read as "what it is, then the product": a paragraph that follows a card is shown above it (numbers unchanged).
+  const ordered: FlowItem[] = [];
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const after = items[i + 1];
+    if (item.kind === 'card' && after?.kind === 'text') {
+      ordered.push(after, item);
+      i++;
+    } else {
+      ordered.push(item);
+    }
+  }
+  return ordered;
 }
 
 /** Each block starts this much after the previous one; the last starts by 440ms, so with its 160ms fade the reply is whole by ~600ms. */
@@ -59,7 +72,7 @@ export function revealStepMs(blockCount: number): number {
     } @else {
       <div class="msg msg--assistant" [class.msg--error]="m.kind === 'technical_error'">
         @if (flow(); as items) {
-          <!-- The verified answer with each card above the paragraph that talks about it (server order kept). -->
+          <!-- The verified answer: each paragraph above the card it talks about (card order and numbers kept). -->
           <div
             class="msg__flow"
             [class.is-previous]="isPreviousList()"
@@ -73,7 +86,7 @@ export function revealStepMs(blockCount: number): number {
               @if (item.kind === 'text') {
                 <p class="msg__flow-text" [style.--n]="n">{{ item.text }}</p>
               } @else {
-                <app-compact-card [card]="item.card" [number]="isActiveList() ? item.index + 1 : null" [style.--n]="n" />
+                <app-compact-card class="msg__flow-card" [card]="item.card" [number]="isActiveList() ? item.index + 1 : null" [style.--n]="n" />
               }
             }
           </div>

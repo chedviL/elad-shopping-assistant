@@ -71,7 +71,7 @@ describe('AdvisorPanel', () => {
     expect([...el().querySelectorAll('.ccard .rank-badge')].map((b) => b.textContent?.trim())).toEqual(['1', '2']);
   });
 
-  it('with blocks, each card sits in the answer above its paragraph; numbers and the store link stay', () => {
+  it('with blocks, each paragraph sits above its card; numbers and the store link stay', () => {
     const list = assistantMessage('יש שתי אפשרויות.\n\nזה עשוי עור.\n\nזה רחב יותר.', {
       listUpdate: 'replace',
       products: [card('7', '12', 'נעל עור'), card('9', '31', 'נעל רחבה')],
@@ -90,7 +90,7 @@ describe('AdvisorPanel', () => {
     const order = [...flow.children].map((c) =>
       c.tagName === 'P' ? c.textContent!.trim() : `#${c.querySelector('.rank-badge')?.textContent?.trim()}`,
     );
-    expect(order).toEqual(['יש שתי אפשרויות.', '#1', 'זה עשוי עור.', '#2', '<b>זה רחב יותר.</b>']);
+    expect(order).toEqual(['יש שתי אפשרויות.', 'זה עשוי עור.', '#1', '<b>זה רחב יותר.</b>', '#2']);
     expect(flow.querySelector('b')).toBeNull(); // still plain text
     expect(el().querySelector('.msg__cards')).toBeNull();
     expect(el().querySelector('.msg__store-link')).not.toBeNull();

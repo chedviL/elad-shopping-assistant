@@ -15,10 +15,10 @@ describe('layoutBlocks', () => {
     });
     expect(layoutBlocks(m)?.map((i) => (i.kind === 'text' ? i.text : `#${i.index + 1}:${i.card.nameHe}`))).toEqual([
       'פתיח',
-      '#1:נעל עור',
       'עור',
-      '#2:נעל רחבה',
+      '#1:נעל עור',
       'רחבה',
+      '#2:נעל רחבה',
     ]);
   });
 

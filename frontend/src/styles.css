@@ -1675,6 +1675,10 @@ app-icon {
 .msg__flow app-compact-card {
   display: block;
 }
+/* A little air after each product, so every "paragraph + card" pair reads as one unit. */
+.msg__flow .msg__flow-card:not(:last-child) {
+  margin-bottom: 10px;
+}
 .msg__flow.is-revealing > :is(p, app-compact-card) {
   animation: msg-reveal 160ms ease-out both;
   animation-delay: calc(var(--n, 0) * var(--reveal-step, 0ms));
