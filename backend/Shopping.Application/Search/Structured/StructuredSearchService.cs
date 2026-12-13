@@ -61,7 +61,8 @@ public sealed class StructuredSearchService(
         var products = await queries.EvaluateAsync(plan, plausibleOnly: true, ct, probe);
         var snapshotAt = clock.GetUtcNow();
 
-        var evaluated = products.Select(p => Evaluate(p, plan)).ToList();
+        // "Cheaper than the first one" is about OTHER products: the reference itself is never a result of its own comparison.
+        var evaluated = products.Where(p => p.Facts.ProductId != prepared.ExcludedProductId).Select(p => Evaluate(p, plan)).ToList();
         var eligible = evaluated.Where(p => p.Eligible.Count > 0).ToList();
         var undecided = evaluated.Count(p => p.Eligible.Count == 0);
         var indexed = probe is null ? (int?)null : eligible.Count(p => p.Product.SemanticDistance is not null);
@@ -106,7 +107,7 @@ public sealed class StructuredSearchService(
 
     private sealed record Prepared(
         CatalogSchemaSnapshot Schema, NormalizedIntent Intent, SearchPlan Plan, List<string> Warnings, SemanticQueryText? Semantic, string Mode, int Limit,
-        SearchArguments Arguments);
+        SearchArguments Arguments, long? ExcludedProductId);
 
     private async Task<Prepared> PrepareCoreAsync(SearchToolRequest request, CancellationToken ct)
     {
@@ -117,12 +118,6 @@ public sealed class StructuredSearchService(
         var catalog = await store.LoadSnapshotAsync(ct);
         var schema = CatalogSchema.Build(catalog);
         ToolEnvelope.CheckSchemaVersion(request.SchemaVersion, schema.SchemaVersion);
-
-        // Comparison with a displayed product needs a resolved reference and a live price basis (spec §16): not yet.
-        // Rejected explicitly so the caller can say so, instead of silently searching without the comparison.
-        if (request.Search is { Reference: not null } or { RelativePrice: not null } || request.Refine is { Reference: not null } or { RelativePrice: not null })
-            throw new UnprocessableRequestException("unsupported_requirement", request.Search is not null ? "search.relativePrice" : "refine.relativePrice",
-                "Searching relative to a displayed product (cheaper / more expensive / similar) is not available yet.");
 
         var warnings = new List<string>();
         SearchArguments arguments;
@@ -144,6 +139,12 @@ public sealed class StructuredSearchService(
             default:
                 throw new RequestValidationException("invalid_shape", "Send either search, or refine together with activeSearch.");
         }
+        var (relative, relativePath) = request.Search is not null
+            ? ((request.Search.Reference, request.Search.RelativePrice, request.Search.RelativePriceSource), "search")
+            : ((request.Refine!.Reference, request.Refine.RelativePrice, request.Refine.RelativePriceSource), "refine");
+        long? excluded = null;
+        if (relative.Reference is not null || relative.RelativePrice is not null)
+            (arguments, excluded) = await ApplyRelativePriceAsync(arguments, relative, request.RelativeTo, relativePath, ct);
 
         var intent = new IntentNormalizer(catalog, schema.SchemaVersion)
             .Normalize(arguments, request.OriginalMessageId, request.OriginalMessage, inherited, pathPrefix, request.ContextMessages);
@@ -151,7 +152,47 @@ public sealed class StructuredSearchService(
         var semantic = SemanticNeed.Derive(intent);
         var hasStructuredHard = intent.Branches.Any(b => b.Requirements.Any(r => r.Scope != RequirementScopes.Text));
         var mode = semantic is null ? RetrievalModes.Structured : hasStructuredHard ? RetrievalModes.Hybrid : RetrievalModes.Semantic;
-        return new Prepared(schema, intent, plan, warnings, semantic, mode, limit, arguments);
+        return new Prepared(schema, intent, plan, warnings, semantic, mode, limit, arguments, excluded);
+    }
+
+    /// <summary>
+    /// "Cheaper / more expensive than &lt;a shown product&gt;" (spec §16): the reference is resolved by Python from the trusted
+    /// displayed list (<paramref name="relativeTo"/>); its LIVE effective price becomes a concrete price condition on every
+    /// branch, quoted with the customer's words, and the other conditions stay as they are. The effective arguments carry the
+    /// concrete condition (not the reference), so a later refine keeps exactly what was searched. "Similar to" alone is not
+    /// supported and is rejected, never searched without the comparison.
+    /// </summary>
+    private async Task<(SearchArguments Arguments, long ExcludedProductId)> ApplyRelativePriceAsync(
+        SearchArguments arguments, (WireReference? Reference, string? RelativePrice, string? Source) relative, ResolvedReference? relativeTo,
+        string path, CancellationToken ct)
+    {
+        var op = relative.RelativePrice switch
+        {
+            "cheaper" => "lt",
+            "more_expensive" => "gt",
+            null => throw new UnprocessableRequestException("unsupported_requirement", path + ".reference",
+                "Searching for products similar to a displayed product is not available; describe what to search for, or use relativePrice."),
+            _ => throw new UnprocessableRequestException("invalid_value", path + ".relativePrice", "relativePrice must be cheaper or more_expensive."),
+        };
+        if (relative.Reference is null)
+            throw new UnprocessableRequestException("reference_required", path + ".reference", "relativePrice needs the reference of the displayed product.");
+        if (string.IsNullOrWhiteSpace(relative.Source))
+            throw new UnprocessableRequestException("missing_source", path + ".relativePriceSource", "relativePrice needs the customer's words.");
+        if (relativeTo is null || !long.TryParse(relativeTo.ProductId, NumberStyles.None, CultureInfo.InvariantCulture, out var productId))
+            throw new UnprocessableRequestException("ambiguous_reference", path + ".reference", "The reference does not match a product shown to the customer.");
+
+        var product = await queries.LoadProductAsync(productId, ct);
+        var shown = product is null || !product.IsActive ? null
+            : relativeTo.VariantId is null ? product.Variants.Where(v => v.Facts.IsActive).MinBy(v => v.Facts.EffectivePrice)
+            : product.Variants.FirstOrDefault(v => v.Facts.IsActive && v.Facts.VariantId.ToString(CultureInfo.InvariantCulture) == relativeTo.VariantId);
+        if (shown is null)
+            throw new UnprocessableRequestException("reference_unavailable", path + ".reference",
+                "The referenced product is no longer available, so there is no live price to compare with.");
+
+        var price = shown.Facts.EffectivePrice.ToString("0.00", CultureInfo.InvariantCulture);
+        var clause = new WireClause(SearchFields.EffectivePrice, op, [price], relative.Source);
+        var branches = arguments.Branches.Select(b => new WireBranch([.. b.Must ?? [], clause])).ToList();
+        return (arguments with { Branches = branches, Reference = null, RelativePrice = null, RelativePriceSource = null }, productId);
     }
 
     /// <summary>

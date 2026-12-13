@@ -30,7 +30,8 @@ public sealed record SearchArguments(
     string? RelativePrice = null,
     string? RelativePriceSource = null);
 
-/// <summary>A product reference as the model writes it (position / previous_ref). Accepted on the wire, not yet executed.</summary>
+/// <summary>A product reference as the model writes it (position / previous_ref). Python resolves it from trusted context
+/// and sends the result as <see cref="SearchToolRequest.RelativeTo"/>; .NET never resolves the model's words itself.</summary>
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record WireReference(string Kind, string Value);
 
@@ -68,7 +69,8 @@ public sealed record SearchToolRequest(
     SearchArguments? ActiveSearch,
     int? Limit = null,
     IReadOnlyList<QueryEmbedding>? QueryEmbeddings = null,
-    IReadOnlyList<ContextMessage>? ContextMessages = null);
+    IReadOnlyList<ContextMessage>? ContextMessages = null,
+    ResolvedReference? RelativeTo = null);
 
 /// <summary>
 /// An earlier CUSTOMER message of the same conversation, from the trusted context (spec §5.2: a quote is checked against the

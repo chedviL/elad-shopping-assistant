@@ -354,11 +354,78 @@ public sealed class R22SearchTests(PostgresFixture postgres) : IAsyncLifetime
         await Rejected("contradiction", C("effective_price", "gte", "400"), C("effective_price", "lte", "300"));
         await Rejected("unsupported_requirement", C("attribute.care_instructions", "eq", "x"));
 
-        // Relative price needs a resolved reference: rejected explicitly, never searched without the comparison.
+        // Relative price needs a reference Python resolved from the displayed list: without it, rejected (never searched
+        // without the comparison); "similar to" alone is not supported.
         var relative = new SearchArguments([new WireBranch([C("category", "eq", "bags")])],
             Reference: new WireReference("position", "2"), RelativePrice: "cheaper", RelativePriceSource: "יותר זול");
-        Assert.Equal("unsupported_requirement", (await Assert.ThrowsAsync<UnprocessableRequestException>(() => Search(relative))).Code);
+        Assert.Equal("ambiguous_reference", (await Assert.ThrowsAsync<UnprocessableRequestException>(() => Search(relative))).Code);
+        var similar = relative with { RelativePrice = null, RelativePriceSource = null };
+        Assert.Equal("unsupported_requirement", (await Assert.ThrowsAsync<UnprocessableRequestException>(() => Search(similar))).Code);
     }
+
+    // ------------------------------------------------------------------------------------------------ relative price
+
+    private Task<SearchToolResult> SearchRelative(SearchToolRequest request) =>
+        _db.RunAsync<StructuredSearchService, SearchToolResult>(s => s.SearchAsync(request, Ct));
+
+    [Theory]
+    [InlineData("cheaper", "lt")]
+    [InlineData("more_expensive", "gt")]
+    public async Task Cheaper_or_dearer_than_a_shown_product_uses_its_live_price_keeps_the_other_conditions_and_excludes_it(
+        string relativePrice, string op)
+    {
+        WireClause[] bags = [C("category", "eq", "backpacks")];
+        var shown = await Search(new SearchArguments([new WireBranch(bags)]));
+        // A reference in the middle of the price range, so both directions have products on the other side.
+        var ordered = shown.Candidates.OrderBy(c => decimal.Parse(Rep(c).EffectivePrice, CultureInfo.InvariantCulture)).ToList();
+        var reference = ordered[ordered.Count / 2];
+        var basis = decimal.Parse(Rep(reference).EffectivePrice, CultureInfo.InvariantCulture);
+
+        var arguments = new SearchArguments([new WireBranch(bags)], Reference: new WireReference("position", "1"),
+            RelativePrice: relativePrice, RelativePriceSource: "יותר זול");
+        var resolved = new ResolvedReference(reference.ProductId, reference.RepresentativeVariantId, "m0", 1, "presented");
+        var result = await SearchRelative(Request(arguments) with { RelativeTo = resolved });
+
+        Assert.Equal(SearchStatuses.Success, result.Status);
+        Assert.DoesNotContain(result.Candidates, c => c.ProductId == reference.ProductId);
+        Assert.All(result.Candidates, c => Assert.All(c.MatchingVariants, v =>
+            Assert.True(op == "lt" ? decimal.Parse(v.EffectivePrice, CultureInfo.InvariantCulture) < basis
+                                  : decimal.Parse(v.EffectivePrice, CultureInfo.InvariantCulture) > basis, $"{v.Sku} {v.EffectivePrice} vs {basis}")));
+        // The same products as the explicit price condition (minus the reference): the comparison is exactly that condition.
+        var explicitResult = await Search(new SearchArguments([new WireBranch([.. bags, C("effective_price", op, Money(basis))])]));
+        Assert.True(explicitResult.Coverage.AllEligibleCandidatesRetrieved, "the test needs the whole explicit result");
+        Assert.Equal(explicitResult.Candidates.Select(c => c.ProductId).Where(id => id != reference.ProductId).Order(),
+            result.Candidates.Select(c => c.ProductId).Order());
+        // The effective arguments carry the concrete condition (not the reference), so a later refine keeps it.
+        var effective = Assert.Single(result.EffectiveArguments.Branches).Must;
+        Assert.Contains(effective, c => c is { Field: "category" });
+        Assert.Contains(effective, c => c.Field == "effective_price" && c.Operator == op && c.Values.Single() == Money(basis) && c.SourceText == "יותר זול");
+        Assert.Null(result.EffectiveArguments.Reference);
+        Assert.Null(result.EffectiveArguments.RelativePrice);
+    }
+
+    [Fact]
+    public async Task Cheaper_as_a_refine_keeps_the_active_search_and_an_unavailable_reference_is_an_error()
+    {
+        var active = new SearchArguments([new WireBranch([C("category", "eq", "bags"), C("effective_price", "lte", "400")])]);
+        var shown = await Search(active);
+        var reference = shown.Candidates.MaxBy(c => decimal.Parse(Rep(c).EffectivePrice, CultureInfo.InvariantCulture))!;
+        var basis = Rep(reference).EffectivePrice;
+        var refine = new RefineArguments([], Reference: new WireReference("position", "1"), RelativePrice: "cheaper", RelativePriceSource: "זול יותר");
+        var request = new SearchToolRequest("1.0", "req-test", "tc-test", "m1", null, null, null, refine, active, StructuredSearchService.MaxLimit,
+            RelativeTo: new ResolvedReference(reference.ProductId, reference.RepresentativeVariantId, "m0", 1, "presented"));
+        var result = await SearchRelative(request);
+
+        var must = Assert.Single(result.EffectiveArguments.Branches).Must;
+        Assert.Contains(must, c => c.Field == "effective_price" && c.Operator == "lte" && c.Values.Single() == "400");
+        Assert.Contains(must, c => c.Field == "effective_price" && c.Operator == "lt" && c.Values.Single() == basis);
+        Assert.DoesNotContain(result.Candidates, c => c.ProductId == reference.ProductId);
+
+        var missing = request with { RelativeTo = new ResolvedReference("999999999", null, "m0", 1, "presented") };
+        Assert.Equal("reference_unavailable", (await Assert.ThrowsAsync<UnprocessableRequestException>(() => SearchRelative(missing))).Code);
+    }
+
+    private static VariantView Rep(SearchCandidate c) => c.MatchingVariants.First(v => v.VariantId == c.RepresentativeVariantId);
 }
 
 /// <summary>Seeded generator of valid wire intents around real catalog rows (each field at most once per branch).</summary>
