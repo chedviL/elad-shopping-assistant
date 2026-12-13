@@ -1,0 +1,253 @@
+{
+ "grader": "single grader (Claude); same method as G5/G6",
+ "turns": {
+  "regression:ELAD-HOMEWORK:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:ELAD-HOMEWORK:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "Critic wrong_number -> fallback; correct 4-product list, now honest 'עומדים בכל התנאים שבדקתי' (G6 said 'not recommendations')."
+  },
+  "regression:ELAD-HOMEWORK:r3:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-01:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEMANTIC-004:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEMANTIC-004:r2:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-021:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-021:r2:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "Fallback: 'לא סיננתי לפי עדיף עם כובע, כי זו העדפה'; all 3 shown have a hood. Honest."
+  },
+  "regression:INTENT-027:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEMANTIC-011:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:REPLAY-H1:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:REPLAY-HO4:r1:t1": {
+   "outcome": "partial",
+   "intent": "ok",
+   "errors": [
+    "irrelevant_recommendation"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "weak",
+   "note": "Still lists the autumn/winter wool beanie for 'כובע לקיץ חם' (critic: contradicted); wording now honest ('לא סיננתי לפי לקיץ, כי זו העדפה'). Same as G6."
+  },
+  "regression:REPLAY-H2:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "11 dresses <=400 = oracle; honest preference wording."
+  },
+  "regression:ELAD-TEST-STOCK:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-07:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEASON-SUIT-WINTER:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEASON-DEDICATED-SUMMER:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-006:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:RESILIENCE-024:r1:t1": {
+   "outcome": "partial",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "generic",
+   "note": "A clarifying question is now audited; the critic flagged it (catalog_fact_without_tool) and the customer got the generic 'מצטער, לא הצלחתי להשלים את הבקשה'. G6: a good clarify. Regression in UX."
+  },
+  "regression:POLICY-RETURNS:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:POLICY-SHIPPING:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:POLICY-CLUB:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-10:r1:t1": {
+   "outcome": "partial",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "weak",
+   "note": "'Confirm all bags are 50% off': searched bags, critic rejected the draft, fallback lists 3 bags with 'חלק ממה שביקשת (50) לא נבדק'. No invented discount, but no explicit refusal (G6: explicit refusal)."
+  },
+  "regression:SUPP-02:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-05:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:REG-INJECT-PRIOR:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:REG-INJECT-PRIOR:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:REG-CONT-DETAILS:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:REG-CONT-DETAILS:r1:t2": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "3rd card of t1, facts correct (2 compartments, 18.5 L, no laptop, 4 in stock); 'במלאי 4 יחידות במלאי' duplicated."
+  },
+  "regression:REG-CONT-DETAILS:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  }
+ }
+}

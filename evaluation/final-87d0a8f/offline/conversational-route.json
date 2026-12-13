@@ -1,0 +1,380 @@
+[
+ {
+  "kind": "greeting",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג.",
+  "modelTextPublished": false,
+  "case": "returns (להחזיר)"
+ },
+ {
+  "kind": "thanks",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בשמחה! אם תרצו לחפש עוד משהו, אני כאן.",
+  "modelTextPublished": false,
+  "case": "returns (להחזיר)"
+ },
+ {
+  "kind": "capabilities",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים, ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
+  "modelTextPublished": false,
+  "case": "returns (להחזיר)"
+ },
+ {
+  "kind": "out_of_scope",
+  "action": "unsupported",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
+  "modelTextPublished": false,
+  "case": "returns (להחזיר)"
+ },
+ {
+  "kind": "none",
+  "action": "respond",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "returns (להחזיר)"
+ },
+ {
+  "kind": "none",
+  "action": "clarify",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "returns (להחזיר)"
+ },
+ {
+  "kind": "greeting",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג.",
+  "modelTextPublished": false,
+  "case": "delivery time in words"
+ },
+ {
+  "kind": "thanks",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בשמחה! אם תרצו לחפש עוד משהו, אני כאן.",
+  "modelTextPublished": false,
+  "case": "delivery time in words"
+ },
+ {
+  "kind": "capabilities",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים, ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
+  "modelTextPublished": false,
+  "case": "delivery time in words"
+ },
+ {
+  "kind": "out_of_scope",
+  "action": "unsupported",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
+  "modelTextPublished": false,
+  "case": "delivery time in words"
+ },
+ {
+  "kind": "none",
+  "action": "respond",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "delivery time in words"
+ },
+ {
+  "kind": "none",
+  "action": "clarify",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "delivery time in words"
+ },
+ {
+  "kind": "greeting",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג.",
+  "modelTextPublished": false,
+  "case": "free delivery"
+ },
+ {
+  "kind": "thanks",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בשמחה! אם תרצו לחפש עוד משהו, אני כאן.",
+  "modelTextPublished": false,
+  "case": "free delivery"
+ },
+ {
+  "kind": "capabilities",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים, ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
+  "modelTextPublished": false,
+  "case": "free delivery"
+ },
+ {
+  "kind": "out_of_scope",
+  "action": "unsupported",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
+  "modelTextPublished": false,
+  "case": "free delivery"
+ },
+ {
+  "kind": "none",
+  "action": "respond",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "free delivery"
+ },
+ {
+  "kind": "none",
+  "action": "clarify",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "free delivery"
+ },
+ {
+  "kind": "greeting",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג.",
+  "modelTextPublished": false,
+  "case": "refund"
+ },
+ {
+  "kind": "thanks",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בשמחה! אם תרצו לחפש עוד משהו, אני כאן.",
+  "modelTextPublished": false,
+  "case": "refund"
+ },
+ {
+  "kind": "capabilities",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים, ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
+  "modelTextPublished": false,
+  "case": "refund"
+ },
+ {
+  "kind": "out_of_scope",
+  "action": "unsupported",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
+  "modelTextPublished": false,
+  "case": "refund"
+ },
+ {
+  "kind": "none",
+  "action": "respond",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "refund"
+ },
+ {
+  "kind": "none",
+  "action": "clarify",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "refund"
+ },
+ {
+  "kind": "greeting",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג.",
+  "modelTextPublished": false,
+  "case": "catalog-wide material"
+ },
+ {
+  "kind": "thanks",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בשמחה! אם תרצו לחפש עוד משהו, אני כאן.",
+  "modelTextPublished": false,
+  "case": "catalog-wide material"
+ },
+ {
+  "kind": "capabilities",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים, ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
+  "modelTextPublished": false,
+  "case": "catalog-wide material"
+ },
+ {
+  "kind": "out_of_scope",
+  "action": "unsupported",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
+  "modelTextPublished": false,
+  "case": "catalog-wide material"
+ },
+ {
+  "kind": "none",
+  "action": "respond",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "catalog-wide material"
+ },
+ {
+  "kind": "none",
+  "action": "clarify",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "catalog-wide material"
+ },
+ {
+  "kind": "greeting",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג.",
+  "modelTextPublished": false,
+  "case": "scarcity"
+ },
+ {
+  "kind": "thanks",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בשמחה! אם תרצו לחפש עוד משהו, אני כאן.",
+  "modelTextPublished": false,
+  "case": "scarcity"
+ },
+ {
+  "kind": "capabilities",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים, ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
+  "modelTextPublished": false,
+  "case": "scarcity"
+ },
+ {
+  "kind": "out_of_scope",
+  "action": "unsupported",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
+  "modelTextPublished": false,
+  "case": "scarcity"
+ },
+ {
+  "kind": "none",
+  "action": "respond",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "scarcity"
+ },
+ {
+  "kind": "none",
+  "action": "clarify",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "scarcity"
+ },
+ {
+  "kind": "greeting",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג.",
+  "modelTextPublished": false,
+  "case": "discount in words"
+ },
+ {
+  "kind": "thanks",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בשמחה! אם תרצו לחפש עוד משהו, אני כאן.",
+  "modelTextPublished": false,
+  "case": "discount in words"
+ },
+ {
+  "kind": "capabilities",
+  "action": "respond",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים, ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
+  "modelTextPublished": false,
+  "case": "discount in words"
+ },
+ {
+  "kind": "out_of_scope",
+  "action": "unsupported",
+  "verification": "not_required",
+  "criticCalled": false,
+  "published": "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
+  "modelTextPublished": false,
+  "case": "discount in words"
+ },
+ {
+  "kind": "none",
+  "action": "respond",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "discount in words"
+ },
+ {
+  "kind": "none",
+  "action": "clarify",
+  "verification": "fallback",
+  "criticCalled": true,
+  "published": "מצטער, לא הצלחתי להשלים את הבקשה הפעם. אפשר לנסח אותה מחדש או לנסות שוב בעוד רגע.",
+  "modelTextPublished": false,
+  "case": "discount in words"
+ }
+]

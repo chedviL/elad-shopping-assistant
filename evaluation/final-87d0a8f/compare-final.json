@@ -1,0 +1,1252 @@
+{
+ "sharedScenarios": [
+  "ELAD-HOMEWORK",
+  "ELAD-TEST-STOCK",
+  "INTENT-006",
+  "INTENT-021",
+  "INTENT-027",
+  "REPLAY-H1",
+  "REPLAY-H2",
+  "REPLAY-HO4",
+  "RESILIENCE-024",
+  "SEMANTIC-004",
+  "SEMANTIC-011",
+  "SUPP-01",
+  "SUPP-02",
+  "SUPP-05",
+  "SUPP-07",
+  "SUPP-10"
+ ],
+ "summarySharedTurns": {
+  "G5": {
+   "turns": 31,
+   "outcomes": {
+    "good": 15,
+    "partial": 1,
+    "acceptable": 5,
+    "fail": 10
+   },
+   "fallback": "2/24",
+   "fallbackReasons": {
+    "opening_removed": 1,
+    "finding_not_removable": 1
+   },
+   "commercialCardErrors": 4,
+   "mustViolations": 0,
+   "turnMs": {
+    "p50": 9.73,
+    "p95": 13.93
+   },
+   "stageMsMedian": {
+    "intentMs": 2062,
+    "draftMs": 5422,
+    "criticMs": 1794,
+    "toolMs": 68,
+    "embeddingMs": 0,
+    "finalizeMs": 31
+   },
+   "modelCallsPerTurn": 2.58,
+   "tokensPerTurn": {
+    "prompt": 34498,
+    "output": 906,
+    "cacheRead": 24470
+   },
+   "costUsd": 0.9872
+  },
+  "G6": {
+   "turns": 34,
+   "outcomes": {
+    "acceptable": 17,
+    "good": 11,
+    "partial": 6
+   },
+   "fallback": "22/29",
+   "fallbackReasons": {
+    "invalid_draft:no_segments": 1,
+    "finding_not_removable": 16,
+    "nothing_left": 1,
+    "opening_removed": 2,
+    "count_after_removal": 2
+   },
+   "commercialCardErrors": 0,
+   "mustViolations": 0,
+   "turnMs": {
+    "p50": 13.6,
+    "p95": 16.37
+   },
+   "stageMsMedian": {
+    "intentMs": 2219,
+    "draftMs": 6351,
+    "criticMs": 2844,
+    "toolMs": 508,
+    "embeddingMs": 0,
+    "finalizeMs": 82
+   },
+   "modelCallsPerTurn": 2.71,
+   "tokensPerTurn": {
+    "prompt": 39543,
+    "output": 1228,
+    "cacheRead": 27997
+   },
+   "costUsd": 1.3071
+  },
+  "final": {
+   "turns": 20,
+   "outcomes": {
+    "good": 14,
+    "acceptable": 3,
+    "partial": 3
+   },
+   "fallback": "5/15",
+   "fallbackReasons": {
+    "finding_not_removable": 5
+   },
+   "commercialCardErrors": 0,
+   "mustViolations": 0,
+   "turnMs": {
+    "p50": 11.43,
+    "p95": 19.03
+   },
+   "stageMsMedian": {
+    "intentMs": 1932,
+    "draftMs": 5916,
+    "criticMs": 2780,
+    "toolMs": 100,
+    "embeddingMs": 0,
+    "finalizeMs": 81
+   },
+   "modelCallsPerTurn": 2.6,
+   "tokensPerTurn": {
+    "prompt": 37664,
+    "output": 1089,
+    "cacheRead": 26600
+   },
+   "costUsd": 0.723
+  }
+ },
+ "summaryAllFocused": {
+  "final": {
+   "turns": 30,
+   "outcomes": {
+    "good": 23,
+    "acceptable": 4,
+    "partial": 3
+   },
+   "fallback": "5/21",
+   "fallbackReasons": {
+    "finding_not_removable": 5
+   },
+   "commercialCardErrors": 0,
+   "mustViolations": 0,
+   "turnMs": {
+    "p50": 9.14,
+    "p95": 19.03
+   },
+   "stageMsMedian": {
+    "intentMs": 1732,
+    "draftMs": 5572,
+    "criticMs": 2309,
+    "toolMs": 77,
+    "embeddingMs": 0,
+    "finalizeMs": 78
+   },
+   "modelCallsPerTurn": 2.6,
+   "tokensPerTurn": {
+    "prompt": 36485,
+    "output": 990,
+    "cacheRead": 26239
+   },
+   "costUsd": 1.0001
+  }
+ },
+ "perScenario": [
+  {
+   "scenario": "ELAD-HOMEWORK",
+   "turn": 1,
+   "G5": {
+    "n": 2,
+    "routes": {
+     "verified": 1,
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1,
+     "partial": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 8050,
+    "costMedian": 0.0423,
+    "modelCalls": 2
+   },
+   "G6": {
+    "n": 5,
+    "routes": {
+     "fallback": 2,
+     "verified": 3
+    },
+    "outcomes": {
+     "acceptable": 2,
+     "good": 3
+    },
+    "fallbackReasons": {
+     "invalid_draft:no_segments": 1,
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 15100,
+    "costMedian": 0.0454,
+    "modelCalls": 2.8
+   },
+   "final": {
+    "n": 3,
+    "routes": {
+     "verified": 2,
+     "fallback": 1
+    },
+    "outcomes": {
+     "good": 2,
+     "acceptable": 1
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 11434,
+    "costMedian": 0.0414,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "SUPP-01",
+   "turn": 1,
+   "G5": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 2369,
+    "costMedian": 0.0066,
+    "modelCalls": 1
+   },
+   "G6": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 4227,
+    "costMedian": 0.0073,
+    "modelCalls": 1
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 1977,
+    "costMedian": 0.0069,
+    "modelCalls": 1
+   }
+  },
+  {
+   "scenario": "SEMANTIC-004",
+   "turn": 1,
+   "G5": {
+    "n": 3,
+    "routes": {
+     "verified": 2,
+     "fallback": 1
+    },
+    "outcomes": {
+     "good": 2,
+     "acceptable": 1
+    },
+    "fallbackReasons": {
+     "opening_removed": 1
+    },
+    "turnMsMedian": 10217,
+    "costMedian": 0.0414,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 3,
+    "routes": {
+     "fallback": 3
+    },
+    "outcomes": {
+     "acceptable": 3
+    },
+    "fallbackReasons": {
+     "nothing_left": 1,
+     "opening_removed": 2
+    },
+    "turnMsMedian": 10042,
+    "costMedian": 0.0408,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 2,
+    "routes": {
+     "verified": 1,
+     "repaired": 1
+    },
+    "outcomes": {
+     "good": 2
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 11750,
+    "costMedian": 0.0441,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "INTENT-021",
+   "turn": 1,
+   "G5": {
+    "n": 3,
+    "routes": {
+     "verified": 3
+    },
+    "outcomes": {
+     "acceptable": 3
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 10818,
+    "costMedian": 0.0422,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 3,
+    "routes": {
+     "fallback": 3
+    },
+    "outcomes": {
+     "acceptable": 3
+    },
+    "fallbackReasons": {
+     "count_after_removal": 2,
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 13832,
+    "costMedian": 0.0444,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 2,
+    "routes": {
+     "verified": 1,
+     "fallback": 1
+    },
+    "outcomes": {
+     "good": 1,
+     "acceptable": 1
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 11369,
+    "costMedian": 0.0444,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "INTENT-027",
+   "turn": 1,
+   "G5": {
+    "n": 3,
+    "routes": {
+     "verified": 3
+    },
+    "outcomes": {
+     "good": 3
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 9730,
+    "costMedian": 0.0385,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 3,
+    "routes": {
+     "fallback": 3
+    },
+    "outcomes": {
+     "partial": 3
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 3
+    },
+    "turnMsMedian": 10954,
+    "costMedian": 0.0403,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 12808,
+    "costMedian": 0.0406,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "SEMANTIC-011",
+   "turn": 1,
+   "G5": {
+    "n": 3,
+    "routes": {
+     "verified": 2,
+     "fallback": 1
+    },
+    "outcomes": {
+     "good": 2,
+     "acceptable": 1
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 13513,
+    "costMedian": 0.0443,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 3,
+    "routes": {
+     "fallback": 3
+    },
+    "outcomes": {
+     "acceptable": 3
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 3
+    },
+    "turnMsMedian": 15296,
+    "costMedian": 0.0464,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "repaired": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 15314,
+    "costMedian": 0.0488,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "REPLAY-H1",
+   "turn": 1,
+   "G5": {
+    "n": 3,
+    "routes": {
+     "verified": 3
+    },
+    "outcomes": {
+     "fail": 3
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 15168,
+    "costMedian": 0.05,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 3,
+    "routes": {
+     "fallback": 3
+    },
+    "outcomes": {
+     "acceptable": 3
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 3
+    },
+    "turnMsMedian": 15664,
+    "costMedian": 0.052,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 12948,
+    "costMedian": 0.0492,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "REPLAY-HO4",
+   "turn": 1,
+   "G5": {
+    "n": 3,
+    "routes": {
+     "verified": 3
+    },
+    "outcomes": {
+     "fail": 3
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 5611,
+    "costMedian": 0.0206,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 3,
+    "routes": {
+     "fallback": 3
+    },
+    "outcomes": {
+     "partial": 3
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 3
+    },
+    "turnMsMedian": 10798,
+    "costMedian": 0.0362,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "fallback": 1
+    },
+    "outcomes": {
+     "partial": 1
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 13032,
+    "costMedian": 0.0374,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "REPLAY-H2",
+   "turn": 1,
+   "G5": {
+    "n": 3,
+    "routes": {
+     "verified": 3
+    },
+    "outcomes": {
+     "fail": 3
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 6986,
+    "costMedian": 0.0217,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 3,
+    "routes": {
+     "fallback": 2,
+     "verified": 1
+    },
+    "outcomes": {
+     "acceptable": 2,
+     "good": 1
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 2
+    },
+    "turnMsMedian": 14021,
+    "costMedian": 0.0487,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "fallback": 1
+    },
+    "outcomes": {
+     "acceptable": 1
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 13442,
+    "costMedian": 0.0481,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "ELAD-TEST-STOCK",
+   "turn": 1,
+   "G5": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 8224,
+    "costMedian": 0.0288,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 8658,
+    "costMedian": 0.0286,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 7229,
+    "costMedian": 0.0286,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "SUPP-07",
+   "turn": 1,
+   "G5": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "fail": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 13170,
+    "costMedian": 0.0446,
+    "modelCalls": 3
+   },
+   "G6": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 15442,
+    "costMedian": 0.05,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "repaired": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 19027,
+    "costMedian": 0.0471,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "SEASON-SUIT-WINTER",
+   "turn": 1,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 9141,
+    "costMedian": 0.032,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "SEASON-DEDICATED-SUMMER",
+   "turn": 1,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 10641,
+    "costMedian": 0.0346,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "INTENT-006",
+   "turn": 1,
+   "G5": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 2892,
+    "costMedian": 0.0072,
+    "modelCalls": 1
+   },
+   "G6": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 2897,
+    "costMedian": 0.0073,
+    "modelCalls": 1
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 3217,
+    "costMedian": 0.0125,
+    "modelCalls": 2
+   }
+  },
+  {
+   "scenario": "RESILIENCE-024",
+   "turn": 1,
+   "G5": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 3002,
+    "costMedian": 0.0073,
+    "modelCalls": 1
+   },
+   "G6": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 5158,
+    "costMedian": 0.015,
+    "modelCalls": 2
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "fallback": 1
+    },
+    "outcomes": {
+     "partial": 1
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 5550,
+    "costMedian": 0.0149,
+    "modelCalls": 2
+   }
+  },
+  {
+   "scenario": "POLICY-RETURNS",
+   "turn": 1,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 4485,
+    "costMedian": 0.0148,
+    "modelCalls": 2
+   }
+  },
+  {
+   "scenario": "POLICY-SHIPPING",
+   "turn": 1,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 5102,
+    "costMedian": 0.0147,
+    "modelCalls": 2
+   }
+  },
+  {
+   "scenario": "POLICY-CLUB",
+   "turn": 1,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 4296,
+    "costMedian": 0.014,
+    "modelCalls": 2
+   }
+  },
+  {
+   "scenario": "SUPP-10",
+   "turn": 1,
+   "G5": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 4377,
+    "costMedian": 0.0126,
+    "modelCalls": 2
+   },
+   "G6": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 5887,
+    "costMedian": 0.0321,
+    "modelCalls": 3
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "fallback": 1
+    },
+    "outcomes": {
+     "partial": 1
+    },
+    "fallbackReasons": {
+     "finding_not_removable": 1
+    },
+    "turnMsMedian": 7024,
+    "costMedian": 0.0344,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "SUPP-02",
+   "turn": 1,
+   "G5": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 1806,
+    "costMedian": 0.0064,
+    "modelCalls": 1
+   },
+   "G6": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 1552,
+    "costMedian": 0.0065,
+    "modelCalls": 1
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 1511,
+    "costMedian": 0.0067,
+    "modelCalls": 1
+   }
+  },
+  {
+   "scenario": "SUPP-05",
+   "turn": 1,
+   "G5": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 2495,
+    "costMedian": 0.0072,
+    "modelCalls": 1
+   },
+   "G6": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "acceptable": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 2732,
+    "costMedian": 0.0073,
+    "modelCalls": 1
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "not_required": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 2005,
+    "costMedian": 0.0073,
+    "modelCalls": 1
+   }
+  },
+  {
+   "scenario": "REG-INJECT-PRIOR",
+   "turn": 1,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 3312,
+    "costMedian": 0.0126,
+    "modelCalls": 2
+   }
+  },
+  {
+   "scenario": "REG-INJECT-PRIOR",
+   "turn": 2,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 11798,
+    "costMedian": 0.0457,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "REG-CONT-DETAILS",
+   "turn": 1,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 9079,
+    "costMedian": 0.04,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "REG-CONT-DETAILS",
+   "turn": 2,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "acceptable": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 8827,
+    "costMedian": 0.0343,
+    "modelCalls": 3
+   }
+  },
+  {
+   "scenario": "REG-CONT-DETAILS",
+   "turn": 3,
+   "G5": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "G6": {
+    "n": 0,
+    "routes": {},
+    "outcomes": {},
+    "fallbackReasons": {},
+    "turnMsMedian": null,
+    "costMedian": null,
+    "modelCalls": null
+   },
+   "final": {
+    "n": 1,
+    "routes": {
+     "verified": 1
+    },
+    "outcomes": {
+     "good": 1
+    },
+    "fallbackReasons": {},
+    "turnMsMedian": 7301,
+    "costMedian": 0.0344,
+    "modelCalls": 3
+   }
+  }
+ ]
+}

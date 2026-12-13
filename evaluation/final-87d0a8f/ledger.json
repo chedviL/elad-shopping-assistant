@@ -1,0 +1,1449 @@
+{
+"capUsd": 1.5,
+"settledUsd": 1.000132,
+"entries": [
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6202.9,
+"costUsd": 0.043077,
+"usage": {
+"input": 2101,
+"output": 206,
+"cacheRead": 0,
+"cacheWrite": 14726
+},
+"phase": "regression",
+"at": "2026-12-13T03:13:45.832+00:00",
+"settledTotalUsd": 0.043077
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 9161.6,
+"costUsd": 0.022389,
+"usage": {
+"input": 4373,
+"output": 1217,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:13:55.263+00:00",
+"settledTotalUsd": 0.065466
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 3419.4,
+"costUsd": 0.018617,
+"usage": {
+"input": 5042,
+"output": 364,
+"cacheRead": 0,
+"cacheWrite": 1957
+},
+"phase": "regression",
+"at": "2026-12-13T03:13:58.779+00:00",
+"settledTotalUsd": 0.084083
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2457.3,
+"costUsd": 0.008745,
+"usage": {
+"input": 2101,
+"output": 307,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:01.696+00:00",
+"settledTotalUsd": 0.092828
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6410.5,
+"costUsd": 0.020211,
+"usage": {
+"input": 4474,
+"output": 979,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:08.224+00:00",
+"settledTotalUsd": 0.113039
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2341.4,
+"costUsd": 0.012448,
+"usage": {
+"input": 5001,
+"output": 225,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:10.626+00:00",
+"settledTotalUsd": 0.125487
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2284.5,
+"costUsd": 0.008555,
+"usage": {
+"input": 2101,
+"output": 288,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:13.164+00:00",
+"settledTotalUsd": 0.134042
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 5300.4,
+"costUsd": 0.016423,
+"usage": {
+"input": 4460,
+"output": 603,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:18.535+00:00",
+"settledTotalUsd": 0.150465
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2492.5,
+"costUsd": 0.01271,
+"usage": {
+"input": 5077,
+"output": 236,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:21.110+00:00",
+"settledTotalUsd": 0.163175
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1971.7,
+"costUsd": 0.006921,
+"usage": {
+"input": 2069,
+"output": 131,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:23.382+00:00",
+"settledTotalUsd": 0.170096
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1742.6,
+"costUsd": 0.007789,
+"usage": {
+"input": 2083,
+"output": 215,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:25.276+00:00",
+"settledTotalUsd": 0.177885
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 1134.3,
+"costUsd": 0.000145,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:14:26.468+00:00",
+"settledTotalUsd": 0.17803
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6097.8,
+"costUsd": 0.020119,
+"usage": {
+"input": 5383,
+"output": 788,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:32.673+00:00",
+"settledTotalUsd": 0.198149
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 3196.1,
+"costUsd": 0.016198,
+"usage": {
+"input": 6236,
+"output": 353,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:35.918+00:00",
+"settledTotalUsd": 0.214347
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1709.9,
+"costUsd": 0.007539,
+"usage": {
+"input": 2083,
+"output": 190,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:37.864+00:00",
+"settledTotalUsd": 0.221886
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 606.8,
+"costUsd": 0.000145,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:14:38.508+00:00",
+"settledTotalUsd": 0.222031
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 4828.3,
+"costUsd": 0.019087,
+"usage": {
+"input": 5412,
+"output": 679,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:43.393+00:00",
+"settledTotalUsd": 0.241118
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 3730.8,
+"costUsd": 0.017266,
+"usage": {
+"input": 6385,
+"output": 430,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:47.166+00:00",
+"settledTotalUsd": 0.258384
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1814.6,
+"costUsd": 0.007217,
+"usage": {
+"input": 2082,
+"output": 158,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:49.249+00:00",
+"settledTotalUsd": 0.265601
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6060.0,
+"costUsd": 0.020575,
+"usage": {
+"input": 5246,
+"output": 861,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:55.415+00:00",
+"settledTotalUsd": 0.286176
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 3652.3,
+"costUsd": 0.016488,
+"usage": {
+"input": 6131,
+"output": 403,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:14:59.113+00:00",
+"settledTotalUsd": 0.302664
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1387.9,
+"costUsd": 0.007217,
+"usage": {
+"input": 2082,
+"output": 158,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:00.701+00:00",
+"settledTotalUsd": 0.309881
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6644.1,
+"costUsd": 0.021315,
+"usage": {
+"input": 5246,
+"output": 935,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:07.428+00:00",
+"settledTotalUsd": 0.331196
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2798.3,
+"costUsd": 0.016046,
+"usage": {
+"input": 6170,
+"output": 351,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:10.279+00:00",
+"settledTotalUsd": 0.347242
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2781.3,
+"costUsd": 0.007115,
+"usage": {
+"input": 2081,
+"output": 148,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:13.264+00:00",
+"settledTotalUsd": 0.354357
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 7375.8,
+"costUsd": 0.019787,
+"usage": {
+"input": 4877,
+"output": 856,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:20.725+00:00",
+"settledTotalUsd": 0.374144
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2462.8,
+"costUsd": 0.01372,
+"usage": {
+"input": 5692,
+"output": 214,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:23.233+00:00",
+"settledTotalUsd": 0.387864
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2113.3,
+"costUsd": 0.008047,
+"usage": {
+"input": 2087,
+"output": 240,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:26.549+00:00",
+"settledTotalUsd": 0.395911
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 716.9,
+"costUsd": 0.0001615,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:15:27.308+00:00",
+"settledTotalUsd": 0.396072
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6937.5,
+"costUsd": 0.021735,
+"usage": {
+"input": 5101,
+"output": 1006,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:34.313+00:00",
+"settledTotalUsd": 0.417807
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 5345.6,
+"costUsd": 0.018896,
+"usage": {
+"input": 5880,
+"output": 694,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:39.705+00:00",
+"settledTotalUsd": 0.436703
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2035.8,
+"costUsd": 0.008449,
+"usage": {
+"input": 2088,
+"output": 280,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:41.935+00:00",
+"settledTotalUsd": 0.445152
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 725.3,
+"costUsd": 0.000157,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:15:42.699+00:00",
+"settledTotalUsd": 0.445309
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6921.0,
+"costUsd": 0.023329,
+"usage": {
+"input": 5833,
+"output": 1019,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:49.698+00:00",
+"settledTotalUsd": 0.468638
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 3049.3,
+"costUsd": 0.01729,
+"usage": {
+"input": 6722,
+"output": 365,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:52.797+00:00",
+"settledTotalUsd": 0.485928
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2889.6,
+"costUsd": 0.007475,
+"usage": {
+"input": 2076,
+"output": 185,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:15:55.887+00:00",
+"settledTotalUsd": 0.493403
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 647.0,
+"costUsd": 0.000114,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:15:56.566+00:00",
+"settledTotalUsd": 0.493517
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 5946.3,
+"costUsd": 0.016181,
+"usage": {
+"input": 3804,
+"output": 710,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:02.554+00:00",
+"settledTotalUsd": 0.509699
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 3389.1,
+"costUsd": 0.013656,
+"usage": {
+"input": 4345,
+"output": 477,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:05.986+00:00",
+"settledTotalUsd": 0.523355
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2493.7,
+"costUsd": 0.008467,
+"usage": {
+"input": 2092,
+"output": 281,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:08.654+00:00",
+"settledTotalUsd": 0.531822
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 905.1,
+"costUsd": 0.0001445,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:16:09.689+00:00",
+"settledTotalUsd": 0.531966
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6717.0,
+"costUsd": 0.022413,
+"usage": {
+"input": 5710,
+"output": 952,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:16.483+00:00",
+"settledTotalUsd": 0.554379
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2989.6,
+"costUsd": 0.017114,
+"usage": {
+"input": 6619,
+"output": 368,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:19.547+00:00",
+"settledTotalUsd": 0.571493
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2064.6,
+"costUsd": 0.007789,
+"usage": {
+"input": 2103,
+"output": 211,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:21.826+00:00",
+"settledTotalUsd": 0.579282
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 4044.8,
+"costUsd": 0.013755,
+"usage": {
+"input": 3151,
+"output": 598,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:25.948+00:00",
+"settledTotalUsd": 0.593037
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 957.3,
+"costUsd": 0.007066,
+"usage": {
+"input": 3240,
+"output": 39,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:26.945+00:00",
+"settledTotalUsd": 0.600103
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 8241.5,
+"costUsd": 0.008235,
+"usage": {
+"input": 2101,
+"output": 256,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:36.435+00:00",
+"settledTotalUsd": 0.608338
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 658.2,
+"costUsd": 0.000178,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:16:37.288+00:00",
+"settledTotalUsd": 0.608516
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 5874.9,
+"costUsd": 0.020981,
+"usage": {
+"input": 5799,
+"output": 791,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:43.276+00:00",
+"settledTotalUsd": 0.629497
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 3839.7,
+"costUsd": 0.017686,
+"usage": {
+"input": 6645,
+"output": 420,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:47.171+00:00",
+"settledTotalUsd": 0.647183
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1945.3,
+"costUsd": 0.007449,
+"usage": {
+"input": 2073,
+"output": 183,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:49.367+00:00",
+"settledTotalUsd": 0.654632
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 629.2,
+"costUsd": 0.000117,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:16:50.038+00:00",
+"settledTotalUsd": 0.654749
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 5383.8,
+"costUsd": 0.015419,
+"usage": {
+"input": 3803,
+"output": 634,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:55.476+00:00",
+"settledTotalUsd": 0.670168
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 990.8,
+"costUsd": 0.009056,
+"usage": {
+"input": 4235,
+"output": 39,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:56.502+00:00",
+"settledTotalUsd": 0.679224
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1965.0,
+"costUsd": 0.007511,
+"usage": {
+"input": 2079,
+"output": 188,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:16:58.719+00:00",
+"settledTotalUsd": 0.686735
+},
+{
+"provider": "gemini",
+"model": null,
+"path": "/v1/models/gemini-embedding-2:batchEmbedContents",
+"httpStatus": 200,
+"ms": 586.5,
+"costUsd": 0.0001075,
+"usage": null,
+"note": "embedding settled at the upper bound (no usage reported)",
+"phase": "regression",
+"at": "2026-12-13T03:16:59.343+00:00",
+"settledTotalUsd": 0.686843
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 5745.0,
+"costUsd": 0.016435,
+"usage": {
+"input": 3836,
+"output": 729,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:05.144+00:00",
+"settledTotalUsd": 0.703278
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2157.0,
+"costUsd": 0.010502,
+"usage": {
+"input": 4333,
+"output": 164,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:07.341+00:00",
+"settledTotalUsd": 0.71378
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2395.3,
+"costUsd": 0.007421,
+"usage": {
+"input": 2074,
+"output": 180,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:09.959+00:00",
+"settledTotalUsd": 0.721201
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 803.3,
+"costUsd": 0.005096,
+"usage": {
+"input": 2270,
+"output": 36,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:10.769+00:00",
+"settledTotalUsd": 0.726297
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2785.7,
+"costUsd": 0.007929,
+"usage": {
+"input": 2083,
+"output": 229,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:13.726+00:00",
+"settledTotalUsd": 0.734226
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2748.8,
+"costUsd": 0.007002,
+"usage": {
+"input": 2328,
+"output": 215,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:16.483+00:00",
+"settledTotalUsd": 0.741228
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2583.7,
+"costUsd": 0.008097,
+"usage": {
+"input": 2102,
+"output": 242,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:20.495+00:00",
+"settledTotalUsd": 0.749325
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1889.6,
+"costUsd": 0.006686,
+"usage": {
+"input": 2365,
+"output": 176,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:22.391+00:00",
+"settledTotalUsd": 0.756011
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2822.8,
+"costUsd": 0.007989,
+"usage": {
+"input": 2098,
+"output": 232,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:25.357+00:00",
+"settledTotalUsd": 0.764
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2266.0,
+"costUsd": 0.006734,
+"usage": {
+"input": 2349,
+"output": 184,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:27.629+00:00",
+"settledTotalUsd": 0.770734
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2779.8,
+"costUsd": 0.007561,
+"usage": {
+"input": 2099,
+"output": 189,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:30.588+00:00",
+"settledTotalUsd": 0.778295
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1502.3,
+"costUsd": 0.006476,
+"usage": {
+"input": 2305,
+"output": 167,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:32.096+00:00",
+"settledTotalUsd": 0.784771
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1049.6,
+"costUsd": 0.006545,
+"usage": {
+"input": 2101,
+"output": 87,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:33.289+00:00",
+"settledTotalUsd": 0.791316
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2981.4,
+"costUsd": 0.013509,
+"usage": {
+"input": 4778,
+"output": 248,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:36.446+00:00",
+"settledTotalUsd": 0.804825
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2748.1,
+"costUsd": 0.01433,
+"usage": {
+"input": 5432,
+"output": 327,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:39.200+00:00",
+"settledTotalUsd": 0.819155
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1503.1,
+"costUsd": 0.006679,
+"usage": {
+"input": 2073,
+"output": 106,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:40.960+00:00",
+"settledTotalUsd": 0.825834
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1996.4,
+"costUsd": 0.007287,
+"usage": {
+"input": 2087,
+"output": 164,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:44.117+00:00",
+"settledTotalUsd": 0.833121
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 2273.4,
+"costUsd": 0.007407,
+"usage": {
+"input": 2107,
+"output": 172,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:46.540+00:00",
+"settledTotalUsd": 0.840528
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1025.2,
+"costUsd": 0.005144,
+"usage": {
+"input": 2294,
+"output": 36,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:47.571+00:00",
+"settledTotalUsd": 0.845672
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1770.3,
+"costUsd": 0.007577,
+"usage": {
+"input": 2422,
+"output": 126,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:49.430+00:00",
+"settledTotalUsd": 0.853249
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 7909.8,
+"costUsd": 0.023635,
+"usage": {
+"input": 5196,
+"output": 1177,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:57.433+00:00",
+"settledTotalUsd": 0.876884
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1928.9,
+"costUsd": 0.014532,
+"usage": {
+"input": 6138,
+"output": 206,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:17:59.419+00:00",
+"settledTotalUsd": 0.891416
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1278.5,
+"costUsd": 0.006885,
+"usage": {
+"input": 2076,
+"output": 126,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:00.870+00:00",
+"settledTotalUsd": 0.898301
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 6525.3,
+"costUsd": 0.020893,
+"usage": {
+"input": 4850,
+"output": 972,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:07.473+00:00",
+"settledTotalUsd": 0.919194
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1097.0,
+"costUsd": 0.012198,
+"usage": {
+"input": 5761,
+"output": 48,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:08.620+00:00",
+"settledTotalUsd": 0.931392
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1102.2,
+"costUsd": 0.008277,
+"usage": {
+"input": 2982,
+"output": 84,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:09.872+00:00",
+"settledTotalUsd": 0.939669
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 5864.4,
+"costUsd": 0.017825,
+"usage": {
+"input": 3521,
+"output": 931,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:15.839+00:00",
+"settledTotalUsd": 0.957494
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1676.6,
+"costUsd": 0.0082,
+"usage": {
+"input": 3792,
+"output": 42,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:17.559+00:00",
+"settledTotalUsd": 0.965694
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 1158.1,
+"costUsd": 0.008895,
+"usage": {
+"input": 3291,
+"output": 84,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:18.843+00:00",
+"settledTotalUsd": 0.974589
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 5038.5,
+"costUsd": 0.016651,
+"usage": {
+"input": 3844,
+"output": 749,
+"cacheRead": 14726,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:23.923+00:00",
+"settledTotalUsd": 0.99124
+},
+{
+"provider": "anthropic",
+"model": "claude-sonnet-5-5",
+"path": "/v1/messages",
+"httpStatus": 200,
+"ms": 978.0,
+"costUsd": 0.008892,
+"usage": {
+"input": 4138,
+"output": 42,
+"cacheRead": 1957,
+"cacheWrite": 0
+},
+"phase": "regression",
+"at": "2026-12-13T03:18:24.947+00:00",
+"settledTotalUsd": 1.000132
+}
+]
+}

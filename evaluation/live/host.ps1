@@ -27,7 +27,9 @@ $guard = Join-Path $repo 'scripts\run-guarded.ps1'
 $dotnet = Join-Path $repo 'scripts\dotnet.ps1'
 $label = 'elad-shopping.eval=1'
 
-$busy = docker ps --filter 'label=elad-shopping.dev=1' --format '{{.Names}}' 2>$null
+# EVAL_ALLOW_DEV_CONTAINERS: comma-separated container NAMES the owner allowed for this run (e.g. a running preview).
+$allowed = @(($env:EVAL_ALLOW_DEV_CONTAINERS -split ',') | Where-Object { $_ })
+$busy = docker ps --filter 'label=elad-shopping.dev=1' --format '{{.Names}}' 2>$null | Where-Object { $allowed -notcontains $_ }
 if ($busy) { Write-Host "[live-host] refusing to start: development test containers are running ($($busy -join ', '))."; exit 3 }
 $available = (Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory).AvailableMBytes
 if ($available -lt $StartMinAvailableMB) { Write-Host "[live-host] refusing to start: ${available} MB free < ${StartMinAvailableMB} MB."; exit 3 }

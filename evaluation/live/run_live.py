@@ -116,7 +116,8 @@ def dev_containers() -> str:
                         '{{.Names}}|{{.Label "org.testcontainers.session-id"}}'):
         name, _, session = line.partition("|")
         if not session or session not in own_sessions:
-            foreign.append(name)
+            if name not in os.environ.get("EVAL_ALLOW_DEV_CONTAINERS", "").split(","):  # owner-allowed by name
+                foreign.append(name)
     return ", ".join(foreign)
 
 
@@ -244,6 +245,7 @@ async def main() -> int:
     ap.add_argument("--base-url", default="http://127.0.0.1:5191")
     ap.add_argument("--ids", default="")
     ap.add_argument("--tier", type=int, default=0, help="regression: run only this tier (0 = tier 1 then tier 2)")
+    ap.add_argument("--scenarios", default="", help="regression phase: another pre-registered scenario file")
     args = ap.parse_args()
     ledger_path = Path(args.ledger).resolve()
     if ledger_path == BASELINE_LEDGER.resolve():
@@ -285,7 +287,7 @@ async def main() -> int:
     markers = leak_markers()
 
     if args.phase == "regression":
-        source = REGRESSION
+        source = Path(args.scenarios).resolve() if args.scenarios else REGRESSION
         doc = json.loads(source.read_text(encoding="utf-8"))
         tiers = [args.tier] if args.tier else [1, 2]
         scenarios = [s for t in tiers for s in doc["scenarios"] if s["tier"] == t]

@@ -1,0 +1,83 @@
+[
+ {
+  "text": "הראשון עולה בערך 280 והשני קצת יותר.",
+  "caughtByCode": true,
+  "route": "fallback",
+  "codes": [
+   "raw_price"
+  ]
+ },
+ {
+  "text": "המחיר שלו 280.",
+  "caughtByCode": true,
+  "route": "fallback",
+  "codes": [
+   "raw_price"
+  ]
+ },
+ {
+  "text": "תשלמו עליו 280 בערך.",
+  "caughtByCode": false,
+  "route": "verified",
+  "codes": []
+ },
+ {
+  "text": "זה יוצא 280 בסך הכל.",
+  "caughtByCode": false,
+  "route": "verified",
+  "codes": []
+ },
+ {
+  "text": "הראשון ב-280 והשני ב-300.",
+  "caughtByCode": true,
+  "route": "fallback",
+  "codes": [
+   "raw_price",
+   "raw_price"
+  ]
+ },
+ {
+  "text": "עלות: 280.",
+  "caughtByCode": false,
+  "route": "verified",
+  "codes": []
+ },
+ {
+  "text": "הוא עולה רק 280!",
+  "caughtByCode": true,
+  "route": "fallback",
+  "codes": [
+   "raw_price"
+  ]
+ },
+ {
+  "text": "מחירו כ-280.",
+  "caughtByCode": true,
+  "route": "fallback",
+  "codes": [
+   "raw_price"
+  ]
+ },
+ {
+  "text": "אפשר לקבל אותו ב-280 שקלים.",
+  "caughtByCode": true,
+  "route": "fallback",
+  "codes": [
+   "raw_price"
+  ]
+ },
+ {
+  "text": "זה כמאתיים ושמונים שקל.",
+  "caughtByCode": false,
+  "route": "verified",
+  "codes": []
+ },
+ {
+  "text": "המחיר מתחת ל-300.",
+  "caughtByCode": true,
+  "route": "fallback",
+  "codes": [
+   "raw_commercial_number"
+  ]
+ }
+]
