@@ -627,19 +627,26 @@ class Grounder:
             for p in view.get("items", [])
             if p.get("ref") in data.book.products and p.get("variants")
         ][:3]
-        if products and reason not in ("finalize_unavailable",):
+        # Which SKUs to show: the first of each product, or, when the asked color/size does not exist
+        # (variantScope other_options), up to three of the options the product does come in.
+        rows = [
+            (p, v["ref"])
+            for p in products
+            for v in (p["variants"][:3] if p.get("variantScope") == "other_options" else p["variants"][:1])
+        ][:3]
+        if rows and reason not in ("finalize_unavailable",):
             body = {
                 "search": None,
                 "items": [],
                 "values": [
                     {
-                        "ref": f"{p['variants'][0]['ref']}.price",
+                        "ref": f"{vref}.price",
                         "productId": data.book.products[p["ref"]].product_id,
-                        "variantId": data.book.products[p["ref"]].variants[p["variants"][0]["ref"]],
+                        "variantId": data.book.products[p["ref"]].variants[vref],
                         "field": "effective_price",
-                        "expected": data.book.values[f"{p['variants'][0]['ref']}.price"].seen,
+                        "expected": data.book.values[f"{vref}.price"].seen,
                     }
-                    for p in products
+                    for p, vref in rows
                 ],
                 "predicates": [],
             }
@@ -648,17 +655,22 @@ class Grounder:
                 display = {
                     v["ref"]: v["displayValue"] for v in result["values"] if v["status"] != "unavailable"
                 }
-                lines, cards = [], []
-                for p in products:
-                    variant = data.book.variants.get(p["variants"][0]["ref"])
-                    price = display.get(f"{p['variants'][0]['ref']}.price")
+                lines, cards, carded = [], [], set()
+                for p, vref in rows:
+                    variant = data.book.variants.get(vref)
+                    price = display.get(f"{vref}.price")
                     if variant is None or price is None:
                         continue
                     lines.append(f"• {p['name']}" + _identity(variant) + f" – {price}")
-                    if card := data.cards.get(p["ref"]):
+                    if (card := data.cards.get(p["ref"])) and p["ref"] not in carded:
+                        carded.add(p["ref"])
                         cards.append(card.model_copy(update=_variant_card(variant, price, None)))
                 if lines:
-                    text = "לא הצלחתי לנסח תשובה מלאה, אבל אלה הפרטים העדכניים מהחנות:\n" + "\n".join(lines)
+                    if any(p.get("variantScope") == "other_options" for p in products):
+                        opening = "את מה שביקשת אין בדגם הזה. אלה האפשרויות שיש לו כרגע:"
+                    else:
+                        opening = "לא הצלחתי לנסח תשובה מלאה, אבל אלה הפרטים העדכניים מהחנות:"
+                    text = opening + "\n" + "\n".join(lines)
                     return GroundedReply("fallback", text, cards, "fallback", trace)
         return GroundedReply("fallback", _quiet_text(reason), [], "fallback", trace)
 

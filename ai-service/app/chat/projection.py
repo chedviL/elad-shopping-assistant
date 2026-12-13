@@ -268,6 +268,9 @@ def project_products(
                 "variantCount": p["variantCount"],
                 "variants": variant_views,
             }
+            if p.get("variantScope") == "other_options":
+                # Nothing matches the asked color/size: these SKUs are what the product does come in instead.
+                item["variantScope"] = "other_options"
             if description:
                 item["description"] = description
             if attributes:

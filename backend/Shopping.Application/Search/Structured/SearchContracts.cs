@@ -343,6 +343,14 @@ public static class Availabilities
     public const string Unavailable = "unavailable";
 }
 
+/// <summary>What the variants of a get_products item are: the SKUs that answer the question, or, when no SKU matches the
+/// asked combination (not_carried), the product's other active SKUs, so the answer can say what it does come in.</summary>
+public static class VariantScopes
+{
+    public const string Requested = "requested";
+    public const string OtherOptions = "other_options";
+}
+
 public sealed record ProductItem(
     string ProductId,
     string? ProductVersion,
@@ -354,7 +362,8 @@ public sealed record ProductItem(
     int VariantCount,
     bool VariantsTruncated,
     IReadOnlyList<VariantView> Variants,
-    IReadOnlyList<Fact> Facts);
+    IReadOnlyList<Fact> Facts,
+    string VariantScope = VariantScopes.Requested);
 
 public sealed record GetProductsResult(
     string ContractVersion,

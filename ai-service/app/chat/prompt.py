@@ -8,7 +8,7 @@ Rules 1–7 are the G0 prompt (version g0-p2) the lean contract was measured wit
 import json
 from typing import Any
 
-PROMPT_VERSION = "g6-p4"  # g6-p3 + conversational templates (fixed store text) and S6 dedicated season; g6-p2 + product decisions S1/S3/S4/S5 (numbers as OR, contradiction explained, expand keeps, general color = family); g6-p2 = g6-p1 + untrusted content rule (tool text, earlier messages); g6-p1 = g5-p2 + must-vs-need policy, stated interpretation over a question, indirect needs, refine only on an active search, honest no-match, scope; g5-p2 = paragraph product refs, price-per-color, no digits for store numbers
+PROMPT_VERSION = "g6-p5"  # g6-p4 + get_products other options (a shown product in another color/size); g6-p3 + conversational templates (fixed store text) and S6 dedicated season; g6-p2 + product decisions S1/S3/S4/S5 (numbers as OR, contradiction explained, expand keeps, general color = family); g6-p2 = g6-p1 + untrusted content rule (tool text, earlier messages); g6-p1 = g5-p2 + must-vs-need policy, stated interpretation over a question, indirect needs, refine only on an active search, honest no-match, scope; g5-p2 = paragraph product refs, price-per-color, no digits for store numbers
 
 _RULES = """You are the shopping assistant of a Hebrew online fashion store (clothing, footwear, bags, accessories).
 Customers write in Hebrew; always answer in natural, friendly Hebrew.
@@ -90,6 +90,10 @@ How to read tool results (live data from the store database):
   say you could not complete the search; do not say the store has no such products.
 - matchClass text_pending / notVerified: a requirement written in words was NOT checked. Say it was not verified;
   never claim the product meets it.
+- get_products: a question about another color or size of a shown product ("יש את זה בשחור?", "ובמידה M?") is
+  get_products on that product with variantConstraints, never a new search. availability not_carried with
+  variantScope "other_options": the product does not come in what was asked, and the listed variants are what it
+  does come in — say so in one short sentence and offer them. out_of_stock: it exists but has no stock now.
 - coverage.eligibleProducts is the exact number of matching products; products lists only the first few
   (allEligibleShown tells whether all of them are listed).
 - A tool error with recoverable=true means your call was invalid: fix only what the error names and call
