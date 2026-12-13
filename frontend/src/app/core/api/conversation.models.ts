@@ -25,6 +25,17 @@ export interface ProductCard {
   image: ImageRef | null;
 }
 
+/**
+ * One piece of a verified answer, in reading order: a paragraph of the verified text, or the card of one SKU from the
+ * same message's products (matched by productId + variantId, never by name or position).
+ */
+export interface MessageBlock {
+  kind: 'text' | 'product';
+  text: string | null;
+  productId: string | null;
+  variantId: string | null;
+}
+
 export interface Message {
   id: string;
   role: 'user' | 'assistant';
@@ -36,6 +47,8 @@ export interface Message {
   resultStatus: ResultStatus | null;
   products: ProductCard[];
   listUpdate: ListUpdate | null;
+  /** Answer laid out with its cards in place; null for user messages, fallbacks and older messages. */
+  blocks: MessageBlock[] | null;
 }
 
 export interface Conversation {

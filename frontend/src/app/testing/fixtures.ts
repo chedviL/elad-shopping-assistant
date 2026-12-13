@@ -38,6 +38,7 @@ export function userMessage(text: string, clientMessageId: string | null = null)
     resultStatus: null,
     products: [],
     listUpdate: null,
+    blocks: null,
   };
 }
 
@@ -54,6 +55,7 @@ export function assistantMessage(text: string, extra: Partial<Message> = {}): Me
     resultStatus: 'success',
     products: [],
     listUpdate: 'keep',
+    blocks: null,
     ...extra,
   };
 }

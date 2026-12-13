@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 
-import { Message } from '../core/api/conversation.models';
+import { Message, ProductCard } from '../core/api/conversation.models';
 import { LayoutService } from '../core/layout/layout.service';
 import { WorkspaceScroll } from '../core/layout/workspace-scroll.service';
 import { Icon } from '../shared/icon';
@@ -10,9 +10,38 @@ import { ConversationStore } from './conversation.store';
 /**
  * One message. The assistant's verified text is plain text (interpolated, never HTML): blank lines separate paragraphs,
  * single new lines (list lines) are kept by CSS (white-space: pre-line).
- * Its cards keep the server's order. Only the list that is active now carries numbers, so an old "2" can never be
+ * When the server sends blocks, the answer is laid out in that order (paragraph, card, paragraph...); otherwise the text
+ * comes first and the cards after it. Its cards keep the server's order. Only the list that is active now carries numbers, so an old "2" can never be
  * mistaken for an item of the new list.
  */
+type FlowItem = { kind: 'text'; text: string } | { kind: 'card'; card: ProductCard; index: number };
+
+/**
+ * The answer laid out by its blocks, or null to show it the plain way. The server promises every card exactly once in
+ * the order of products; if blocks break that promise (a card missing, unknown, repeated or out of order) the plain
+ * layout is used, so a card can never disappear or change its number.
+ */
+export function layoutBlocks(message: Message): FlowItem[] | null {
+  const blocks = message.blocks;
+  if (!blocks?.length) return null;
+  const items: FlowItem[] = [];
+  let next = 0;
+  for (const block of blocks) {
+    if (block.kind === 'text') {
+      const text = block.text?.trim();
+      if (text) items.push({ kind: 'text', text });
+    } else if (block.kind === 'product') {
+      const card = message.products[next];
+      if (!card || card.productId !== block.productId || card.variantId !== block.variantId) return null;
+      items.push({ kind: 'card', card, index: next });
+      next++;
+    } else {
+      return null;
+    }
+  }
+  return next === message.products.length ? items : null;
+}
+
 @Component({
   selector: 'app-advisor-message',
   imports: [CompactCard, Icon],
@@ -24,26 +53,42 @@ import { ConversationStore } from './conversation.store';
       </div>
     } @else {
       <div class="msg msg--assistant" [class.msg--error]="m.kind === 'technical_error'">
-        <div class="msg__text">
-          @for (paragraph of paragraphs(); track $index) {
-            <p>{{ paragraph }}</p>
-          }
-        </div>
-        @if (m.products.length) {
-          <div class="msg__cards" [class.is-previous]="isPreviousList()">
+        @if (flow(); as items) {
+          <!-- The verified answer with each card above the paragraph that talks about it (server order kept). -->
+          <div class="msg__flow" [class.is-previous]="isPreviousList()">
             @if (isPreviousList()) {
               <p class="msg__cards-note">רשימה קודמת</p>
             }
-            @for (card of m.products; track $index; let i = $index) {
-              <app-compact-card [card]="card" [number]="isActiveList() ? i + 1 : null" />
+            @for (item of items; track $index) {
+              @if (item.kind === 'text') {
+                <p class="msg__flow-text">{{ item.text }}</p>
+              } @else {
+                <app-compact-card [card]="item.card" [number]="isActiveList() ? item.index + 1 : null" />
+              }
             }
           </div>
-          @if (isActiveList()) {
-            <button type="button" class="msg__store-link" (click)="showInStore()">
-              <app-icon name="grid" [size]="16" />
-              {{ layout.compact() ? 'הצגת ההמלצות בחנות' : 'מוצגות גם בחנות' }}
-            </button>
+        } @else {
+          <div class="msg__text">
+            @for (paragraph of paragraphs(); track $index) {
+              <p>{{ paragraph }}</p>
+            }
+          </div>
+          @if (m.products.length) {
+            <div class="msg__cards" [class.is-previous]="isPreviousList()">
+              @if (isPreviousList()) {
+                <p class="msg__cards-note">רשימה קודמת</p>
+              }
+              @for (card of m.products; track $index; let i = $index) {
+                <app-compact-card [card]="card" [number]="isActiveList() ? i + 1 : null" />
+              }
+            </div>
           }
+        }
+        @if (m.products.length && isActiveList()) {
+          <button type="button" class="msg__store-link" (click)="showInStore()">
+            <app-icon name="grid" [size]="16" />
+            {{ layout.compact() ? 'הצגת ההמלצות בחנות' : 'מוצגות גם בחנות' }}
+          </button>
         }
         @if (m.kind === 'technical_error') {
           <button type="button" class="btn btn--secondary btn--sm" (click)="store.resendAfterTechnicalError(m.id)" [disabled]="store.busy()">
@@ -68,6 +113,7 @@ export class AdvisorMessage {
       .map((p) => p.trim())
       .filter(Boolean),
   );
+  protected readonly flow = computed(() => layoutBlocks(this.message()));
   protected readonly isActiveList = computed(() => this.message().id === this.store.activeListMessageId());
   protected readonly isPreviousList = computed(() => this.message().listUpdate === 'replace' && !this.isActiveList());
 

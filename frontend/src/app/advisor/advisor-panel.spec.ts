@@ -71,6 +71,31 @@ describe('AdvisorPanel', () => {
     expect([...el().querySelectorAll('.ccard .rank-badge')].map((b) => b.textContent?.trim())).toEqual(['1', '2']);
   });
 
+  it('with blocks, each card sits in the answer above its paragraph; numbers and the store link stay', () => {
+    const list = assistantMessage('יש שתי אפשרויות.\n\nזה עשוי עור.\n\nזה רחב יותר.', {
+      listUpdate: 'replace',
+      products: [card('7', '12', 'נעל עור'), card('9', '31', 'נעל רחבה')],
+      blocks: [
+        { kind: 'text', text: 'יש שתי אפשרויות.', productId: null, variantId: null },
+        { kind: 'product', text: null, productId: '7', variantId: '12' },
+        { kind: 'text', text: 'זה עשוי עור.', productId: null, variantId: null },
+        { kind: 'product', text: null, productId: '9', variantId: '31' },
+        { kind: 'text', text: '<b>זה רחב יותר.</b>', productId: null, variantId: null },
+      ],
+    });
+    store.messages.set([userMessage('נעליים'), list]);
+    store.activeListMessageId.set(list.id);
+    fixture.detectChanges();
+    const flow = el().querySelector('.msg__flow')!;
+    const order = [...flow.children].map((c) =>
+      c.tagName === 'P' ? c.textContent!.trim() : `#${c.querySelector('.rank-badge')?.textContent?.trim()}`,
+    );
+    expect(order).toEqual(['יש שתי אפשרויות.', '#1', 'זה עשוי עור.', '#2', '<b>זה רחב יותר.</b>']);
+    expect(flow.querySelector('b')).toBeNull(); // still plain text
+    expect(el().querySelector('.msg__cards')).toBeNull();
+    expect(el().querySelector('.msg__store-link')).not.toBeNull();
+  });
+
   it('renders the reply as text, never as HTML', () => {
     store.messages.set([userMessage('x'), assistantMessage('<img src=x onerror=alert(1)> שלום', { kind: 'respond' })]);
     fixture.detectChanges();
