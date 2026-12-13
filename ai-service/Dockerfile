@@ -26,6 +26,12 @@ WORKDIR /app
 # Install exactly what uv.lock pins (no dev tools in the image).
 COPY ai-service/pyproject.toml ai-service/uv.lock ai-service/.python-version ./
 RUN uv sync --locked --no-dev
+# The local CA may help the download above; it stays in the runtime image only for local runs (docker-compose sets
+# RUNTIME_LOCAL_CA=true behind a TLS-inspecting network). Cloud images trust the public roots only.
+ARG RUNTIME_LOCAL_CA=false
+RUN if [ "$RUNTIME_LOCAL_CA" != "true" ]; then \
+        rm -f /usr/local/share/ca-certificates/*.crt && update-ca-certificates --fresh > /dev/null; \
+    fi
 
 COPY ai-service/app ./app
 

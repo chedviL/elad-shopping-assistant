@@ -84,6 +84,7 @@ services:
       dockerfile: ai-service/Dockerfile
       args:
         INCLUDE_LOCAL_CA: "true"   # local dev only: trust certs/ (TLS-inspecting network)
+        RUNTIME_LOCAL_CA: "true"   # local runs call Gemini/Anthropic through that network too
     environment:
       DOTNET_BASE_URL: http://api:8080
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?set AI_SERVICE_TOKEN in .env}
