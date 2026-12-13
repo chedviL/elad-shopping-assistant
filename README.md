@@ -4,22 +4,14 @@ Hebrew shopping assistant — Angular + ASP.NET Core (.NET 10) + Python AI servi
 The architecture is defined in a private master document that is not part of this repository; section references (§) in
 code comments point to it. Decisions taken and verified results are recorded in [docs/PROGRESS.md](docs/PROGRESS.md).
 
-> **Status: Phase 3A — Catalog validation & import infrastructure (approved; final demo catalog R2.2).** A catalog tool validates a
-> catalog release against contract v2.1 and imports it, insert-only and idempotent, into a separate local demo
-> database (`shopping_demo`); a description-only release (R2.2) is applied with `update-descriptions`. Schema: [docs/DATABASE.md](docs/DATABASE.md); import format and tool:
-> [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md). Images, embeddings and search are not part of this phase.
-> **Phase 4 (search) in progress — G0, G1/G2 and G3 (semantic + combined search) approved; G4 (LLM connected to the real search tools) approved; G0B + G5 (verified natural answer) done, under independent engineering review**: typed
-> contracts and normalization against the live Registry, and a structured search engine on PostgreSQL (same-SKU
-> matching, three-valued missing values, exact counts), exposed as internal tools `GET /internal/catalog/schema`,
-> `POST /internal/tools/search`, `POST /internal/tools/get-products`. G3 adds `POST /internal/tools/search/prepare`, exact
-> cosine ranking (pgvector, filter first, no approximate index) over a Gemini index of the whole catalog, and the indexing
-> endpoints `/internal/index/*` used by `python -m app.indexing`. G4 adds the AI orchestrator (`ai-service/app/chat`,
-> `POST /internal/ai/chat`, stateless, service token): native tool calling with the G0 `lean` contract against the real
-> tools, call/time budgets, typed tool errors. G5 turns the reply into a verified natural answer: the model writes a
-> structured draft with price/stock placeholders, Python checks it, .NET re-checks the exact SKUs on live rows
-> (`POST /internal/tools/finalize`), one Claude audit reviews the whole text, and unsupported paragraphs are deleted or a
-> deterministic fallback is shown (`verification`: verified / repaired / not_required / fallback). No public chat endpoint or UI yet.
-> Contract experiment: `ai-service/evals/g0_contract/`; results and decisions in docs/PROGRESS.md.
+> **Status: Phase 5 — storefront + shopping advisor, deployed for external testing.** Phases 3A (catalog R2.2) and 4
+> (search engine: structured + semantic search on PostgreSQL/pgvector, the LLM on the real search tools, the verified
+> natural answer, the public conversation API) are approved; the search engine is frozen. Phase 5 adds the Angular
+> store (RTL, desktop + mobile) synced with the advisor (the server decides the active recommendation list), signed
+> product images from a private bucket, and one container that serves the store and the API.
+> Live: see [docs/TESTING_GUIDE.md](docs/TESTING_GUIDE.md) (for testers) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+> (Cloud Run). Decisions and verified results: [docs/PROGRESS.md](docs/PROGRESS.md); open limitations:
+> [docs/FINDINGS_STATUS.md](docs/FINDINGS_STATUS.md).
 > The Phase 1 diagnostics page, `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table
 > are still temporary and are enabled only in Development.
 
@@ -45,7 +37,8 @@ Browser ── Angular (frontend/) ──/api, /health──► .NET API (backen
 | `frontend/` | Angular 21 storefront + shopping advisor: `core/api` (the only HTTP gateway), `core/layout`, `advisor/` (conversation store, panel, composer), `store/` (home, category, product pages), `shared/`, `features/skeleton` (temporary diagnostics page) |
 | `scripts/` | `init-env.ps1`, `dotnet.ps1`, `run-guarded.ps1`, `smoke.ps1`, `collect-local-ca.ps1`, `demo-db.ps1`, `catalog-tool.ps1`, `catalog/` (registry generator) |
 | `catalog-data/` | Catalog releases and generated registry — local only, git-ignored |
-| `docker-compose.yml` | postgres, api, ai-service (local development only) |
+| `docker-compose.yml` | postgres, api, ai-service (local development); `demo` profile: api-demo + ai-service-demo over `shopping_demo` |
+| `deploy/gcp/` | Cloud Run deployment: `setup.ps1`, `seed-database.ps1`, `deploy.ps1` (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)) |
 
 ## Prerequisites
 
@@ -87,10 +80,14 @@ cd frontend; npm run start:demo                        # http://localhost:4200, 
 
 The advisor needs the AI service and spends real model calls; UI tests mock the conversation API instead.
 
-**Product images (signed URLs).** Images are off by default (`Images:Signer=none`, the UI shows placeholders). To see the
-real images locally, after `gcloud auth application-default login` and the IAM grant described in
-[docs/PROGRESS.md](docs/PROGRESS.md) (Phase 5, image signing), add the overlay:
+**Product images (signed URLs).** Images are off by default (`Images:Signer=none`, the UI shows placeholders). In the
+cloud the API signs URLs with its own identity (`Images:Credentials=metadata`). To see the real images locally you need
+a developer login with `iam.serviceAccountTokenCreator` on the `shopping-api` account (granted per developer, removed
+afterwards): run `./scripts/images-dev-token.ps1` (writes a 1-hour token to `.local/`, never printed; rerun when it
+expires), then add the overlay:
 `docker compose -f docker-compose.yml -f docker-compose.images-local.yml --profile demo up -d --build api-demo`.
+The demo API also serves the built store at http://localhost:5081; the advisor there needs `ai-service-demo` (same
+profile; spends real model calls).
 
 To browse the database read-only (DBeaver or `psql`, no credentials on the command line) see
 [docs/DATABASE.md §10](docs/DATABASE.md#10-צפייה-ב-db-לקריאה-בלבד-dbeaver--psql).

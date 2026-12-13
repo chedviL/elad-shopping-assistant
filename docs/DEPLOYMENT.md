@@ -1,0 +1,79 @@
+# Deployment (Google Cloud Run)
+
+Two Cloud Run services in `me-west1`, one Cloud SQL database, images in Artifact Registry, secrets in Secret Manager.
+Scripts: [deploy/gcp/](../deploy/gcp/). Everything runs from a developer machine with `gcloud` signed in as a project
+owner; the deploy itself runs inside Cloud Build as the dedicated `shopping-build` service account.
+
+```
+Browser ──HTTPS──► shopping-api (public)  ── .NET API + the Angular store (wwwroot), one container
+                      │  ▲      └── Cloud SQL connector (unix socket) ──► Cloud SQL `shopping` (PostgreSQL + pgvector)
+       Google ID token│  │Google ID token (audience = API URL, caller must be shopping-ai)
+                      ▼  │
+                  shopping-ai (private: run.invoker = shopping-api only) ──► Anthropic (LLM), Gemini (query embeddings)
+```
+
+| Identity | Holds | Why |
+|---|---|---|
+| `shopping-api` | `cloudsql.client` (project); `iam.serviceAccountTokenCreator` on **its own** account; secret accessor on `shopping-db-connection`, `shopping-owner-cookie-key`; `run.invoker` on `shopping-ai` | DB, signing image URLs (IAM `signBlob`, no keys), calling the AI service |
+| `shopping-ai` | secret accessor on `gemini-api-key-1`, `anthropic-api-key` | model providers |
+| `shopping-build` | `run.admin`, `logging.logWriter`, `cloudsql.client` (project); `iam.serviceAccountUser` on the two runtime accounts; `artifactregistry.writer` on the one repository; secret accessor on the two DB passwords | builds and deploys, one-off seed, live checks |
+
+No service-account keys exist; the product-image bucket stays private (signed V4 URLs, 60 minutes). The running API
+connects as `shopping_app` (table read/write only); `shopping_owner` is used by the seed only.
+
+## Order
+
+```powershell
+./deploy/gcp/setup.ps1            # once, idempotent: APIs, IAM above, secrets (random values generated in place), database + owner user
+./deploy/gcp/seed-database.ps1    # once: copies the local shopping_demo catalog (R2.2, images, embeddings) to Cloud SQL
+./deploy/gcp/deploy.ps1           # every release: Cloud Build builds both images from the commit, pushes, deploys, smoke checks
+./deploy/gcp/verify.ps1           # live checks from inside Google as an anonymous visitor (see below)
+```
+
+- `seed-database.ps1` is insert-only: if the cloud database already holds the catalog it skips the restore and only
+  refreshes the `shopping_app` role. It never re-imports from `catalog-data/` and never re-embeds. Conversations are not copied.
+- `deploy.ps1` ships `git archive HEAD` as a few-MB "source image" to Artifact Registry; Cloud Build unpacks it, builds
+  both images (public package sources, no local CA), pushes them tagged with the commit and deploys. So the deployed
+  code is exactly the commit, and nothing heavy runs on the developer machine. (Why not `gcloud builds submit` with a
+  source upload: the local network blocks Cloud Storage uploads and large layer pushes.) A dirty tree is refused.
+- `verify.ps1` runs `verify/verify_live.py` (health, security headers, closed internal/AI routes, every category count,
+  all 291 product pages, every signed image downloaded from the private bucket, unsigned access refused) and
+  `verify/browser.mjs` (a fresh Chromium, desktop + mobile, store + ~5 real advisor turns) in Cloud Build, checks that
+  both services run the current commit, and copies screenshots to `.local/verify/<time>/`.
+- Secrets never appear on a command line or in logs: values go through a temporary file in `.local/deploy/` (git-ignored)
+  and are deleted right after; Cloud Run reads them from Secret Manager (`--set-secrets`).
+- Behind a TLS-inspecting network `config.ps1` points `gcloud` at `certs/local-ca-bundle.crt`. Images built in the
+  cloud never contain the local CA; for local compose builds it is a build argument (`INCLUDE_LOCAL_CA`,
+  `RUNTIME_LOCAL_CA`).
+
+## Runtime configuration (set by `cloudbuild-deploy.yaml`)
+
+| Service | Settings |
+|---|---|
+| shopping-api | `ASPNETCORE_ENVIRONMENT=Production`, `AiService__AuthMode=google` (+ `BaseUrl`/`Audience` = AI URL), `InternalAuth__Mode=google` (audience = API URL, caller = `shopping-ai`), `PublicApi__TrustForwardedHeaders=true`, `Images__Signer=gcs` (metadata credentials); secrets `ConnectionStrings__Shopping`, `PublicApi__OwnerCookieKey`. 1 vCPU / 512 MiB, 0–3 instances, 120 s timeout. |
+| shopping-ai | `AI_PROVIDER=gemini`, `LLM_PROVIDER=anthropic`, `SERVICE_AUTH_MODE=google` (audience = AI URL, caller = `shopping-api`), `DOTNET_BASE_URL` = API URL; secrets `GEMINI_API_KEY1`, `ANTHROPIC_API_KEY`. 1 vCPU / 1 GiB, 0–2 instances. Models and embedding settings are the code defaults (same as the index: `gemini-embedding-2`, 768). |
+
+`StartupGuards` refuses to start the API in Production with diagnostics, static tokens, startup migrations, the dev
+seed, or developer image credentials. Both services scale to zero; the first request after idle takes a few seconds.
+
+## Scaling, abuse limits and cost
+
+- Cloud Run: API 0–3 instances (concurrency 40, 120 s timeout), AI 0–2 instances (concurrency 20). Both scale to zero,
+  so idle costs nothing; the instance caps bound both the compute bill and the model spend under load.
+- Rate limits (API, in memory per instance): 120 requests/min per client IP on `/api`; 10 advisor messages/min per
+  conversation owner (per IP before the cookie exists); 10 new conversations/min per IP. The client IP is the rightmost
+  `X-Forwarded-For` hop added by Google's front end, so it cannot be spoofed with a header.
+- Recommended account-level caps (owner action): a monthly spend limit in the Anthropic console and a billing budget
+  alert on the project.
+
+Cloud Run scales to zero. The dominant cost is the Cloud SQL instance `shopping-db`, which was created before this
+deployment as **Enterprise Plus, `db-perf-optimized-N-8` (8 vCPU), 100 GB**. The demo database is a few MB and the
+load is a handful of testers: an Enterprise edition `db-custom-1-3840` (or smaller) is enough. Changing the tier is
+an owner decision (it restarts the instance) and is not done by these scripts. Each advisor turn costs roughly one
+cent in model calls.
+
+## Rollback
+
+Every deploy is a new Cloud Run revision. To return to the previous one:
+`gcloud run services update-traffic shopping-api --to-revisions=<previous-revision>=100 --region=me-west1`
+(same for `shopping-ai`). The database is not changed by a deploy.

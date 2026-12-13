@@ -1,0 +1,51 @@
+# Live checks of the deployment from inside Google (deploy/gcp/verify.ps1): an anonymous visitor with no Google
+# identity, independent of the developer machine and its network. Every check step runs even if an earlier one fails;
+# the last step fails the build if any did. Screenshots come back as a small private image.
+steps:
+  - id: unpack
+    name: ${_VERIFY_IMAGE}
+  - id: revisions
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.0-slim
+    entrypoint: bash
+    allowFailure: true
+    args:
+      - -c
+      - |
+        set -eu
+        for s in ${_API_SERVICE} ${_AI_SERVICE}; do
+          img=$$(gcloud run services describe $$s --region=${_REGION} --format='value(spec.template.spec.containers[0].image)')
+          echo "$$s serves $$img"
+          case "$$img" in *:${_TAG}) ;; *) echo "FAIL $$s is not on ${_TAG}"; echo fail > /workspace/failed-revisions ;; esac
+        done
+        gcloud run services describe ${_API_SERVICE} --region=${_REGION} \
+          --format='value(spec.template.metadata.annotations."autoscaling.knative.dev/maxScale",spec.template.spec.containerConcurrency,spec.template.spec.timeoutSeconds)' \
+          | sed 's/^/api maxScale, concurrency, timeout: /'
+  - id: api-and-images
+    name: python:3.13.17-slim
+    entrypoint: bash
+    allowFailure: true
+    args: [-c, "python -I /workspace/verify_live.py ${_API_URL} ${_AI_URL} || echo fail > /workspace/failed-api"]
+  - id: browser
+    name: mcr.microsoft.com/playwright:v1.57.0-noble
+    entrypoint: bash
+    allowFailure: true
+    args:
+      - -c
+      - |
+        cd /workspace && npm install --no-save --no-audit --no-fund --silent playwright-core@1.57.0 \
+          && node browser.mjs ${_API_URL} /workspace/shots || echo fail > /workspace/failed-browser
+  - id: package-shots
+    name: gcr.io/cloud-builders/docker:24.0.9
+    entrypoint: sh
+    args:
+      - -c
+      - |
+        mkdir -p /workspace/shots && cd /workspace && printf 'FROM busybox:1.37.0\nCOPY shots /shots\n' > Dockerfile.shots \
+          && docker build -q -f Dockerfile.shots -t ${_SHOTS_IMAGE} . && docker push -q ${_SHOTS_IMAGE}
+  - id: verdict
+    name: busybox:1.37.0
+    entrypoint: sh
+    args: [-c, "ls /workspace/failed-* 2>/dev/null && { echo 'VERIFY: FAIL'; exit 1; } || echo 'VERIFY: PASS'"]
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1800s
