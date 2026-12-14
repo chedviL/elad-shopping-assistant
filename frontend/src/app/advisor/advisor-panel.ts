@@ -15,6 +15,7 @@ import { LayoutService } from '../core/layout/layout.service';
 import { Icon } from '../shared/icon';
 import { AdvisorMessage } from './advisor-message';
 import { Composer } from './composer';
+import { HistoryView } from './history-view';
 import { ConversationStore, FailureReason } from './conversation.store';
 
 /** Requests that show what the advisor and this catalog really handle: size + budget, use, occasion, a loose need. */
@@ -42,27 +43,36 @@ const FAILURE_TEXT: Record<FailureReason, string> = {
  */
 @Component({
   selector: 'app-advisor-panel',
-  imports: [Icon, AdvisorMessage, Composer],
+  imports: [Icon, AdvisorMessage, Composer, HistoryView],
   template: `
     <header class="advisor__head">
       <div class="advisor__id">
         <span class="advisor__mark" aria-hidden="true"><span></span></span>
         <div>
-          <h2 class="advisor__title" id="advisor-title">יועץ הקניות</h2>
-          <p class="advisor__subtitle">ממליץ מתוך הפריטים שבחנות</p>
+          <h2 class="advisor__title" id="advisor-title">{{ view() === 'history' ? 'השיחות שלי' : 'יועץ הקניות' }}</h2>
+          <p class="advisor__subtitle">{{ view() === 'history' ? 'השיחות שנשמרו בחשבון שלך' : 'ממליץ מתוך הפריטים שבחנות' }}</p>
         </div>
       </div>
       <div class="advisor__actions">
-        <button
-          type="button"
-          class="icon-button"
-          aria-label="שיחה חדשה"
-          data-tip="שיחה חדשה"
-          [disabled]="store.isEmpty() && !store.draft()"
-          (click)="startNew()"
-        >
-          <app-icon name="plus" />
-        </button>
+        @if (view() === 'history') {
+          <button type="button" class="icon-button" aria-label="חזרה לשיחה" data-tip="חזרה לשיחה" (click)="showChat()">
+            <app-icon name="chat" />
+          </button>
+        } @else {
+          <button type="button" class="icon-button" aria-label="השיחות שלי" data-tip="השיחות שלי" (click)="view.set('history')">
+            <app-icon name="history" />
+          </button>
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="שיחה חדשה"
+            data-tip="שיחה חדשה"
+            [disabled]="store.isEmpty() && !store.draft()"
+            (click)="startNew()"
+          >
+            <app-icon name="plus" />
+          </button>
+        }
         @if (layout.compact()) {
           <button type="button" class="icon-button" aria-label="חזרה לחנות" data-tip="לחנות" (click)="layout.closeSheet()">
             <app-icon name="x" />
@@ -84,7 +94,12 @@ const FAILURE_TEXT: Record<FailureReason, string> = {
       </div>
     </header>
 
-    <div class="advisor__body" #body>
+    @if (view() === 'history') {
+      <div class="advisor__body">
+        <app-history-view (done)="showChat()" />
+      </div>
+    }
+    <div class="advisor__body" #body [hidden]="view() === 'history'">
       <div class="advisor__log" role="log" aria-labelledby="advisor-title" aria-live="polite">
         @if (store.restoring()) {
           <div class="advisor__restoring" aria-label="טוען את השיחה">
@@ -162,7 +177,9 @@ const FAILURE_TEXT: Record<FailureReason, string> = {
       </div>
     </div>
 
-    <app-composer />
+    @if (view() === 'chat') {
+      <app-composer />
+    }
   `,
   host: { class: 'advisor', role: 'complementary', 'aria-labelledby': 'advisor-title' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -172,6 +189,8 @@ export class AdvisorPanel implements OnDestroy {
   protected readonly layout = inject(LayoutService);
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   protected readonly suggestions = SUGGESTIONS;
+  /** The conversation, or "my conversations" in the same panel. */
+  protected readonly view = signal<'chat' | 'history'>('chat');
 
   private readonly now = signal(Date.now());
   private readonly ticker = setInterval(() => this.now.set(Date.now()), 1000);
@@ -214,6 +233,11 @@ export class AdvisorPanel implements OnDestroy {
 
   protected useSuggestion(text: string): void {
     this.store.draft.set(text);
+    this.layout.composerFocus.update((n) => n + 1);
+  }
+
+  protected showChat(): void {
+    this.view.set('chat');
     this.layout.composerFocus.update((n) => n + 1);
   }
 

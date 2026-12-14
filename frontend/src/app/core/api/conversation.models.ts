@@ -57,6 +57,23 @@ export interface Conversation {
   updatedAt: string;
   messages: Message[];
   activeListMessageId: string | null;
+  /** From the first user message (plain text); null before the first turn. */
+  title: string | null;
+}
+
+/** One row of "my conversations" (no messages). */
+export interface ConversationSummary {
+  id: string;
+  title: string | null;
+  createdAt: string;
+  updatedAt: string;
+  messageCount: number;
+}
+
+export interface ConversationList {
+  items: ConversationSummary[];
+  /** Pass back as ?cursor= for the next (older) page; null = no more. */
+  nextCursor: string | null;
 }
 
 export interface Turn {

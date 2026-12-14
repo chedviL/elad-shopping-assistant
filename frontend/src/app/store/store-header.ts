@@ -2,13 +2,15 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 
+import { AuthStore } from '../core/auth/auth.store';
 import { LayoutService } from '../core/layout/layout.service';
 import { Icon } from '../shared/icon';
 import { CategoryStore } from './category.store';
 
 /**
  * Brand + the server's department tree. Desktop: each department opens a panel of its subcategories on hover or
- * keyboard focus. Compact: a menu sheet. No search box (the advisor is the search), no cart or account: nothing fake.
+ * keyboard focus. Compact: a menu sheet. No search box (the advisor is the search) and no cart: nothing fake. The
+ * signed-in account (its email) and the sign-out button sit at the end.
  */
 @Component({
   selector: 'app-store-header',
@@ -62,6 +64,27 @@ import { CategoryStore } from './category.store';
           </ul>
         </nav>
       }
+
+      @if (auth.user(); as user) {
+        <div class="account">
+          <span class="account__email" dir="ltr" [attr.title]="user.email">
+            <app-icon name="user" [size]="16" />
+            @if (!layout.compact()) {
+              {{ user.email }}
+            }
+          </span>
+          <button
+            type="button"
+            class="btn btn--ghost btn--sm"
+            [attr.aria-label]="'יציאה מהחשבון ' + user.email"
+            [disabled]="auth.signingOut()"
+            (click)="auth.logout()"
+          >
+            <app-icon name="logout" [size]="16" />
+            יציאה
+          </button>
+        </div>
+      }
     </header>
 
     @if (layout.compact() && menuOpen()) {
@@ -82,9 +105,30 @@ import { CategoryStore } from './category.store';
       </nav>
     }
   `,
+  styles: `
+    .account {
+      margin-inline-start: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .account__email {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-2);
+      font-size: 0.875rem;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StoreHeader {
+  protected readonly auth = inject(AuthStore);
   protected readonly categories = inject(CategoryStore);
   protected readonly layout = inject(LayoutService);
   protected readonly menuOpen = signal(false);

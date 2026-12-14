@@ -65,7 +65,7 @@ export function turn(user: Message, assistant: Message, activeListMessageId: str
 }
 
 export function conversation(messages: Message[], activeListMessageId: string | null = null): Conversation {
-  return { id: CONVERSATION_ID, createdAt: '', updatedAt: '', messages, activeListMessageId };
+  return { id: CONVERSATION_ID, title: null, createdAt: '', updatedAt: '', messages, activeListMessageId };
 }
 
 export function summary(productId: string, extra: Partial<ProductSummary> = {}): ProductSummary {

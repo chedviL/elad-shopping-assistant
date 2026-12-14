@@ -235,3 +235,48 @@ describe('ConversationStore', () => {
     expect(composeText('שאלה', null)).toBe('שאלה');
   });
 });
+
+describe('ConversationStore per user', () => {
+  it('keeps the last conversation per signed-in user and never reads the anonymous-era key', () => {
+    localStorage.clear();
+    localStorage.setItem('forma.conversationId', CONVERSATION_ID);
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const store = TestBed.inject(ConversationStore);
+    const http = TestBed.inject(HttpTestingController);
+
+    store.resetForUser('Demo1@forma.example');
+    expect(store.conversationId()).toBeNull();
+    expect(localStorage.getItem('forma.conversationId')).toBeNull();
+
+    store.send('שלום');
+    http.expectOne('/api/conversations').flush(conversation([]), { status: 201, statusText: 'Created' });
+    http.expectOne(MESSAGES_URL).flush(turn(userMessage('שלום'), assistantMessage('היי'), null));
+    expect(localStorage.getItem('forma.conversationId:demo1@forma.example')).toBe(CONVERSATION_ID);
+
+    // Another account in this browser: nothing of demo1 stays, in memory or saved.
+    localStorage.setItem('forma.conversationId:demo2@forma.example', '7b0e7c1a-1111-4d7e-9a51-0c3e5f8b6d99');
+    store.resetForUser('demo2@forma.example');
+    expect(store.conversationId()).toBe('7b0e7c1a-1111-4d7e-9a51-0c3e5f8b6d99'); // demo2's own last conversation
+    expect(store.messages()).toEqual([]);
+    expect(localStorage.getItem('forma.conversationId:demo1@forma.example')).toBeNull();
+    store.resetForUser(null);
+    expect(store.conversationId()).toBeNull();
+    expect(localStorage.getItem('forma.conversationId:demo2@forma.example')).toBeNull();
+    http.verify();
+  });
+
+  it('a restore answer that arrives after sign-out is ignored', () => {
+    localStorage.clear();
+    localStorage.setItem('forma.conversationId:demo1@forma.example', CONVERSATION_ID);
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const store = TestBed.inject(ConversationStore);
+    const http = TestBed.inject(HttpTestingController);
+    store.resetForUser('demo1@forma.example');
+    store.restore();
+    const req = http.expectOne(`/api/conversations/${CONVERSATION_ID}`);
+    store.resetForUser(null);
+    expect(req.cancelled).toBe(true);
+    expect(store.messages()).toEqual([]);
+    http.verify();
+  });
+});

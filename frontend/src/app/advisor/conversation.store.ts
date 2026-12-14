@@ -2,10 +2,12 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, Subscription, map, of, switchMap, tap } from 'rxjs';
 
 import { ApiFailure, toApiFailure } from '../core/api/api-error';
+import { SessionScoped } from '../core/auth/session-reset';
 import { ImageRef } from '../core/api/catalog.models';
 import { ConversationApi } from '../core/api/conversation-api';
 import { Conversation, MAX_MESSAGE_LENGTH, Message, ProductCard, Turn } from '../core/api/conversation.models';
 
+/** Per signed-in user: "forma.conversationId:<email>" (an id only; it grants nothing — the server checks the owner). */
 const STORAGE_KEY = 'forma.conversationId';
 const BUSY_RETRY_DELAY_MS = 2500;
 const BUSY_RETRY_LIMIT = 8;
@@ -71,10 +73,13 @@ export interface SearchOutcome {
  * It never parses the customer's or the assistant's text to decide anything.
  */
 @Injectable({ providedIn: 'root' })
-export class ConversationStore {
+export class ConversationStore implements SessionScoped {
   private readonly api = inject(ConversationApi);
+  private storageKey = STORAGE_KEY;
+  /** Bumped on every reset: an answer that belongs to an earlier user or conversation is dropped on arrival. */
+  private epoch = 0;
 
-  readonly conversationId = signal<string | null>(readStoredId());
+  readonly conversationId = signal<string | null>(readStoredId(STORAGE_KEY));
   readonly messages = signal<Message[]>([]);
   readonly activeListMessageId = signal<string | null>(null);
   readonly outgoing = signal<OutgoingMessage | null>(null);
@@ -113,6 +118,7 @@ export class ConversationStore {
   });
 
   private inFlight: Subscription | null = null;
+  private restoreSub: Subscription | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   /** After a cancel or an unclear failure: sending the same text again reuses its id, so no turn is ever doubled. */
   private reusable: { text: string; clientMessageId: string } | null = null;
@@ -126,12 +132,15 @@ export class ConversationStore {
     this.reveal(null);
     this.restoring.set(true);
     this.restoreFailed.set(null);
-    this.api.get(id).subscribe({
+    const epoch = this.epoch;
+    this.restoreSub = this.api.get(id).subscribe({
       next: (conversation) => {
+        if (epoch !== this.epoch) return;
         this.restoring.set(false);
-        this.applyConversation(conversation);
+        if (conversation.id === this.conversationId()) this.applyConversation(conversation);
       },
       error: (error: unknown) => {
+        if (epoch !== this.epoch) return;
         this.restoring.set(false);
         const failure = toApiFailure(error);
         if (failure.status === 404) this.forget();
@@ -144,12 +153,13 @@ export class ConversationStore {
   refresh(): void {
     const id = this.conversationId();
     if (!id) return;
+    const epoch = this.epoch;
     this.api.get(id).subscribe({
       next: (conversation) => {
-        if (conversation.id === this.conversationId()) this.applyConversation(conversation);
+        if (epoch === this.epoch && conversation.id === this.conversationId()) this.applyConversation(conversation);
       },
       error: (error: unknown) => {
-        if (toApiFailure(error).status === 404 && !this.busy()) this.loseConversation();
+        if (epoch === this.epoch && toApiFailure(error).status === 404 && !this.busy()) this.loseConversation();
       },
     });
   }
@@ -234,8 +244,37 @@ export class ConversationStore {
     if (request) this.send(request.text);
   }
 
+  /** Opens one of the user's earlier conversations from the history (messages, context and active list from the server). */
+  open(id: string): void {
+    if (id === this.conversationId() && !this.restoreFailed()) return;
+    this.startNew();
+    this.remember(id);
+    this.restore();
+  }
+
+  /** The server deleted this conversation (one, or all of them): if it is the open one, start clean. */
+  forgetDeleted(id: string | null): void {
+    if (id === null || id === this.conversationId()) this.startNew();
+  }
+
+  /**
+   * Sign-out, an expired session or another account: drop everything of the previous user (in memory and its saved id),
+   * then read this user's own last conversation id. The id grants nothing (the server checks the owner); the per-user
+   * key only keeps one user's id from being opened for another.
+   */
+  resetForUser(email: string | null): void {
+    this.startNew();
+    removeStored(STORAGE_KEY); // the Phase 5 key (anonymous era)
+    this.storageKey = email ? `${STORAGE_KEY}:${email.toLowerCase()}` : STORAGE_KEY;
+    this.conversationId.set(email ? readStoredId(this.storageKey) : null);
+  }
+
   /** A clean start: new context, no recommendations. The server conversation is created on the first message. */
   startNew(): void {
+    this.epoch++;
+    this.restoreSub?.unsubscribe();
+    this.restoreSub = null;
+    this.restoring.set(false);
     this.stopInFlight();
     this.reveal(null);
     this.forget();
@@ -255,18 +294,25 @@ export class ConversationStore {
 
   private dispatch(outgoing: OutgoingMessage, attempt: number): void {
     this.stopInFlight();
+    const epoch = this.epoch;
     const id = this.conversationId();
     const conversationId$: Observable<string> = id
       ? of(id)
       : this.api.create().pipe(
-          tap((created) => this.remember(created.id)),
+          tap((created) => {
+            if (epoch === this.epoch) this.remember(created.id);
+          }),
           map((created) => created.id),
         );
     this.inFlight = conversationId$
       .pipe(switchMap((cid) => this.api.send(cid, { clientMessageId: outgoing.clientMessageId, text: outgoing.text })))
       .subscribe({
-        next: (turn) => this.accept(turn),
-        error: (error: unknown) => this.fail(outgoing, toApiFailure(error), attempt),
+        next: (turn) => {
+          if (epoch === this.epoch) this.accept(turn);
+        },
+        error: (error: unknown) => {
+          if (epoch === this.epoch) this.fail(outgoing, toApiFailure(error), attempt);
+        },
       });
   }
 
@@ -351,7 +397,7 @@ export class ConversationStore {
   private remember(id: string): void {
     this.conversationId.set(id);
     try {
-      localStorage.setItem(STORAGE_KEY, id);
+      localStorage.setItem(this.storageKey, id);
     } catch {
       /* storage unavailable: the conversation simply does not survive a reload */
     }
@@ -359,11 +405,7 @@ export class ConversationStore {
 
   private forget(): void {
     this.conversationId.set(null);
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* ignore */
-    }
+    removeStored(this.storageKey);
   }
 }
 
@@ -385,9 +427,17 @@ function newClientMessageId(): string {
   return `c-${random}`.slice(0, 64);
 }
 
-function readStoredId(): string | null {
+function removeStored(key: string): void {
   try {
-    const id = localStorage.getItem(STORAGE_KEY);
+    localStorage.removeItem(key);
+  } catch {
+    /* ignore */
+  }
+}
+
+function readStoredId(key: string): string | null {
+  try {
+    const id = localStorage.getItem(key);
     return id && /^[0-9a-f-]{36}$/i.test(id) ? id : null;
   } catch {
     return null;

@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 
 import { CatalogApi } from '../core/api/catalog-api';
 import { CategoryNode } from '../core/api/catalog.models';
+import { SessionScoped } from '../core/auth/session-reset';
 
 export interface CategoryEntry {
   node: CategoryNode;
@@ -11,7 +12,7 @@ export interface CategoryEntry {
 
 /** The category tree from the server (loaded once), with lookups by slug. Navigation never involves the AI. */
 @Injectable({ providedIn: 'root' })
-export class CategoryStore {
+export class CategoryStore implements SessionScoped {
   private readonly api = inject(CatalogApi);
 
   readonly roots = signal<CategoryNode[]>([]);
@@ -40,6 +41,11 @@ export class CategoryStore {
         this.status.set('error');
       },
     });
+  }
+
+  /** A new session: a load that failed (for example 401 before sign-in) is tried again; the tree itself is not personal. */
+  resetForUser(): void {
+    if (this.status() === 'error') this.status.set('idle');
   }
 
   find(slug: string | null | undefined): CategoryEntry | null {
