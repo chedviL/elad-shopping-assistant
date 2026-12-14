@@ -84,6 +84,38 @@ public sealed class AuthApiTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Behind_a_TLS_terminating_proxy_sign_in_works_over_plain_http_with_forwarded_proto()
+    {
+        // Cloud Run: the app receives plain HTTP and the front end says X-Forwarded-Proto: https.
+        await using var factory = new ApiFactory(_connection, overrides: new Dictionary<string, string?>
+        {
+            ["PublicApi:SecureCookie"] = "true",
+            ["PublicApi:TrustForwardedHeaders"] = "true",
+        });
+        await Browser.EnsureUserAsync(factory, "proxied@forma.test");
+        var client = factory.CreateClient(new() { BaseAddress = new Uri("http://localhost"), HandleCookies = false });
+        using var meRequest = new HttpRequestMessage(HttpMethod.Get, "/api/auth/me");
+        meRequest.Headers.Add("X-Forwarded-Proto", "https");
+        meRequest.Headers.Add("X-Forwarded-For", "203.0.113.7");
+        var me = await client.SendAsync(meRequest, Ct);
+        Assert.Equal(HttpStatusCode.OK, me.StatusCode);
+        var cookies = me.Headers.GetValues("Set-Cookie").ToList();
+        Assert.Contains(cookies, c => c.StartsWith("__Host-forma_af=", StringComparison.Ordinal));
+
+        using var login = new HttpRequestMessage(HttpMethod.Post, "/api/auth/login")
+        {
+            Content = JsonContent.Create(new { email = "proxied@forma.test", password = Browser.TestPassword }),
+        };
+        login.Headers.Add("X-Forwarded-Proto", "https");
+        login.Headers.Add("X-Forwarded-For", "203.0.113.7");
+        login.Headers.Add("Cookie", string.Join("; ", cookies.Select(c => c.Split(';')[0])));
+        login.Headers.Add("X-XSRF-TOKEN", cookies.Single(c => c.StartsWith("XSRF-TOKEN=", StringComparison.Ordinal)).Split(';')[0]["XSRF-TOKEN=".Length..]);
+        var signedIn = await client.SendAsync(login, Ct);
+        Assert.Equal(HttpStatusCode.OK, signedIn.StatusCode);
+        Assert.Contains(signedIn.Headers.GetValues("Set-Cookie"), c => c.StartsWith("__Host-forma_session=", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task Wrong_password_and_unknown_email_get_the_same_generic_401()
     {
         await Browser.EnsureUserAsync(_factory, "known@forma.test");

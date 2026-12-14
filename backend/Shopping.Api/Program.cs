@@ -64,8 +64,10 @@ builder.Services.AddOptions<PublicApiOptions>().BindConfiguration(PublicApiOptio
 builder.Services.AddPublicRateLimiting();
 builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(o =>
 {
-    // Cloud Run's front end appends the client address; only the rightmost hop is trusted.
-    o.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor;
+    // Cloud Run's front end terminates TLS and appends the client address and the scheme; only the rightmost hop is
+    // trusted. The scheme matters: the Secure anti-forgery cookie refuses a request it does not see as HTTPS.
+    o.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor
+        | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto;
     o.ForwardLimit = 1;
     o.KnownIPNetworks.Clear();
     o.KnownProxies.Clear();
