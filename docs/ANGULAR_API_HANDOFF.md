@@ -18,20 +18,29 @@
 
 ## זהות ושיחה
 
-- אין התחברות. `POST /api/conversations` מנפיק עוגייה אנונימית חתומה בשרת:
-  `elad_owner`, ‏`HttpOnly`, ‏`SameSite=Strict`, ‏`Path=/api`, תוקף 30 יום, ‏`Secure` מחוץ לפיתוח.
-- JavaScript לא קורא את העוגייה ולא צריך אותה. הדפדפן שולח אותה לבד, כי הבקשות הן same-origin (דרך ה-proxy
-  בפיתוח, ומאותו דומיין בפריסה). אין להגדיר `withCredentials` ואין לשלוח את הבקשות לדומיין אחר.
-- **CSRF:** ‏`SameSite=Strict` ו-API שמקבל רק `application/json` (‏`[Consumes]`). טופס חוצה אתרים לא יכול לשלוח
-  JSON עם העוגייה. לכן אין טוקן CSRF נפרד בגרסה הזו.
-- שיחה של בעלים אחר, או עוגייה מזויפת, מתנהגות בדיוק כמו שיחה שלא קיימת: ‏404 `conversation_not_found`.
-  כשעוגייה פגה או נמחקה, השיחה הישנה לא נגישה יותר. מתחילים שיחה חדשה.
+- **התחברות חובה** (פירוט מלא: [AUTHENTICATION.md](AUTHENTICATION.md)). כל נקודות הקצה של הקטלוג והשיחות דורשות
+  משתמש מחובר. בלי חיבור מתקבלת ‏401 `not_authenticated` (ProblemDetails, לא HTML ולא הפניה).
+- הסשן הוא עוגייה מוצפנת `__Host-forma_session` ‏(`HttpOnly`, ‏`Secure`, ‏`SameSite=Strict`, ‏`Path=/`) שהשרת מנפיק
+  ב-`POST /api/auth/login`. JavaScript לא קורא אותה, ואין טוקן ב-localStorage. הבקשות הן same-origin: אין להגדיר
+  `withCredentials` ואין לשלוח לדומיין אחר.
+- **CSRF:** כל פעולה משנה (login, logout, יצירה, שליחה, מחיקה, מחיקת הכול) דורשת את הכותרת `X-XSRF-TOKEN`. ה-HttpClient
+  של Angular מעתיק אותה לבד מהעוגייה `XSRF-TOKEN`, שהשרת מחדש ב-`GET /api/auth/me` וב-login/logout. טוקן חסר או ישן
+  מקבל ‏400 `csrf_failed`.
+- שיחה של משתמש אחר מתנהגת בדיוק כמו שיחה שלא קיימת: ‏404 `conversation_not_found`. עוגיית הבעלים האנונימית של שלב 5
+  (`elad_owner`) בוטלה ואינה מעניקה גישה לשום דבר.
 
 ## נקודות קצה
 
 | שיטה ונתיב | תפקיד | תשובה מוצלחת |
 |---|---|---|
-| `POST /api/conversations` | יוצר שיחה ומנפיק את העוגייה. בלי גוף בקשה | ‏201 + `Conversation` |
+| `GET /api/auth/me` | מי מחובר (אנונימי מותר). מחדש את טוקן ה-CSRF | ‏200 + `{authenticated, user}` |
+| `POST /api/auth/login` | התחברות `{email, password}` | ‏200 + סשן, ‏401 `invalid_credentials`, ‏429 |
+| `POST /api/auth/logout` | ניתוק וביטול הסשן בשרת | ‏204 |
+| `GET /api/auth/demo-accounts` | חשבונות ההדגמה (ריק כשכבוי) | ‏200 + `[{label, email, password}]` |
+| `GET /api/conversations?cursor&limit` | השיחות של המשתמש, האחרונה שעודכנה ראשונה | ‏200 + `{items, nextCursor}` |
+| `DELETE /api/conversations/{id}` | מחיקת שיחה אחת של המשתמש | ‏204, ‏404 |
+| `DELETE /api/conversations` | מחיקת כל השיחות של המשתמש | ‏200 + `{deleted}` |
+| `POST /api/conversations` | יוצר שיחה למשתמש המחובר. בלי גוף בקשה | ‏201 + `Conversation` |
 | `GET /api/conversations/{id}` | השיחה עם כל ההודעות. כאן מתרעננים גם קישורי התמונות | ‏200 + `Conversation` |
 | `POST /api/conversations/{id}/messages` | תור אחד: הודעת לקוח ותשובה מאומתת | ‏200 + `Turn` |
 | `GET /api/catalog/categories` | עץ הקטגוריות הגלויות, עם מספר המוצרים בכל תת-עץ | ‏200 + `CategoryTree` |
