@@ -126,6 +126,10 @@ live after promotion (the AI calls tools on the main URL). `verify.ps1` on `2c14
 Rollback: `./promote.ps1 -Revision shopping-api-00012-lob`, and
 `gcloud run services update-traffic shopping-ai --to-revisions=shopping-ai-00011-rbt=100 --region=me-west1 --async`.
 
+Follow-up the same day (the submitted version, tag `submission-2026-12-14`): four advisor starting examples instead of
+six, merged to `main` as `c846c8f` → `shopping-api-00016-zoz` / `shopping-ai-00013-r6z` (100%), `verify.ps1`: **PASS**.
+Rollback: `./promote.ps1 -Revision shopping-api-00014-dof`.
+
 Windows PowerShell 5.1: when running `deploy.ps1` / `verify.ps1`, never set `$OutputEncoding` to
 `[Text.Encoding]::UTF8` (it writes a BOM in front of the access token piped to `docker login`, which then fails with
 "docker login failed"). Use `New-Object System.Text.UTF8Encoding $false`, or leave it unset.

@@ -1,4 +1,4 @@
-# מסד הנתונים העסקי — Phase 2 (קטלוג)
+# מסד הנתונים: קטלוג, חיפוש, משתמשים ושיחות
 
 PostgreSQL 17 + pgvector, נגיש ל-.NET בלבד. Python אינו ניגש ל-DB, וה-LLM לעולם אינו מייצר SQL. כל השאילתות
 עוברות דרך EF Core או SQL עם פרמטרים.
@@ -11,7 +11,7 @@ PostgreSQL 17 + pgvector, נגיש ל-.NET בלבד. Python אינו ניגש ל
 | קטלוג | `categories`, `products`, `product_categories`, `product_variants`, `colors`, `sizes`, `product_images` | ממומש |
 | מאפיינים דינמיים | `attribute_definitions`, `category_attributes` (+ `products.attributes` JSONB) | ממומש |
 | אחזור | `product_search_documents` (`vector(768)`) | ממומש |
-| משתמשים ושיחה | `users`, `product_ratings`, `conversations`, `messages`, `message_products`, `conversation_state` | **מתועד בלבד** (§6) |
+| משתמשים ושיחה | `users` (+ `user_claims`, `user_logins`, `user_tokens`), `auth_sessions`, `data_protection_keys`, `conversations`, `conversation_messages` | ממומש (§6) |
 | זמני | `skeleton_items` (Phase 1) | נשמר עד Phase 3 |
 
 **מוסכמות:**
@@ -199,19 +199,25 @@ erDiagram
   - גם ה-DB דוחה זאת בעצמו (pgvector + `vector_norm(embedding) > 0`).
 - בשלב זה כל המסמכים שנוצרים ב-seed הם `pending`. נקודות הקצה לאינדוקס והחיבור ל-Python יגיעו ב-Phase 3.
 
-## 6. טבלאות עתידיות (מתועדות, לא ממומשות)
+## 6. משתמשים ושיחות
 
-| טבלה | שדות עיקריים | אילוצים ואינדקסים מתוכננים |
+נוספו במיגרציות `20261211092433_PublicConversations` ו-`20261214040902_UserAccountsAndConversationHistory`.
+פירוט האבטחה: [AUTHENTICATION.md](AUTHENTICATION.md).
+
+| טבלה | שדות עיקריים | אילוצים ואינדקסים |
 |---|---|---|
-| `users` (לוגית, ASP.NET Identity) | id, username, display_name, is_active, created_at | username ייחודי; אין סיסמה גולמית — ההזדהות דרך Identity |
-| `product_ratings` | id, product_id, user_id, rating smallint, created_at, updated_at | ‏CHECK 1..5; ‏UNIQUE(product_id, user_id) |
-| `conversations` | id UUID, user_id, title, created_at, updated_at | בעלות משתמש; אינדקס (user_id, updated_at) |
-| `messages` | id UUID, conversation_id, role, content, response_data jsonb, sequence_number, created_at | ‏UNIQUE(conversation_id, sequence_number); role תקף; מניעת שליחה כפולה |
-| `message_products` | id, message_id, product_id, variant_id nullable, display_order, display_snapshot jsonb | ‏UNIQUE(message_id, display_order); הווריאנט שייך למוצר |
-| `conversation_state` | conversation_id PK/FK, context jsonb, version, updated_at | optimistic concurrency; אין מצב משותף בין שיחות |
+| `users` (ASP.NET Core Identity) + `user_claims`, `user_logins`, `user_tokens` | id, email, user_name, password_hash, security_stamp, lockout | ‏`ux_users_normalized_email`, ‏`ux_users_normalized_user_name`; אין סיסמה גולמית |
+| `auth_sessions` | id, user_id, created_at, expires_at | ‏session בצד השרת: התנתקות מוחקת את השורה, ולכן cookie שהועתק כבר לא עובד; ‏CHECK ‏`expires_at > created_at`; אינדקסים על user_id ועל expires_at |
+| `data_protection_keys` | ה-key ring של Data Protection | מוצפן בתעודה מ-Secret Manager |
+| `conversations` | id UUID, user_id, title, state_json jsonb, version, message_count, turn_lock_token, turn_locked_until, created_at, updated_at | בעלות של משתמש אחד (‏CHECK ‏`ck_conversations_one_owner`, כולל שורות ישנות מ-Phase 5); ‏`state_json` הוא object; ‏`version` הוא concurrency token; נעילת התור שלמה או ריקה (‏CHECK); אינדקס (user_id, updated_at, id) להיסטוריה |
+| `conversation_messages` | id UUID, conversation_id, sequence_number, role, text, client_message_id, response_json jsonb, created_at | ‏UNIQUE(conversation_id, sequence_number); ‏UNIQUE חלקי (conversation_id, client_message_id), כך שניסיון חוזר לא יוצר תור שני; ‏role תקף; להודעת לקוח יש client_message_id, ולהודעת עוזר יש response_json (‏CHECK) |
 
-ממוצע דירוגים יחושב בנפרד מהצטרפות ל-SKU ולתמונות (`COUNT(r.id)` ולא `COUNT(*)`), כדי למנוע הכפלת שורות.
-מחיקת שיחה תסיר את ההודעות, מוצרי ההודעות וה-state שלה. מוצר מכובה נשאר בהיסטוריה, אך לא יומלץ.
+- **מצב השיחה בשרת:** `state_json` שומר את החיפוש הפעיל ואת המוצרים שהוצגו. הדפדפן לא שולח אותו, ולכן "השנייה"
+  ושינוי דרישה עובדים גם אחרי רענון.
+- **תור אחד בכל פעם:** נעילת התור נלקחת בעדכון אטומי קצר לפני הקריאה ל-AI, ומשתחררת כשהתור נשמר. אין טרנזקציה
+  פתוחה בזמן הקריאה למודל.
+- **מחיקה:** מחיקת שיחה מוחקת את ההודעות שלה (CASCADE), ומחיקת משתמש מוחקת את השיחות שלו.
+- **לא ממומש:** דירוגי מוצרים (`product_ratings`).
 
 ## 7. מה נאכף איפה
 

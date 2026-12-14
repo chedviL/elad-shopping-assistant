@@ -1,6 +1,8 @@
 <div align="center">
 
-# FORMA
+<img src="docs/images/hero.png" alt="FORMA: החנות והיועץ באתר הפרוס" width="100%">
+
+# FORMA ◆
 
 **יועץ קניות בעברית, מעל חנות אופנה אמיתית**
 
@@ -10,6 +12,8 @@
 
 <br>
 
+[![Live demo](https://img.shields.io/badge/LIVE%20DEMO-FORMA%20%E2%97%86-355347?style=for-the-badge&labelColor=243b32)](https://shopping-api-1026545748360.me-west1.run.app)
+
 **[לכניסה למערכת החיה ←](https://shopping-api-1026545748360.me-west1.run.app)**
 
 <sub>חשבון הדגמה: <code>demo1@forma.example</code> / <code>FormaDemo1!</code> &nbsp;·&nbsp; <code>demo2@forma.example</code> / <code>FormaDemo2!</code></sub><br>
@@ -17,11 +21,13 @@
 
 <br>
 
-![Angular 21](https://img.shields.io/badge/Angular-21-DD0031) ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4) ![Python FastAPI](https://img.shields.io/badge/Python-FastAPI-3776AB) ![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL-17%20%2B%20pgvector-336791) ![Google Cloud Run](https://img.shields.io/badge/Google%20Cloud-Run-4285F4)
+![Angular 21](https://img.shields.io/badge/Angular-21-355347?labelColor=243b32) ![.NET 10](https://img.shields.io/badge/.NET-10-355347?labelColor=243b32) ![Python FastAPI](https://img.shields.io/badge/Python-FastAPI-355347?labelColor=243b32) ![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL-17%20%2B%20pgvector-355347?labelColor=243b32) ![Claude + Gemini](https://img.shields.io/badge/AI-Claude%20%2B%20Gemini-355347?labelColor=243b32) ![Google Cloud Run](https://img.shields.io/badge/Google%20Cloud-Run-355347?labelColor=243b32)
 
 </div>
 
 <div dir="rtl">
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## הפרויקט במבט אחד
 
@@ -45,6 +51,8 @@
 
 <sub>מהמערכת הפרוסה, עם הבקשה מתוך המטלה. כל כרטיס הוא SKU אחד (לבן, מידה 38) עם המחיר והמבצע מהמסד, וההמלצות מוצגות גם בראש החנות.</sub>
 
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
+
 ## הבעיה
 
 בחנות מקוונת רגילה הלקוחה צריכה לדעת מה לחפש. אם היא רוצה "משהו נוח להליכה ליום עבודה ארוך, עד 300 ש״ח, לא
@@ -58,6 +66,8 @@
 
 **האתגר:** לחבר את ההבנה הגמישה של מודל שפה לעובדות המדויקות של מערכת מסחר — מחיר, מלאי, וריאנט ומאפיינים —
 בלי לוותר על אף אחד מהשניים.
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## הפתרון
 
@@ -73,6 +83,8 @@ FORMA מחלקת את העבודה בין שני סוגי רכיבים:
 **הערך ללקוחה:** היא מתארת צורך במילים שלה ומקבלת מוצרים שבאמת קיימים בצבע ובמידה שלה, במחיר הנכון.
 **הערך ההנדסי:** כל עובדה מסחרית נשענת על מקור אמת אחד. את ה־AI אפשר להחליף או לשפר בלי לגעת בנתונים, וכל רכיב
 נבדק בנפרד.
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## מסע קנייה לדוגמה
 
@@ -106,6 +118,8 @@ FORMA מחלקת את העבודה בין שני סוגי רכיבים:
 
 <div dir="rtl">
 
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
+
 ## מה היועץ יודע לעשות
 
 **הבנת הלקוחה**
@@ -135,6 +149,8 @@ FORMA מחלקת את העבודה בין שני סוגי רכיבים:
 - **חשבונות והיסטוריה.** "השיחות שלי" (פתיחה ומחיקה), שחזור אחרי רענון, ושיחה חדשה. כל משתמש רואה רק את השיחות שלו.
 - **מובייל ונגישות.** RTL, יועץ במסך מלא בטלפון, ניווט מקלדת, ביטול בקשה באמצע.
 
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
+
 ## המטלה מול המימוש
 
 | הדרישה במטלה | המימוש | מעבר לדרישה |
@@ -149,6 +165,8 @@ FORMA מחלקת את העבודה בין שני סוגי רכיבים:
 | הרצה ב־GCP | Cloud Run (שני שירותים), Cloud SQL, Cloud Storage, Secret Manager, Cloud Build | פריסת candidate ללא תעבורה, בדיקות חיות מתוך Google, rollback מתועד |
 | README: הבעיה, הרצה, החלטות, מה לא הושלם, מה הייתי משפרת | המסמך הזה, ועוד [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | מסמכי ארכיטקטורה, אבטחה, פריסה וממצאים |
 | קישור GitHub וקישור לאפליקציה בענן | הריפוזיטורי הזה והקישור למעלה | — |
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## ארכיטקטורה
 
@@ -204,6 +222,8 @@ flowchart LR
 | **מצב השיחה בשרת** | "השנייה" צריכה לעבוד גם אחרי רענון, בלי לסמוך על זיכרון המודל | טבלאות שיחה והרשאות |
 | **Claude Sonnet ל־LLM, Gemini ל־Embeddings** | נבחר לפי ניסוי חוזה ומדידות; הפרדה לפי תפקיד | שני ספקים לנהל |
 | **"לא מצאתי" כן במקום חלופה** | חלופה שלא נבדקה עלולה להטעות | הלקוחה לא מקבלת הצעה קרובה אוטומטית |
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## מנוע החיפוש והבנת המשתמש
 
@@ -278,6 +298,8 @@ flowchart TB
 האפיון המלא של המנוע הוא מסמך עבודה מקומי ולא פורסם בריפוזיטורי. הקוד מתועד ברמת הקובץ, וההחלטות והמדידות לאורך
 הדרך נמצאות ב־[docs/PROGRESS.md](docs/PROGRESS.md).
 
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
+
 ## אמינות ואבטחה
 
 ### איך מצמצמים את הסיכון שמודל השפה ימציא
@@ -326,6 +348,8 @@ fallback על פני טעות. המבקר עצמו הסתברותי והבנת �
 - **תמונות:** bucket פרטי, URL חתום ל־60 דקות.
 
 פירוט: [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md).
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## מסד הנתונים והענן
 
@@ -403,8 +427,10 @@ erDiagram
 | **פריסה בטוחה** | revision חדש של ה־API עולה **בלי תעבורה** (tag `candidate`), נבדק, ורק אז `promote.ps1`. Rollback הוא הפניית התעבורה ל־revision הקודם |
 | **בדיקות חיות** | `verify.ps1` רץ מתוך Google: health, כותרות אבטחה, נתיבים סגורים, כל הקטגוריות, כל דפי המוצר, כל התמונות החתומות, ודפדפן Chromium אמיתי (מחשב ומובייל) עם תורות יועץ |
 
-**הגרסה הפרוסה:** קוד המוצר מ־commit `2c1466d` (revisions `shopping-api-00014-dof` / `shopping-ai-00012-27m`).
-ה־commits שאחריו ב־`main` הם תיעוד בלבד. פירוט, טבלת ההרשאות ו־rollback: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+**הגרסה הפרוסה:** קוד המוצר מ־commit `c846c8f`, תג `submission-2026-12-14` (revisions `shopping-api-00016-zoz` /
+`shopping-ai-00013-r6z`). ה־commits שאחריו ב־`main` הם תיעוד בלבד. פירוט, טבלת ההרשאות ו־rollback: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## מתודולוגיית הפיתוח והחשיבה ההנדסית
 
@@ -430,6 +456,8 @@ erDiagram
 ביקורת הנדסית, הערכה עצמאית וייצוב, כל אחד ב־worktree ובענף משלו. התפקיד שלי היה להגדיר את האפיון, החוזים ותנאי
 הקבלה; לבקר את הקוד ואת התוצאות; לדרוש ראיות ומדידות לפני כל הכרעה; ולאשר כל שלב וכל החלטת מוצר. ההערכה והביקורת
 נעשו בנפרד מהפיתוח, כדי שהקוד לא ייבדק רק על ידי מי שכתב אותו.
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## בדיקות
 
@@ -474,6 +502,8 @@ erDiagram
 השונות של המודל בשאלות דו־משמעיות, וסט קבלה חיצוני של 50 תרחישים. אין CI אוטומטי — הבדיקות מורצות ידנית
 בסקריפטים המתועדים.
 
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
+
 ## מבנה הריפוזיטורי
 
 | תיקייה | תפקיד |
@@ -484,6 +514,8 @@ erDiagram
 | [deploy/gcp/](deploy/gcp/) | הקמה, seed, migration, deploy, verify, promote |
 | [scripts/](scripts/) | הרצה מוגנת, dotnet בקונטיינר, smoke, כלי קטלוג |
 | [docs/](docs/) | המסמכים (רשימה בסוף) |
+
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
 
 ## הרצה מקומית
 
@@ -510,6 +542,8 @@ cd frontend; npm ci; npm start    # http://localhost:4200
 
 הוראות מלאות — קטלוג, אינדוקס סמנטי, הערכות, כל חבילות הבדיקה ומשתני הסביבה: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
+
 ## מגבלות ומה הייתי משפרת
 
 **מגבלות בגרסה המוגשת**
@@ -535,6 +569,8 @@ cd frontend; npm ci; npm start    # http://localhost:4200
 4. CI שמריץ את כל החבילות על כל commit, ו־streaming של התשובה.
 5. עגלה ותשלום, ואינדקס ANN עם ניטור איכות חיפוש כשהקטלוג יגדל.
 
+<p align="center"><img src="docs/images/divider.svg" width="100%" alt=""></p>
+
 ## תיעוד נוסף
 
 | מסמך | תוכן |
@@ -554,8 +590,9 @@ cd frontend; npm ci; npm start    # http://localhost:4200
 **שימוש בכלי AI בפיתוח:** Claude Code שימש כשותף לכתיבת קוד, בדיקות, ביקורות וסקריפטי פריסה. ההחלטות, ההיקף
 והקבלה של כל שלב נשארו אצלי.
 
-**עדכון תיעוד אחרי ההגשה:** נוספו הבהרות בלבד: הסעיפים "מנוע אחד, שכבות מתואמות" ו"למה מסד אחד, עסקי וסמנטי",
-ושתי שורות בטבלת "הפרויקט במבט אחד". הקוד, הבדיקות, הנתונים והפריסה לא השתנו. גרסת ההגשה המקורית שמורה בתג
+**עדכון תיעוד אחרי ההגשה:** נוספו הבהרות ועיצוב בלבד: הסעיפים "מנוע אחד, שכבות מתואמות" ו"למה מסד אחד, עסקי
+וסמנטי", שתי שורות בטבלת "הפרויקט במבט אחד", עיצוב בצבעי האתר, תיקון פרטי הגרסה הפרוסה, ועדכון סעיף המשתמשים והשיחות
+ב־DATABASE.md לפי המימוש. הקוד, הבדיקות, הנתונים והפריסה לא השתנו. גרסת ההגשה המקורית שמורה בתג
 [`submission-2026-12-14`](https://github.com/chedviL/elad-shopping-assistant/tree/submission-2026-12-14).
 
 </div>
