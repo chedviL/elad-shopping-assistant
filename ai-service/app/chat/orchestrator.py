@@ -576,6 +576,8 @@ class ChatOrchestrator:
             earlier_customer_messages=[m.text for m in turn.request.recent_messages if m.role == "user"],
             conversation=self._model_context(turn),
             cards=turn.cards_by_ref,
+            color_families=turn.catalog.color_families,
+            attributes=turn.catalog.attributes,
         )
 
     def _apply(self, turn: _Turn, reply: Any) -> tuple[ReplyKind, str]:

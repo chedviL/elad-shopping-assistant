@@ -6,7 +6,7 @@ visible categories are published by .NET, so a hidden branch is never offered to
 """
 
 import asyncio
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from app.clients.dotnet_client import DotnetToolsClient
@@ -22,9 +22,33 @@ _INTERNAL_FIELDS = frozenset({"sku", "product_slug"})
 
 
 @dataclass(frozen=True)
+class AttributeLabel:
+    label: str  # Hebrew label of the attribute
+    values: dict[str, str]  # allowed value code -> Hebrew label
+    data_type: str
+
+
+@dataclass(frozen=True)
 class CatalogContext:
     schema_version: str
     text: str  # compact, deterministic text for the system prompt (no products, no SKUs)
+    # Hebrew color name -> Hebrew name of its family, from the store's color table (search decision S5).
+    color_families: dict[str, str] = field(default_factory=dict)
+    attributes: dict[str, AttributeLabel] = field(default_factory=dict)  # Registry key -> Hebrew labels
+
+
+def color_families(snapshot: dict[str, Any]) -> dict[str, str]:
+    names = {c["code"]: c["nameHe"] for c in snapshot["colors"]}
+    return {c["nameHe"]: names.get(c["family"], c["family"]) for c in snapshot["colors"]}
+
+
+def attribute_labels(snapshot: dict[str, Any]) -> dict[str, AttributeLabel]:
+    return {
+        a["key"]: AttributeLabel(
+            a["labelHe"], {v["value"]: v["labelHe"] for v in a.get("allowedValues") or []}, a["dataType"]
+        )
+        for a in snapshot["attributes"]
+    }
 
 
 def render(snapshot: dict[str, Any]) -> str:
@@ -100,5 +124,10 @@ class CatalogSchemaCache:
         async with self._lock:
             if self._context is None or refresh:
                 snapshot = await self._client.catalog_schema(correlation_id)
-                self._context = CatalogContext(snapshot["schemaVersion"], render(snapshot))
+                self._context = CatalogContext(
+                    snapshot["schemaVersion"],
+                    render(snapshot),
+                    color_families(snapshot),
+                    attribute_labels(snapshot),
+                )
             return self._context

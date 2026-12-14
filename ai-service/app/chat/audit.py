@@ -10,7 +10,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-AUDIT_PROMPT_VERSION = "g6-a1"  # g5-a5 + scope of "only/none" statements, no-match alternatives
+AUDIT_PROMPT_VERSION = "g8-a1"  # g6-a1 + the store's color families as data; g5-a5 + scope of "only/none" statements, no-match alternatives
 
 IssueType = Literal[
     "unsupported",
@@ -85,6 +85,9 @@ problem:
 - catalog_fact_without_tool: there is no product data at all, yet the draft states store facts (what is carried,
   sizes, prices, availability) — including, after no_matches, which sizes, colors, brands or alternatives the store
   has, or that changing a condition will find products (a no_matches result has no data about other values).
+Colors: colorFamilies is the store's own table for the colors in the data. A shade belongs to its family: a request
+for a general color ("כחול", "אדום") is met by every shade of that family, and saying so ("טורקיז, מגווני הכחול") is
+supported. A specific shade the customer named is met only by that exact shade.
 Acceptable and not findings: clearly phrased opinions that rest on the product's data ("לפי התיאור נראה לי מתאים
 ל...", "נראה לי האפשרות הנוחה יותר מביניהן"), suggestions, clarifying questions (asking which of two meanings
 the customer meant is never a finding — e.g. "לבנות" may mean the color white or girls), greetings, repeating the customer's
@@ -129,16 +132,28 @@ def audit_message(
     segments: list[dict[str, str]],
     recommendations: list[str],
     deterministic_findings: list[dict[str, Any]],
+    color_families: dict[str, str] | None = None,
 ) -> str:
+    shown = _colors_in(tool_views)
     payload = {
         "customerMessage": customer_message,
         "earlierCustomerMessages": earlier_customer_messages,
         "conversation": conversation or {},
         "storeData": tool_views or "NO PRODUCT DATA (no tool result in this turn)",
+        # The store's own color table for the colors in storeData (shade -> family), never a guess.
+        "colorFamilies": {c: f for c, f in (color_families or {}).items() if c in shown},
         "draft": {"segments": segments, "recommendedInThisOrder": recommendations},
         "alreadyFoundByCode": deterministic_findings,
     }
     return json.dumps(payload, ensure_ascii=False, indent=1)
+
+
+def _colors_in(tool_views: list[dict[str, Any]]) -> set[str]:
+    out: set[str] = set()
+    for view in tool_views:
+        for item in [*view.get("products", []), *view.get("items", [])]:
+            out |= {v["color"] for v in item.get("variants", []) if v.get("color")}
+    return out
 
 
 def parse_audit(raw: str | None, segment_ids: list[str]) -> AuditReport | None:

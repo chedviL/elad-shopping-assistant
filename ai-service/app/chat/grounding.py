@@ -50,7 +50,13 @@ _TECHNICAL_REASONS = {
 _UNDERSTANDING_REASONS = {"tool_round_limit"}
 
 _COMPARISONS = {"eq", "neq", "lt", "lte", "gt", "gte"}
-_CURRENCY = re.compile(r"(₪|ש\"ח|ש״ח|שקל)")
+# "שקל" as a word, not inside "משקל" (weight): "במשקל 490 גרם" is a measure, never a price.
+_CURRENCY = re.compile(r"(₪|ש\"ח|ש״ח|(?<!מ)שקל)")
+# A number followed by a unit of measure is a measure (weight, volume, length), not a price or a stock.
+_MEASURE_AFTER = re.compile(
+    r"^\s*(גרם|גר'|ג'|ק\"ג|ק״ג|קילו|ליטר|ל'|מ\"ל|מ״ל|ס\"מ|ס״מ|מ\"מ|מ״מ|מטר|אינץ'|אינץ׳"
+    r"|g|kg|l|ml|cm|mm)(?![א-תa-z])"
+)
 _LIST_MARKER = re.compile(r"(?m)^\s*\d{1,2}[.)]\s")
 # Words before a number that make it the customer's budget, not a product's price ("עד 300 ₪").
 # Words right before a number that make it a price even without a currency sign ("עולה 249").
@@ -166,6 +172,8 @@ class GroundingInput:
     earlier_customer_messages: list[str]
     cards: dict[str, ProductCard]  # product ref -> card from the tool result
     conversation: dict[str, Any] | None = None  # recent messages + products already shown (for references)
+    color_families: dict[str, str] = field(default_factory=dict)  # Hebrew color name -> its family's name
+    attributes: dict[str, Any] = field(default_factory=dict)  # Registry key -> catalog.AttributeLabel
 
 
 class Grounder:
@@ -235,6 +243,7 @@ class Grounder:
                 segments=rendered,
                 recommendations=[data.book.products[r.product].name for r in draft.recommendations],
                 deterministic_findings=[f.as_dict() for f in findings],
+                color_families=data.color_families,
             )
         )
         timings["audit"] = _elapsed(started)
@@ -852,6 +861,11 @@ def _numbers(
             continue  # a fraction such as "שרוולים 3/4" is a measure, never a price or stock
         window = bare[max(0, m.start() - 4) : m.end() + 6]
         before = bare[max(0, m.start() - 30) : m.start()]
+        if _MEASURE_AFTER.match(bare[m.end() :]) and not _CURRENCY.search(bare[m.end() : m.end() + 8]):
+            # "490 גרם", "23 ליטר": product data when the model saw it, otherwise a signal for the audit.
+            if key not in book.data_numbers and key not in customer_numbers:
+                out.append(Finding(segment, "raw_number", number))
+            continue
         if _CURRENCY.search(window) or (_PRICE_WORDS.search(before) and key not in book.data_numbers):
             # The customer's own budget may be repeated ("עד 300 ₪"); the same number as a product's price
             # ("עולה 300 ₪") may not: prices come only from placeholders.
