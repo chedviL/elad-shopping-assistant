@@ -102,7 +102,7 @@ await step('m-login', () => signIn(m, 1, 'm'));
 await step('m-home', async () => { await m.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 60_000 }); await shot(m, 'm-01-home'); });
 await step('m-advisor', async () => { await m.click('.launcher'); await m.waitForSelector('#advisor-input'); await shot(m, 'm-02-advisor'); });
 await step('m-answer', async () => { await ask(m, 'תיק גב עם תא למחשב'); await shot(m, 'm-03-answer'); });
-await step('m-product', async () => { await m.click('a[href*="from=rec"]:visible >> nth=0'); await m.waitForSelector('.pdp__name'); await shot(m, 'm-04-product'); });
+await step('m-product', async () => { await m.click('.advisor__body a[href*="from=rec"]:visible >> nth=0'); await m.waitForSelector('.pdp__name'); await shot(m, 'm-04-product'); });
 await step('m-category', async () => { await m.goto(BASE + '/c/clothing', { waitUntil: 'networkidle' }); await shot(m, 'm-05-category'); });
 
 await browser.close();
