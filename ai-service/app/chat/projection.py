@@ -281,6 +281,10 @@ def project_products(
                 ),
                 "variants": variant_views,
             }
+            if item["allVariantsListed"] and rows and not any(v.get("size") for v in rows):
+                # Every SKU is listed and none has a size: the product is not sold by size (G8 F13), which is
+                # not the same as missing in the asked size.
+                item["sizes"] = "none"
             if p.get("variantScope") == "other_options":
                 # Nothing matches the asked color/size: these SKUs are what the product does come in instead.
                 item["variantScope"] = "other_options"

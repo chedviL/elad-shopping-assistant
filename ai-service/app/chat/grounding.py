@@ -129,6 +129,11 @@ _TEMPLATES: dict[str, tuple[str, str]] = {
         "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים,"
         " ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
     ),
+    # G8 F12: "אתה בן אדם?" is answered directly and honestly, not with the capabilities text.
+    "identity": (
+        "respond",
+        "אני לא בן אדם. אני עוזר ממוחשב של החנות, ואשמח לעזור לכם למצוא מוצרים בקטלוג. מה תרצו לחפש?",
+    ),
     "out_of_scope": (
         "unsupported",
         "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
@@ -372,6 +377,7 @@ class Grounder:
                     # "השני עולה {{c1.v1.price}}": a value of a product the paragraph says it is not about.
                     out.append(Finding(s.id, "value_of_other_product", f"{ref} not in {s.products}"))
             out += _price_attribution(s.id, s.text, book)
+            out += [Finding(s.id, "future_promise", p) for p in _promises(s.text)]
             out += _numbers(s.id, s.text, customer_numbers, prices, stocks, allowed_counts, book)
 
         texts = {s.id: s.text for s in draft.segments}
@@ -900,6 +906,16 @@ def _caveats(view: dict[str, Any], trace: dict[str, Any], customer_message: str,
 
 
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+# G8 F8: "אחפש עכשיו גם כפפות": the reply ends the turn, so a first-person action stated as happening
+# is a promise nothing keeps. An offer (a question, "אם תרצו ...") is not.
+_PROMISE = re.compile(r"(?<![א-ת])ו?(אחפש|אבדוק|אמצא|אציג|אראה|אשלח|אעדכן|אחזור)(?![א-ת])")
+_OFFER = re.compile(r"\?|(?<![א-ת])(אם|רוצה|רוצים|תרצו|תרצה|תרצי|אפשר|אשמח)(?![א-ת])")
+
+
+def _promises(text: str) -> list[str]:
+    return [x for x in _SENTENCE_END.split(text.strip()) if _PROMISE.search(x) and not _OFFER.search(x)]
+
+
 _MORE = r"(?<![א-ת])ו?עוד\s+(?:בערך\s+|כ-|כ־|כ)?"
 _TOTAL_REF = r"\{\{\s*count\.eligible\s*\}\}"
 

@@ -10,7 +10,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-AUDIT_PROMPT_VERSION = "g8-a1"  # g6-a1 + the store's color families as data; g5-a5 + scope of "only/none" statements, no-match alternatives
+AUDIT_PROMPT_VERSION = "g8-a2"  # g8-a1 + shown products are the cards, no promises; g8-a1 = g6-a1 + the store's color families as data; g5-a5 + scope of "only/none" statements, no-match alternatives
 
 IssueType = Literal[
     "unsupported",
@@ -88,6 +88,10 @@ problem:
 Colors: colorFamilies is the store's own table for the colors in the data. A shade belongs to its family: a request
 for a general color ("כחול", "אדום") is met by every shade of that family, and saying so ("טורקיז, מגווני הכחול") is
 supported. A specific shade the customer named is met only by that exact shade.
+Shown products: the customer sees a product card only for each name in recommendedInThisOrder. Text that says
+products were found or are shown ("מצאתי כמה צעיפים", "הנה") when that list is empty misleads (unsupported, blocking),
+and so does a promise of something the reply does not do ("אחפש עכשיו גם כפפות"). An offer phrased as a question
+("לחפש גם כפפות?") is fine.
 Acceptable and not findings: clearly phrased opinions that rest on the product's data ("לפי התיאור נראה לי מתאים
 ל...", "נראה לי האפשרות הנוחה יותר מביניהן"), suggestions, clarifying questions (asking which of two meanings
 the customer meant is never a finding — e.g. "לבנות" may mean the color white or girls), greetings, repeating the customer's

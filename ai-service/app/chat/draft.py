@@ -27,7 +27,7 @@ ClaimOp = Literal["none", "value", "eq", "neq", "lt", "lte", "gt", "gte"]
 ClaimScope = Literal["explicit_items", "displayed_items", "all_eligible", "entire_catalog"]
 # A reply the code writes itself (fixed text, no store facts): the only conversational route that skips the
 # audit.
-Conversational = Literal["none", "greeting", "thanks", "capabilities", "out_of_scope"]
+Conversational = Literal["none", "greeting", "thanks", "capabilities", "identity", "out_of_scope"]
 
 MAX_SEGMENTS = 8
 MAX_CLAIMS = 20
@@ -49,9 +49,10 @@ DRAFT_SCHEMA: dict = {
         },
         "conversational": {
             "type": "string",
-            "enum": ["none", "greeting", "thanks", "capabilities", "out_of_scope"],
+            "enum": ["none", "greeting", "thanks", "capabilities", "identity", "out_of_scope"],
             "description": "Set only when the whole reply is a plain greeting, a thank-you answer, what you "
-            "can do, or a polite refusal of a request outside shopping: the store then sends its own fixed "
+            "can do, who or what you are, or a polite refusal of a request outside shopping: the store "
+            "then sends its own fixed "
             "text. "
             '"none" for anything else (any answer, question, explanation or fact).',
         },
