@@ -100,3 +100,34 @@ async def test_the_second_when_only_one_was_shown_is_a_question_not_a_search() -
     assert error["error"]["code"] == "ambiguous_reference" and error["error"]["recoverable"] is False
     assert "Ask the customer" in error["error"]["message"] and dotnet.calls == []
     assert response.reply_kind == "clarify"
+
+
+@pytest.mark.parametrize("query", ["מחיר בסביבות 200 שקלים", "תיק עד 200 ₪", "בתקציב נמוך"])
+async def test_a_price_written_into_the_semantic_query_is_sent_back_to_the_price_field(query: str) -> None:
+    """F5 (G7 INTENT-027): a price ranked by meaning is never checked as a number."""
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(
+        call("search_products", SEARCH_ARGS | {"semanticQuery": query}),
+        call("search_products", SEARCH_ARGS, "tu_2"),
+        final(),
+    )
+    await turn(make(llm, dotnet))
+    error = llm.received[1][0].response["error"]
+    assert error["code"] == "invalid_semantic_query" and "effective_price" in error["message"]
+
+
+@pytest.mark.parametrize("query", ["תיק למחשב 15 אינץ'", "נעל שנראית יקרה לאירוע ערב"])
+async def test_numbers_and_style_words_stay_in_the_semantic_query(query: str) -> None:
+    dotnet = StubDotnet(search=[search_result()])
+    llm = ScriptedLlm(call("search_products", SEARCH_ARGS | {"semanticQuery": query}), final())
+    response = await turn(make(llm, dotnet))
+    assert [t.status for t in response.trace.tool_calls] == ["ok"]
+
+
+def test_the_prompt_turns_an_approximate_price_into_a_documented_range_not_a_preference() -> None:
+    from app.chat.prompt import _RULES
+
+    assert "gte\n     0.8×X and lte 1.2×X" in _RULES or "0.8×X and lte 1.2×X" in _RULES.replace(
+        "\n     ", " "
+    )
+    assert '"בערך")' not in _RULES  # no longer listed as a mere wish

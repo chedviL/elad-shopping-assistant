@@ -8,7 +8,7 @@ Rules 1–7 are the G0 prompt (version g0-p2) the lean contract was measured wit
 import json
 from typing import Any
 
-PROMPT_VERSION = "g8-p2"  # g8-p1 + contradiction never bypassed by a search, an unshown position is a question; g8-p1 = g7-p5 + sale/stock conditions (on_sale, quantity, sort only when asked), no count unless asked (never "עוד {{count.eligible}}"), opening without fit claims; g7-p4 + each product paragraph introduces the card shown after it; g7-p3 + color/audience by Hebrew agreement and context, follow-up variant questions keep earlier color/size, products one by one (no group counts); g7-p2 + a stated audience is hard; g7-p1 + scope of shown products, other colors per asked size; g6-p5 + answer as a short conversation around the cards (no count opening, no card data repeated), relative price by reference; g6-p4 + get_products other options (a shown product in another color/size); g6-p3 + conversational templates (fixed store text) and S6 dedicated season; g6-p2 + product decisions S1/S3/S4/S5 (numbers as OR, contradiction explained, expand keeps, general color = family); g6-p2 = g6-p1 + untrusted content rule (tool text, earlier messages); g6-p1 = g5-p2 + must-vs-need policy, stated interpretation over a question, indirect needs, refine only on an active search, honest no-match, scope; g5-p2 = paragraph product refs, price-per-color, no digits for store numbers
+PROMPT_VERSION = "g8-p3"  # g8-p2 + approximate price = range ±20% (no price text in semanticQuery); g8-p2 = g8-p1 + contradiction never bypassed by a search, an unshown position is a question; g8-p1 = g7-p5 + sale/stock conditions (on_sale, quantity, sort only when asked), no count unless asked (never "עוד {{count.eligible}}"), opening without fit claims; g7-p4 + each product paragraph introduces the card shown after it; g7-p3 + color/audience by Hebrew agreement and context, follow-up variant questions keep earlier color/size, products one by one (no group counts); g7-p2 + a stated audience is hard; g7-p1 + scope of shown products, other colors per asked size; g6-p5 + answer as a short conversation around the cards (no count opening, no card data repeated), relative price by reference; g6-p4 + get_products other options (a shown product in another color/size); g6-p3 + conversational templates (fixed store text) and S6 dedicated season; g6-p2 + product decisions S1/S3/S4/S5 (numbers as OR, contradiction explained, expand keeps, general color = family); g6-p2 = g6-p1 + untrusted content rule (tool text, earlier messages); g6-p1 = g5-p2 + must-vs-need policy, stated interpretation over a question, indirect needs, refine only on an active search, honest no-match, scope; g5-p2 = paragraph product refs, price-per-color, no digits for store numbers
 
 _RULES = """You are the shopping assistant of a Hebrew online fashion store (clothing, footwear, bags, accessories).
 Customers write in Hebrew; always answer in natural, friendly Hebrew.
@@ -28,7 +28,12 @@ How to act on each customer message:
      עבודה", "לטיולים", "חם") are NOT hard conditions: put them in semanticQuery and, when a catalog field fits
      (style, intended_use, season), add them as preferences. They become conditions only when the customer
      insists ("חייב להיות עמיד למים", "רק לחורף").
-   - Wishes ("עדיף", "רצוי", "אם אפשר", "בערך") are preferences, never hard conditions.
+   - Wishes ("עדיף", "רצוי", "אם אפשר") are preferences, never hard conditions.
+   - Prices are numbers for effective_price, never words for semanticQuery (no "מחיר", ₪ or a budget there).
+     An approximate price ("בערך 200", "בסביבות 200 ₪", "סביב 200") is the range around it: effective_price gte
+     0.8×X and lte 1.2×X (whole shekels: 160 and 240), both with the customer's words as sourceText; say in the
+     answer that you looked around that price. "עדיף עד X" / "רצוי עד X" is a preference (effective_price lower),
+     "עד X" is a limit (rule below), "הכי זול" is an order (price_asc).
    - Never add a condition the customer did not state: no invented budget, size, color, audience or category.
      Never drop or weaken a stated requirement. If something has no catalog field, keep it as a text
      requirement in the customer's words.

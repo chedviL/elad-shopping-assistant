@@ -15,6 +15,7 @@ same model-call budget and deadline.
 """
 
 import asyncio
+import re
 import time
 import uuid
 from collections.abc import Awaitable
@@ -718,6 +719,9 @@ _FILLER_QUERIES = {
     *("placeholder", "none", "null", "n/a", "na", "test", "query", "tbd", "todo", "string", "text"),
     *("semantic", "semantic query", "any", "all", "general", "כללי", "הכל", "כלום", "אין"),
 }
+# Price words in a meaning query: the price is ranked by meaning instead of being checked as a number (G7
+# INTENT-027 "מחיר בסביבות 200 שקלים"). A number alone ("15 אינץ'") is fine.
+_PRICE_TEXT = re.compile(r"₪|ש\"ח|ש״ח|(?<![א-ת])(שקל|שקלים|מחיר|במחיר|תקציב|בתקציב)(?![א-ת])")
 _CONTRADICTION_NOTE = (
     " If the customer really asked for both, do not search again: answer (action clarify), say in plain"
     " words which two conditions cannot hold together and ask which one to keep. Search again only to fix"
@@ -742,6 +746,13 @@ def _search_problem(args: Any, wire: Any, contradicted: list[str]) -> dict[str, 
     query = getattr(args, "semanticQuery", None)
     if query is not None:
         bare = query.strip().strip(".…-_ ").lower()
+        if _PRICE_TEXT.search(query):
+            return tool_error(
+                "invalid_semantic_query",
+                "A price is a number for effective_price (a limit, a range or a preference), never text in"
+                " semanticQuery: remove it from semanticQuery.",
+                path="semanticQuery",
+            )
         if not any(ch.isalpha() for ch in bare) or bare in _FILLER_QUERIES:
             return tool_error(
                 "invalid_semantic_query",
