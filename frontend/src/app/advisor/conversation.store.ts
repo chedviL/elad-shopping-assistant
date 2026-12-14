@@ -260,12 +260,15 @@ export class ConversationStore implements SessionScoped {
   /**
    * Sign-out, an expired session or another account: drop everything of the previous user (in memory and its saved id),
    * then read this user's own last conversation id. The id grants nothing (the server checks the owner); the per-user
-   * key only keeps one user's id from being opened for another.
+   * key only keeps one user's id from being opened for another. A fresh sign-in (the demo accounts are shared) opens a
+   * clean advisor: the saved id is dropped, so neither the sign-in nor a reload after it reopens an earlier conversation
+   * (it stays on the server, one click away in the history). A reload of a running session keeps its conversation.
    */
-  resetForUser(email: string | null): void {
+  resetForUser(email: string | null, freshSignIn = false): void {
     this.startNew();
     removeStored(STORAGE_KEY); // the Phase 5 key (anonymous era)
     this.storageKey = email ? `${STORAGE_KEY}:${email.toLowerCase()}` : STORAGE_KEY;
+    if (email && freshSignIn) removeStored(this.storageKey);
     this.conversationId.set(email ? readStoredId(this.storageKey) : null);
   }
 

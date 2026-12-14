@@ -66,7 +66,7 @@ export class AuthStore {
     return this.api.login({ email, password }).pipe(
       tap((session) => {
         this.signedOutReason.set(null);
-        this.apply(session);
+        this.apply(session, true);
         this.broadcast();
       }),
       map(() => null),
@@ -108,10 +108,12 @@ export class AuthStore {
     if (before !== null && after === null) this.signedOutReason.set(reason);
   }
 
-  private apply(session: Session): void {
+  /** freshSignIn: an explicit sign-in, which opens the store clean (a reload of a running session keeps its conversation). */
+  private apply(session: Session, freshSignIn = false): void {
     const previous = this.user()?.email ?? null;
     const next = session.authenticated && session.user ? session.user : null;
-    if ((next?.email ?? null) !== previous || this.status() === 'unknown') this.resetUserData(next?.email ?? null);
+    if ((next?.email ?? null) !== previous || this.status() === 'unknown' || (freshSignIn && next))
+      this.resetUserData(next?.email ?? null, freshSignIn);
     this.user.set(next);
     this.status.set(next ? 'authenticated' : 'anonymous');
     const onLogin = this.router.url.startsWith('/login');
@@ -119,8 +121,8 @@ export class AuthStore {
     if (next && onLogin) void this.router.navigateByUrl(safeNext(this.router.parseUrl(this.router.url).queryParams['next']));
   }
 
-  private resetUserData(email: string | null): void {
-    for (const scoped of this.injector.get(SESSION_SCOPED, [])) scoped.resetForUser(email);
+  private resetUserData(email: string | null, freshSignIn = false): void {
+    for (const scoped of this.injector.get(SESSION_SCOPED, [])) scoped.resetForUser(email, freshSignIn);
   }
 
   private broadcast(): void {
