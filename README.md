@@ -1,279 +1,384 @@
-# FORMA — ELAD Shopping Assistant
+# FORMA — חנות אופנה עם יועץ קניות חכם בעברית
 
-A Hebrew fashion store with a conversational shopping advisor. A shopper describes what they need in their own words
-("white sneakers, size 38, up to 300 ₪", "something warm for a winter hike") and gets real products from the store's
-catalog: the exact color and size (one SKU), its live price and stock, and a short explanation. The advisor never
-invents a product, price or stock figure. Every card comes from the database in the same turn, and every number in
-the text is checked against those cards before the answer is shown.
+**FORMA** היא חנות אופנה מקוונת שבה אפשר לכתוב ליועץ בעברית חופשית — "נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+"משהו חם לטיול חורף" — ולקבל מוצרים אמיתיים מהקטלוג: הצבע והמידה המדויקים (SKU אחד), מחיר ומלאי עדכניים
+והסבר קצר למה הם מתאימים.
 
-**Live site:** https://shopping-api-1026545748360.me-west1.run.app
+היועץ אינו צ'אט שמחובר למודל שפה. מודל השפה מבין את הבקשה ומנסח את התשובה, אבל **הסינון, המחירים, המלאי
+והכרטיסים מגיעים מהשרת ומהמסד**, וכל מספר בטקסט נבדק מול הנתונים לפני שהתשובה מוצגת. תשובה שלא ניתן לאמת
+מוחלפת בתשובה בטוחה, ולא בניחוש.
 
-**Demo accounts (shared by all visitors; do not enter personal information):**
+> **המערכת החיה:** https://shopping-api-1026545748360.me-west1.run.app
+>
+> כניסה עם חשבון הדגמה (מסך הכניסה מציע כרטיס שממלא את הטופס בלחיצה):
+> `demo1@forma.example` / `FormaDemo1!` &nbsp;·&nbsp; `demo2@forma.example` / `FormaDemo2!`
+>
+> החשבונות משותפים לכל המבקרים — לא להזין בהם מידע אישי. הפנייה הראשונה אחרי זמן שקט לוקחת כמה שניות (Cloud Run מתעורר).
 
-| Email | Password |
-| --- | --- |
-| `demo1@forma.example` | `FormaDemo1!` |
-| `demo2@forma.example` | `FormaDemo2!` |
+![היועץ ממליץ על נעלי ספורט לבנות במידה 38 עד 300 ש״ח; ההמלצות מופיעות גם בחנות](docs/images/advisor-recommendations.png)
 
-The sign-in screen has a card for each account that fills the form in one click. There is no registration and no
-guest mode. The catalog, the advisor and the conversation history are available only after sign-in.
+<sub>צילום מהמערכת הפרוסה, עם הבקשה מתוך המטלה. כל כרטיס הוא SKU אחד (לבן, מידה 38) עם המחיר והמבצע מהמסד, וההמלצות מוצגות גם בראש החנות.</sub>
 
-## Architecture
+---
 
-- **Angular 21** (`frontend/`): an RTL store (home, categories, product page with color and size), the advisor panel
-  (expand, collapse, mobile sheet), the sign-in screen and "My conversations". It talks only to .NET (`/api`).
-- **ASP.NET Core (.NET 10)** (`backend/`): owns the data, the business logic and all business tools (structured
-  search, product lookups), the public API, sign-in (ASP.NET Core Identity with server-side sessions), and the
-  conversation store. It serves the built store from the same container.
-- **Python FastAPI** (`ai-service/`): the AI flow only. The LLM (Claude Sonnet; Gemini as fallback) calls the .NET
-  tools over HTTP. A deterministic grounding and audit step then turns the answer into verified text and SKU cards.
-  This service never touches the database.
-- **PostgreSQL + pgvector**: the catalog (300 products, about 2,000 SKUs, R2.2), semantic search documents (Gemini
-  embeddings), users, sessions, conversations, and the Data Protection key ring.
-- **Google Cloud Run** (two services, `me-west1`), Cloud SQL, a private Cloud Storage bucket (product photos served
-  through short-lived signed URLs), Secret Manager and Cloud Build. Deploys run from the exact Git commit.
+## תוכן
 
-## Key engineering decisions
+[המוצר בפעולה](#המוצר-בפעולה) · [המטלה מול המימוש](#המטלה-מול-המימוש) · [ארכיטקטורה](#ארכיטקטורה) ·
+[מנוע החיפוש](#הלב-של-הפרויקט-מנוע-החיפוש) · [אמינות התשובות](#אמינות-איך-מונעים-ממודל-השפה-להמציא) ·
+[נתונים וקטלוג](#מודל-הנתונים-והקטלוג) · [אבטחה](#אבטחה-ופרטיות) · [ענן ופריסה](#ענן-ופריסה) ·
+[בדיקות](#בדיקות-מה-נבדק-בפועל) · [החלטות הנדסיות](#החלטות-הנדסיות-ו-trade-offs) · [מבנה הקוד](#מבנה-הריפוזיטורי) ·
+[הרצה מקומית](#הרצה-מקומית) · [מגבלות והמשך](#מגבלות-ומה-הייתי-משפרת) · [מסמכים](#מסמכים-נוספים)
 
-- **The server decides, the model phrases.** Hard constraints (category, color, size, budget, stock) are SQL filters
-  on one SKU. The model may only pick from tool results. Product cards are built from live data, never from model
-  text. A turn that cannot be verified falls back to a safe answer instead of guessing.
-- **The conversation state lives on the server.** The "active list" that gives "the second one" its meaning is stored
-  per conversation (`activeListMessageId`). Conversations belong to a user, are restored after reload, and are
-  isolated between accounts.
-- **Clear service boundaries.** Angular ↔ .NET ↔ Python. Provider quirks stay inside the provider adapter. Changing
-  the LLM never changes the embeddings.
-- **Security:** cookie sessions (`__Host-`, HttpOnly, Secure, SameSite=Strict) backed by a server-side session row,
-  so logout revokes a copied cookie. Anti-forgery tokens on every state change. Generic login errors, lockout and
-  rate limits. Owner checks on every conversation route (another user's conversation returns 404). The key ring is
-  encrypted with a certificate from Secret Manager. Diagnostics routes are refused outside Development.
-- **Safe deploys:** the API is first deployed as a no-traffic candidate (tag `candidate`) and checked, then promoted.
-  Migrations run as a separate step after a full database dump, never at startup.
+---
 
-## AI and tools used
+## המוצר בפעולה
 
-- In the product: Claude Sonnet (Anthropic API) for the conversation and tool calls, Gemini for embeddings (and as
-  a fallback LLM).
-- In development: Claude Code was used as a pair programmer for implementation, tests, reviews and deployment
-  scripts. Decisions, scope and acceptance stayed with the owner. Docs: [docs/PROGRESS.md](docs/PROGRESS.md).
-
-## Tests actually run for this release (2026-12-14)
-
-- Angular: production build, plus 89/89 unit tests (14 files).
-- .NET: 271/271 unit tests; integration tests on real PostgreSQL+pgvector (Testcontainers) for sign-in, the
-  migration, the contracts, conversations, the storefront and deployment safety: 104/104, then 66/66 after the
-  forwarded-proto fix. The full suite (459 + R2.2 search 157) and Python (289) ran on the source branches before
-  this integration. Search-engine code was not changed in this release.
-- Live, against the deployed candidate and then the public URL (from inside Google Cloud):
-  - security: 24/24 (anonymous access refused, both sign-ins, catalog and signed images, CSRF, cross-user
-    read/post/delete refused, delete, refresh, logout revokes the old cookie);
-  - the whole catalog: 291 products, 51 category counts, 725/725 signed images, bucket private;
-  - 12 real advisor turns. Every product card was checked against the live product page (same SKU, color, size,
-    price, in stock). The turns covered hard filters, need-based search, color and size with budget, no matches, a
-    new request after no matches, a budget change, follow-up colors, the cheapest of the shown products, a
-    comparison, a refused request to invent a price or stock figure, and a fresh conversation with no leaked context;
-  - a browser pass (Chromium, desktop and mobile): sign-in, store, category, product, advisor, cancel, reload,
-    history, logout, and switching users with nothing of the previous user left on screen.
-
-## Known limitations
-
-- No verified alternatives or controlled relaxation: when nothing matches, the advisor says so and asks. It does not
-  offer a near miss on its own (for example, a unisex raincoat for "women's coats up to 400 ₪").
-- Color matching follows the catalog's color names. "Blue" can return light blue and navy shirts.
-- Some turns return a safe fallback instead of a full answer, by design. Comparisons are basic.
-- The demo accounts are shared, so their history is visible to every visitor who uses them.
-- Limits are per IP and per instance (abuse and cost guard, not a global quota).
-- Cloud SQL is a free-trial instance with no managed backups. Backups are logical dumps kept as private images
-  (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
-- More detail: [docs/FINDINGS_STATUS.md](docs/FINDINGS_STATUS.md), [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md),
-  [docs/UX_PRODUCT_POLISH.md](docs/UX_PRODUCT_POLISH.md).
-
-## Architecture in one picture
-
-```
-Browser ── Angular (frontend/) ──/api, /health──► .NET API (backend/) ──EF Core──► PostgreSQL 17 + pgvector
-                                                     │   ▲
-                         Bearer AI_SERVICE_TOKEN     │   │  Bearer TOOLS_SERVICE_TOKEN
-                                                     ▼   │  (/internal/tools/*, /internal/index/*)
-                                                Python AI service (ai-service/) ──► Gemini (or Fake provider)
-```
-
-- Angular talks only to .NET. .NET owns data, business logic and the tools. Python owns the AI flow and model providers and never touches the DB.
-- The Python service is not published on the host; only .NET reaches it on the Compose network.
-
-## Repository layout
-
-| Path | Contents |
+| יכולת | מה זה אומר בפועל |
 |---|---|
-| `backend/` | `Shopping.Domain`, `Shopping.Application`, `Shopping.Infrastructure`, `Shopping.Api`, `Shopping.CatalogTool`, unit + integration tests (`Shopping.slnx`) |
-| `ai-service/` | FastAPI app: `api/`, `orchestration/`, `providers/` (gemini, fake), `tools/` (allowlist), `clients/` (.NET), tests |
-| `frontend/` | Angular 21 storefront + shopping advisor: `core/api` (the only HTTP gateway), `core/layout`, `advisor/` (conversation store, panel, composer), `store/` (home, category, product pages), `shared/`, `features/skeleton` (temporary diagnostics page) |
-| `scripts/` | `init-env.ps1`, `dotnet.ps1`, `run-guarded.ps1`, `smoke.ps1`, `collect-local-ca.ps1`, `demo-db.ps1`, `catalog-tool.ps1`, `catalog/` (registry generator) |
-| `catalog-data/` | Catalog releases and generated registry — local only, git-ignored |
-| `docker-compose.yml` | postgres, api, ai-service (local development); `demo` profile: api-demo + ai-service-demo over `shopping_demo` |
-| `deploy/gcp/` | Cloud Run deployment: `setup.ps1`, `seed-database.ps1`, `deploy.ps1` (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)) |
+| **חיפוש מתוך צורך** | תיאור חופשי ("קר לי בבוקר בדרך לעבודה") הופך לסוגי מוצר, אילוצים והעדפה סמנטית. |
+| **אילוצים מדויקים** | קטגוריה, צבע, מידה, תקציב, מלאי ומאפיינים לפי קטגוריה (חומר, עונה, עמידות למים...) — מתקיימים על **אותו SKU**. |
+| **שאלות המשך** | "מה ההבדל בין הראשונה לשנייה?", "יש את זה בשחור?", "בעצם עד 400" — שינוי דרישה שומר את שאר התנאים. |
+| **אין התאמה** | "מעיל במידה XXL עד 50 ש״ח" מקבל "לא מצאתי" עם התנאים שזוהו, בלי להמציא מוצר או חלופה. |
+| **מהשיחה לחנות** | ההמלצות מופיעות בשיחה ובראש החנות; לחיצה פותחת את דף המוצר עם הצבע והמידה שהומלצו. מדף מוצר אפשר "לשאול את היועץ על המוצר". |
+| **חנות מלאה** | בית, קטגוריות ותת־קטגוריות, דף מוצר עם צבעים, מידות, מחיר מבצע, מידות שאזלו ותמונות (מ־bucket פרטי). |
+| **חשבונות והיסטוריה** | כניסה, "השיחות שלי" (פתיחה ומחיקה), שחזור השיחה אחרי רענון, הפרדה מלאה בין משתמשים. |
+| **מובייל ונגישות** | RTL, יועץ במסך מלא בטלפון, ניווט מקלדת, ביטול בקשה באמצע. |
 
-## Prerequisites
+<table>
+<tr>
+<td width="50%"><img src="docs/images/product-page.png" alt="דף מוצר: צבעים, מידות, מחיר מבצע, מידות שאזלו"><br><sub>דף מוצר: וריאנטים של צבע ומידה, מחיר מבצע; מידות שאזלו אינן ניתנות לבחירה.</sub></td>
+<td width="50%"><img src="docs/images/follow-up-and-no-match.png" alt="שאלת השוואה על המוצרים שהוצגו, ובקשה שאין לה התאמה"><br><sub>"מה ההבדל בין הראשונה לשנייה?" נפתר מול הרשימה הפעילה. "מעיל XXL עד 50 ש״ח" — תשובה כנה שאין התאמה, והחנות מסמנת שההמלצות שמוצגות הן מהבקשה הקודמת.</sub></td>
+</tr>
+</table>
 
-Docker Desktop, Node.js 24 LTS, Python 3.13 + [uv](https://docs.astral.sh/uv/), .NET SDK 10 (optional on the host — see below).
+---
 
-## First-time setup
+## המטלה מול המימוש
 
-```powershell
-./scripts/init-env.ps1          # creates .env with random local secrets (never committed)
-# then choose the provider explicitly in .env:
-#   AI_PROVIDER=gemini + GEMINI_API_KEY1 (primary) [+ GEMINI_API_KEY2..5 backups]   or   AI_PROVIDER=fake (offline)
-cd frontend; npm ci; cd ..
-cd ai-service; uv sync; cd ..
-```
-
-TLS-inspecting network (antivirus / filtering proxy)? Run `./scripts/collect-local-ca.ps1` once; containers then trust `certs/local-ca-bundle.crt` (git-ignored).
-
-## Run
-
-```powershell
-docker compose up -d --build                    # postgres + api (http://localhost:5080) + ai-service (internal only)
-cd frontend; npm start                          # http://localhost:4200 (proxies /api and /health to .NET)
-./scripts/smoke.ps1                             # end-to-end check of every hop
-./scripts/smoke.ps1 -FrontendUrl http://localhost:4200
-docker compose down                             # add -v to also delete the database volume
-```
-
-Migrations are applied automatically on API startup in Development (`Database:ApplyMigrationsOnStartup`), followed by
-the idempotent development catalog seed (`Database:SeedDevelopmentCatalog`; existing entries are skipped, never
-overwritten). Outside Development the API refuses to start with either setting enabled.
-
-**Storefront on the real catalog (R2.2).** The development database holds only the small seed. To browse the demo
-catalog, run the read-only demo API and point the dev server at it:
-
-```powershell
-docker compose --profile demo up -d --build api-demo   # http://localhost:5081, over shopping_demo
-cd frontend; npm run start:demo                        # http://localhost:4200, proxies /api and /health to 5081
-```
-
-The advisor needs the AI service and spends real model calls; UI tests mock the conversation API instead.
-
-**Product images (signed URLs).** Images are off by default (`Images:Signer=none`, the UI shows placeholders). In the
-cloud the API signs URLs with its own identity (`Images:Credentials=metadata`). To see the real images locally you need
-a developer login with `iam.serviceAccountTokenCreator` on the `shopping-api` account (granted per developer, removed
-afterwards): run `./scripts/images-dev-token.ps1` (writes a 1-hour token to `.local/`, never printed; rerun when it
-expires), then add the overlay:
-`docker compose -f docker-compose.yml -f docker-compose.images-local.yml --profile demo up -d --build api-demo`.
-The demo API also serves the built store at http://localhost:5081; the advisor there needs `ai-service-demo` (same
-profile; spends real model calls).
-
-To browse the database read-only (DBeaver or `psql`, no credentials on the command line) see
-[docs/DATABASE.md §10](docs/DATABASE.md#10-צפייה-ב-db-לקריאה-בלבד-dbeaver--psql).
-
-## Catalog demo database
-
-The catalog tool never writes to the development database. Full flow and rules: [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md).
-
-```powershell
-./scripts/demo-db.ps1                                         # create shopping_demo only if missing
-./scripts/catalog-tool.ps1 -Database shopping_demo migrate
-./scripts/catalog-tool.ps1 validate --registry /data/registry/contract-2.1 --release /data/releases/r2.1 --report /reports/validate.json
-./scripts/catalog-tool.ps1 -Database shopping_demo import --registry /data/registry/contract-2.1 --release /data/releases/r2.1 --dry-run
-./scripts/catalog-tool.ps1 -Database shopping_demo update-descriptions --registry /data/registry/contract-2.1 --release /data/releases/r2.2 --dry-run
-python -I scripts/catalog/generate_registry.py --contract docs/CATALOG_GENERATION_REVIEW.md --out catalog-data/registry/contract-2.1 [--check]
-```
-
-## Semantic index (G3)
-
-The index lives in `product_search_documents` (one deterministic document per product; vector of the configured space
-`Search:Embedding` = model/dimensions/profile, default `gemini-embedding-2/768/task-prefix-v1`). Indexing is an explicit
-job, never part of a chat request; it writes only derived vectors, never catalog data.
-
-```powershell
-docker compose --profile demo up -d --build api-demo        # API over shopping_demo on http://localhost:5081 (no migrations, no seed, no diagnostics)
-cd ai-service
-uv run python -m app.indexing coverage --base-url http://localhost:5081
-uv run python -m app.indexing index    --base-url http://localhost:5081 [--include-failed] [--export ../catalog-data/embeddings/r2.2-documents.gemini-embedding-2.768.task-prefix-v1.json]
-uv run python -m app.indexing embed-queries --input ../backend/contracts/g3-semantic-eval.json --output ../catalog-data/embeddings/r2.2-queries.gemini-embedding-2.768.task-prefix-v1.json
-uv run python -m evals.g3_semantic.run --base-url http://localhost:5081   # retrieval baseline + latency (real Gemini query embeddings)
-```
-
-The exported vector files (local, git-ignored) let the .NET tests replay the real index offline; each vector is bound to
-its product slug, content hash and builder version and is rejected if the document changed.
-
-## Chat orchestrator (G4) and verified answer (G5)
-
-`POST /internal/ai/chat` on the AI service (internal, service token) runs one bounded turn: LLM → real .NET tool(s) →
-draft → checks → `finalize` → audit → verified answer, with a full trace (tool arguments, model view of the results, timings, token cost). Set
-`LLM_PROVIDER=anthropic` (primary) or `gemini` (fallback); embeddings stay on Gemini.
-
-```powershell
-docker compose --profile demo up -d --build api-demo        # tools over shopping_demo (R2.2) on http://localhost:5081
-cd ai-service
-uv run python -m evals.g4_chat.run --base-url http://localhost:5081 --llm anthropic --max-cost-usd 1   # real model, billed; [--cases E1,H1,...]
-uv run python -m evals.g4_chat.h1_variants --base-url http://localhost:5081                           # H1 variants straight to .NET (no LLM)
-uv run python -m evals.g4_chat.traces evals/g4_chat/results/<run> ../docs/results/g4/traces.md E1.1,H1.1   # readable traces of chosen turns
-uv run python -m evals.g0b_response.mutations --base-url http://localhost:5081 --max-cost-usd 0.5   # G0B: 19 broken/valid drafts on a real result, billed
-uv run python -m evals.g0b_response.live --base-url http://localhost:5081 --max-cost-usd 1.2        # G5: real questions + held-out, billed; [--cases E1,HO1,...]
-```
-
-## Tests
-
-On a memory-constrained machine wrap each command with the guard (hard timeout, kills the whole process tree, free-RAM floor), one at a time:
-
-```powershell
-./scripts/run-guarded.ps1 -FilePath <exe> -Arguments '<args>' -TimeoutSeconds 300 -MinAvailableMB 400 -WorkingDirectory <dir>
-```
-
-When the guard aborts a run it also removes that run's containers (the `dotnet.ps1` / `catalog-tool.ps1` container and its
-Testcontainers databases), found by a per-run label `elad-shopping.run=<id>`; containers of other runs are never touched.
-
-| Suite | Command (working dir) |
-|---|---|
-| .NET build | `../scripts/dotnet.ps1 build Shopping.slnx` (`backend/`) |
-| .NET unit | `../scripts/dotnet.ps1 test --project Shopping.Tests.Unit --no-build` |
-| .NET integration (real PostgreSQL + pgvector via Testcontainers) | `../scripts/dotnet.ps1 test --project Shopping.Tests.Integration --no-build` |
-| Search engine on the real R2.2 catalog (part of integration; needs the local `catalog-data/`, mounted read-only — skipped with a reason otherwise) | `../scripts/dotnet.ps1 test --project Shopping.Tests.Integration --no-build --filter-namespace Shopping.Tests.Integration.Search` (examples → `backend/TestResults/search-examples.txt`) |
-| G3 semantic tests (each R2.2 database is heavy: on a small machine run these classes one at a time, and the rest with `--filter-not-class`) | `... --filter-class Shopping.Tests.Integration.Search.SemanticSearchTests` (synthetic vectors) and `... --filter-class Shopping.Tests.Integration.Search.R22RealEmbeddingTests` (real Gemini vectors from `catalog-data/embeddings/`; required when the file exists; examples → `backend/TestResults/semantic-examples.txt`) |
-| Python | `uv run python -m pytest` and `uv run ruff check .` (`ai-service/`) |
-| Python, live Gemini (needs `AI_PROVIDER=gemini` + `GEMINI_API_KEY1`) | `uv run python -m pytest -m gemini` (includes a real failover check) |
-| G0 contract experiment (real Gemini calls, uses quota) | `uv run python -m evals.g0_contract.run --set heldout --contracts simple,lean --reps 2` (`ai-service/`; results under `evals/g0_contract/results/`) |
-| Angular | `npm run build` and `npx ng test --watch=false` (`frontend/`) |
-| Catalog scripts (registry generator, description patch) | `python -I scripts/catalog/test_generate_registry.py` and `python -I scripts/catalog/test_apply_description_patch.py` (repo root; fail if the contract is missing) |
-
-**Why `scripts/dotnet.ps1`?** It runs `dotnet` inside the official .NET 10 SDK Linux container. On machines where Windows
-Smart App Control blocks locally built DLLs, `dotnet run/test/ef` cannot run on the host. Elsewhere, plain `dotnet` in
-`backend/` works the same. EF migrations:
-`../scripts/dotnet.ps1 tool run dotnet-ef migrations add <Name> --project Shopping.Infrastructure --startup-project Shopping.Api --output-dir Persistence/Migrations`.
-For the same reason Python tests run as `python -m pytest`: Smart App Control may block the `pytest.exe` launcher that `uv` creates.
-
-## Configuration
-
-All settings come from environment variables (`.env` for Compose; see `.env.example`). Key ones:
-
-| Variable | Used by | Meaning |
+| הדרישה במטלה | המימוש | מעבר לדרישה |
 |---|---|---|
-| `POSTGRES_*` | postgres, api | Local database credentials |
-| `AI_SERVICE_TOKEN` | api → ai-service | Static dev token .NET presents to Python |
-| `TOOLS_SERVICE_TOKEN` | ai-service → api | Static dev token Python presents to .NET internal tools |
-| `AI_PROVIDER` | ai-service | **Required**: `gemini` or `fake`. No default, no silent fallback (see below) |
-| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ANTHROPIC_EFFORT` | ai-service | Only with `LLM_PROVIDER=anthropic` (defaults: `claude-sonnet-5-5`, `low`); strict tool use on `search_products` + structured final reply (`ANTHROPIC_STRICT_TOOLS`). Set the key with `scripts/set-anthropic-key.ps1` (hidden input) |
-| `LLM_PROVIDER`, `EMBEDDING_PROVIDER` | ai-service | Optional per-role overrides (default: `AI_PROVIDER`). Changing only the LLM never changes the embedding space, so it never requires a reindex |
-| `GEMINI_API_KEY1` … `GEMINI_API_KEY5` | ai-service | Key 1 = primary, 2–5 = backups (one Google Cloud project each) |
-| `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS` | ai-service | Model IDs (defaults: `gemini-3.5-flash-lite`, `gemini-embedding-2`, 768) |
-| `GEMINI_TIMEOUT_SECONDS`, `GEMINI_MAX_ATTEMPTS`, `GEMINI_RETRY_BUDGET_SECONDS` | ai-service | Per-attempt timeout (15 s), attempts per key (3), total retry budget (20 s) |
+| עוזר קניות שעונה בעברית חופשית על סמך מלאי ומחירים אמיתיים בלבד | Tool Calling אמיתי מול כלים ב־.NET; הכרטיסים נבנים מהמסד; כל מספר בטקסט מאומת | שכבת אימות לפני פרסום: בדיקה חיה של SKU, מבקר, fallback דטרמיניסטי |
+| התנהגות הגיונית כשאין מה להציע | fallback נפרד לכל מצב: אין התאמה, דרישה שלא אומתה, תקלה טכנית, בקשה לא ברורה | לא מוצגת חלופה כאילו היא עומדת בכל הדרישות |
+| קטלוג קטן שנוצר לבד (מוצרים, צבעים, מידות, מלאי) | קטלוג R2.2: **291 מוצרים פעילים**, כ־2,000 SKU, 725 תמונות, 51 קטגוריות | חוזה קטלוג, מחולל Registry, כלי import עם ולידציה, מאפיינים דינמיים לפי קטגוריה |
+| ממשק Angular | Angular 21: חנות RTL מלאה, פאנל יועץ, כניסה, היסטוריה | מובייל, נגישות, שחזור אחרי רענון, ביטול |
+| שירות AI ב־Python שמחובר ל־LLM ועובד עם נתונים אמיתיים | FastAPI: אורקסטרציה, Claude Sonnet (Gemini כגיבוי), Gemini Embeddings | Grounding, ביקורת, תקציבים וזמני תפוגה לכל תור |
+| Tools ב־.NET Core (C#) שהמודל משתמש בהם | `search_products`, `refine_search`, `get_products` (למודל) ו־`finalize` (לשכבת האימות) | נרמול כוונה וסכמה מול Registry; הלוגיקה העסקית כולה ב־.NET |
+| מסד נתונים SQL | PostgreSQL 17 + pgvector, EF Core migrations | חיפוש מובנה וסמנטי באותו מסד, שאילתות פרמטריות בלבד |
+| הרצה ב־GCP | Cloud Run (שני שירותים), Cloud SQL, Cloud Storage, Secret Manager, Cloud Build | פריסת candidate ללא תעבורה, בדיקות חיות מתוך Google, rollback מתועד |
+| README: הבעיה, הרצה, החלטות, מה לא הושלם, מה הייתי משפרת | המסמך הזה, ועוד [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | מסמכי ארכיטקטורה, אבטחה, פריסה וממצאים |
+| קישור GitHub וקישור לאפליקציה בענן | הריפוזיטורי הזה והקישור למעלה | — |
 
-Static tokens and diagnostics routes are **development only**: the API refuses to start outside Development if either is enabled.
+---
 
-### AI provider and keys
+## ארכיטקטורה
 
-- `AI_PROVIDER` is chosen explicitly. With `gemini`, the service refuses to start without `GEMINI_API_KEY1`, and a failing
-  Gemini returns an error code (`llm_auth_failed`, `llm_quota_exceeded`, `llm_unavailable`, `llm_bad_request`); it is
-  **never** answered by the Fake provider. `fake` is for tests and offline local runs only.
-- Key handling lives entirely in `ai-service/app/providers/gemini_keys.py` (the orchestrator never sees keys):
+```mermaid
+flowchart LR
+    U(["Browser"]) -->|"HTTPS /api<br/>cookie session + CSRF"| API
 
-| Failure | Retry same key | Use next key | Result code |
-|---|---|---|---|
-| Key/project rejected (401, 403, invalid key) | no | **yes** | `auth_failed` if all keys are rejected |
-| Quota / rate limit (429) | only if Google's own retry delay fits the budget | **never** | `quota_exceeded` |
-| Overload / server error (408, 5xx), network timeout | yes, exponential backoff 0.5 s → 1 s → 2 s (cap 4 s, jitter) | no (provider-wide) | `unavailable` |
-| Invalid request (other 4xx), TLS verification failure | no | no | `bad_request` |
+    subgraph RUN_API["Cloud Run: shopping-api (public)"]
+        API["ASP.NET Core (.NET 10)<br/>public API, Identity, conversations<br/>business tools, Angular from wwwroot"]
+    end
 
-- A rejected key is skipped for 10 minutes, then tried again. The SDK's own retries are disabled so attempts never multiply.
-- Logs name keys only by position (`key=key2`), with the correlation id; key values are never logged, and configuration
-  errors never echo values.
+    subgraph RUN_AI["Cloud Run: shopping-ai (private)"]
+        AI["Python FastAPI<br/>turn orchestration<br/>grounding + audit"]
+    end
+
+    API -->|"Google ID token<br/>(invoker: shopping-api only)"| AI
+    AI -->|"Google ID token<br/>/internal/tools/*"| API
+    AI --> LLM["Claude Sonnet<br/>(Gemini fallback)"]
+    AI --> EMB["Gemini embeddings"]
+    API -->|"Cloud SQL connector"| DB[("Cloud SQL<br/>PostgreSQL 17 + pgvector")]
+    API -->|"V4 signed URLs (IAM signBlob)"| GCS[("Cloud Storage<br/>private image bucket")]
+    SM["Secret Manager"] -.-> API
+    SM -.-> AI
+```
+
+**למה כך:**
+
+- **שלוש אחריויות, שלושה רכיבים.** Angular מדבר רק עם .NET. ‏.NET הוא הבעלים של הנתונים, של הלוגיקה העסקית ושל כל
+  הכלים. Python הוא הבעלים של תהליך ה־AI ושל ספקי המודלים — ו**אינו ניגש למסד אף פעם**. מודל השפה לא מריץ SQL
+  ולא רואה טבלאות; הוא יכול רק לבקש מכלים מוגדרים, והשרת מאמת את הקלט שלהם.
+- **המסד הוא מקור האמת.** מחיר, מלאי, צבע ומידה נקראים מ־PostgreSQL בכל תור. הווקטור משמש רק לדירוג לפי
+  משמעות, אף פעם לא כמקור לעובדה מסחרית.
+- **שירות ה־AI פרטי.** רק ה־API יכול לקרוא לו, ורק הוא יכול לקרוא לכלים הפנימיים של ה־API (Google ID token עם
+  audience וזהות קורא מאומתים). אין מפתחות service account.
+- **החלפת ספק לא שוברת את המערכת.** החוזה של הכלים ניטרלי לספק, וההבדלים בין Claude ל־Gemini נשארים במתאם.
+  החלפת ה־LLM לא משנה את מרחב ה־Embeddings ולא מחייבת אינדוקס מחדש.
+
+---
+
+## הלב של הפרויקט: מנוע החיפוש
+
+### מה קורה כשכותבים: "נעליים נוחות להליכה, מידה 38, עד 300 ש״ח, אבל לא בשחור"
+
+```mermaid
+flowchart TB
+    Q["Customer message"] --> M1["1. LLM understands intent and calls a tool<br/>search_products, strict schema"]
+    M1 --> N["2. .NET IntentNormalizer maps to the catalog schema<br/>category=shoes, size=38, price<=300, color!=black<br/>'comfortable for walking' -> semantic preference<br/>quoted source checked against the customer's text"]
+    N --> S["3. SQL filter at SKU level<br/>all constraints on the same variant, in stock, active"]
+    S --> R["4. Semantic ranking inside the eligible set<br/>pgvector cosine distance to the product search document"]
+    R --> T["5. Tool result to the model: products + the matching variant"]
+    T --> D["6. LLM writes a structured draft<br/>paragraphs reference products, values as placeholders"]
+    D --> G["7. Grounding in code<br/>structure, refs, value ownership, raw numbers"]
+    G --> F["8. .NET finalize: live recheck<br/>SKU exists, in stock, current price"]
+    F --> A["9. Audit: a separate model call<br/>scope claims, 'not found', facts without a tool"]
+    A -->|"pass"| P["Answer + cards built by the server"]
+    A -->|"one bad paragraph"| X["Delete that paragraph only, if the rest stays coherent"]
+    A -->|"cannot verify"| FB["Honest deterministic fallback"]
+```
+
+### למה חיפוש וקטורי לבד לא מספיק לחנות
+
+חיפוש סמנטי טוב בשאלה "מה דומה ל'נוח להליכה'", אבל לא יודע לענות על "האם זה במידה 38, לא שחור ומתחת ל־300".
+נעל שחורה במידה 37 עשויה להיות "קרובה מאוד" וקטורית ועדיין שגויה לגמרי ללקוחה. לכן ב־FORMA:
+
+1. **קודם סינון מדויק, אחר כך דירוג.** מחיר, מלאי, מידה, צבע, קטגוריה ומאפיינים מובנים הם תנאי SQL.
+   הדמיון הסמנטי רק מסדר את מה שכבר עומד בכולם.
+2. **הכל על אותו SKU.** "לבן במידה 38 במלאי" חייב להתקיים על וריאנט אחד — לא לבן במידה 40 ושחור במידה 38 של
+   אותו מוצר. הכרטיס שמוצג הוא הוריאנט הזה.
+3. **שאלות גלובליות לא נענות מ־Top-K.** "הכי זול" או "כמה יש" מחושבים על כל הקבוצה הכשירה, לא על התוצאות
+   הראשונות של החיפוש הסמנטי.
+4. **חובה מול העדפה.** "עד 300" הוא חובה. "נוח", "אלגנטי", "לטיול" הם העדפות שמשפיעות על הדירוג; הן לא מוחקות
+   מוצרים, ולא מוצגות כ"מאומתות" אם אין להן בסיס בנתונים.
+
+### הרכיבים
+
+| רכיב | מה הוא עושה | איפה |
+|---|---|---|
+| חוזה כלים קשיח | סכמה סגורה לכל כלי; ארגומנט לא חוקי נדחה עם קוד שגיאה, לא "מתוקן" בשקט | [contract.py](ai-service/app/chat/contract.py) |
+| Attribute Registry | מאפיינים דינמיים לפי קטגוריה, טיפוסים, אופרטורים וערכים מותרים | [CatalogSchema.cs](backend/Shopping.Application/Search/Structured/CatalogSchema.cs), [חוזה הקטלוג](docs/CATALOG_GENERATION_REVIEW.md) |
+| נרמול כוונה | מיפוי מונחים לסכמה, `eq/neq/lt/lte/in/contains`, שלילה שלא מחזירה true על NULL, אימות ציטוט המקור | [IntentNormalizer.cs](backend/Shopping.Application/Search/Structured/IntentNormalizer.cs) |
+| Intent Delta | "בעצם עד 400", "גם בכחול" — שינוי דרישה על החיפוש הפעיל (`refine_search`) בלי לאבד את שאר התנאים | [IntentDelta.cs](backend/Shopping.Application/Search/Structured/IntentDelta.cs) |
+| חיפוש מובנה + סמנטי | SQL פרמטרי ברמת וריאנט, ומרחק קוסינוס של pgvector באותה שאילתה | [StructuredSearchService.cs](backend/Shopping.Application/Search/Structured/StructuredSearchService.cs), [StructuredSearchQueries.cs](backend/Shopping.Infrastructure/Persistence/StructuredSearchQueries.cs) |
+| מסמכי חיפוש | מסמך דטרמיניסטי אחד למוצר (שם, תיאור, מאפיינים) עם hash תוכן וגרסת בונה; וקטור שלא תואם למסמך נפסל | [SearchDocumentBuilder.cs](backend/Shopping.Application/Search/SearchDocumentBuilder.cs), [indexing](ai-service/app/indexing) |
+| זכאות (Eligibility) | אותם כללים ב־SQL ובקוד, ונבדקים מול oracle עצמאי על הקטלוג האמיתי | [Eligibility.cs](backend/Shopping.Application/Search/Structured/Eligibility.cs) |
+| רשימה פעילה | השרת קובע איזו רשימה מוצגת (`activeListMessageId`); "השנייה" מתפרשת מולה, לא מול זיכרון המודל | [חוזה ה־API](docs/ANGULAR_API_HANDOFF.md) |
+| שליפת מוצרים | `get_products` לשאלות על מוצר שהוצג (צבעים, מידות, מלאי), רק עם מזהה מהתור או מהרשימה הפעילה | [GetProductsService.cs](backend/Shopping.Application/Search/Structured/GetProductsService.cs) |
+| Finalize | בדיקה חיה של כל SKU מומלץ ושל כל ערך מוצג לפני הפרסום | [FinalizeService.cs](backend/Shopping.Application/Search/Structured/FinalizeService.cs) |
+| אורקסטרציה | תור חסום: תקרת קריאות מודל וכלים, תקרת סבבים, deadline לתור; כל פעולה מקבלת את המינימום מהזמן שנשאר | [orchestrator.py](ai-service/app/chat/orchestrator.py) |
+| Grounding, ביקורת, fallback | ראו הסעיף הבא | [grounding.py](ai-service/app/chat/grounding.py), [audit.py](ai-service/app/chat/audit.py) |
+
+האפיון המלא של המנוע הוא מסמך עבודה מקומי ולא פורסם בריפוזיטורי. הקוד מתועד ברמת הקובץ, וההחלטות והמדידות לאורך
+הדרך נמצאות ב־[docs/PROGRESS.md](docs/PROGRESS.md).
+
+---
+
+## אמינות: איך מונעים ממודל השפה להמציא
+
+מודל שפה יודע לנסח תשובה משכנעת גם כשאין לו מספיק מידע. בחנות זה אומר מחיר שגוי, "במלאי" שאינו נכון או מוצר
+שלא קיים. הפרומפט לבדו לא מספיק לזה, ולכן האחריות על העובדות עברה לקוד:
+
+| הסיכון | המנגנון |
+|---|---|
+| מוצר שלא קיים | המודל יכול להמליץ רק על מוצר מתוצאת כלי **של אותו תור**; הפניה לא מוכרת נדחית. הכרטיסים נבנים בשרת, לא מהטקסט. |
+| מחיר או מלאי שגויים | הטקסט כותב ערכים כ־placeholders שמתמלאים מהנתונים. מספר מסחרי חופשי (מחיר, "נשארו 2", אחוז הנחה, ספירה שלא תואמת) נחסם. `finalize` בודק חיה את ה־SKU, המלאי והמחיר. |
+| ערך של מוצר אחר | כל ערך שייך למוצר של הפסקה שלו; ערך של מוצר אחר נחסם. |
+| טענות היקף ו"לא נמצא" | מבקר בקריאת מודל נפרדת בודק את כל הטקסט שהמודל כתב: "רק", "אין בחנות", עובדה בלי כלי. |
+| תשובה שלא ניתן לאמת | מוחקים רק את הפסקה הבעייתית אם השאר קוהרנטי; אחרת fallback דטרמיניסטי שאומר בכנות מה קרה. תקלה טכנית לעולם לא מוצגת כ"אין מוצרים". |
+| Prompt Injection | המודל לא ניגש למסד ולא מריץ קוד; הכלים ברשימה סגורה עם סכמה קשיחה; מזהה מוצר שהומצא נדחה; בקשה "תמציא מחיר" נכשלת באימות. נבדק ב־[test_injection.py](ai-service/tests/test_injection.py) ובתורות חיות. |
+| לולאות ועלות | תקרת סבבי כלים, תקרת קריאות מודל, deadline לתור, rate limit ב־API. |
+
+**מה זה לא מבטיח:** המבקר עצמו הסתברותי, הבנת הכוונה תלויה במודל, ולא כל תיקוני הפרומפט נמדדו בריצה חיה.
+המנגנונים מצמצמים את הסיכון ומעדיפים "לא בטוח" על פני טעות — הם לא מבטיחים אפס טעויות. מה נמצא, מה תוקן ומה
+נשאר: [docs/FINDINGS_STATUS.md](docs/FINDINGS_STATUS.md).
+
+---
+
+## מודל הנתונים והקטלוג
+
+```mermaid
+erDiagram
+    CATEGORY ||--o{ PRODUCT : contains
+    PRODUCT ||--|{ VARIANT : "SKU"
+    PRODUCT ||--o{ PRODUCT_IMAGE : "per color"
+    PRODUCT ||--o{ ATTRIBUTE_VALUE : "category attributes"
+    PRODUCT ||--o| SEARCH_DOCUMENT : "text + vector"
+    USER ||--o{ CONVERSATION : owns
+    CONVERSATION ||--o{ MESSAGE : "turns, active list"
+    VARIANT {
+        string sku
+        string color
+        string size
+        decimal price
+        decimal sale_price
+        int stock
+    }
+```
+
+- **מוצר מול וריאנט.** מוצר נושא שם, תיאור, קטגוריה ומאפיינים; וריאנט (SKU) נושא צבע, מידה, מחיר, מחיר מבצע
+  ומלאי. ההמלצה היא תמיד על SKU, כי "יש במלאי" נכון רק לצבע ולמידה מסוימים.
+- **מאפיינים דינמיים לפי קטגוריה** דרך Registry (חומר לחולצה, עמידות למים למעיל, נפח לתיק), עם טיפוסים
+  ואופרטורים — בלי עמודה לכל מאפיין ובלי JSON חופשי שאי אפשר לסנן לפיו.
+- **כתיבה לקטלוג** רק דרך שירותי ה־Application: טרנזקציה אחת ו־advisory lock; ה־import רק מוסיף ואידמפוטנטי.
+- **הקטלוג (R2.2)** נוצר לצורך המטלה: 291 מוצרים פעילים, כ־2,000 SKU, 725 תמונות ב־Cloud Storage, 51 קטגוריות
+  (ביגוד, הנעלה, תיקים, אקססוריז). מספר המוצרים, הקטגוריות והתמונות נבדק מול האתר החי בבדיקת השחרור.
+
+פירוט הסכמה: [docs/DATABASE.md](docs/DATABASE.md) · תהליך הקטלוג: [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md).
+
+---
+
+## אבטחה ופרטיות
+
+- **כניסה:** ASP.NET Core Identity עם session בצד השרת. Cookie מסוג `__Host-`, ‏HttpOnly, ‏Secure,
+  ‏SameSite=Strict. התנתקות מבטלת את ה־session, כך שעותק של ה־cookie כבר לא עובד.
+- **CSRF:** אסימון anti-forgery על כל פעולה שמשנה מצב.
+- **בעלות על שיחות:** בדיקת בעלים בכל נתיב; שיחה של משתמש אחר מחזירה 404. אחרי החלפת משתמש לא נשאר על המסך
+  דבר מהמשתמש הקודם.
+- **ניסיונות כניסה:** הודעת שגיאה כללית, נעילה והגבלת קצב. Rate limit לפי IP ולפי בעלי שיחה, כש־IP הלקוח נלקח
+  מה־hop של Google ולא מכותרת שהלקוח שולט בה.
+- **שירותים פנימיים:** שירות ה־AI פרטי; הכלים הפנימיים מקבלים רק את הזהות של `shopping-ai`. נתיבי אבחון חסומים
+  מחוץ ל־Development, ו־`StartupGuards` מסרב לעלות ב־Production עם הגדרה מסוכנת.
+- **סודות:** ב־Secret Manager בלבד; אין מפתחות service account; ה־key ring של Data Protection מוצפן בתעודה
+  מ־Secret Manager; קובץ `.env` מקומי ולא ב־Git. משתמש ה־DB של האפליקציה מורשה רק לקריאה וכתיבה בטבלאות.
+- **תמונות:** bucket פרטי, URL חתום ל־60 דקות.
+
+פירוט: [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md).
+
+---
+
+## ענן ופריסה
+
+| רכיב | איך הוא בנוי |
+|---|---|
+| **Cloud Run** | `shopping-api` (ציבורי: .NET + Angular בקונטיינר אחד) ו־`shopping-ai` (פרטי), אזור `me-west1`, scale to zero |
+| **Cloud Build** | `deploy.ps1` שולח `git archive HEAD`; הבנייה רצה בענן מה־commit עצמו, ו־tree מלוכלך נדחה. התמונה מתויגת ב־commit |
+| **Cloud SQL** | PostgreSQL 17 + pgvector. Migrations רצות כצעד נפרד אחרי `pg_dump` מלא — לעולם לא בעליית השירות |
+| **Cloud Storage** | תמונות מוצרים, bucket פרטי |
+| **Secret Manager + IAM** | שלוש זהויות שירות (API, AI, Build) עם הרשאות מינימליות |
+| **פריסה בטוחה** | revision חדש עולה **בלי תעבורה** (tag `candidate`), נבדק חי, ורק אז `promote.ps1`. Rollback הוא הפניית התעבורה ל־revision הקודם |
+| **בדיקות חיות** | `verify.ps1` רץ מתוך Google: health, כותרות אבטחה, נתיבים סגורים, כל הקטגוריות, כל דפי המוצר, כל התמונות החתומות, ודפדפן Chromium אמיתי (מחשב ומובייל) עם תורות יועץ |
+
+פירוט, טבלת ההרשאות ו־rollback כולל הסכמה: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+---
+
+## בדיקות: מה נבדק בפועל
+
+הבדיקות בשלוש שכבות, וההבחנה ביניהן חשובה: בדיקות דטרמיניסטיות מוכיחות שהקוד אוכף את הכללים, אבל לא שהמודל מבין
+כל בקשה נכון. לשם כך יש הערכה חיה נפרדת.
+
+**1. בדיקות אוטומטיות של הקוד**
+
+| חבילה | מה היא בודקת |
+|---|---|
+| .NET Unit | נרמול כוונה, Intent Delta, זכאות, אופרטורים, חוזים |
+| .NET Integration | PostgreSQL + pgvector אמיתי ב־Testcontainers (לא InMemory): כניסה, migrations, חוזים, שיחות, בעלות, חנות, הגנות פריסה, נעילת קטלוג |
+| מנוע החיפוש על R2.2 | הקטלוג האמיתי מול oracle עצמאי: סטים מלאים, ספירות, אין התאמה בין SKUs שונים; וקטורי Gemini אמיתיים |
+| Python | Grounding, חסימת מספרים, הפניות, fallbacks, injection, חוזה הכלים, ניהול מפתחות |
+| Angular | רכיבי החנות והיועץ, מצב השיחה, שחזור, החלפת משתמש |
+
+**2. הערכה חיה של מנוע החיפוש.** סט תרחישים (כולל שאלת המטלה בשתי המשמעויות של "לבנות"), הערכה עצמאית בענף נפרד
+וביקורת הנדסית חיצונית. ההכרעה האחרונה: **PASS WITH LIMITATIONS**. הממצאים והטיפול בהם:
+[docs/FINDINGS_STATUS.md](docs/FINDINGS_STATUS.md) · תרחישי רגרסיה: [docs/REGRESSION_SCENARIOS.md](docs/REGRESSION_SCENARIOS.md).
+
+**3. בדיקות השחרור של הגרסה הפרוסה (14.12.2026)**
+
+| בדיקה | תוצאה |
+|---|---|
+| Angular: build + unit | 89/89 |
+| .NET unit | 271/271 |
+| .NET integration (כניסה, migration, חוזים, שיחות, חנות, פריסה) | 104/104; אחרי תיקון forwarded-proto ‏66/66 |
+| אבטחה חיה (גישה אנונימית, CSRF, קריאה/כתיבה/מחיקה בין משתמשים, ביטול cookie) | 24/24 |
+| קטלוג חי | 291 מוצרים, 51 ספירות קטגוריה, 725/725 תמונות חתומות, bucket פרטי |
+| תורות יועץ אמיתיות, כל כרטיס מול דף המוצר החי | 12 תורות: סינון, צורך, תקציב, אין התאמה, שינוי תקציב, השוואה, סירוב להמציא מחיר, שיחה חדשה בלי דליפת הקשר |
+| דפדפן (Chromium, מחשב ומובייל) | כניסה, חנות, מוצר, יועץ, ביטול, רענון, היסטוריה, התנתקות, החלפת משתמש |
+
+החבילה המלאה (‏459 בדיקות .NET ו־157 בדיקות חיפוש R2.2, ‏289 בדיקות Python) רצה על ענפי המקור לפני האינטגרציה;
+קוד מנוע החיפוש לא שונה בשחרור. אין CI אוטומטי — הבדיקות מורצות ידנית בסקריפטים המתועדים.
+
+---
+
+## החלטות הנדסיות ו־Trade-offs
+
+| החלטה | למה | המחיר |
+|---|---|---|
+| **PostgreSQL + pgvector** ולא vector DB נפרד | סינון מדויק ודירוג סמנטי באותה שאילתה, על אותו מקור אמת | סריקה מדויקת ולא ANN — מספיקה ל־~300 מוצרים, תדרוש אינדקס בקטלוג גדול |
+| **חיפוש היברידי: סינון ואז דירוג** | עובדות מסחריות לא יכולות להיות "בערך" | העדפות רכות ("נוח") מדורגות ולא מאומתות |
+| **השרת מחליט, המודל מנסח** | המודל טוב בהבנה ובניסוח, לא בשמירה על עובדות | שכבת אימות מורכבת; לפעמים fallback במקום תשובה מלאה |
+| **אימות בקוד ולא רק בפרומפט** | פרומפט הוא בקשה, לא אכיפה | יותר קוד ובדיקות, וקריאת מודל נוספת למבקר |
+| **.NET לכלים, Python ל־AI** | הלוגיקה העסקית במקום אחד; את ה־AI אפשר להחליף בלי לגעת בנתונים | קפיצת רשת נוספת בכל תור |
+| **מוצר ו־SKU בנפרד** | "במלאי" ו"מחיר" שייכים לצבע ולמידה | שאילתות מורכבות יותר |
+| **מצב השיחה בשרת** | "השנייה" צריכה לעבוד גם אחרי רענון, בלי לסמוך על זיכרון המודל | טבלאות שיחה והרשאות |
+| **Claude Sonnet ל־LLM, Gemini ל־Embeddings** | נבחר לפי ניסוי חוזה ומדידות; הפרדה לפי תפקיד | שני ספקים לנהל |
+| **"לא מצאתי" כן במקום חלופה** | חלופה שלא נבדקה עלולה להטעות | הלקוחה לא מקבלת הצעה קרובה אוטומטית |
+
+---
+
+## מבנה הריפוזיטורי
+
+| תיקייה | תפקיד |
+|---|---|
+| [frontend/](frontend/) | Angular 21: `store/` (בית, קטגוריה, מוצר), `advisor/` (פאנל, מצב השיחה), `core/api` (השער היחיד ל־HTTP), `core/layout` |
+| [backend/](backend/) | `Shopping.Domain` ← `Shopping.Application` (חיפוש, כלים, קטלוג) ← `Shopping.Infrastructure` (EF Core, pgvector, תמונות) ← `Shopping.Api`; `Shopping.CatalogTool`; בדיקות Unit ו־Integration |
+| [ai-service/](ai-service/) | FastAPI: `app/chat` (אורקסטרציה, חוזה, grounding, ביקורת), `app/providers` (Anthropic, Gemini, Fake), `app/indexing`, `evals/`, `tests/` |
+| [deploy/gcp/](deploy/gcp/) | הקמה, seed, migration, deploy, verify, promote |
+| [scripts/](scripts/) | הרצה מוגנת, dotnet בקונטיינר, smoke, כלי קטלוג |
+| [docs/](docs/) | המסמכים (רשימה בסוף) |
+
+---
+
+## הרצה מקומית
+
+דרישות: Docker Desktop, ‏Node.js 24 LTS, ‏Python 3.13 + [uv](https://docs.astral.sh/uv/). ‏.NET SDK 10 אופציונלי
+(הסקריפטים מריצים אותו בקונטיינר).
+
+```powershell
+./scripts/init-env.ps1            # creates .env with random local secrets (never committed)
+# in .env: AI_PROVIDER=gemini + GEMINI_API_KEY1, or AI_PROVIDER=fake (offline, tests only)
+# for Claude: LLM_PROVIDER=anthropic + ANTHROPIC_API_KEY (scripts/set-anthropic-key.ps1)
+docker compose up -d --build      # postgres + api (http://localhost:5080) + ai-service (internal only)
+cd frontend; npm ci; npm start    # http://localhost:4200
+./scripts/smoke.ps1               # end-to-end check of every hop
+```
+
+- ב־Development ה־migrations וקטלוג seed קטן רצים אוטומטית. הקטלוג המלא (R2.2) נטען דרך כלי הקטלוג ל־DB נפרד
+  (`shopping_demo`). קבצי הקטלוג עצמם (`catalog-data/`) לא נמצאים ב־Git בגלל גודלם; חוזה הקטלוג והמחולל כן.
+- **בלי מפתח AI** החנות עובדת אבל היועץ לא: `fake` מיועד לבדיקות בלבד, ואין נפילה שקטה אליו.
+- התמונות כבויות מקומית כברירת מחדל (מוצג placeholder); בענן הן נחתמות בזהות השירות.
+
+הוראות מלאות — קטלוג, אינדוקס סמנטי, הערכות, כל חבילות הבדיקה ומשתני הסביבה: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+---
+
+## מגבלות ומה הייתי משפרת
+
+**מגבלות בגרסה המוגשת**
+
+- **אין חלופות מאומתות.** כשאין התאמה היועץ אומר זאת ושואל; הוא לא מציע מעצמו "כמעט מתאים" (למשל מעיל יוניסקס
+  לבקשה של מעיל נשים).
+- **צבעים לפי שמות הקטלוג.** "כחול" עשוי להחזיר גם תכלת וכחול נייבי.
+- **לפעמים fallback במקום תשובה מלאה** — בכוונה, כשהתשובה לא עברה אימות. ההשוואה בין מוצרים בסיסית.
+- **חשבונות ההדגמה משותפים**, ולכן ההיסטוריה שלהם גלויה לכל מי שמשתמש בהם.
+- **Rate limit לפי IP ולפי instance** — הגנה מפני ניצול ועלות, לא מכסה גלובלית.
+- **זמן תגובה** של 5–15 שניות לתור (כמה קריאות מודל ואימות); אין streaming.
+- **Cloud SQL בחשבון ניסיון** בלי גיבוי מנוהל; הגיבויים הם dump לוגי שנשמר כתמונה פרטית.
+
+**מה הייתי עושה בהמשך**
+
+1. חלופות מבוקרות: ריכוך של תנאי אחד בכל פעם, עם הצגת הפער המדויק ("אין 38, יש 39").
+2. מדידה חיה שיטתית של תיקוני הפרומפט, והחלפת חלק מעבודת המבקר בבדיקות דטרמיניסטיות מול הנתונים.
+3. CI שמריץ את כל החבילות על כל commit, ו־streaming של התשובה.
+4. מחיר יחסי ("משהו זול יותר"), מסנן מבצעים, עגלה ותשלום.
+5. אינדקס ANN וניטור איכות החיפוש כשהקטלוג יגדל.
+
+---
+
+## מסמכים נוספים
+
+| מסמך | תוכן |
+|---|---|
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | הרצה, בדיקות, הערכות, תצורה ומפתחות (באנגלית) |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Cloud Run, IAM, סודות, rollback ורשומת השחרור |
+| [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md) | sessions, CSRF, בעלות, key ring, חשבונות הדגמה |
+| [docs/DATABASE.md](docs/DATABASE.md) | סכמה, אינדקסים, נעילות, צפייה ב־DB |
+| [docs/ANGULAR_API_HANDOFF.md](docs/ANGULAR_API_HANDOFF.md) | חוזה ה־API הציבורי: שיחה, קטלוג, כניסה, היסטוריה |
+| [docs/CATALOG_IMPORT.md](docs/CATALOG_IMPORT.md) · [docs/CATALOG_GENERATION_REVIEW.md](docs/CATALOG_GENERATION_REVIEW.md) | תהליך הקטלוג וחוזה הקטלוג |
+| [docs/FINDINGS_STATUS.md](docs/FINDINGS_STATUS.md) | ממצאי הביקורת וההערכה: מה תוקן, מה נדחה ולמה |
+| [docs/REGRESSION_SCENARIOS.md](docs/REGRESSION_SCENARIOS.md) | תרחישי רגרסיה |
+| [docs/TESTING_GUIDE.md](docs/TESTING_GUIDE.md) | מדריך קצר לבודקים |
+| [docs/UX_PRODUCT_POLISH.md](docs/UX_PRODUCT_POLISH.md) | סבב ה־UX |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | יומן החלטות ותוצאות לאורך הפיתוח (היסטורי; הקוד הוא מקור האמת) |
+
+**שימוש בכלי AI בפיתוח:** Claude Code שימש כשותף לכתיבת קוד, בדיקות, ביקורות וסקריפטי פריסה. ההחלטות, ההיקף
+והקבלה של כל שלב נשארו אצלי.
