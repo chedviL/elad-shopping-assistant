@@ -276,11 +276,16 @@ export class StoreHeader {
 
   private dismiss(restoreFocus: boolean): void {
     const slug = this.open();
+    const mobile = this.menuOpen();
     this.close();
     this.menuOpen.set(false);
-    if (restoreFocus && slug) {
-      this.host.nativeElement.querySelector<HTMLElement>(`[aria-controls="menu-${slug}"]`)?.focus();
-    }
+    if (!restoreFocus) return;
+    const target = slug
+      ? `[aria-controls="menu-${slug}"]`
+      : mobile
+        ? '[aria-controls="mobile-menu"]'
+        : null;
+    if (target) this.host.nativeElement.querySelector<HTMLElement>(target)?.focus();
   }
 
   private clearTimers(): void {

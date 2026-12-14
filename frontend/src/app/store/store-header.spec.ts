@@ -4,6 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { CategoryNode } from '../core/api/catalog.models';
+import { LayoutService } from '../core/layout/layout.service';
 import { StoreHeader } from './store-header';
 
 const node = (slug: string, nameHe: string, children: CategoryNode[] = []): CategoryNode => ({
@@ -113,6 +114,19 @@ describe('StoreHeader menus', () => {
     document.body.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
     fixture.detectChanges();
     expect(menu()).toBeNull();
+  });
+
+  it('on a compact screen, Escape closes the departments menu and focus goes back to its button', () => {
+    TestBed.inject(LayoutService).compact.set(true);
+    fixture.detectChanges();
+    const button = el().querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]')!;
+    button.click();
+    fixture.detectChanges();
+    expect(el().querySelector('#mobile-menu')?.textContent).toContain('תיקים');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(el().querySelector('#mobile-menu')).toBeNull();
+    expect(document.activeElement).toBe(button);
   });
 
   it('with a menu open, moving to the next department follows at once', () => {

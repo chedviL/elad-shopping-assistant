@@ -94,7 +94,14 @@ const RESUME_AFTER_MS = 5000;
                 [attr.aria-hidden]="copy === 1 ? 'true' : null"
                 [attr.inert]="copy === 1 ? '' : null"
               >
-                <a class="cat-card" [routerLink]="['/c', c.node.slug]" draggable="false">
+                <a
+                  class="cat-card"
+                  [routerLink]="['/c', c.node.slug]"
+                  draggable="false"
+                  [attr.aria-label]="
+                    c.node.nameHe + ', ' + c.root.nameHe + ', ' + c.node.productCount + ' פריטים'
+                  "
+                >
                   <span class="cat-card__media">
                     @if (c.product; as p) {
                       <app-product-image
