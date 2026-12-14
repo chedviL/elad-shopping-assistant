@@ -446,7 +446,13 @@ class ChatOrchestrator:
         except _Terminal as ex:
             self._trace_tool(turn, call, "error", tool_error(ex.code, "technical failure", recoverable=False))
             raise
-        view, cards = project_products(result, turn.refs, turn.book)
+        view, cards = project_products(
+            result,
+            turn.refs,
+            turn.book,
+            constrained=bool(args.variantConstraints),
+            shown_variants=[r["variantId"] for r in resolved],
+        )
         if args.variantConstraints:
             # What .NET checked (GetProductsService): with a color/size condition, every SKU of the product,
             # not only the one shown. Stated in the view so the answer and the audit read the same scope.

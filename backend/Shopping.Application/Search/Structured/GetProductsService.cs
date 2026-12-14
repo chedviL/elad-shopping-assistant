@@ -58,14 +58,20 @@ public sealed class GetProductsService(ICatalogStore store, IStructuredSearchQue
                 continue;
             }
 
-            var rows = product.Variants.Select(x => x).ToList();
+            var all = product.Variants.Select(x => x).ToList();
+            var rows = all;
+            var shownAndOthers = false;
             if (variantId is not null)
             {
                 if (rows.All(x => x.Facts.VariantId != variantId))
                     throw new UnprocessableRequestException("ambiguous_reference", path + ".variantId", "The variant does not belong to this product.");
-                // The reference carries the SKU that was shown. Without constraints the question is about that SKU; with
-                // constraints ("is it in black?", "size M?") it is about the product's other SKUs, so every SKU is checked.
-                if (constraints.Count == 0) rows = rows.Where(x => x.Facts.VariantId == variantId).ToList();
+                // The reference carries the SKU that was shown. Without constraints its availability is that SKU's (price,
+                // stock); with constraints ("is it in black?", "size M?") every SKU of the product is checked.
+                if (constraints.Count == 0)
+                {
+                    rows = rows.Where(x => x.Facts.VariantId == variantId).ToList();
+                    shownAndOthers = true;
+                }
             }
             var matching = rows.Where(x => constraints.All(c =>
                 EligibilityEvaluator.Evaluate(c, plan, product.Facts, x.Facts).Status == TruthStatuses.Verified)).ToList();
@@ -84,8 +90,16 @@ public sealed class GetProductsService(ICatalogStore store, IStructuredSearchQue
                 active = rows.Where(x => x.Facts.IsActive).ToList();
                 scope = VariantScopes.OtherOptions;
             }
-            // Inactive SKUs are not listed: their stock must not be presented as available.
-            var shown = active.OrderBy(x => x.Facts.StockQuantity > 0 ? 0 : 1).ThenBy(x => x.Facts.EffectivePrice).ThenBy(x => x.Facts.VariantId)
+            else if (shownAndOthers)
+            {
+                // Availability above stays the shown SKU's; the list is the whole product (every color and size), so a
+                // general question about its colors or sizes is never answered from the one SKU that was shown.
+                active = all.Where(x => x.Facts.IsActive).ToList();
+                scope = VariantScopes.ShownAndOthers;
+            }
+            // Inactive SKUs are not listed: their stock must not be presented as available. The shown SKU (if active) first.
+            var shown = active.OrderBy(x => shownAndOthers && x.Facts.VariantId == variantId ? 0 : 1)
+                .ThenBy(x => x.Facts.StockQuantity > 0 ? 0 : 1).ThenBy(x => x.Facts.EffectivePrice).ThenBy(x => x.Facts.VariantId)
                 .Take(MaxVariants).ToList();
             var productVersion = ResultViews.ProductVersion(product);
             var keys = catalog.EffectiveAttributes(product.Facts.PrimaryCategoryId).Select(a => a.Definition.Key).ToList();

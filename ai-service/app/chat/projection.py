@@ -13,7 +13,9 @@ from app.chat.facts import VALUE_FIELDS, FactBook, ProductEntry, ValueEntry, Var
 from app.chat.schemas import DisplayedProduct, ProductCard
 
 _MAX_VARIANTS_SEARCH = 4
-_MAX_VARIANTS_GET = 10
+# Every active SKU of a product (catalog max is 12; .NET caps the list at 20), so "what colors/sizes?" is
+# answered from the whole product, never from a cut list presented as complete.
+_MAX_VARIANTS_GET = 20
 _MAX_DESCRIPTION = 600
 
 
@@ -254,11 +256,18 @@ def project_search(
 
 
 def project_products(
-    result: dict[str, Any], refs: RefBook, book: FactBook
+    result: dict[str, Any],
+    refs: RefBook,
+    book: FactBook,
+    *,
+    constrained: bool = False,
+    shown_variants: list[str | None] | None = None,
 ) -> tuple[dict[str, Any], list[ProductCard]]:
+    """constrained: the call asked a color/size, so a "requested" list is only the SKUs in that color/size.
+    shown_variants: per item, the SKU the reference carried (the one shown to the customer)."""
     items: list[dict[str, Any]] = []
     cards: list[ProductCard] = []
-    for p in result["items"]:
+    for index, p in enumerate(result["items"]):
         item: dict[str, Any] = {"availability": p["availability"]}
         if p.get("nameHe"):  # a hidden/unavailable product exposes nothing
             rows = p["variants"][:_MAX_VARIANTS_GET]
@@ -268,6 +277,11 @@ def project_products(
             attributes = _attributes(p["facts"])
             description = (p.get("descriptionHe") or "")[:_MAX_DESCRIPTION]
             _register_text_numbers(book, p["nameHe"], attributes, description)
+            scope = p.get("variantScope")
+            complete = not p.get("variantsTruncated") and len(variant_views) == p["variantCount"]
+            # With an asked color/size the "requested" list is only the SKUs in it: complete for that
+            # color/size, never a statement about the product's other colors or sizes.
+            subset = constrained and scope not in ("other_options", "shown_and_others")
             item = {
                 "ref": ref,
                 "name": p["nameHe"],
@@ -276,11 +290,19 @@ def project_products(
                 "variantCount": p["variantCount"],
                 # Whether variants are ALL the product's active SKUs (every size and color), so "not in
                 # black" or "in M only in green" can be read against the whole product.
-                "allVariantsListed": (
-                    not p.get("variantsTruncated") and len(variant_views) == p["variantCount"]
-                ),
+                "allVariantsListed": complete and not subset,
                 "variants": variant_views,
             }
+            if subset:
+                item["allInAskedColorSizeListed"] = complete
+            shown_id = shown_variants[index] if shown_variants and index < len(shown_variants) else None
+            if scope == "shown_and_others":
+                # availability is the shown SKU's; the variants are the whole product (that SKU first).
+                item["variantScope"] = "shown_and_others"
+                item["shownVariant"] = next(
+                    (view["ref"] for view, v in zip(variant_views, rows) if v["variantId"] == shown_id),
+                    "not_active",
+                )
             if item["allVariantsListed"] and rows and not any(v.get("size") for v in rows):
                 # Every SKU is listed and none has a size: the product is not sold by size (G8 F13), which is
                 # not the same as missing in the asked size.
