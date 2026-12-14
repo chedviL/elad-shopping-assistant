@@ -66,7 +66,7 @@ steps:
       - --add-cloudsql-instances=${_SQL_CONNECTION}
       # A candidate: no traffic until checked; promote with deploy/gcp/promote.ps1 (docs/DEPLOYMENT.md).
       - --no-traffic
-      - --tag=rc
+      - --tag=candidate
       - --set-env-vars=ASPNETCORE_ENVIRONMENT=Production,AiService__AuthMode=google,AiService__BaseUrl=${_AI_URL},AiService__Audience=${_AI_URL},InternalAuth__Mode=google,InternalAuth__Google__Audience=${_API_URL},InternalAuth__Google__AllowedServiceAccount=${_AI_SA},PublicApi__TrustForwardedHeaders=true,Images__Signer=gcs,DemoAccounts__Enabled=true
       - --set-secrets=ConnectionStrings__Shopping=shopping-db-connection:latest,DataProtection__KeyCertificate=shopping-dp-key-certificate:latest
       - --quiet
@@ -78,7 +78,7 @@ steps:
       - |
         set -eu
         code() { curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$$@"; }
-        RC=$$(echo "${_API_URL}" | sed 's#https://#https://rc---#')
+        RC=$$(echo "${_API_URL}" | sed 's#https://#https://candidate---#')
         for i in $$(seq 1 20); do [ "$$(code $$RC/health/ready)" = "200" ] && break; sleep 3; done
         ready=$$(code $$RC/health/ready); store=$$(code $$RC/); cats=$$(code $$RC/api/catalog/categories)
         demo=$$(code $$RC/api/auth/demo-accounts); internal=$$(code $$RC/internal/catalog/schema); ai=$$(code ${_AI_URL}/health)
