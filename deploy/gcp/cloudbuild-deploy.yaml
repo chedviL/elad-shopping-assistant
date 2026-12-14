@@ -64,8 +64,11 @@ steps:
       - --max-instances=3
       - --timeout=120
       - --add-cloudsql-instances=${_SQL_CONNECTION}
-      - --set-env-vars=ASPNETCORE_ENVIRONMENT=Production,AiService__AuthMode=google,AiService__BaseUrl=${_AI_URL},AiService__Audience=${_AI_URL},InternalAuth__Mode=google,InternalAuth__Google__Audience=${_API_URL},InternalAuth__Google__AllowedServiceAccount=${_AI_SA},PublicApi__TrustForwardedHeaders=true,Images__Signer=gcs
-      - --set-secrets=ConnectionStrings__Shopping=shopping-db-connection:latest,PublicApi__OwnerCookieKey=shopping-owner-cookie-key:latest
+      # A candidate: no traffic until checked; promote with deploy/gcp/promote.ps1 (docs/DEPLOYMENT.md).
+      - --no-traffic
+      - --tag=rc
+      - --set-env-vars=ASPNETCORE_ENVIRONMENT=Production,AiService__AuthMode=google,AiService__BaseUrl=${_AI_URL},AiService__Audience=${_AI_URL},InternalAuth__Mode=google,InternalAuth__Google__Audience=${_API_URL},InternalAuth__Google__AllowedServiceAccount=${_AI_SA},PublicApi__TrustForwardedHeaders=true,Images__Signer=gcs,DemoAccounts__Enabled=true
+      - --set-secrets=ConnectionStrings__Shopping=shopping-db-connection:latest,DataProtection__KeyCertificate=shopping-dp-key-certificate:latest
       - --quiet
   - id: smoke
     name: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.0-slim
@@ -75,11 +78,12 @@ steps:
       - |
         set -eu
         code() { curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$$@"; }
-        for i in $$(seq 1 20); do [ "$$(code ${_API_URL}/health/ready)" = "200" ] && break; sleep 3; done
-        ready=$$(code ${_API_URL}/health/ready); store=$$(code ${_API_URL}/); cats=$$(code ${_API_URL}/api/catalog/categories)
-        internal=$$(code ${_API_URL}/internal/catalog/schema); ai=$$(code ${_AI_URL}/health)
-        echo "health/ready=$$ready store=$$store categories=$$cats internal-without-token=$$internal ai-without-token=$$ai"
-        test "$$ready" = 200 && test "$$store" = 200 && test "$$cats" = 200 && test "$$internal" = 401 && test "$$ai" = 403
+        RC=$$(echo "${_API_URL}" | sed 's#https://#https://rc---#')
+        for i in $$(seq 1 20); do [ "$$(code $$RC/health/ready)" = "200" ] && break; sleep 3; done
+        ready=$$(code $$RC/health/ready); store=$$(code $$RC/); cats=$$(code $$RC/api/catalog/categories)
+        demo=$$(code $$RC/api/auth/demo-accounts); internal=$$(code $$RC/internal/catalog/schema); ai=$$(code ${_AI_URL}/health)
+        echo "candidate $$RC: health/ready=$$ready store=$$store categories-anonymous=$$cats demo-accounts=$$demo internal-without-token=$$internal ai-without-token=$$ai"
+        test "$$ready" = 200 && test "$$store" = 200 && test "$$cats" = 401 && test "$$demo" = 200 && test "$$internal" = 401 && test "$$ai" = 403
 options:
   logging: CLOUD_LOGGING_ONLY
 timeout: 2400s

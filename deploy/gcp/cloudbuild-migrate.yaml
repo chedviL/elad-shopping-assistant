@@ -1,0 +1,42 @@
+# Backs up the cloud database, then applies the auth migration, as shopping-build (no source upload).
+# Order is binding: the dump is pushed to Artifact Registry before any schema change; a failed backup stops the build.
+steps:
+  - id: unpack
+    name: ${_MIGRATE_IMAGE}
+  - id: unpack-proxy
+    name: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.14.0-alpine
+    entrypoint: sh
+    args: ["-c", "cp /cloud-sql-proxy /etc/ssl/certs/ca-certificates.crt /workspace/ && chmod 755 /workspace/cloud-sql-proxy"]
+  - id: backup
+    name: ${_PG_IMAGE}
+    entrypoint: sh
+    args: ["/workspace/migrate.sh", "backup"]
+    env:
+      - SQL_CONNECTION=${_SQL_CONNECTION}
+      - DATABASE=${_DATABASE}
+      - OWNER_USER=${_OWNER_USER}
+      - APP_USER=${_APP_USER}
+      - SSL_CERT_FILE=/workspace/ca-certificates.crt
+    secretEnv: [OWNER_PASSWORD]
+  - id: push-backup
+    name: gcr.io/cloud-builders/docker:24.0.9
+    entrypoint: sh
+    args: [-c, "docker build -q -t ${_BACKUP_IMAGE} /workspace/backup && docker push -q ${_BACKUP_IMAGE}"]
+  - id: apply
+    name: ${_PG_IMAGE}
+    entrypoint: sh
+    args: ["/workspace/migrate.sh", "apply"]
+    env:
+      - SQL_CONNECTION=${_SQL_CONNECTION}
+      - DATABASE=${_DATABASE}
+      - OWNER_USER=${_OWNER_USER}
+      - APP_USER=${_APP_USER}
+      - SSL_CERT_FILE=/workspace/ca-certificates.crt
+    secretEnv: [OWNER_PASSWORD]
+availableSecrets:
+  secretManager:
+    - versionName: projects/${PROJECT_ID}/secrets/shopping-db-owner-password/versions/latest
+      env: OWNER_PASSWORD
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s
