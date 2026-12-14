@@ -14,8 +14,26 @@ internal sealed class ConversationStore(ShoppingDbContext db) : IConversationSto
         await db.SaveChangesAsync(ct);
     }
 
-    public Task<Conversation?> FindAsync(Guid id, string ownerId, CancellationToken ct) =>
-        db.Conversations.AsNoTracking().SingleOrDefaultAsync(c => c.Id == id && c.OwnerId == ownerId, ct);
+    public Task<Conversation?> FindAsync(Guid id, Guid userId, CancellationToken ct) =>
+        db.Conversations.AsNoTracking().SingleOrDefaultAsync(c => c.Id == id && c.UserId == userId, ct);
+
+    public async Task<IReadOnlyList<Conversation>> ListAsync(Guid userId, ConversationCursor? after, int take, CancellationToken ct)
+    {
+        var query = db.Conversations.AsNoTracking().Where(c => c.UserId == userId);
+        if (after is not null)
+            // Row-value comparison (updated_at, id) < (@u, @i): exact keyset paging, parameters only.
+            query = query.Where(c => EF.Functions.LessThan(ValueTuple.Create(c.UpdatedAt, c.Id), ValueTuple.Create(after.UpdatedAt, after.Id)));
+        // Served by ix_conversations_user_id_updated_at_id (user_id, updated_at desc, id desc).
+        return await query.OrderByDescending(c => c.UpdatedAt).ThenByDescending(c => c.Id).Take(take).ToListAsync(ct);
+    }
+
+    // One statement each; messages cascade in the database. A turn saving at the same moment holds the row lock
+    // (SELECT ... FOR UPDATE): the delete waits for it and then removes the conversation with the new messages.
+    public async Task<bool> DeleteAsync(Guid id, Guid userId, CancellationToken ct) =>
+        await db.Conversations.Where(c => c.Id == id && c.UserId == userId).ExecuteDeleteAsync(ct) == 1;
+
+    public Task<int> DeleteAllAsync(Guid userId, CancellationToken ct) =>
+        db.Conversations.Where(c => c.UserId == userId).ExecuteDeleteAsync(ct);
 
     public async Task<IReadOnlyList<ConversationMessage>> MessagesAsync(Guid conversationId, CancellationToken ct) =>
         await db.ConversationMessages.AsNoTracking()
@@ -35,11 +53,11 @@ internal sealed class ConversationStore(ShoppingDbContext db) : IConversationSto
     }
 
     public async Task<bool> TryClaimTurnAsync(
-        Guid id, string ownerId, Guid token, string clientMessageId, DateTimeOffset now, DateTimeOffset until, CancellationToken ct)
+        Guid id, Guid userId, Guid token, string clientMessageId, DateTimeOffset now, DateTimeOffset until, CancellationToken ct)
     {
         // One atomic UPDATE: PostgreSQL row locking decides between concurrent sends; no transaction stays open afterwards.
         var claimed = await db.Conversations
-            .Where(c => c.Id == id && c.OwnerId == ownerId && (c.TurnLockToken == null || c.TurnLockedUntil < now))
+            .Where(c => c.Id == id && c.UserId == userId && (c.TurnLockToken == null || c.TurnLockedUntil < now))
             .ExecuteUpdateAsync(s => s
                 .SetProperty(c => c.TurnLockToken, token)
                 .SetProperty(c => c.TurnLockedUntil, until)
@@ -66,7 +84,7 @@ internal sealed class ConversationStore(ShoppingDbContext db) : IConversationSto
         if (conversation is null || conversation.TurnLockToken != token || conversation.Version != expectedVersion)
             return false;
 
-        conversation.CompleteTurn(stateJson, now);
+        conversation.CompleteTurn(user.Text, stateJson, now);
         db.ConversationMessages.AddRange(user, assistant);
         try
         {

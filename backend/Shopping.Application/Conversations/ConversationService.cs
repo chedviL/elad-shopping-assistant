@@ -29,29 +29,52 @@ public sealed partial class ConversationService(
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
-    public async Task<ConversationDto> CreateAsync(string ownerId, CancellationToken ct)
+    public const int DefaultPageSize = 20;
+    public const int MaxPageSize = 50;
+
+    public async Task<ConversationDto> CreateAsync(Guid userId, CancellationToken ct)
     {
-        var conversation = new Conversation(Guid.NewGuid(), ownerId, clock.GetUtcNow());
+        var conversation = new Conversation(Guid.NewGuid(), userId, clock.GetUtcNow());
         await store.AddAsync(conversation, ct);
-        return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, []);
+        return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, [], Title: null);
     }
 
-    public async Task<ConversationDto?> GetAsync(Guid id, string? ownerId, CancellationToken ct)
+    public async Task<ConversationDto?> GetAsync(Guid id, Guid userId, CancellationToken ct)
     {
-        if (ownerId is null) return null;
-        var conversation = await store.FindAsync(id, ownerId, ct);
+        var conversation = await store.FindAsync(id, userId, ct);
         if (conversation is null) return null;
         var messages = await store.MessagesAsync(id, ct);
         return new ConversationDto(conversation.Id, conversation.CreatedAt, conversation.UpdatedAt, await ToDtosAsync(messages, ct),
-            ConversationState.Parse(conversation.StateJson).ActiveListMessageId);
+            ConversationState.Parse(conversation.StateJson).ActiveListMessageId, conversation.Title);
     }
 
-    /// <summary>Null = no such conversation for this owner (the caller answers 404, never revealing it exists).</summary>
-    public async Task<TurnDto?> SendAsync(Guid id, string? ownerId, SendMessageRequest request, string correlationId, CancellationToken ct)
+    /// <summary>The user's history, most recently updated first, one page at a time (no messages are read).</summary>
+    public async Task<ConversationListDto> ListAsync(Guid userId, string? cursor, int? limit, CancellationToken ct)
+    {
+        var take = limit ?? DefaultPageSize;
+        if (take is < 1 or > MaxPageSize)
+            throw new RequestValidationException("invalid_limit", $"limit must be 1-{MaxPageSize}.");
+        var after = cursor is null ? null : ConversationCursorCodec.Decode(cursor)
+            ?? throw new RequestValidationException("invalid_cursor", "The cursor is not valid.");
+        var rows = await store.ListAsync(userId, after, take + 1, ct);
+        var page = rows.Take(take).Select(c => new ConversationSummaryDto(c.Id, c.Title, c.CreatedAt, c.UpdatedAt, c.MessageCount)).ToList();
+        var next = rows.Count > take ? ConversationCursorCodec.Encode(new ConversationCursor(page[^1].UpdatedAt, page[^1].Id)) : null;
+        return new ConversationListDto(page, next);
+    }
+
+    /// <summary>
+    /// Deletes one conversation of the user. A turn running at that moment never brings it back: its save finds no
+    /// conversation and writes nothing (<see cref="SendAsync"/> then answers "not found").
+    /// </summary>
+    public Task<bool> DeleteAsync(Guid id, Guid userId, CancellationToken ct) => store.DeleteAsync(id, userId, ct);
+
+    public Task<int> DeleteAllAsync(Guid userId, CancellationToken ct) => store.DeleteAllAsync(userId, ct);
+
+    /// <summary>Null = no such conversation for this user (the caller answers 404, never revealing it exists).</summary>
+    public async Task<TurnDto?> SendAsync(Guid id, Guid userId, SendMessageRequest request, string correlationId, CancellationToken ct)
     {
         var (clientMessageId, text) = Validate(request);
-        if (ownerId is null) return null;
-        var conversation = await store.FindAsync(id, ownerId, ct);
+        var conversation = await store.FindAsync(id, userId, ct);
         if (conversation is null) return null;
 
         // Idempotent retry: the same client id returns the turn that was already saved.
@@ -61,8 +84,10 @@ public sealed partial class ConversationService(
 
         var now = clock.GetUtcNow();
         var token = Guid.NewGuid();
-        if (!await store.TryClaimTurnAsync(id, ownerId, token, clientMessageId, now, now.AddSeconds(options.TurnLockSeconds), ct))
+        if (!await store.TryClaimTurnAsync(id, userId, token, clientMessageId, now, now.AddSeconds(options.TurnLockSeconds), ct))
         {
+            // Deleted between the read above and the claim: the same answer as for any missing conversation.
+            if (await store.FindAsync(id, userId, ct) is null) return null;
             var sameMessage = conversation.TurnClientMessageId == clientMessageId;
             throw new ConflictException(sameMessage ? "turn_in_progress" : "conversation_busy",
                 sameMessage ? "This message is still being answered." : "Another message of this conversation is being answered.");
@@ -94,7 +119,11 @@ public sealed partial class ConversationService(
         var next = reply.ReplyKind == "technical_error" ? state : state.After(reply, assistant.Id);
 
         if (!await store.SaveTurnAsync(id, token, conversation.Version, user, assistant, next.ToJson(), savedAt, ct))
+        {
+            // Deleted while the AI was answering: nothing was written and the conversation stays deleted.
+            if (await store.FindAsync(id, userId, CancellationToken.None) is null) return null;
             throw new ConflictException("turn_expired", "The conversation changed while the message was being answered. Please send it again.");
+        }
         return await TurnAsync(id, user, assistant, next.ActiveListMessageId, ct);
     }
 

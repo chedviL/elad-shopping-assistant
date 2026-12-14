@@ -59,7 +59,14 @@ public sealed class PostgresFixture : IAsyncLifetime
         await connection.OpenAsync();
         await using var command = new NpgsqlCommand($"CREATE DATABASE \"{name}\"", connection);
         await command.ExecuteNonQueryAsync();
-        return new NpgsqlConnectionStringBuilder(ConnectionString) { Database = name }.ConnectionString;
+        // Short idle lifetime: EF Core keeps one pool per connection string for the whole run, so the idle connections of
+        // databases whose tests already finished must close quickly, or they pile up in the memory-capped container.
+        return new NpgsqlConnectionStringBuilder(ConnectionString)
+        {
+            Database = name,
+            ConnectionIdleLifetime = 3,
+            ConnectionPruningInterval = 1,
+        }.ConnectionString;
     }
 
     /// <summary>
@@ -179,10 +186,14 @@ public sealed class ApiFactory(
             ["Database:ApplyMigrationsOnStartup"] = "true",
             // Catalog tests opt in explicitly (CatalogDatabase) so the shared database stays catalog-free.
             ["Database:SeedDevelopmentCatalog"] = "false",
+            // Every test signs in (one IP for the whole run); the login limit itself is tested with a low value.
+            ["PublicApi:RateLimits:LoginsPerMinute"] = "10000",
         };
         foreach (var (key, value) in overrides ?? new Dictionary<string, string?>()) settings[key] = value;
 
         builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(settings));
+        // Also as host settings: Program.cs reads a few values while composing services (before the app configuration above).
+        foreach (var (key, value) in settings) if (value is not null) builder.UseSetting(key, value);
         if (extraLogger is not null) builder.ConfigureLogging(logging => logging.AddProvider(extraLogger));
         if (services is not null) builder.ConfigureTestServices(services);
     }

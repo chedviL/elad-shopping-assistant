@@ -56,8 +56,55 @@ public sealed record MessageDto(
     string? ListUpdate = null,
     IReadOnlyList<AnswerBlockDto>? Blocks = null);
 
-/// <summary>activeListMessageId: the assistant message whose products are the active list now; null = none yet.</summary>
+/// <summary>
+/// activeListMessageId: the assistant message whose products are the active list now; null = none yet.
+/// title: from the first user message (plain text, never HTML); null until the first turn is saved.
+/// </summary>
 public sealed record ConversationDto(
-    Guid Id, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, IReadOnlyList<MessageDto> Messages, Guid? ActiveListMessageId = null);
+    Guid Id, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, IReadOnlyList<MessageDto> Messages, Guid? ActiveListMessageId = null,
+    string? Title = null);
+
+/// <summary>One row of the history list (no messages). title null = a conversation without a saved turn yet.</summary>
+public sealed record ConversationSummaryDto(Guid Id, string? Title, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, int MessageCount);
+
+/// <summary>nextCursor: pass it as ?cursor= for the next (older) page; null = this was the last page.</summary>
+public sealed record ConversationListDto(IReadOnlyList<ConversationSummaryDto> Items, string? NextCursor);
+
+public sealed record DeleteAllConversationsDto(int Deleted);
+
+/// <summary>Opaque history cursor: base64url of "updatedAtUnixMicroseconds:id". Never trusted for ownership.</summary>
+public static class ConversationCursorCodec
+{
+    public static string Encode(ConversationCursor cursor)
+    {
+        var micros = (cursor.UpdatedAt.UtcTicks - DateTimeOffset.UnixEpoch.UtcTicks) / 10;
+        var raw = System.Text.Encoding.ASCII.GetBytes($"{micros}:{cursor.Id:N}");
+        return Convert.ToBase64String(raw).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+    }
+
+    public static ConversationCursor? Decode(string value)
+    {
+        if (value.Length is 0 or > 100) return null;
+        try
+        {
+            var padded = value.Replace('-', '+').Replace('_', '/');
+            padded += new string('=', (4 - padded.Length % 4) % 4);
+            var text = System.Text.Encoding.ASCII.GetString(Convert.FromBase64String(padded));
+            var parts = text.Split(':');
+            if (parts.Length != 2 || !long.TryParse(parts[0], out var micros) || micros < 0
+                || !Guid.TryParseExact(parts[1], "N", out var id))
+                return null;
+            return new ConversationCursor(DateTimeOffset.UnixEpoch.AddTicks(micros * 10), id);
+        }
+        catch (FormatException)
+        {
+            return null;
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            return null;
+        }
+    }
+}
 
 public sealed record TurnDto(Guid ConversationId, MessageDto UserMessage, MessageDto AssistantMessage, Guid? ActiveListMessageId = null);

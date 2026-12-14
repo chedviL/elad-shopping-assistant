@@ -24,13 +24,16 @@ public sealed class CatalogSchemaTests(PostgresFixture postgres) : IAsyncLifetim
 
     public static readonly string[] ConversationTables = ["conversation_messages", "conversations"];
 
+    /// <summary>Phase 6: Identity's user tables (no roles), server-side sessions and the shared Data Protection key ring.</summary>
+    public static readonly string[] AuthTables = ["auth_sessions", "data_protection_keys", "user_claims", "user_logins", "user_tokens", "users"];
+
     [Fact]
     public async Task All_ten_catalog_tables_exist_next_to_the_preserved_skeleton_table()
     {
         var tables = await _db.ListAsync<string>(
             "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE' ORDER BY 1");
         // Next to the catalog: the public chat's conversations (G6) and the skeleton table.
-        var expected = CatalogTables.Concat(ConversationTables).Append("skeleton_items").Append("__EFMigrationsHistory")
+        var expected = CatalogTables.Concat(ConversationTables).Concat(AuthTables).Append("skeleton_items").Append("__EFMigrationsHistory")
             .Order(StringComparer.Ordinal);
         Assert.Equal(expected, tables.Order(StringComparer.Ordinal));
     }
@@ -67,10 +70,15 @@ public sealed class CatalogSchemaTests(PostgresFixture postgres) : IAsyncLifetim
             WHERE contype = 'f' AND connamespace = 'public'::regnamespace AND conrelid::regclass::text <> 'skeleton_items'
             ORDER BY 1
             """);
-        Assert.Equal(13, rules.Count);
-        // Cascades only where the child is derived from or owned by its parent: a product's search document, and a
-        // conversation's messages (deleting a conversation deletes its messages). Catalog keys restrict.
-        string[] cascades = ["fk_product_search_documents_product_id=c", "fk_conversation_messages_conversation_id=c"];
+        Assert.Equal(18, rules.Count);
+        // Cascades only where the child is derived from or owned by its parent: a product's search document, a
+        // conversation's messages, and everything a user owns (conversations, sessions, Identity's claims/logins/tokens).
+        // Catalog keys restrict.
+        string[] cascades =
+        [
+            "fk_product_search_documents_product_id=c", "fk_conversation_messages_conversation_id=c", "fk_conversations_user_id=c",
+            "fk_auth_sessions_user_id=c", "fk_user_claims_user_id=c", "fk_user_logins_user_id=c", "fk_user_tokens_user_id=c",
+        ];
         Assert.All(rules.Except(cascades), r => Assert.EndsWith("=r", r));
         Assert.Empty(cascades.Except(rules));
     }
@@ -94,8 +102,12 @@ public sealed class CatalogSchemaTests(PostgresFixture postgres) : IAsyncLifetim
             "ux_attribute_definitions_key", "ux_categories_slug", "ux_colors_code", "ux_product_images_one_primary",
             "ux_product_images_storage_key", "ux_product_variants_product_id_color_id_size_id", "ux_product_variants_sku",
             "ux_products_slug", "ux_sizes_size_system_label", "ux_sizes_size_system_sort_order",
-            // conversations (G6): list by owner, ordered history, idempotent client message ids
-            "pk_conversations", "pk_conversation_messages", "ix_conversations_owner_id_updated_at",
+            // conversations (G6, Phase 6): history by user (keyset), ordered messages, idempotent client message ids
+            "pk_conversations", "pk_conversation_messages", "ix_conversations_user_id_updated_at_id",
+            // accounts (Phase 6): unique normalized email/user name, FK indexes, session lookup and expiry sweep
+            "pk_users", "ux_users_normalized_email", "ux_users_normalized_user_name", "pk_user_claims", "ix_user_claims_user_id",
+            "pk_user_logins", "ix_user_logins_user_id", "pk_user_tokens", "pk_auth_sessions", "ix_auth_sessions_user_id",
+            "ix_auth_sessions_expires_at", "pk_data_protection_keys",
             "ux_conversation_messages_conversation_id_sequence_number",
             "ux_conversation_messages_conversation_id_client_message_id",
         ];

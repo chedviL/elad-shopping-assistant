@@ -10,6 +10,7 @@ public static class PublicRateLimiting
 {
     public const string Messages = "chat-messages";
     public const string Conversations = "conversations";
+    public const string Login = "auth-login";
 
     public static IServiceCollection AddPublicRateLimiting(this IServiceCollection services)
     {
@@ -21,12 +22,9 @@ public static class PublicRateLimiting
                     ? RateLimitPartition.GetNoLimiter("none")
                     : Window("ip:" + ClientIp(context), Limits(context).RequestsPerMinutePerIp));
 
-            // AI turns are the expensive part: per owner (per IP before a cookie exists).
-            options.AddPolicy(Messages, context =>
-            {
-                var owner = context.RequestServices.GetRequiredService<OwnerCookie>().Read(context);
-                return Window(owner ?? "ip:" + ClientIp(context), Limits(context).MessagesPerMinute);
-            });
+            // AI turns are the expensive part: per client IP (accounts are shared and can be switched; the IP cannot).
+            options.AddPolicy(Messages, context => Window("ip:" + ClientIp(context), Limits(context).MessagesPerMinute));
+            options.AddPolicy(Login, context => Window("ip:" + ClientIp(context), Limits(context).LoginsPerMinute));
             options.AddPolicy(Conversations, context =>
                 Window("ip:" + ClientIp(context), Limits(context).ConversationsPerMinute));
 

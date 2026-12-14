@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shopping.Api.Middleware;
 using Shopping.Application.Catalog.Storefront;
@@ -5,11 +6,12 @@ using Shopping.Application.Catalog.Storefront;
 namespace Shopping.Api.Controllers;
 
 /// <summary>
-/// Public, read-only storefront API (Angular): category navigation, product lists and the product page.
+/// Read-only storefront API (Angular), signed-in users only: category navigation, product lists and the product page.
 /// No AI and no conversation state; the global /api rate limit applies. Not cached by the browser: prices, stock and
 /// signed image URLs are read live.
 /// </summary>
 [ApiController]
+[Authorize]
 [Route("api/catalog")]
 [Produces("application/json")]
 public sealed class CatalogController(StorefrontService storefront) : ControllerBase

@@ -35,7 +35,10 @@ internal static class StartupGuards
             throw new InvalidOperationException("Outside Development, calls to the AI service must use Google-signed ID tokens (AiService:AuthMode=google).");
         if (app.Configuration["Images:Credentials"] is "adc-file" or "token-file")
             throw new InvalidOperationException("Images:Credentials adc-file/token-file (a developer's own login) are development-only; Cloud Run uses metadata.");
-        if (string.IsNullOrEmpty(app.Configuration["PublicApi:OwnerCookieKey"]))
-            throw new InvalidOperationException("PublicApi:OwnerCookieKey is required outside Development (Secret Manager).");
+        if (!app.Configuration.GetValue("PublicApi:SecureCookie", true))
+            throw new InvalidOperationException("Outside Development, session and anti-forgery cookies must be Secure (PublicApi:SecureCookie=true).");
+        if (string.IsNullOrWhiteSpace(app.Configuration["DataProtection:KeyCertificate"]))
+            throw new InvalidOperationException(
+                "DataProtection:KeyCertificate is required outside Development (Secret Manager): it encrypts the shared cookie keys at rest.");
     }
 }

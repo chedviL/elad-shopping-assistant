@@ -29,6 +29,8 @@ internal static class StorefrontHosting
                 headers.XFrameOptions = "DENY";
                 if (context.Response.ContentType?.StartsWith("text/html", StringComparison.OrdinalIgnoreCase) == true)
                     headers.ContentSecurityPolicy = ContentSecurityPolicy;
+                // Personal data (conversations, the session) and live prices: never stored by a browser or a proxy.
+                if (context.Request.Path.StartsWithSegments("/api")) headers.CacheControl = "no-store";
                 return Task.CompletedTask;
             });
             await next();
@@ -51,17 +53,32 @@ internal static class StorefrontHosting
         });
     }
 
+    /// <summary>
+    /// After the static files: a request that matched no endpoint (a missing asset, or any path when the image has no
+    /// storefront) is a 404 here, before authentication; otherwise the sign-in fallback policy would answer it with 401.
+    /// </summary>
+    public static void UseUnmatchedNotFound(this WebApplication app) =>
+        app.Use(async (context, next) =>
+        {
+            if (context.GetEndpoint() is null)
+            {
+                await NotFound(context).ExecuteAsync(context);
+                return;
+            }
+            await next();
+        });
+
     public static void MapStorefrontFallback(this WebApplication app)
     {
         foreach (var prefix in ApiPrefixes)
-            app.MapFallback(prefix + "/{**rest}", (HttpContext context) => NotFound(context));
+            app.MapFallback(prefix + "/{**rest}", (HttpContext context) => NotFound(context)).AllowAnonymous();
         if (!app.HasStorefront()) return;
         app.MapFallback("{**path:nonfile}", async context =>
         {
             context.Response.ContentType = "text/html; charset=utf-8";
             context.Response.Headers.CacheControl = "no-cache";
             await context.Response.SendFileAsync(app.Environment.WebRootFileProvider.GetFileInfo("index.html"));
-        });
+        }).AllowAnonymous(); // the app shell itself holds no data: it shows the sign-in screen until /api/auth/me says otherwise
     }
 
     private static IResult NotFound(HttpContext context) => Results.Problem(

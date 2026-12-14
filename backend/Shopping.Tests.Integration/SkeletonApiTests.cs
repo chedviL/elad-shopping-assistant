@@ -19,11 +19,10 @@ public sealed class SkeletonApiTests(PostgresFixture postgres) : IAsyncLifetime
     private ApiFactory _factory = null!;
     private HttpClient _client = null!;
 
-    public ValueTask InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
         _factory = new ApiFactory(postgres.ConnectionString);
-        _client = _factory.CreateClient();
-        return ValueTask.CompletedTask;
+        _client = (await _factory.SignedInAsync(Ct)).Http; // the diagnostics page is behind sign-in too
     }
 
     public async ValueTask DisposeAsync()

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Shopping.Domain.Conversations;
+using Shopping.Infrastructure.Identity;
 
 namespace Shopping.Infrastructure.Persistence.Configurations;
 
@@ -10,18 +11,23 @@ internal sealed class ConversationConfiguration : IEntityTypeConfiguration<Conve
     {
         b.ToTable("conversations", t =>
         {
-            t.HasCheckConstraint("ck_conversations_owner_not_blank", "btrim(owner_id) <> ''");
+            // Exactly one owner: a user (every new conversation) or, on legacy Phase 5 rows only, the anonymous owner.
+            t.HasCheckConstraint("ck_conversations_one_owner", "(user_id IS NULL) <> (owner_id IS NULL)");
+            t.HasCheckConstraint("ck_conversations_owner_not_blank", "owner_id IS NULL OR btrim(owner_id) <> ''");
             t.HasCheckConstraint("ck_conversations_state_object", "state_json IS NULL OR jsonb_typeof(state_json) = 'object'");
             t.HasCheckConstraint("ck_conversations_lock_complete", "(turn_lock_token IS NULL) = (turn_locked_until IS NULL)");
         });
         b.HasKey(x => x.Id);
         b.Property(x => x.Id).ValueGeneratedNever();
-        b.Property(x => x.OwnerId).HasMaxLength(Conversation.OwnerMaxLength).IsRequired();
+        b.Property(x => x.LegacyOwnerId).HasColumnName("owner_id").HasMaxLength(Conversation.OwnerMaxLength);
+        b.Property(x => x.Title).HasMaxLength(Conversation.TitleMaxLength);
+        // Deleting a user deletes their conversations (and, by cascade, the messages).
+        b.HasOne<AppUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         b.Property(x => x.StateJson).HasColumnType("jsonb");
         b.Property(x => x.Version).IsConcurrencyToken();
         b.Property(x => x.TurnClientMessageId).HasMaxLength(ConversationMessage.ClientMessageIdMaxLength);
-        // Every read is "this owner's conversation" (isolation) and the history is listed by recency.
-        b.HasIndex(x => new { x.OwnerId, x.UpdatedAt });
+        // Every read is "this user's conversation" (isolation) and the history is listed by recency (keyset on updated_at, id).
+        b.HasIndex(x => new { x.UserId, x.UpdatedAt, x.Id }).IsDescending(false, true, true);
     }
 }
 

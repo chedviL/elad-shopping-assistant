@@ -27,7 +27,7 @@ public sealed class StorefrontApiTests(PostgresFixture postgres) : IAsyncLifetim
         _factory = new ApiFactory(connection,
             overrides: new Dictionary<string, string?> { ["Database:SeedDevelopmentCatalog"] = "true" },
             services: s => s.AddSingleton<IImageUrlSigner>(new PrefixSigner()));
-        _client = _factory.CreateClient();
+        _client = (await _factory.SignedInAsync(Ct)).Http;
     }
 
     public async ValueTask DisposeAsync()

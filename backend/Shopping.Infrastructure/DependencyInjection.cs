@@ -42,6 +42,7 @@ public static partial class DependencyInjection
         services.AddScoped<IDatabaseProbe, DatabaseProbe>();
         services.AddScoped<IConversationStore, ConversationStore>();
         services.AddScoped<IProductImageLookup, ProductImageLookup>();
+        services.AddScoped<Identity.AuthSessionStore>();
         AddImageSigning(services);
 
         services.AddOptions<AiServiceOptions>()

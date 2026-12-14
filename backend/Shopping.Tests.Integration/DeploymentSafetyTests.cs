@@ -17,8 +17,9 @@ public sealed class DeploymentSafetyTests(PostgresFixture postgres)
         await using var factory = new ApiFactory(postgres.ConnectionString,
             overrides: new Dictionary<string, string?> { ["Diagnostics:Enabled"] = "false" });
         using var client = factory.CreateClient();
+        using var signedIn = await factory.SignedInAsync(Ct);
 
-        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/system/status", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await signedIn.Http.GetAsync("/api/system/status", Ct)).StatusCode);
 
         // Even with a valid service token, the test tools are gone.
         using var request = new HttpRequestMessage(HttpMethod.Post, "/internal/tools/skeleton/lookup-sku")
@@ -78,7 +79,7 @@ public sealed class DeploymentSafetyTests(PostgresFixture postgres)
         Assert.Contains("development catalog seed is development-only", ex.ToString());
     }
     [Fact]
-    public void Production_refuses_to_start_without_google_id_tokens_between_services_or_an_owner_cookie_key()
+    public void Production_refuses_to_start_without_google_id_tokens_between_services_or_a_data_protection_certificate()
     {
         var safe = new Dictionary<string, string?>
         {
@@ -101,6 +102,11 @@ public sealed class DeploymentSafetyTests(PostgresFixture postgres)
         google["AiService:AuthMode"] = "google";
         google["AiService:Audience"] = "https://ai.example.test";
         using (var factory = new ApiFactory(postgres.ConnectionString, environment: "Production", overrides: google))
-            Assert.Contains("OwnerCookieKey is required", Assert.ThrowsAny<Exception>(() => factory.CreateClient()).ToString());
+            Assert.Contains("DataProtection:KeyCertificate is required", Assert.ThrowsAny<Exception>(() => factory.CreateClient()).ToString());
+
+        google["DataProtection:KeyCertificate"] = TestCertificates.DataProtectionPfxBase64();
+        google["PublicApi:SecureCookie"] = "false";
+        using (var factory = new ApiFactory(postgres.ConnectionString, environment: "Production", overrides: google))
+            Assert.Contains("must be Secure", Assert.ThrowsAny<Exception>(() => factory.CreateClient()).ToString());
     }
 }

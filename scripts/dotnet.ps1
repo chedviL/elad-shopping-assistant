@@ -23,6 +23,8 @@ param([Parameter(ValueFromRemainingArguments = $true)] [string[]] $DotnetArgs)
 $ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
 $image = 'mcr.microsoft.com/dotnet/sdk:10.0.405'
+# A second checkout (git worktree) working in parallel sets its own volume, so two builds never share bin/obj.
+$artifactsVolume = if ($env:ELAD_DOTNET_ARTIFACTS_VOLUME) { $env:ELAD_DOTNET_ARTIFACTS_VOLUME } else { 'elad-shopping-dotnet-artifacts' }
 $quotedArgs = ($DotnetArgs | ForEach-Object { "'" + ($_ -replace "'", "'\''") + "'" }) -join ' '
 
 $inner = @"
@@ -53,7 +55,7 @@ docker run --rm @catalogMount @runLabel `
     -v "${repo}\backend:/src/backend" `
     -v "${repo}\certs:/certs:ro" `
     -v elad-shopping-nuget:/root/.nuget/packages `
-    -v elad-shopping-dotnet-artifacts:/artifacts `
+    -v "${artifactsVolume}:/artifacts" `
     -v /var/run/docker.sock:/var/run/docker.sock `
     -e SHOPPING_CONTAINER_ARTIFACTS=/artifacts `
     -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal `

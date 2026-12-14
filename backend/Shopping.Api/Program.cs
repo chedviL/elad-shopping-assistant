@@ -13,6 +13,7 @@ using Shopping.Application.Search;
 using Shopping.Application.Search.Structured;
 using Shopping.Application.Skeleton;
 using Shopping.Infrastructure;
+using Shopping.Infrastructure.Identity;
 using Shopping.Infrastructure.Persistence;
 using Shopping.Infrastructure.Seed;
 
@@ -51,12 +52,15 @@ builder.Services.AddSingleton(sp => sp.GetRequiredService<Microsoft.Extensions.O
 builder.Services.AddOptions<DiagnosticsOptions>().BindConfiguration(DiagnosticsOptions.SectionName);
 builder.Services.AddInternalServiceAuthentication(builder.Configuration);
 
-// Public chat API: server-side conversations per owner, anonymous signed owner cookie (P0), rate limits.
+// End users: Identity accounts, session cookie + server-side sessions, anti-forgery, shared Data Protection keys.
+builder.Services.AddUserAuthentication(builder.Configuration);
+builder.Services.AddOptions<DemoAccountsOptions>().BindConfiguration(DemoAccountsOptions.SectionName);
+
+// Public chat API: server-side conversations per signed-in user, rate limits.
 builder.Services.AddOptions<ConversationOptions>().BindConfiguration(ConversationOptions.SectionName);
 builder.Services.AddSingleton(sp => sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<ConversationOptions>>().Value);
 builder.Services.AddScoped<ConversationService>();
 builder.Services.AddOptions<PublicApiOptions>().BindConfiguration(PublicApiOptions.SectionName);
-builder.Services.AddSingleton<OwnerCookie>();
 builder.Services.AddPublicRateLimiting();
 builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(o =>
 {
@@ -76,15 +80,16 @@ app.UseExceptionHandler();
 app.UseSecurityHeaders();
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseStorefrontFiles();
+app.UseUnmatchedNotFound();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 
-if (app.Environment.IsDevelopment()) app.MapOpenApi();
+if (app.Environment.IsDevelopment()) app.MapOpenApi().AllowAnonymous();
 
 // Liveness: the process answers. Readiness: PostgreSQL + pgvector are usable.
-app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
-app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = c => c.Tags.Contains("ready") });
+app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false }).AllowAnonymous();
+app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = c => c.Tags.Contains("ready") }).AllowAnonymous();
 app.MapControllers();
 app.MapStorefrontFallback();
 
@@ -94,6 +99,11 @@ if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
     using var scope = app.Services.CreateScope();
     await scope.ServiceProvider.GetRequiredService<ShoppingDbContext>().Database.MigrateAsync();
 }
+
+// The public demo accounts (DemoAccounts:Enabled): created when missing, never reset (docs/AUTHENTICATION.md).
+var demo = await DemoAccountSeeder.SeedAsync(app.Services, CancellationToken.None);
+if (demo.Created + demo.Existing > 0)
+    app.Logger.LogInformation("Demo accounts: {Created} created, {Existing} already present", demo.Created, demo.Existing);
 
 // Development only: idempotent, insert-only load of the small deterministic catalog (Seed/dev-catalog.json).
 if (app.Configuration.GetValue<bool>("Database:SeedDevelopmentCatalog"))

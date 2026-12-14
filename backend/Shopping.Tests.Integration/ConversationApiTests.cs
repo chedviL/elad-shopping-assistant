@@ -21,11 +21,12 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private readonly StubAi _ai = new();
     private ApiFactory _factory = null!;
+    private string _connection = null!;
 
     public async ValueTask InitializeAsync()
     {
-        var connection = await postgres.CreateDatabaseAsync($"t_conv_{Guid.NewGuid():N}"[..30]);
-        _factory = Factory(connection, messagesPerMinute: 100);
+        _connection = await postgres.CreateDatabaseAsync($"t_conv_{Guid.NewGuid():N}"[..30]);
+        _factory = Factory(_connection, messagesPerMinute: 100);
     }
 
     public async ValueTask DisposeAsync() => await _factory.DisposeAsync();
@@ -52,62 +53,79 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         client.PostAsJsonAsync($"/api/conversations/{id}/messages", new { clientMessageId, text }, ct);
 
     [Fact]
-    public async Task Creating_a_conversation_issues_an_httponly_strict_owner_cookie()
+    public async Task Without_a_session_every_conversation_endpoint_is_a_401_problem_and_nothing_runs()
     {
-        using var client = _factory.CreateClient();
-        var response = await client.PostAsync("/api/conversations", null, Ct);
-        var cookie = Assert.Single(response.Headers.GetValues("Set-Cookie"));
-        Assert.StartsWith("elad_owner=", cookie);
-        Assert.Contains("httponly", cookie, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("samesite=strict", cookie, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("path=/api", cookie, StringComparison.OrdinalIgnoreCase);
+        using var anonymous = await _factory.AnonymousAsync(Ct);
+        var id = Guid.NewGuid();
+        var calls = new (HttpMethod Method, string Path)[]
+        {
+            (HttpMethod.Get, "/api/conversations"), (HttpMethod.Post, "/api/conversations"), (HttpMethod.Get, $"/api/conversations/{id}"),
+            (HttpMethod.Post, $"/api/conversations/{id}/messages"), (HttpMethod.Delete, $"/api/conversations/{id}"),
+            (HttpMethod.Delete, "/api/conversations"),
+        };
+        foreach (var (method, path) in calls)
+        {
+            using var request = new HttpRequestMessage(method, path);
+            if (method == HttpMethod.Post && path.EndsWith("messages")) request.Content = JsonContent.Create(new { clientMessageId = "m-1", text = "שלום" });
+            var response = await anonymous.Http.SendAsync(request, Ct);
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+            Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+            Assert.Contains("not_authenticated", await response.Content.ReadAsStringAsync(Ct));
+        }
+        Assert.Empty(_ai.Requests);
+        Assert.Equal(0L, await ScalarAsync<long>("SELECT count(*) FROM conversations"));
     }
 
     [Fact]
-    public async Task Another_owner_cannot_read_or_write_a_conversation_and_cannot_tell_it_exists()
+    public async Task Another_user_cannot_read_send_to_or_delete_a_conversation_and_cannot_tell_it_exists()
     {
-        using var owner = _factory.CreateClient();
+        using var ownerSession = await _factory.SignedInAsync(Ct);
+        var owner = ownerSession.Http;
         var id = await CreateAsync(owner, Ct);
-        Assert.Equal(HttpStatusCode.OK, (await owner.GetAsync($"/api/conversations/{id}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await SendAsync(owner, id, "m-1", "שלום", Ct)).StatusCode);
+        _ai.Queue.Clear();
 
-        using var stranger = _factory.CreateClient();
-        await CreateAsync(stranger, Ct); // a valid owner of its own
+        using var strangerSession = await _factory.SignedInAsync(Ct);
+        var stranger = strangerSession.Http;
+        await CreateAsync(stranger, Ct); // a valid user with conversations of their own
         var read = await stranger.GetAsync($"/api/conversations/{id}", Ct);
         Assert.Equal(HttpStatusCode.NotFound, read.StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.GetAsync($"/api/conversations/{Guid.NewGuid()}", Ct)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(stranger, id, "m-1", "שלום", Ct)).StatusCode);
-        Assert.Contains("conversation_not_found", await read.Content.ReadAsStringAsync(Ct));
+        var missing = await stranger.GetAsync($"/api/conversations/{Guid.NewGuid()}", Ct);
+        // The same answer as for an id that does not exist at all (only the correlation id differs).
+        Assert.Equal(Without(await missing.Content.ReadAsStringAsync(Ct)), Without(await read.Content.ReadAsStringAsync(Ct)));
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(stranger, id, "m-2", "שלום", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(stranger, id, "m-1", "שלום", Ct)).StatusCode); // the owner's retry id
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.DeleteAsync($"/api/conversations/{id}", Ct)).StatusCode);
+        Assert.Equal(1, (await (await stranger.DeleteAsync("/api/conversations", Ct)).Content.ReadFromJsonAsync<DeleteAllConversationsDto>(Json, Ct))!.Deleted);
+        Assert.DoesNotContain(id, (await stranger.GetFromJsonAsync<ConversationListDto>("/api/conversations", Json, Ct))!.Items.Select(i => i.Id));
         Assert.Empty(_ai.Requests);
 
-        using var anonymous = _factory.CreateClient(new() { HandleCookies = false });
-        Assert.Equal(HttpStatusCode.NotFound, (await anonymous.GetAsync($"/api/conversations/{id}", Ct)).StatusCode);
+        var still = (await owner.GetFromJsonAsync<ConversationDto>($"/api/conversations/{id}", Json, Ct))!;
+        Assert.Equal(2, still.Messages.Count);
     }
 
     [Fact]
-    public async Task A_forged_owner_cookie_is_not_an_owner()
+    public async Task A_user_id_or_owner_in_the_request_grants_nothing()
     {
-        using var owner = _factory.CreateClient(new() { HandleCookies = false });
-        var created = await owner.PostAsync("/api/conversations", null, Ct);
-        var id = (await created.Content.ReadFromJsonAsync<ConversationDto>(Json, Ct))!.Id;
-        var cookie = created.Headers.GetValues("Set-Cookie").Single().Split(';')[0];
+        using var ownerSession = await _factory.SignedInAsync(Ct);
+        var id = await CreateAsync(ownerSession.Http, Ct);
+        var ownerId = await ScalarAsync<Guid>("SELECT user_id FROM conversations WHERE id = $1", id);
 
-        using var genuine = new HttpRequestMessage(HttpMethod.Get, $"/api/conversations/{id}");
-        genuine.Headers.Add("Cookie", cookie);
-        Assert.Equal(HttpStatusCode.OK, (await owner.SendAsync(genuine, Ct)).StatusCode);
-
-        var (value, signature) = (cookie[..cookie.IndexOf('.')], cookie[(cookie.IndexOf('.') + 1)..]);
-        foreach (var forged in new[] { value + "x." + signature, value + ".AAAA", "elad_owner=anything" })
-        {
-            using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/conversations/{id}");
-            request.Headers.Add("Cookie", forged);
-            Assert.Equal(HttpStatusCode.NotFound, (await owner.SendAsync(request, Ct)).StatusCode);
-        }
+        using var strangerSession = await _factory.SignedInAsync(Ct);
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/conversations/{id}?userId={ownerId}&ownerId={ownerId}");
+        request.Headers.Add("X-User-Id", ownerId.ToString());
+        Assert.Equal(HttpStatusCode.NotFound, (await strangerSession.Http.SendAsync(request, Ct)).StatusCode);
+        var send = await strangerSession.Http.PostAsJsonAsync($"/api/conversations/{id}/messages",
+            new { clientMessageId = "m-1", text = "שלום", userId = ownerId, ownerId }, Ct);
+        Assert.Equal(HttpStatusCode.NotFound, send.StatusCode);
+        Assert.Empty(_ai.Requests);
     }
 
     [Fact]
     public async Task The_server_keeps_the_context_between_turns_and_the_public_reply_has_no_internal_data()
     {
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
 
         var first = await SendAsync(client, id, "m-1", "נעלי ספורט לבנות במידה 38", Ct);
@@ -143,7 +161,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     [Fact]
     public async Task A_retried_send_returns_the_saved_turn_without_a_second_ai_call()
     {
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         var first = await (await SendAsync(client, id, "m-1", "שלום", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct);
         var retry = await SendAsync(client, id, "m-1", "שלום", Ct);
@@ -155,7 +174,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     [Fact]
     public async Task Only_one_turn_runs_at_a_time_and_its_retry_says_it_is_in_progress()
     {
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         _ai.Gate = new TaskCompletionSource();
         var running = SendAsync(client, id, "m-1", "שלום", Ct);
@@ -176,7 +196,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     [Fact]
     public async Task An_ai_failure_is_a_503_that_saves_nothing_and_frees_the_conversation()
     {
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         _ai.Fail = true;
         var failed = await SendAsync(client, id, "m-1", "שלום", Ct);
@@ -200,7 +221,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     [InlineData("m-1", null, "empty_message")]
     public async Task Invalid_messages_are_rejected_before_any_ai_call(string clientMessageId, string? text, string code)
     {
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         var response = await client.PostAsJsonAsync($"/api/conversations/{id}/messages", new { clientMessageId, text }, Ct);
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -211,18 +233,20 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
     [Fact]
     public async Task A_message_over_2000_characters_is_rejected()
     {
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         var response = await SendAsync(client, id, "m-1", new string('א', 2001), Ct);
         Assert.Contains("message_too_long", await response.Content.ReadAsStringAsync(Ct));
     }
 
     [Fact]
-    public async Task Ai_messages_are_rate_limited_per_owner_with_a_429_problem()
+    public async Task Ai_messages_are_rate_limited_per_client_ip_and_switching_accounts_does_not_reset_it()
     {
         var connection = await postgres.CreateDatabaseAsync($"t_rate_{Guid.NewGuid():N}"[..30]);
         await using var factory = Factory(connection, messagesPerMinute: 2);
-        using var client = factory.CreateClient();
+        using var session = await factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, "m-1", "א", Ct)).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, "m-2", "ב", Ct)).StatusCode);
@@ -231,15 +255,18 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         Assert.Contains("rate_limited", await limited.Content.ReadAsStringAsync(Ct));
         Assert.Equal(2, _ai.Requests.Count);
 
-        using var otherOwner = factory.CreateClient(); // a different owner has its own budget
-        var other = await CreateAsync(otherOwner, Ct);
-        Assert.Equal(HttpStatusCode.OK, (await SendAsync(otherOwner, other, "m-1", "א", Ct)).StatusCode);
+        // Another account (or a new session) from the same client IP shares the same budget.
+        using var otherSession = await factory.SignedInAsync(Ct);
+        var other = await CreateAsync(otherSession.Http, Ct);
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await SendAsync(otherSession.Http, other, "m-1", "א", Ct)).StatusCode);
+        Assert.Equal(2, _ai.Requests.Count);
     }
 
     [Fact]
     public async Task Context_sent_by_the_client_is_ignored_the_server_builds_it()
     {
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         var forged = new
         {
@@ -256,13 +283,152 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         Assert.Equal("ושל השני?", sent.Message);
     }
 
+    [Fact]
+    public async Task The_history_lists_only_my_conversations_newest_first_with_titles_from_the_first_message()
+    {
+        using var me = await _factory.SignedInAsync(Ct);
+        using var other = await _factory.SignedInAsync(Ct);
+        var a = await CreateAsync(me.Http, Ct);
+        var b = await CreateAsync(me.Http, Ct);
+        var empty = await CreateAsync(me.Http, Ct);
+        var theirs = await CreateAsync(other.Http, Ct);
+        await SendAsync(me.Http, a, "m-1", "  נעלי   ספורט\nלבנות  ", Ct);
+        await SendAsync(me.Http, b, "m-1", new string('ש', 30) + " " + new string('ל', 30) + " " + new string('ם', 30), Ct);
+        await SendAsync(other.Http, theirs, "m-1", "משהו פרטי", Ct);
+        await SendAsync(me.Http, a, "m-2", "ועוד אחת", Ct); // a is now the most recent; its title stays
+
+        var list = (await me.Http.GetFromJsonAsync<ConversationListDto>("/api/conversations", Json, Ct))!;
+        Assert.Equal([a, b, empty], list.Items.Select(i => i.Id));
+        Assert.Equal("נעלי ספורט לבנות", list.Items[0].Title);
+        Assert.Equal(4, list.Items[0].MessageCount);
+        Assert.Equal(new string('ש', 30) + " " + new string('ל', 30) + "…", list.Items[1].Title); // cut at a word, ≤ 80
+        Assert.Null(list.Items[2].Title);                                                          // no turn yet
+        Assert.Null(list.NextCursor);
+        Assert.DoesNotContain("messages", await me.Http.GetStringAsync("/api/conversations", Ct)); // summaries only
+        Assert.Equal("נעלי ספורט לבנות", (await me.Http.GetFromJsonAsync<ConversationDto>($"/api/conversations/{a}", Json, Ct))!.Title);
+    }
+
+    [Fact]
+    public async Task The_history_pages_with_an_opaque_cursor_and_rejects_bad_paging_input()
+    {
+        using var me = await _factory.SignedInAsync(Ct);
+        var ids = new List<Guid>();
+        for (var i = 0; i < 5; i++) ids.Add(await CreateAsync(me.Http, Ct));
+        ids.Reverse(); // newest first
+
+        var seen = new List<Guid>();
+        string? cursor = null;
+        do
+        {
+            var page = (await me.Http.GetFromJsonAsync<ConversationListDto>(
+                "/api/conversations?limit=2" + (cursor is null ? "" : $"&cursor={cursor}"), Json, Ct))!;
+            Assert.InRange(page.Items.Count, 1, 2);
+            seen.AddRange(page.Items.Select(i => i.Id));
+            cursor = page.NextCursor;
+        } while (cursor is not null);
+        Assert.Equal(ids, seen);
+
+        foreach (var bad in new[] { "?limit=0", "?limit=51", "?cursor=not-a-cursor", "?cursor=" + new string('A', 120) })
+        {
+            var response = await me.Http.GetAsync("/api/conversations" + bad, Ct);
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+    }
+
+    [Fact]
+    public async Task Deleting_a_conversation_removes_it_and_its_messages_for_good()
+    {
+        using var me = await _factory.SignedInAsync(Ct);
+        var keep = await CreateAsync(me.Http, Ct);
+        var gone = await CreateAsync(me.Http, Ct);
+        await SendAsync(me.Http, gone, "m-1", "שלום", Ct);
+        await SendAsync(me.Http, keep, "m-1", "שלום", Ct);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await me.Http.DeleteAsync($"/api/conversations/{gone}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await me.Http.GetAsync($"/api/conversations/{gone}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await me.Http.DeleteAsync($"/api/conversations/{gone}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(me.Http, gone, "m-2", "עוד", Ct)).StatusCode);
+        Assert.Equal(0L, await ScalarAsync<long>("SELECT count(*) FROM conversation_messages WHERE conversation_id = $1", gone));
+        Assert.Equal(2L, await ScalarAsync<long>("SELECT count(*) FROM conversation_messages WHERE conversation_id = $1", keep));
+        Assert.Equal([keep], (await me.Http.GetFromJsonAsync<ConversationListDto>("/api/conversations", Json, Ct))!.Items.Select(i => i.Id));
+    }
+
+    [Fact]
+    public async Task Deleting_all_removes_only_my_conversations_and_keeps_my_account_and_legacy_rows()
+    {
+        using var me = await _factory.SignedInAsync(Ct);
+        using var other = await _factory.SignedInAsync(Ct);
+        for (var i = 0; i < 3; i++) await SendAsync(me.Http, await CreateAsync(me.Http, Ct), "m-1", "שלום", Ct);
+        var theirs = await CreateAsync(other.Http, Ct);
+        await SendAsync(other.Http, theirs, "m-1", "שלום", Ct);
+        var legacy = Guid.NewGuid();
+        await Db.ExecuteAsync(_connection, "INSERT INTO conversations (id, owner_id, created_at, updated_at, version, message_count) VALUES ($1, 'anon:legacy', now(), now(), 0, 0)", legacy);
+
+        var deleted = await (await me.Http.DeleteAsync("/api/conversations", Ct)).Content.ReadFromJsonAsync<DeleteAllConversationsDto>(Json, Ct);
+        Assert.Equal(3, deleted!.Deleted);
+        Assert.Empty((await me.Http.GetFromJsonAsync<ConversationListDto>("/api/conversations", Json, Ct))!.Items);
+        Assert.Equal(HttpStatusCode.OK, (await other.Http.GetAsync($"/api/conversations/{theirs}", Ct)).StatusCode);
+        Assert.Equal(1L, await ScalarAsync<long>("SELECT count(*) FROM conversations WHERE id = $1", legacy));
+        Assert.True((await me.Http.GetFromJsonAsync<JsonElement>("/api/auth/me", Ct)).GetProperty("authenticated").GetBoolean());
+        Assert.Equal(HttpStatusCode.Created, (await me.Http.PostAsync("/api/conversations", null, Ct)).StatusCode); // the account still works
+    }
+
+    [Fact]
+    public async Task Legacy_anonymous_conversations_are_reachable_by_no_one()
+    {
+        using var me = await _factory.SignedInAsync(Ct); // starts the API (migrations) first
+        var legacy = Guid.NewGuid();
+        await Db.ExecuteAsync(_connection, "INSERT INTO conversations (id, owner_id, created_at, updated_at, version, message_count) VALUES ($1, 'anon:abc', now(), now(), 0, 0)", legacy);
+        Assert.Equal(HttpStatusCode.NotFound, (await me.Http.GetAsync($"/api/conversations/{legacy}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(me.Http, legacy, "m-1", "שלום", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await me.Http.DeleteAsync($"/api/conversations/{legacy}", Ct)).StatusCode);
+        Assert.Empty((await me.Http.GetFromJsonAsync<ConversationListDto>("/api/conversations", Json, Ct))!.Items);
+        Assert.Empty(_ai.Requests);
+        // The schema itself refuses a conversation with no owner or with two.
+        await Assert.ThrowsAnyAsync<Npgsql.PostgresException>(() => Db.ExecuteAsync(_connection,
+            "INSERT INTO conversations (id, created_at, updated_at, version, message_count) VALUES ($1, now(), now(), 0, 0)", Guid.NewGuid()));
+    }
+
+    [Fact]
+    public async Task A_conversation_deleted_while_its_turn_runs_is_never_brought_back_by_the_late_reply()
+    {
+        using var me = await _factory.SignedInAsync(Ct);
+        var id = await CreateAsync(me.Http, Ct);
+        _ai.Gate = new TaskCompletionSource();
+        var running = SendAsync(me.Http, id, "m-1", "שלום", Ct);
+        await _ai.Started.Task.WaitAsync(TimeSpan.FromSeconds(10), Ct);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await me.Http.DeleteAsync($"/api/conversations/{id}", Ct)).StatusCode); // delete wins
+        _ai.Gate.SetResult();
+        var late = await running;
+        Assert.Equal(HttpStatusCode.NotFound, late.StatusCode);
+        Assert.Contains("conversation_not_found", await late.Content.ReadAsStringAsync(Ct));
+        Assert.Equal(0L, await ScalarAsync<long>("SELECT count(*) FROM conversations WHERE id = $1", id));
+        Assert.Equal(0L, await ScalarAsync<long>("SELECT count(*) FROM conversation_messages WHERE conversation_id = $1", id));
+    }
+
+    [Fact]
+    public async Task Delete_all_while_a_turn_runs_also_wins()
+    {
+        using var me = await _factory.SignedInAsync(Ct);
+        var id = await CreateAsync(me.Http, Ct);
+        _ai.Gate = new TaskCompletionSource();
+        var running = SendAsync(me.Http, id, "m-1", "שלום", Ct);
+        await _ai.Started.Task.WaitAsync(TimeSpan.FromSeconds(10), Ct);
+        Assert.Equal(HttpStatusCode.OK, (await me.Http.DeleteAsync("/api/conversations", Ct)).StatusCode);
+        _ai.Gate.SetResult();
+        Assert.Equal(HttpStatusCode.NotFound, (await running).StatusCode);
+        Assert.Equal(0L, await ScalarAsync<long>("SELECT count(*) FROM conversation_messages"));
+    }
+
     /// <summary>The exact public JSON (docs/ANGULAR_API_HANDOFF.md): field names are the contract with the client.</summary>
     [Fact]
     public async Task The_public_json_has_exactly_the_documented_fields()
     {
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var created = JsonDocument.Parse(await (await client.PostAsync("/api/conversations", null, Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
-        Assert.Equal(["activeListMessageId", "createdAt", "id", "messages", "updatedAt"], Names(created));
+        Assert.Equal(["activeListMessageId", "createdAt", "id", "messages", "title", "updatedAt"], Names(created));
         var id = created.GetProperty("id").GetGuid();
 
         var turn = JsonDocument.Parse(await (await SendAsync(client, id, "m-1", "נעלי ספורט", Ct)).Content.ReadAsStringAsync(Ct)).RootElement;
@@ -281,6 +447,10 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         Assert.False(string.IsNullOrEmpty(missing.GetProperty("correlationId").GetString()));
         Assert.Equal(404, missing.GetProperty("status").GetInt32());
     }
+
+    private static string Without(string problem) => System.Text.RegularExpressions.Regex.Replace(problem, "\"(correlationId|traceId)\":\"[^\"]*\"", "");
+
+    private Task<T> ScalarAsync<T>(string sql, params object?[] args) => Db.ScalarAsync<T>(_connection, sql, args);
 
     private static string[] Names(JsonElement e) => e.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal).ToArray();
 
@@ -305,7 +475,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
             Reply([.. good.Take(4), new AiAnswerBlock("html", "<b>x</b>", null, null)]), // unknown kind
         ]);
         _ai.Respond = _ => replies.Dequeue();
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
 
         var first = (await (await SendAsync(client, id, "m-1", "נעלי ספורט", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!.AssistantMessage;
@@ -338,7 +509,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
             new("r6", "respond", "בשמחה!", "not_required", [], null, search, "keep"),
         ]);
         _ai.Respond = _ => replies.Dequeue();
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         foreach (var (n, text) in new[] { (1, "נעלי ספורט"), (2, "מה המחיר של הראשון?"), (3, "תודה"), (4, "ושל השני?"), (5, "ומשהו בשחור?"), (6, "תודה") })
             Assert.Equal(HttpStatusCode.OK, (await SendAsync(client, id, $"m-{n}", text, Ct)).StatusCode);
@@ -365,7 +537,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
             new("r5", "answer", "חיפוש חדש", "verified", [Card("9", "תשיעי")], "success", search, "replace"),
         ]);
         _ai.Respond = _ => replies.Dequeue();
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
 
         async Task<TurnDto> Send(int n) => (await (await SendAsync(client, id, $"m-{n}", $"הודעה {n}", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!;
@@ -400,7 +573,8 @@ public sealed class ConversationApiTests(PostgresFixture postgres) : IAsyncLifet
         var search = JsonDocument.Parse("""{"category":"sneakers","branches":[{"must":[]}]}""").RootElement;
         _ai.Respond = r => new(r.RequestId, "answer", "שתי אפשרויות", "verified",
             [Card("12", "עם תמונה") with { VariantId = "12" }, Card("13", "בלי תמונה") with { VariantId = "13" }], "success", search, "replace");
-        using var client = _factory.CreateClient();
+        using var session = await _factory.SignedInAsync(Ct);
+        var client = session.Http;
         var id = await CreateAsync(client, Ct);
         var turn = (await (await SendAsync(client, id, "m-1", "נעליים", Ct)).Content.ReadFromJsonAsync<TurnDto>(Json, Ct))!;
         var cards = turn.AssistantMessage.Products;

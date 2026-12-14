@@ -33,6 +33,7 @@ public sealed class MigrationAndSeedTests(PostgresFixture postgres)
         await using var factory = new ApiFactory(connectionString, overrides: new Dictionary<string, string?>
         {
             ["Database:ApplyMigrationsOnStartup"] = "false",
+            ["DemoAccounts:Enabled"] = "false", // the accounts table does not exist before the upgrade
         });
 
         // 1. The database as Phase 1 left it, with data changed by a user.
@@ -67,6 +68,7 @@ public sealed class MigrationAndSeedTests(PostgresFixture postgres)
         await using var factory = new ApiFactory(connectionString, overrides: new Dictionary<string, string?>
         {
             ["Database:ApplyMigrationsOnStartup"] = "false",
+            ["DemoAccounts:Enabled"] = "false", // the accounts table does not exist before the upgrade
         });
 
         // 1. A Phase 2 database with the development catalog and a user edit.

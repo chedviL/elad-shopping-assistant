@@ -4,13 +4,7 @@ public sealed class PublicApiOptions
 {
     public const string SectionName = "PublicApi";
 
-    /// <summary>
-    /// Base64 HMAC key (≥ 32 bytes) that signs the anonymous owner cookie. Secret: from Secret Manager in GCP.
-    /// Empty in Development = a random key per process (owners do not survive a restart). Required elsewhere (StartupGuards).
-    /// </summary>
-    public string OwnerCookieKey { get; set; } = string.Empty;
-
-    /// <summary>Secure cookie (HTTPS only). Off only for local http development.</summary>
+    /// <summary>Secure cookies (HTTPS only, __Host- names). Off only for local http development; required elsewhere.</summary>
     public bool SecureCookie { get; set; } = true;
 
     /// <summary>Behind Cloud Run / a load balancer: take the client IP from X-Forwarded-For (rightmost hop only).</summary>
@@ -25,12 +19,18 @@ public sealed class PublicApiOptions
 /// </summary>
 public sealed class RateLimitOptions
 {
-    /// <summary>AI messages per owner (or per IP without an owner) per minute.</summary>
+    /// <summary>
+    /// AI messages per client IP per minute. Per IP, not per account: the demo accounts are shared, and switching
+    /// accounts or sessions must not buy a new allowance.
+    /// </summary>
     public int MessagesPerMinute { get; set; } = 10;
 
     /// <summary>New conversations per client IP per minute.</summary>
     public int ConversationsPerMinute { get; set; } = 10;
 
-    /// <summary>All /api requests per client IP per minute (also bounds owners created by dropping the cookie).</summary>
+    /// <summary>All /api requests per client IP per minute.</summary>
     public int RequestsPerMinutePerIp { get; set; } = 120;
+
+    /// <summary>Sign-in attempts per client IP per minute (with Identity's short account lockout: brute force guard).</summary>
+    public int LoginsPerMinute { get; set; } = 10;
 }
