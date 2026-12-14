@@ -46,7 +46,10 @@ export const DELETE_ALL_TEXT = 'פעולה זו תמחק את כל השיחות 
           </div>
         </div>
       } @else if (history.loaded() && !history.items().length) {
-        <p class="history__empty">עדיין אין שיחות שמורות. שיחה חדשה תופיע כאן אחרי ההודעה הראשונה.</p>
+        <div class="history__empty">
+          <span class="history__empty-icon" aria-hidden="true"><app-icon name="history" [size]="22" /></span>
+          <p>עדיין אין שיחות שמורות. שיחה חדשה תופיע כאן אחרי ההודעה הראשונה.</p>
+        </div>
       } @else {
         <ul class="history__list" aria-label="השיחות שלי">
           @for (item of history.items(); track item.id) {
@@ -138,8 +141,25 @@ export const DELETE_ALL_TEXT = 'פעולה זו תמחק את כל השיחות 
       gap: 10px;
     }
     .history__empty {
-      margin: 0;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 28px 12px;
+      text-align: center;
       color: var(--text-2);
+    }
+    .history__empty p {
+      margin: 0;
+      max-width: 30ch;
+    }
+    .history__empty-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand);
     }
     .history__list {
       list-style: none;

@@ -37,6 +37,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             <span class="wordmark__text">FORMA</span><span class="wordmark__dot" aria-hidden="true"></span>
           </span>
           <h1 class="login__title" id="login-title">כניסה לחנות וליועץ הקניות</h1>
+          <p class="login__lead">יועץ שמחפש בקטלוג האמיתי: מחירים, מידות ומלאי כפי שהם בחנות.</p>
         </div>
 
         @if (auth.signedOutReason() === 'expired') {
@@ -106,34 +107,48 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             <p class="notice notice--error" role="alert" data-login-error><app-icon name="alert" [size]="18" />{{ e }}</p>
           }
 
-          <button type="submit" class="btn btn--primary btn--block" [disabled]="submitting()" [attr.aria-busy]="submitting()">
-            {{ submitting() ? 'מתחבר…' : 'כניסה' }}
+          <button #submitButton type="submit" class="btn btn--primary btn--block login__submit" [disabled]="submitting()" [attr.aria-busy]="submitting()">
+            @if (submitting()) {
+              <span class="login__spinner" aria-hidden="true"></span>
+              מתחבר…
+            } @else {
+              כניסה
+            }
           </button>
         </form>
 
         @if (demoAccounts().length) {
           <section class="demo" aria-labelledby="demo-title">
             <h2 class="demo__title" id="demo-title">חשבונות הדגמה</h2>
+            <p class="demo__hint">לחיצה על חשבון ממלאת את הפרטים בטופס.</p>
             <ul class="demo__list">
               @for (account of demoAccounts(); track account.email) {
-                <li class="demo__card">
-                  <div class="demo__details">
-                    <span class="demo__label">{{ account.label }}</span>
-                    <span class="demo__line" dir="ltr">{{ account.email }}</span>
-                    <span class="demo__line" dir="ltr">{{ account.password }}</span>
-                  </div>
+                <li>
                   <button
                     type="button"
-                    class="btn btn--secondary btn--sm"
+                    class="demo__card"
+                    [class.is-filled]="email() === account.email && password() === account.password"
                     [attr.aria-label]="'מילוי הפרטים של ' + account.label"
                     (click)="fill(account)"
                   >
-                    מילוי
+                    <span class="demo__avatar" aria-hidden="true"><app-icon name="user" [size]="18" /></span>
+                    <span class="demo__details">
+                      <span class="demo__label">{{ account.label }}</span>
+                      <span class="demo__line"><span class="demo__key">דוא״ל:</span> <bdi dir="ltr">{{ account.email }}</bdi></span>
+                      <span class="demo__line"><span class="demo__key">סיסמה:</span> <bdi dir="ltr">{{ account.password }}</bdi></span>
+                    </span>
+                    <span class="demo__action" aria-hidden="true">
+                      @if (email() === account.email && password() === account.password) {
+                        <app-icon name="check" [size]="16" /> מולא
+                      } @else {
+                        מילוי
+                      }
+                    </span>
                   </button>
                 </li>
               }
             </ul>
-            <p class="demo__note">חשבונות ההדגמה משותפים למבקרים. אין להזין מידע אישי או רגיש.</p>
+            <p class="notice notice--quiet demo__note"><app-icon name="info" [size]="18" />חשבונות ההדגמה משותפים למבקרים. אין להזין מידע אישי או רגיש.</p>
           </section>
         }
       </section>
@@ -143,7 +158,10 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     :host {
       display: block;
       min-height: 100dvh;
-      background: var(--canvas);
+      background:
+        radial-gradient(1200px 520px at 85% -10%, var(--brand-soft), transparent 60%),
+        radial-gradient(900px 480px at 0% 110%, var(--surface-3), transparent 60%),
+        var(--canvas);
     }
     .login {
       min-height: 100dvh;
@@ -157,9 +175,52 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       border: 1px solid var(--border);
       border-radius: 16px;
       box-shadow: var(--shadow-2);
-      padding: 28px 24px;
+      padding: 32px 28px;
       display: grid;
-      gap: 20px;
+      gap: 22px;
+      animation: rise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    @media (max-width: 480px) {
+      .login {
+        place-items: start center;
+        padding: 20px 12px;
+      }
+      .login__card {
+        padding: 24px 18px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .login__card {
+        animation: none;
+      }
+      .login__spinner {
+        animation-duration: 1.6s;
+      }
+    }
+    .login__lead {
+      margin: 0;
+      color: var(--text-2);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .login__submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .login__spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      border-inline-end-color: transparent;
+      animation: login-spin 0.8s linear infinite;
+    }
+    @keyframes login-spin {
+      to {
+        transform: rotate(360deg);
+      }
     }
     .login__brand {
       display: grid;
@@ -241,19 +302,65 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       display: grid;
       gap: 8px;
     }
+    .demo__hint {
+      margin: -4px 0 0;
+      color: var(--text-2);
+      font-size: 0.875rem;
+    }
     .demo__card {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      padding: 10px 12px;
+      padding: 12px 14px;
+      font: inherit;
+      color: inherit;
+      text-align: start;
+      cursor: pointer;
       background: var(--surface-2);
+      border: 1px solid transparent;
       border-radius: var(--r-control);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .demo__card:hover {
+      background: var(--surface-3);
+    }
+    .demo__card:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .demo__card.is-filled {
+      background: var(--brand-soft);
+      border-color: var(--brand-tint);
+    }
+    .demo__avatar {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--brand);
+    }
+    .demo__action {
+      margin-inline-start: auto;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand);
+    }
+    .demo__key {
+      color: var(--text-3);
     }
     .demo__details {
       display: grid;
       gap: 2px;
       min-width: 0;
+      flex: 1;
     }
     .demo__label {
       font-weight: 500;
@@ -265,8 +372,6 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       text-align: right;
     }
     .demo__note {
-      margin: 0;
-      color: var(--text-2);
       font-size: 0.875rem;
     }
   `,
@@ -276,6 +381,7 @@ export class LoginPage {
   protected readonly auth = inject(AuthStore);
   private readonly emailInput = viewChild.required<ElementRef<HTMLInputElement>>('emailInput');
   private readonly passwordInput = viewChild.required<ElementRef<HTMLInputElement>>('passwordInput');
+  private readonly submitButton = viewChild.required<ElementRef<HTMLButtonElement>>('submitButton');
 
   protected readonly email = signal('');
   protected readonly password = signal('');
@@ -300,6 +406,8 @@ export class LoginPage {
     this.emailError.set(null);
     this.passwordError.set(null);
     this.error.set(null);
+    // Ready to sign in: Enter (or a tap) on the focused button.
+    this.submitButton().nativeElement.focus();
   }
 
   protected submit(): void {

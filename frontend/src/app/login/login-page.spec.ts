@@ -56,7 +56,7 @@ describe('LoginPage', () => {
   });
 
   it('"fill" only fills the form; signing in still goes through the server', async () => {
-    el().querySelectorAll<HTMLButtonElement>('.demo__card button')[1].click();
+    el().querySelectorAll<HTMLButtonElement>('button.demo__card')[1].click();
     fixture.detectChanges();
     await fixture.whenStable();
     expect(input('email').value).toBe('demo2@forma.example');
