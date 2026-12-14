@@ -108,6 +108,24 @@ identical before and after. All 67 Phase 5 conversations were kept.
    dump: `pg_restore --clean --if-exists --no-owner -d shopping /backup/shopping.dump` from the backup image, through
    the Cloud SQL proxy as `shopping_owner`. This discards everything written after the backup.
 
+### Stabilization release (2026-12-14, `fix/elad-final-stabilization`)
+
+| | Before | After |
+| --- | --- | --- |
+| Commit | `894054d` (tag `rollback/pre-stabilization-894054d`) | image `2c1466d`; docs-only commits after it |
+| API revision | `shopping-api-00012-lob` (digest `af1ee4a…`) | `shopping-api-00014-dof` (digest `ec45f57…`) |
+| AI revision | `shopping-ai-00011-rbt` | `shopping-ai-00012-27m` (image `shopping-ai:2c1466d5abc9`) |
+| DB schema | unchanged | unchanged (no migration, no data written except new test conversations) |
+
+Fixes: findings 01 (a shown SKU no longer stands for the whole product in `get_products`) and 05 (an explicit sign-in
+opens the store clean) — see [FINDINGS_STATUS.md](FINDINGS_STATUS.md). The AI service has no candidate step and went
+live with the deploy; its change is backward compatible with the previous API. The candidate URL is blocked by the
+office network filter, so the candidate was checked only by the in-build smoke step. The variant fix was then checked
+live after promotion (the AI calls tools on the main URL). `verify.ps1` on `2c1466d`: **PASS**.
+
+Rollback: `./promote.ps1 -Revision shopping-api-00012-lob`, and
+`gcloud run services update-traffic shopping-ai --to-revisions=shopping-ai-00011-rbt=100 --region=me-west1 --async`.
+
 Windows PowerShell 5.1: when running `deploy.ps1` / `verify.ps1`, never set `$OutputEncoding` to
 `[Text.Encoding]::UTF8` (it writes a BOM in front of the access token piped to `docker login`, which then fails with
 "docker login failed"). Use `New-Object System.Text.UTF8Encoding $false`, or leave it unset.

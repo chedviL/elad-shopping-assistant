@@ -301,9 +301,36 @@ public sealed class SearchToolsApiTests(PostgresFixture postgres) : IAsyncLifeti
         Assert.Equal(("available", "requested"), ((string)asked["availability"]!, (string)asked["variantScope"]!));
         Assert.Contains(asked["variants"]!.AsArray(), v => (string)v!["sku"]! == other.Sku);
 
-        // Without a constraint the reference still means the shown SKU itself.
+        // Without a constraint the availability is the shown SKU's, and the shown SKU is listed first; the other SKUs of
+        // the product follow (scope shown_and_others), so "in what other colors?" is not answered from one SKU.
         var itself = (await Get([pinned]))["items"]![0]!;
-        Assert.Equal(shown.Sku, (string)itself["variants"]!.AsArray().Single()!["sku"]!);
+        var listed = itself["variants"]!.AsArray().Select(v => (string)v!["sku"]!).ToList();
+        Assert.Equal("shown_and_others", (string)itself["variantScope"]!);
+        Assert.Equal(shown.Sku, listed[0]);
+        Assert.Equal(product.Variants.Where(v => v.Active).Select(v => v.Sku).Order(), listed.Order());
+        Assert.Equal(product.Variants.Count(v => v.Active), (int)itself["variantCount"]!);
+        Assert.False((bool)itself["variantsTruncated"]!);
+    }
+
+    [Fact]
+    public async Task A_shown_sku_reference_reports_that_skus_availability_and_lists_every_color_and_size()
+    {
+        // Finding 01 (deployed): "יש את הזול בעוד צבעים?" after one SKU was shown was answered "only in black", because only
+        // the shown SKU came back. A product with several colors AND several sizes, a sold-out SKU shown: the item's
+        // availability is that SKU's (out_of_stock), and the list is every active SKU with its own price and stock.
+        var product = _oracle.Products.First(p => _oracle.IsPublic(p)
+            && p.Variants.Any(v => v is { Active: true, Stock: 0 })
+            && p.Variants.Where(v => v.Active).Select(v => v.Color).Distinct().Count() >= 2
+            && p.Variants.Where(v => v.Active).Select(v => v.Size).Distinct().Count() >= 2);
+        var soldOut = product.Variants.First(v => v is { Active: true, Stock: 0 });
+        var item = (await Get([Ref(await ProductId(product.Slug), await VariantId(soldOut.Sku))]))["items"]![0]!;
+
+        Assert.Equal(("out_of_stock", "shown_and_others"), ((string)item["availability"]!, (string)item["variantScope"]!));
+        var variants = item["variants"]!.AsArray();
+        Assert.Equal(soldOut.Sku, (string)variants[0]!["sku"]!);
+        Assert.Equal(product.Variants.Count(v => v.Active), variants.Count);
+        Assert.All(variants, v => Assert.Equal(Variant(product, (string)v!["sku"]!).Stock, (int)v!["stockQuantity"]!));
+        Assert.DoesNotContain(variants, v => !(bool)v!["isActive"]!);
     }
 
     [Fact]

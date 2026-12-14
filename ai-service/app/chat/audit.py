@@ -10,7 +10,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-AUDIT_PROMPT_VERSION = "g8-a2"  # g8-a1 + shown products are the cards, no promises; g8-a1 = g6-a1 + the store's color families as data; g5-a5 + scope of "only/none" statements, no-match alternatives
+AUDIT_PROMPT_VERSION = "g8-a3"  # g8-a2 + get_products "only/none" read against allVariantsListed; g8-a2 = g8-a1 + shown products are the cards, no promises; g8-a1 = g6-a1 + the store's color families as data; g5-a5 + scope of "only/none" statements, no-match alternatives
 
 IssueType = Literal[
     "unsupported",
@@ -75,7 +75,9 @@ problem:
 - incomplete_scope: "הכי זול/הכי קל/היחיד/כל" or a count stated beyond what the data covers (products lists only the
   first few of coverage.eligibleProducts unless allEligibleShown is true; the store's whole catalog is never covered).
   This includes availability statements such as "זמינה רק במידה 40" or "אין בצבע אחר": they hold only within the
-  search's conditions and the SKUs listed, and are a finding unless the text says so.
+  search's conditions and the SKUs listed, and are a finding unless the text says so. For a get_products item they
+  hold about the whole product only when allVariantsListed is true (every color and size listed); otherwise only
+  within the asked color/size, and the SKU shown (shownVariant) is never the whole product.
 - unverified_as_met: a requirement listed in notVerified / matchClass text_pending / status insufficient_evidence is
   presented as met.
 - need_mismatch_hidden: the products are presented as fitting the customer's stated need when their data does not

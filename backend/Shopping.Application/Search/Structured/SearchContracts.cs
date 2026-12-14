@@ -347,11 +347,15 @@ public static class Availabilities
 }
 
 /// <summary>What the variants of a get_products item are: the SKUs that answer the question, or, when no SKU matches the
-/// asked combination (not_carried), the product's other active SKUs, so the answer can say what it does come in.</summary>
+/// asked combination (not_carried), the product's other active SKUs, so the answer can say what it does come in.
+/// <c>shown_and_others</c>: a reference to the SKU that was shown, with no color/size asked. Availability is that SKU's;
+/// the variants are every active SKU of the product, the shown one first, so "in what other colors?" is answered from the
+/// whole product and never from the one SKU on the card.</summary>
 public static class VariantScopes
 {
     public const string Requested = "requested";
     public const string OtherOptions = "other_options";
+    public const string ShownAndOthers = "shown_and_others";
 }
 
 public sealed record ProductItem(

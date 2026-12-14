@@ -188,6 +188,30 @@ describe('auth (browser side)', () => {
     expect(localStorage.getItem('forma.conversationId:demo1@forma.example')).toBeNull(); // nothing of demo1 stays
   });
 
+  it('a fresh sign-in opens the store clean: the saved conversation is not reopened (shared demo accounts)', async () => {
+    localStorage.setItem('forma.conversationId:demo1@forma.example', CONVERSATION_ID);
+    await init(SIGNED_OUT);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/login');
+
+    auth.login('demo1@forma.example', 'FormaDemo1!').subscribe();
+    http.expectOne('/api/auth/login').flush(SIGNED_IN('demo1@forma.example'));
+    await harness.fixture.whenStable();
+    const conversation = TestBed.inject(ConversationStore);
+    expect(TestBed.inject(Router).url).toBe('/');
+    expect(conversation.conversationId()).toBeNull();
+    expect(localStorage.getItem('forma.conversationId:demo1@forma.example')).toBeNull(); // a reload after it stays clean
+    conversation.restore();
+    http.expectNone(`/api/conversations/${CONVERSATION_ID}`); // the conversation itself stays on the server (history)
+  });
+
+  it('a reload of a running session keeps its conversation', async () => {
+    localStorage.setItem('forma.conversationId:demo1@forma.example', CONVERSATION_ID);
+    await init(SIGNED_IN('demo1@forma.example'));
+    expect(TestBed.inject(ConversationStore).conversationId()).toBe(CONVERSATION_ID);
+    expect(localStorage.getItem('forma.conversationId:demo1@forma.example')).toBe(CONVERSATION_ID);
+  });
+
   it('safeNext accepts only in-app paths', () => {
     expect(safeNext('/c/shoes')).toBe('/c/shoes');
     expect(safeNext('//evil.example')).toBe('/');

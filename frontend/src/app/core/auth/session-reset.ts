@@ -6,7 +6,8 @@ import { InjectionToken } from '@angular/core';
  * previous user survives into the next one.
  */
 export interface SessionScoped {
-  resetForUser(email: string | null): void;
+  /** freshSignIn: the user has just signed in on the sign-in screen (not a reload of a running session). */
+  resetForUser(email: string | null, freshSignIn?: boolean): void;
 }
 
 export const SESSION_SCOPED = new InjectionToken<SessionScoped[]>('SESSION_SCOPED');
