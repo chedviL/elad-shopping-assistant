@@ -35,14 +35,7 @@ export type IconName =
   | 'briefcase'
   | 'snowflake'
   | 'target'
-  | 'shirt'
-  | 'eye'
-  | 'eye-off'
-  | 'user'
-  | 'log-out'
-  | 'trash'
-  | 'lock'
-  | 'mail';
+  | 'shirt';
 
 @Component({
   selector: 'app-icon',
@@ -224,44 +217,6 @@ export type IconName =
         <svg:path
           d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"
         />
-      }
-      @case ('eye') {
-        <svg:path
-          d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
-        />
-        <svg:circle cx="12" cy="12" r="3" />
-      }
-      @case ('eye-off') {
-        <svg:path
-          d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"
-        />
-        <svg:path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
-        <svg:path
-          d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"
-        />
-        <svg:path d="m2 2 20 20" />
-      }
-      @case ('user') {
-        <svg:path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-        <svg:circle cx="12" cy="7" r="4" />
-      }
-      @case ('log-out') {
-        <svg:path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-        <svg:path d="m16 17 5-5-5-5" />
-        <svg:path d="M21 12H9" />
-      }
-      @case ('trash') {
-        <svg:path d="M3 6h18" />
-        <svg:path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-        <svg:path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-      }
-      @case ('lock') {
-        <svg:rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-        <svg:path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      }
-      @case ('mail') {
-        <svg:rect width="20" height="16" x="2" y="4" rx="2" />
-        <svg:path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
       }
     }
   </svg>`,
