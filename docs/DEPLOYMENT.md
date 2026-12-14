@@ -77,3 +77,7 @@ cent in model calls.
 Every deploy is a new Cloud Run revision. To return to the previous one:
 `gcloud run services update-traffic shopping-api --to-revisions=<previous-revision>=100 --region=me-west1`
 (same for `shopping-ai`). The database is not changed by a deploy.
+
+Windows PowerShell 5.1: when running `deploy.ps1` / `verify.ps1`, never set `$OutputEncoding` to
+`[Text.Encoding]::UTF8` (it writes a BOM in front of the access token piped to `docker login`, which then fails with
+"docker login failed"). Use `New-Object System.Text.UTF8Encoding $false`, or leave it unset.
