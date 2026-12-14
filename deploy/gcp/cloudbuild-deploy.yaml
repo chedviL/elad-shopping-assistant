@@ -67,7 +67,7 @@ steps:
       # A candidate: no traffic until checked; promote with deploy/gcp/promote.ps1 (docs/DEPLOYMENT.md).
       - --no-traffic
       - --tag=candidate
-      - --set-env-vars=ASPNETCORE_ENVIRONMENT=Production,AiService__AuthMode=google,AiService__BaseUrl=${_AI_URL},AiService__Audience=${_AI_URL},InternalAuth__Mode=google,InternalAuth__Google__Audience=${_API_URL},InternalAuth__Google__AllowedServiceAccount=${_AI_SA},PublicApi__TrustForwardedHeaders=true,Images__Signer=gcs,DemoAccounts__Enabled=true
+      - --set-env-vars=ASPNETCORE_ENVIRONMENT=Production,AiService__AuthMode=google,AiService__BaseUrl=${_AI_URL},AiService__Audience=${_AI_URL},InternalAuth__Mode=google,InternalAuth__Google__Audience=${_API_URL},InternalAuth__Google__AllowedServiceAccount=${_AI_SA},PublicApi__TrustForwardedHeaders=true,Images__Signer=gcs,DemoAccounts__Enabled=true,PublicApi__RateLimits__RequestsPerMinutePerIp=300
       - --set-secrets=ConnectionStrings__Shopping=shopping-db-connection:latest,DataProtection__KeyCertificate=shopping-dp-key-certificate:latest
       - --quiet
   - id: smoke

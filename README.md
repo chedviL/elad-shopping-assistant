@@ -1,19 +1,92 @@
-# ELAD Shopping Assistant
+# FORMA — ELAD Shopping Assistant
 
-Hebrew shopping assistant — Angular + ASP.NET Core (.NET 10) + Python AI service (FastAPI, Gemini) + PostgreSQL 17 with pgvector.
-The architecture is defined in a private master document that is not part of this repository; section references (§) in
-code comments point to it. Decisions taken and verified results are recorded in [docs/PROGRESS.md](docs/PROGRESS.md).
+A Hebrew fashion store with a conversational shopping advisor. A shopper describes what they need in their own words
+("white sneakers, size 38, up to 300 ₪", "something warm for a winter hike") and gets real products from the store's
+catalog: the exact color and size (one SKU), its live price and stock, and a short explanation. The advisor never
+invents a product, price or stock figure. Every card comes from the database in the same turn, and every number in
+the text is checked against those cards before the answer is shown.
 
-> **Status: Phase 5 — storefront + shopping advisor, deployed for external testing.** Phases 3A (catalog R2.2) and 4
-> (search engine: structured + semantic search on PostgreSQL/pgvector, the LLM on the real search tools, the verified
-> natural answer, the public conversation API) are approved; the search engine is frozen. Phase 5 adds the Angular
-> store (RTL, desktop + mobile) synced with the advisor (the server decides the active recommendation list), signed
-> product images from a private bucket, and one container that serves the store and the API.
-> Live: see [docs/TESTING_GUIDE.md](docs/TESTING_GUIDE.md) (for testers) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-> (Cloud Run). Decisions and verified results: [docs/PROGRESS.md](docs/PROGRESS.md); open limitations:
-> [docs/FINDINGS_STATUS.md](docs/FINDINGS_STATUS.md).
-> The Phase 1 diagnostics page, `/api/skeleton/*` and `/internal/*/skeleton/*` routes and the `skeleton_items` table
-> are still temporary and are enabled only in Development.
+**Live site:** https://shopping-api-1026545748360.me-west1.run.app
+
+**Demo accounts (shared by all visitors; do not enter personal information):**
+
+| Email | Password |
+| --- | --- |
+| `demo1@forma.example` | `FormaDemo1!` |
+| `demo2@forma.example` | `FormaDemo2!` |
+
+The sign-in screen has a card for each account that fills the form in one click. There is no registration and no
+guest mode. The catalog, the advisor and the conversation history are available only after sign-in.
+
+## Architecture
+
+- **Angular 21** (`frontend/`): an RTL store (home, categories, product page with color and size), the advisor panel
+  (expand, collapse, mobile sheet), the sign-in screen and "My conversations". It talks only to .NET (`/api`).
+- **ASP.NET Core (.NET 10)** (`backend/`): owns the data, the business logic and all business tools (structured
+  search, product lookups), the public API, sign-in (ASP.NET Core Identity with server-side sessions), and the
+  conversation store. It serves the built store from the same container.
+- **Python FastAPI** (`ai-service/`): the AI flow only. The LLM (Claude Sonnet; Gemini as fallback) calls the .NET
+  tools over HTTP. A deterministic grounding and audit step then turns the answer into verified text and SKU cards.
+  This service never touches the database.
+- **PostgreSQL + pgvector**: the catalog (300 products, about 2,000 SKUs, R2.2), semantic search documents (Gemini
+  embeddings), users, sessions, conversations, and the Data Protection key ring.
+- **Google Cloud Run** (two services, `me-west1`), Cloud SQL, a private Cloud Storage bucket (product photos served
+  through short-lived signed URLs), Secret Manager and Cloud Build. Deploys run from the exact Git commit.
+
+## Key engineering decisions
+
+- **The server decides, the model phrases.** Hard constraints (category, color, size, budget, stock) are SQL filters
+  on one SKU. The model may only pick from tool results. Product cards are built from live data, never from model
+  text. A turn that cannot be verified falls back to a safe answer instead of guessing.
+- **The conversation state lives on the server.** The "active list" that gives "the second one" its meaning is stored
+  per conversation (`activeListMessageId`). Conversations belong to a user, are restored after reload, and are
+  isolated between accounts.
+- **Clear service boundaries.** Angular ↔ .NET ↔ Python. Provider quirks stay inside the provider adapter. Changing
+  the LLM never changes the embeddings.
+- **Security:** cookie sessions (`__Host-`, HttpOnly, Secure, SameSite=Strict) backed by a server-side session row,
+  so logout revokes a copied cookie. Anti-forgery tokens on every state change. Generic login errors, lockout and
+  rate limits. Owner checks on every conversation route (another user's conversation returns 404). The key ring is
+  encrypted with a certificate from Secret Manager. Diagnostics routes are refused outside Development.
+- **Safe deploys:** the API is first deployed as a no-traffic candidate (tag `candidate`) and checked, then promoted.
+  Migrations run as a separate step after a full database dump, never at startup.
+
+## AI and tools used
+
+- In the product: Claude Sonnet (Anthropic API) for the conversation and tool calls, Gemini for embeddings (and as
+  a fallback LLM).
+- In development: Claude Code was used as a pair programmer for implementation, tests, reviews and deployment
+  scripts. Decisions, scope and acceptance stayed with the owner. Docs: [docs/PROGRESS.md](docs/PROGRESS.md).
+
+## Tests actually run for this release (2026-12-14)
+
+- Angular: production build, plus 89/89 unit tests (14 files).
+- .NET: 271/271 unit tests; integration tests on real PostgreSQL+pgvector (Testcontainers) for sign-in, the
+  migration, the contracts, conversations, the storefront and deployment safety: 104/104, then 66/66 after the
+  forwarded-proto fix. The full suite (459 + R2.2 search 157) and Python (289) ran on the source branches before
+  this integration. Search-engine code was not changed in this release.
+- Live, against the deployed candidate and then the public URL (from inside Google Cloud):
+  - security: 24/24 (anonymous access refused, both sign-ins, catalog and signed images, CSRF, cross-user
+    read/post/delete refused, delete, refresh, logout revokes the old cookie);
+  - the whole catalog: 291 products, 51 category counts, 725/725 signed images, bucket private;
+  - 12 real advisor turns. Every product card was checked against the live product page (same SKU, color, size,
+    price, in stock). The turns covered hard filters, need-based search, color and size with budget, no matches, a
+    new request after no matches, a budget change, follow-up colors, the cheapest of the shown products, a
+    comparison, a refused request to invent a price or stock figure, and a fresh conversation with no leaked context;
+  - a browser pass (Chromium, desktop and mobile): sign-in, store, category, product, advisor, cancel, reload,
+    history, logout, and switching users with nothing of the previous user left on screen.
+
+## Known limitations
+
+- No verified alternatives or controlled relaxation: when nothing matches, the advisor says so and asks. It does not
+  offer a near miss on its own (for example, a unisex raincoat for "women's coats up to 400 ₪").
+- Color matching follows the catalog's color names. "Blue" can return light blue and navy shirts.
+- Some turns return a safe fallback instead of a full answer, by design. Comparisons are basic.
+- The demo accounts are shared, so their history is visible to every visitor who uses them.
+- Limits are per IP and per instance (abuse and cost guard, not a global quota).
+- Cloud SQL is a free-trial instance with no managed backups. Backups are logical dumps kept as private images
+  (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+- More detail: [docs/FINDINGS_STATUS.md](docs/FINDINGS_STATUS.md), [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md),
+  [docs/UX_PRODUCT_POLISH.md](docs/UX_PRODUCT_POLISH.md).
 
 ## Architecture in one picture
 

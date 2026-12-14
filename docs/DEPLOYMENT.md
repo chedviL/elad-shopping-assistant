@@ -74,9 +74,39 @@ cent in model calls.
 
 ## Rollback
 
-Every deploy is a new Cloud Run revision. To return to the previous one:
-`gcloud run services update-traffic shopping-api --to-revisions=<previous-revision>=100 --region=me-west1`
-(same for `shopping-ai`). The database is not changed by a deploy.
+Every deploy is a new Cloud Run revision. `deploy.ps1` creates the API revision **without traffic** (tag
+`candidate`, URL `https://candidate---shopping-api-1026545748360.me-west1.run.app`) and smoke-checks it there. After
+the checks pass, `./promote.ps1` moves 100% to it. To roll back: `./promote.ps1 -Revision <previous-revision>`
+(or `gcloud run services update-traffic shopping-api --to-revisions=<previous-revision>=100 --region=me-west1 --async`;
+on the filtered office network add `--async`, because the wait call is blocked).
+
+### Release `release/elad-final` (sign-in, 2026-12-14)
+
+| | Before | After |
+| --- | --- | --- |
+| Commit | `447688b` (tag `rollback/pre-elad-final-447688b`) | `release/elad-final` |
+| API revision | `shopping-api-00008-mjt` | `shopping-api-00012-lob` (image of `7c30e14`, per-IP limit 300) |
+| AI revision | `shopping-ai-00008-6p2` | `shopping-ai-00011-rbt` (same AI code) |
+| DB schema | 4 migrations | + `20261214040902_UserAccountsAndConversationHistory` |
+
+Steps that were run: `setup-auth.ps1` (secret `shopping-dp-key-certificate`, readable only by `shopping-api`), then
+`migrate-database.ps1`, then `deploy.ps1`, then live checks on the candidate, then `promote.ps1`.
+
+**Backup:** the free-trial Cloud SQL instance refuses managed backups, so `migrate-database.ps1` first takes a full
+`pg_dump -Fc` inside Cloud Build. It pushes the dump as the private image
+`shopping-containers/shopping-dbbackup:20261214-124428` (`/backup/shopping.dump`, `toc.txt`, `fingerprint.txt`), and
+only then applies the migration. The catalog fingerprint (row counts and md5 of products, variants and images) was
+identical before and after. All 67 Phase 5 conversations were kept.
+
+**Rollback, including the schema:**
+1. Traffic: `./promote.ps1 -Revision shopping-api-00008-mjt`. The old revision runs on the migrated schema. It was
+   checked live after the migration (health and catalog 200; its conversation writes were not exercised): the columns it uses are unchanged, the new `user_id`/`title` columns are
+   nullable, and its rows still satisfy `ck_conversations_one_owner`. The secret `shopping-owner-cookie-key` it reads
+   is kept (only unbound from new revisions).
+2. The schema does not need to be reverted for that. If it must be: run the EF `Down` of the migration (it drops only
+   the new tables and user-owned conversations), or, as a last resort and only on the owner's decision, restore the
+   dump: `pg_restore --clean --if-exists --no-owner -d shopping /backup/shopping.dump` from the backup image, through
+   the Cloud SQL proxy as `shopping_owner`. This discards everything written after the backup.
 
 Windows PowerShell 5.1: when running `deploy.ps1` / `verify.ps1`, never set `$OutputEncoding` to
 `[Text.Encoding]::UTF8` (it writes a BOM in front of the access token piped to `docker login`, which then fails with

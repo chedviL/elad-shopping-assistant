@@ -198,7 +198,11 @@ All personal responses carry `Cache-Control: no-store`.
   additions to `conversation.store.spec.ts`): guards, login, demo fill, validation, logout, 401, CSRF retry, user
   switch, history open, delete and delete-all, and stale answers.
 
-## 12. Deploying (not done; requires the owner's approval)
+## 12. Deploying (done 2026-12-14, see docs/DEPLOYMENT.md, release `release/elad-final`)
+
+Deployed with these steps, plus one fix found on the candidate: behind Cloud Run the app must trust
+`X-Forwarded-Proto` (TLS ends at Google's front end; the Secure anti-forgery cookie refuses plain HTTP).
+The original plan follows.
 
 The public Cloud Run service was **not** changed, and no migration was run on Cloud SQL. Before deploying this branch:
 

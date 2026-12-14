@@ -1,4 +1,5 @@
-"""Read-only check of the live deployment as an anonymous visitor (no Google identity, no cookies carried over).
+"""Read-only check of the live deployment: first as an anonymous visitor (closed routes, catalog refused), then signed
+in with the public demo account 1 (no Google identity, no cookies carried over).
 
 Run by deploy/gcp/verify.ps1 inside Cloud Build: python -I verify_live.py <api-url> <ai-url>. Standard library only.
 Covers: health, store shell + security headers, internal/AI routes closed, every category count, every product page,
@@ -87,7 +88,25 @@ print('internal tool with a forged token ->', status)
 if status != 401:
     fail('forged token accepted')
 
-# 2. Catalog: categories and every product.
+# 2. Sign-in: the catalog is closed to anonymous visitors, open to a signed-in demo account.
+got = fetch(API + '/api/catalog/categories')[0]
+print('/api/catalog/categories anonymous ->', got)
+if got != 401:
+    fail(f'catalog open anonymously: {got}')
+import http.cookiejar  # noqa: E402
+jar = http.cookiejar.CookieJar()
+urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar)))
+fetch(API + '/api/auth/me')
+xsrf = next((c.value for c in jar if c.name == 'XSRF-TOKEN'), '')
+req = urllib.request.Request(API + '/api/auth/login', method='POST', headers={'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf},
+                             data=json.dumps({'email': 'demo1@forma.example', 'password': 'FormaDemo1!'}).encode())
+try:
+    with urllib.request.urlopen(req, timeout=60) as r:
+        print('sign-in demo1 ->', r.status)
+except urllib.error.HTTPError as e:
+    fail(f'sign-in demo1 -> {e.code}')
+
+# 3. Catalog: categories and every product.
 cats, _ = api('/api/catalog/categories')
 if cats is None:
     sys.exit(1)

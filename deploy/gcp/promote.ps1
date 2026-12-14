@@ -13,5 +13,5 @@ if (-not $Revision) {
     $Revision = ($json.status.traffic | Where-Object { $_.tag -eq 'candidate' } | Select-Object -First 1).revisionName
 }
 if (-not $Revision) { throw 'No revision tagged candidate.' }
-Invoke-Gcloud run services update-traffic $Gcp.ApiService "--region=$($Gcp.Region)" "--to-revisions=$Revision=100" --quiet | Out-Null
+Invoke-Gcloud run services update-traffic $Gcp.ApiService "--region=$($Gcp.Region)" "--to-revisions=$Revision=100" --async --quiet | Out-Null
 Write-Host "100% of $($Gcp.ApiService) traffic -> $Revision"
