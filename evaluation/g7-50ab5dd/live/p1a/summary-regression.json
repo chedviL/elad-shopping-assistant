@@ -1,0 +1,11 @@
+{
+ "phase": "regression",
+ "mode": "public",
+ "turnsRun": 30,
+ "stop": null,
+ "phaseSpentUsd": 0.966529,
+ "ledgerSpentUsd": 0.966529,
+ "refused": 0,
+ "finishedAt": "2026-12-13T23:33:07+00:00",
+ "minutes": 4.28
+}

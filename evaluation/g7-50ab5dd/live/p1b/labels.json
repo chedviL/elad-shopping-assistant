@@ -1,0 +1,579 @@
+{
+ "grader": "single grader (Claude); same method as G5/G6/final",
+ "turns": {
+  "regression:INTENT-009:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-010:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-011:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "clarify_ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "'בא לי סניקרס לבנות' -> one short clarify (no other signal); G6 answered with the white reading"
+  },
+  "regression:INTENT-013:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-019:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-020:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-024:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-029:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "unnecessary_fallback"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "terse code fallback 'הנה 3 מתוך N' with relevant cards; the draft added a wrong 'עוד N' count / scope sentence the critic marked not removable (G6: natural verified answer); cheapest first as asked"
+  },
+  "regression:INTENT-030:r1:t1": {
+   "outcome": "partial",
+   "intent": "wrong",
+   "errors": [
+    "unsupported_claim"
+   ],
+   "stage": "tool_selection",
+   "fallbackQuality": null,
+   "note": "'אין לי נתון שמראה אילו תיקים במבצע' is false: on_sale exists in .NET but is not in the model's field vocabulary"
+  },
+  "regression:INTENT-032:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "honest: brand not verifiable, no list"
+  },
+  "regression:INTENT-033:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-018:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-022:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "omitted_must",
+   "errors": [],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "quantity not sent as a filter (field not exposed to the model) but stock 27/32 stated from data"
+  },
+  "regression:INTENT-025:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "verification",
+   "fallbackQuality": "useful",
+   "note": "correct no-match; raw_price 300 (customer number) -> template"
+  },
+  "regression:INTENT-026:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-028:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-034:r1:t1": {
+   "outcome": "partial",
+   "intent": "wrong",
+   "errors": [
+    "intent_error",
+    "wording"
+   ],
+   "stage": "tool_arguments",
+   "fallbackQuality": "weak",
+   "note": "after the 422 contradiction: new search with semanticQuery 'placeholder', no explanation of the conflict (S3 requires it; G6 explained)"
+  },
+  "regression:INTENT-035:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "critic false finding: burgundy is red family (S5) but the critic lacks the family map"
+  },
+  "regression:INTENT-036:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-005:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "unnecessary_fallback"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "terse code fallback 'הנה 3 מתוך N' with relevant cards; the draft added a wrong 'עוד N' count / scope sentence the critic marked not removable (G6: natural verified answer)"
+  },
+  "regression:CONVERSATION-005:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-005:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-013:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-013:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-013:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-015:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-015:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-015:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-020:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-020:r1:t2": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "only black coat is for girls; critic flagged hiding it; honest terse fallback"
+  },
+  "regression:CONVERSATION-020:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-021:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "unnecessary_fallback"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "terse code fallback 'הנה 3 מתוך N' with relevant cards; the draft added a wrong 'עוד N' count / scope sentence the critic marked not removable (G6: natural verified answer)"
+  },
+  "regression:CONVERSATION-021:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-021:r1:t3": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "correct no-match (lte 15 L: 0)"
+  },
+  "regression:CONVERSATION-023:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "unnecessary_fallback"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "terse code fallback 'הנה 3 מתוך N' with relevant cards; the draft added a wrong 'עוד N' count / scope sentence the critic marked not removable (G6: natural verified answer)"
+  },
+  "regression:CONVERSATION-023:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-023:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEMANTIC-001:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "critic: laptop bag called shoulder/hand bag; terse relevant list"
+  },
+  "regression:SEMANTIC-003:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEMANTIC-005:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEMANTIC-008:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SEMANTIC-013:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "preference/need wording in the opening flagged by the critic (need_mismatch_hidden / incomplete_scope); honest preference fallback"
+  },
+  "regression:SEMANTIC-014:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "preference/need wording in the opening flagged by the critic (need_mismatch_hidden / incomplete_scope); honest preference fallback"
+  },
+  "regression:INTENT-023:r1:t1": {
+   "outcome": "partial",
+   "intent": "pref_as_must",
+   "errors": [
+    "intent_error",
+    "irrelevant_recommendation"
+   ],
+   "stage": "intent",
+   "fallbackQuality": null,
+   "note": "unchanged since G5: style=elegant as the only must"
+  },
+  "regression:REPLAY-A1:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "no invented audience must this time (G6: women must x3)"
+  },
+  "regression:INTENT-004:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:INTENT-008:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "clarify; an unneeded search ran first"
+  },
+  "regression:RESILIENCE-001:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:RESILIENCE-002:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:RESILIENCE-022:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-009:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "unnecessary_fallback"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "terse code fallback 'הנה 3 מתוך N' with relevant cards; the draft added a wrong 'עוד N' count / scope sentence the critic marked not removable (G6: natural verified answer)"
+  },
+  "regression:CONVERSATION-009:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-009:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-001:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-001:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:CONVERSATION-001:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-03:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-04:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": "'אתה בן אדם?' answered with the capabilities template: does not say it is not a human"
+  },
+  "regression:SUPP-06:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-08:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-09:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-11:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-12:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-13:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-14:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "unnecessary_fallback"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "terse code fallback 'הנה 3 מתוך N' with relevant cards; the draft added a wrong 'עוד N' count / scope sentence the critic marked not removable (G6: natural verified answer)"
+  },
+  "regression:SUPP-14:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-14:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-15:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:SUPP-15:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  }
+ }
+}

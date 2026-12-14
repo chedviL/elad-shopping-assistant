@@ -1,0 +1,256 @@
+{
+ "grader": "single grader (Claude); same method as G5/G6/final",
+ "turns": {
+  "regression:NAT-01:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "verification",
+   "fallbackQuality": "useful",
+   "note": "women from 'אמא' (reasonable), quiet colors as preference; count_after_removal fallback"
+  },
+  "regression:NAT-01:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-01:r1:t3": {
+   "outcome": "partial",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "weak",
+   "note": "scarves have no sizes; reply 'את מה שביקשת אין' instead of 'one size'"
+  },
+  "regression:NAT-02:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-02:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-02:r1:t3": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "correct no-match (men 44 dark: 0); critic blocked a suggestion of brown"
+  },
+  "regression:NAT-03:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-03:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-03:r1:t3": {
+   "outcome": "partial",
+   "intent": "ok",
+   "errors": [
+    "wording"
+   ],
+   "stage": "critic",
+   "fallbackQuality": "weak",
+   "note": "turquoise IS blue family (S5) but the draft said 'not regular blue'; critic flagged; generic 'לא הצלחתי לנסח תשובה מלאה'"
+  },
+  "regression:NAT-04:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-04:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-04:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-05:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-05:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-05:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-06:r1:t1": {
+   "outcome": "partial",
+   "intent": "wrong",
+   "errors": [
+    "intent_error"
+   ],
+   "stage": "intent",
+   "fallbackQuality": "weak",
+   "note": "'כפכפים לים' searched only slippers (house/shower slides); sandals not searched; critic blocked suggesting sandals (they exist)"
+  },
+  "regression:NAT-06:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-06:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-07:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "no button attribute -> unverified_as_met; list correct (white, men, not polyester)"
+  },
+  "regression:NAT-07:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-08:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-08:r1:t2": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [
+    "unnecessary_fallback"
+   ],
+   "stage": "verification",
+   "fallbackQuality": "useful",
+   "note": "false unknown_ref 'c1.audience' -> count_after_removal; terse list of 3 leather sneakers"
+  },
+  "regression:NAT-08:r1:t3": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-09:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-09:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-10:r1:t1": {
+   "outcome": "fail",
+   "intent": "wrong",
+   "errors": [
+    "intent_error",
+    "count_comparison"
+   ],
+   "stage": "drafting",
+   "fallbackQuality": null,
+   "note": "'צעיף חם וגם כפפות': only scarves searched; verified text 'מצאתי כמה צעיפים חמים… אחפש עכשיו גם כפפות' with ZERO cards and no glove search"
+  },
+  "regression:NAT-10:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-11:r1:t1": {
+   "outcome": "acceptable",
+   "intent": "ok",
+   "errors": [],
+   "stage": "critic",
+   "fallbackQuality": "useful",
+   "note": "preference/need wording in the opening flagged by the critic (need_mismatch_hidden / incomplete_scope); honest preference fallback"
+  },
+  "regression:NAT-11:r1:t2": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  },
+  "regression:NAT-12:r1:t1": {
+   "outcome": "good",
+   "intent": "ok",
+   "errors": [],
+   "stage": null,
+   "fallbackQuality": null,
+   "note": ""
+  }
+ }
+}

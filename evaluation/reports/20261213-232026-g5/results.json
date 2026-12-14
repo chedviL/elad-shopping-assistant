@@ -1,0 +1,7847 @@
+{
+ "schema": "elad-eval-report/1",
+ "runId": "20261213-232026-g5",
+ "suite": "g5",
+ "depth": "full",
+ "selection": {
+  "ids": null,
+  "stages": [
+   "G0",
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ],
+  "layers": [
+   "conversation",
+   "grounding",
+   "semantic-hybrid"
+  ],
+  "priorities": null
+ },
+ "startedAt": "2026-12-13T23:20:26+00:00",
+ "finishedAt": "2026-12-13T23:21:27+00:00",
+ "system": {
+  "gitCommit": "772a4844b2248f8f142c4004d7fc761fcd3fffbe",
+  "branch": "evaluation-suite",
+  "productionCodeBase": "cff685e48d6cc6ff58a364306c5e0969c6677029",
+  "productionCodeChanges": [
+   "ai-service/app/api/routes.py",
+   "ai-service/app/chat/audit.py",
+   "ai-service/app/chat/draft.py",
+   "ai-service/app/chat/facts.py",
+   "ai-service/app/chat/grounding.py",
+   "ai-service/app/chat/orchestrator.py",
+   "ai-service/app/chat/projection.py",
+   "ai-service/app/chat/prompt.py",
+   "ai-service/app/chat/schemas.py",
+   "ai-service/app/clients/dotnet_client.py",
+   "ai-service/app/core/config.py",
+   "ai-service/app/core/google_identity.py",
+   "ai-service/app/core/security.py",
+   "ai-service/app/main.py",
+   "ai-service/app/providers/anthropic_provider.py",
+   "ai-service/app/providers/base.py",
+   "ai-service/app/providers/fake.py",
+   "ai-service/app/providers/gemini.py",
+   "backend/Shopping.Api/Authentication/InternalServiceAuthentication.cs",
+   "backend/Shopping.Api/Controllers/CatalogController.cs",
+   "backend/Shopping.Api/Controllers/ConversationsController.cs",
+   "backend/Shopping.Api/Middleware/ApiExceptionHandler.cs",
+   "backend/Shopping.Api/Program.cs",
+   "backend/Shopping.Api/PublicApi/OwnerCookie.cs",
+   "backend/Shopping.Api/PublicApi/PublicApiOptions.cs",
+   "backend/Shopping.Api/PublicApi/PublicRateLimiting.cs",
+   "backend/Shopping.Api/Shopping.Api.csproj",
+   "backend/Shopping.Api/StartupGuards.cs",
+   "backend/Shopping.Api/StorefrontHosting.cs",
+   "backend/Shopping.Api/appsettings.Development.json",
+   "backend/Shopping.Api/appsettings.json",
+   "backend/Shopping.Api/packages.lock.json",
+   "backend/Shopping.Application/Abstractions/IAiServiceClient.cs",
+   "backend/Shopping.Application/Catalog/Storefront/IStorefrontQueries.cs",
+   "backend/Shopping.Application/Catalog/Storefront/StorefrontContracts.cs",
+   "backend/Shopping.Application/Catalog/Storefront/StorefrontService.cs",
+   "backend/Shopping.Application/Common/Exceptions.cs",
+   "backend/Shopping.Application/Conversations/AiChatContracts.cs",
+   "backend/Shopping.Application/Conversations/ConversationContracts.cs",
+   "backend/Shopping.Application/Conversations/ConversationService.cs",
+   "backend/Shopping.Application/Conversations/IConversationStore.cs",
+   "backend/Shopping.Application/Conversations/ProductImages.cs",
+   "backend/Shopping.Application/Search/Structured/Eligibility.cs",
+   "backend/Shopping.Application/Search/Structured/GetProductsService.cs",
+   "backend/Shopping.Application/Search/Structured/IntentDelta.cs",
+   "backend/Shopping.Application/Search/Structured/IntentNormalizer.cs",
+   "backend/Shopping.Application/Search/Structured/SearchContracts.cs",
+   "backend/Shopping.Application/Search/Structured/SearchFields.cs",
+   "backend/Shopping.Application/Search/Structured/StructuredSearchService.cs",
+   "backend/Shopping.Domain/Conversations/Conversation.cs",
+   "backend/Shopping.Domain/Conversations/ConversationMessage.cs",
+   "backend/Shopping.Infrastructure/AiService/AiServiceClient.cs",
+   "backend/Shopping.Infrastructure/AiService/GoogleIdTokenHandler.cs",
+   "backend/Shopping.Infrastructure/DependencyInjection.cs",
+   "backend/Shopping.Infrastructure/Images/GcsImageUrlSigner.cs",
+   "backend/Shopping.Infrastructure/Images/GcsV4Signing.cs",
+   "backend/Shopping.Infrastructure/Images/GoogleAccessTokenSource.cs",
+   "backend/Shopping.Infrastructure/Images/ImageSigningOptions.cs",
+   "backend/Shopping.Infrastructure/Persistence/Configurations/ConversationConfigurations.cs",
+   "backend/Shopping.Infrastructure/Persistence/ConversationStore.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/20261211092433_PublicConversations.Designer.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/20261211092433_PublicConversations.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/ShoppingDbContextModelSnapshot.cs",
+   "backend/Shopping.Infrastructure/Persistence/ProductImageLookup.cs",
+   "backend/Shopping.Infrastructure/Persistence/ShoppingDbContext.cs",
+   "backend/Shopping.Infrastructure/Persistence/StorefrontQueries.cs",
+   "backend/Shopping.Infrastructure/Persistence/StructuredSearchQueries.cs"
+  ]
+ },
+ "package": {
+  "version": "elad-dev@sha256:080353da40d65f8b",
+  "sourceSha256": "080353da40d65f8ba4c1d99b19eb4f94de636f85558dd8788e31be7774eede3a",
+  "cases": 613
+ },
+ "catalog": {
+  "release": "R2.2",
+  "productsSha256": "13a4fedb11babcf1db76cbf364232a3f0196fa97b625f77a64b40a2822a4279e",
+  "packageCatalogSha256": "ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672"
+ },
+ "provider": {
+  "llm": "none",
+  "model": null,
+  "note": "deterministic run: no LLM and no embedding calls"
+ },
+ "integrity": [
+  {
+   "name": "package files match package-manifest.json",
+   "status": "PASS",
+   "detail": "20 files, source sha256 080353da40d65f8ba4c1d99b19eb4f94de636f85558dd8788e31be7774eede3a"
+  },
+  {
+   "name": "case, schema, id and truth-set counts",
+   "status": "PASS",
+   "detail": "613 cases {'attribute': 344, 'conversation': 26, 'grounding': 30, 'intent-tool': 46, 'performance': 12, 'resilience-security': 25, 'semantic-hybrid': 17, 'smoke': 34, 'structured-search': 62, 'ui-acceptance': 17}; 401 truth sets (38 empty); 300 products / 2068 SKUs exist"
+  },
+  {
+   "name": "reference oracle is standalone (stdlib only, no application imports, no eval/exec)",
+   "status": "PASS",
+   "detail": "imports=['decimal', 'hashlib', 'json', 'pathlib', 'sys'] risky_calls=[]"
+  },
+  {
+   "name": "package verify.py",
+   "status": "PASS",
+   "detail": "PASS 613 cases 401 snapshot checks (exit 0)"
+  },
+  {
+   "name": "package reference-oracle.py",
+   "status": "PASS",
+   "detail": "Verified 401 sets; 1716 eligible rows (exit 0)"
+  },
+  {
+   "name": "R2.2 products file matches its MANIFEST",
+   "status": "PASS",
+   "detail": "catalog-products-r2.2.json sha256 13a4fedb11babcf1db76cbf364232a3f0196fa97b625f77a64b40a2822a4279e"
+  },
+  {
+   "name": "package catalog.json == R2.2 byte-for-byte (after LF->CRLF)",
+   "status": "PASS",
+   "detail": "package sha256 ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672 / R2.2-as-CRLF sha256 ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672 / registry.json declares ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672"
+  },
+  {
+   "name": "package catalog.json == R2.2 as parsed JSON",
+   "status": "PASS",
+   "detail": "content equality of the parsed documents"
+  },
+  {
+   "name": "package registry.json == real Registry contract 2.1 (tree, colour families, attribute types)",
+   "status": "PASS",
+   "detail": "53 categories, 40 colours, 39 attribute types; inactive in the real Registry: ['archive']"
+  },
+  {
+   "name": "independent cross-check of all truth sets (real R2.2 file + real Registry, separate code)",
+   "status": "PASS",
+   "detail": "1716 eligible SKU rows; differing sets: none"
+  }
+ ],
+ "execution": {
+  "startedAt": "2026-12-13T23:21:07.0856594+00:00",
+  "finishedAt": "2026-12-13T23:21:24.8588223+00:00",
+  "calls": 124,
+  "catalog": "R2.2 via CatalogImportService into a Testcontainers database (pgvector/pgvector:1.0.0-pg17)",
+  "transport": "in-process ASP.NET Core TestServer over HTTP pipeline (WebApplicationFactory)",
+  "executed": true,
+  "exitCode": 0
+ },
+ "summary": {
+  "total": 73,
+  "byStatus": {
+   "PASS": 38,
+   "FAIL": 4,
+   "ERROR": 0,
+   "SKIPPED": 31,
+   "NOT_IMPLEMENTED": 0
+  },
+  "byLayer": {
+   "conversation": {
+    "FAIL": 4,
+    "PASS": 20,
+    "SKIPPED": 2
+   },
+   "grounding": {
+    "SKIPPED": 21,
+    "PASS": 9
+   },
+   "semantic-hybrid": {
+    "SKIPPED": 8,
+    "PASS": 9
+   }
+  },
+  "byStage": {
+   "G3": {
+    "SKIPPED": 8,
+    "PASS": 9
+   },
+   "G5": {
+    "FAIL": 4,
+    "PASS": 29,
+    "SKIPPED": 23
+   }
+  },
+  "bySeverity": {
+   "critical": {
+    "FAIL": 4,
+    "PASS": 29,
+    "SKIPPED": 23
+   },
+   "major": {
+    "SKIPPED": 8,
+    "PASS": 9
+   }
+  },
+  "byPriority": {
+   "P0": {
+    "FAIL": 4,
+    "PASS": 29,
+    "SKIPPED": 23
+   },
+   "P1": {
+    "SKIPPED": 8,
+    "PASS": 9
+   }
+  },
+  "failuresByClassification": {
+   "UNTRIAGED": 4
+  },
+  "criticalFailures": [
+   "CONVERSATION-001",
+   "CONVERSATION-005",
+   "CONVERSATION-006",
+   "CONVERSATION-020"
+  ]
+ },
+ "releaseDecision": {
+  "verdict": "BLOCKED",
+  "blockingClasses": [
+   "UNTRIAGED"
+  ],
+  "note": "Only executed cases are evidence. SKIPPED / NOT_IMPLEMENTED layers give no release evidence."
+ },
+ "metrics": {
+  "exactSetMatch": {
+   "numerator": 0,
+   "denominator": 0,
+   "value": null
+  },
+  "exactCounts": {
+   "numerator": 0,
+   "denominator": 0,
+   "value": null
+  },
+  "setCasesAcceptedByContract": {
+   "numerator": 0,
+   "denominator": 0,
+   "value": null
+  },
+  "invalidInputRejected": {
+   "numerator": 0,
+   "denominator": 0,
+   "value": null
+  },
+  "hardConstraintViolations": 0,
+  "commercialFactErrors": 0,
+  "productsPrecision(micro)": {
+   "numerator": 0,
+   "denominator": 0,
+   "value": null
+  },
+  "productsRecall(micro)": {
+   "numerator": 0,
+   "denominator": 0,
+   "value": null
+  },
+  "skusPrecision(micro)": {
+   "numerator": 0,
+   "denominator": 0,
+   "value": null
+  },
+  "skusRecall(micro)": {
+   "numerator": 0,
+   "denominator": 0,
+   "value": null
+  }
+ },
+ "latency": {
+  "scope": "server-side in-process HTTP pipeline + PostgreSQL (TestServer); not end-to-end, no network, no LLM",
+  "baseRequests": {
+   "n": 9,
+   "p50": 28.2,
+   "p95": 71.3,
+   "max": 71.3
+  },
+  "partitionRequests": {
+   "n": 478,
+   "p50": 22.6,
+   "p95": 32.6
+  }
+ },
+ "usage": {
+  "toolHttpCalls": 602,
+  "llmCalls": 0,
+  "tokens": 0,
+  "cost": "0 (no paid calls)"
+ },
+ "knownLimitations": [
+  "Suite 'deterministic' executes G1/G2 only. Suite 'g5' adds, without any LLM or embedding call: conversation refine mechanics (ideal tool calls translated from the package's expected state), finalize under data change (catalog mutation + restore + control), the hard-filter pool of semantic cases, and contract/security probes. G0 intent, semantic ranking, LLM tool choice and natural-answer quality need a live (paid) run and are reported as SKIPPED; G6 is NOT_IMPLEMENTED.",
+  "The system is driven at the tool contract (POST /internal/tools/*) with the package query fed directly; natural-language messages (end-to-end) are not used in this run.",
+  "Conversation turns written as unresolved package templates are SKIPPED, and a conversation with any skipped turn is SKIPPED as a whole (never PASS).",
+  "Latency is measured in-process (TestServer + PostgreSQL in a container) on a developer machine: not production latency.",
+  "Complete sets beyond the tool limits (24 products, 6 SKUs per product) are reconstructed with catalog-derived partition requests; partitions are verified to add up to the system's own pre-limit counts.",
+  "The package truth sets were computed by the external oracle and re-derived by an independent cross-check; the semantic relevance labels (G3) are first-pass judgments, not double-blind reviewed.",
+  "Ambiguous natural-language intents (e.g. 'white sneakers' vs 'white women's sneakers') are a G0/G4 concern and are not decided by this run; G2 cases state their constraints explicitly."
+ ],
+ "cases": [
+  {
+   "id": "CONVERSATION-001",
+   "title": "תיקים ← בעצם כחול",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "FAIL",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקים",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 356.9,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "רק בשחור",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "10 vs 10"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 37.8,
+     "counts": {
+      "eligibleProducts": 10,
+      "shown": 10
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "בעצם כחול",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": false,
+       "detail": "missing [] extra ['aravah-outdoor-rail-duffel', 'atelier-shir-arched-handle-bag', 'keshet-kids-school-arch-backpack', 'tavor-works-commuter-brief-slip-pocket', 'tavor-works-convertible-shoulder-tote', 'tavor-works-gusset-tote']"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": false,
+       "detail": "missing 0 extra 10"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": false,
+       "detail": "10 vs 0"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": false,
+       "detail": "success vs no_matches"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 26.1,
+     "counts": {
+      "eligibleProducts": 10,
+      "shown": 10
+     },
+     "status": "FAIL"
+    }
+   ],
+   "autoClassification": "UNTRIAGED",
+   "kind": "refine-chain (ideal tool calls)",
+   "classification": "UNTRIAGED",
+   "classificationSource": "automatic rule"
+  },
+  {
+   "id": "CONVERSATION-002",
+   "title": "סניקרס ← סליחה 39",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "סניקרס",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "27 vs 27"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "27 vs 27"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 47.8,
+     "counts": {
+      "eligibleProducts": 27,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "מידה 38",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "18 vs 18"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.7,
+     "counts": {
+      "eligibleProducts": 18,
+      "shown": 18
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "סליחה 39",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "15 vs 15"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 28.0,
+     "counts": {
+      "eligibleProducts": 15,
+      "shown": 15
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-003",
+   "title": "תיק גב ← אפשר עד 400",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיק גב",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 23.2,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "עד 300",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "5 vs 5"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 25.0,
+     "counts": {
+      "eligibleProducts": 5,
+      "shown": 5
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "אפשר עד 400",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 23.0,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-004",
+   "title": "מעילי גשם ← הכובע לא משנה",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "מעילי גשם",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 25.4,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "רק עם כובע",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 83.4,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "הכובע לא משנה",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 32.4,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-005",
+   "title": "נעלי ריצה ← הלבן חובה",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "FAIL",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "נעלי ריצה",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "7 vs 7"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 32.0,
+     "counts": {
+      "eligibleProducts": 7,
+      "shown": 7
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "רצוי לבנות",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [('color', 'eq', ('white',))] expected [('color', 'eq', ('white',))]"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "7 vs 7"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.7,
+     "counts": {
+      "eligibleProducts": 7,
+      "shown": 7
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "הלבן חובה",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": false,
+       "detail": "missing [] extra ['stride-lab-channel-runner-edge-binding', 'stride-lab-cradle-runner']"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": false,
+       "detail": "missing 0 extra 6"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": false,
+       "detail": "3 vs 1"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 24.2,
+     "counts": {
+      "eligibleProducts": 3,
+      "shown": 3
+     },
+     "status": "FAIL"
+    }
+   ],
+   "autoClassification": "UNTRIAGED",
+   "kind": "refine-chain (ideal tool calls)",
+   "classification": "UNTRIAGED",
+   "classificationSource": "automatic rule"
+  },
+  {
+   "id": "CONVERSATION-006",
+   "title": "תיק שחור ← משהו זול יותר מהראשון",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "FAIL",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיק שחור",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "10 vs 10"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 25.3,
+     "counts": {
+      "eligibleProducts": 10,
+      "shown": 10
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "עד 500",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "5 vs 5"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 23.5,
+     "counts": {
+      "eligibleProducts": 5,
+      "shown": 5
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "משהו זול יותר מהראשון",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "relative price is refused explicitly (never searched without the comparison)",
+       "ok": false,
+       "detail": "HTTP 422 reference_required"
+      }
+     ],
+     "status": "FAIL"
+    }
+   ],
+   "autoClassification": "UNTRIAGED",
+   "kind": "refine-chain (ideal tool calls)",
+   "classification": "UNTRIAGED",
+   "classificationSource": "automatic rule"
+  },
+  {
+   "id": "CONVERSATION-007",
+   "title": "נעלי ריצה ← עכשיו חיפוש חדש של תיק",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "נעלי ריצה",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "7 vs 7"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 40.4,
+     "counts": {
+      "eligibleProducts": 7,
+      "shown": 7
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "עד 700",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "7 vs 7"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 35.5,
+     "counts": {
+      "eligibleProducts": 7,
+      "shown": 7
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "עכשיו חיפוש חדש של תיק",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 27.4,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-008",
+   "title": "תיק גב שחור ← תיק נסיעות במקום גב עם אותם תנאים",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיק גב שחור",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "2 vs 2"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 23.1,
+     "counts": {
+      "eligibleProducts": 2,
+      "shown": 2
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "עד 500",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "2 vs 2"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 26.3,
+     "counts": {
+      "eligibleProducts": 2,
+      "shown": 2
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "תיק נסיעות במקום גב עם אותם תנאים",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "0 vs 0"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "no_matches vs no_matches"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 19.8,
+     "counts": {
+      "eligibleProducts": 0,
+      "shown": 0
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-009",
+   "title": "תיק ← ושל השני?",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיק",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 28.8,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "מה המחיר של הראשון?",
+     "tool": "get_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "items are exactly the referenced displayed products, in order",
+       "ok": true,
+       "detail": "['23'] vs ['23']"
+      },
+      {
+       "name": "every returned price / stock fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 51.1,
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "ושל השני?",
+     "tool": "get_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "items are exactly the referenced displayed products, in order",
+       "ok": true,
+       "detail": "['24'] vs ['24']"
+      },
+      {
+       "name": "every returned price / stock fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 19.0,
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-010",
+   "title": "נעליים ← מה החומר של השני?",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "נעליים",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "59 vs 59"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "59 vs 59"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 54.8,
+     "counts": {
+      "eligibleProducts": 59,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "השווה את שני הראשונים",
+     "tool": "get_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "items are exactly the referenced displayed products, in order",
+       "ok": true,
+       "detail": "['1', '2'] vs ['1', '2']"
+      },
+      {
+       "name": "every returned price / stock fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 24.9,
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "מה החומר של השני?",
+     "tool": "get_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "items are exactly the referenced displayed products, in order",
+       "ok": true,
+       "detail": "['2'] vs ['2']"
+      },
+      {
+       "name": "every returned price / stock fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 20.8,
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-011",
+   "title": "תיקי גב ← הוא אטום למים?",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקי גב",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 35.3,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "מה הנפח של הראשון?",
+     "tool": "get_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "items are exactly the referenced displayed products, in order",
+       "ok": true,
+       "detail": "['23'] vs ['23']"
+      },
+      {
+       "name": "every returned price / stock fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.3,
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "הוא אטום למים?",
+     "tool": "get_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "items are exactly the referenced displayed products, in order",
+       "ok": true,
+       "detail": "['23'] vs ['23']"
+      },
+      {
+       "name": "every returned price / stock fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 30.3,
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-012",
+   "title": "תיקי נסיעות ← יש לו אחריות?",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "SKIPPED",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקי נסיעות",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "4 vs 4"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.9,
+     "counts": {
+      "eligibleProducts": 4,
+      "shown": 4
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "ספר לי על {name1}",
+     "tool": "get_products",
+     "checks": [],
+     "status": "SKIPPED",
+     "reason": "package turn uses an unresolved template placeholder ({name1}/{uniqueFeature})"
+    },
+    {
+     "turn": 3,
+     "message": "יש לו אחריות?",
+     "tool": "get_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "items are exactly the referenced displayed products, in order",
+       "ok": true,
+       "detail": "['29'] vs ['29']"
+      },
+      {
+       "name": "every returned price / stock fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 24.8,
+     "status": "PASS"
+    }
+   ],
+   "reason": "turns [2] not executable (unresolved package template); the other turns passed",
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-013",
+   "title": "נעליים שחורות ← בלי הגבלת מחיר",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "נעליים שחורות",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "9 vs 9"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 34.5,
+     "counts": {
+      "eligibleProducts": 9,
+      "shown": 9
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "עד 600",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "9 vs 9"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 24.6,
+     "counts": {
+      "eligibleProducts": 9,
+      "shown": 9
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "בלי הגבלת מחיר",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "9 vs 9"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 26.1,
+     "counts": {
+      "eligibleProducts": 9,
+      "shown": 9
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-014",
+   "title": "תיק גב ← ועד 400",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיק גב",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 28.1,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "מעל 200",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 25.6,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "ועד 400",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 24.7,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-015",
+   "title": "נעלי ריצה ← גם לגברים במקום רק לנשים, מספיק אחד מהם",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "נעלי ריצה",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "7 vs 7"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 26.8,
+     "counts": {
+      "eligibleProducts": 7,
+      "shown": 7
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "לנשים",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "4 vs 4"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 26.5,
+     "counts": {
+      "eligibleProducts": 4,
+      "shown": 4
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "גם לגברים במקום רק לנשים, מספיק אחד מהם",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "6 vs 6"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 27.6,
+     "counts": {
+      "eligibleProducts": 6,
+      "shown": 6
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-016",
+   "title": "תיקים ← הפוך",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקים",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.4,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "מהזול ליקר",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "price_asc vs price_asc"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "displayed order follows sort=asc",
+       "ok": true,
+       "detail": "['209.90', '209.90', '209.90', '219.90', '229.90', '239.90', '249.90', '309.90']"
+      }
+     ],
+     "latencyMs": 32.6,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "הפוך",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "price_desc vs price_desc"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "displayed order follows sort=desc",
+       "ok": true,
+       "detail": "['919.90', '919.90', '849.90', '829.90', '809.90', '789.90', '789.90', '659.90']"
+      }
+     ],
+     "latencyMs": 26.5,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-017",
+   "title": "סניקרס ← גם במחיר רגיל בסדר",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "סניקרס",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "27 vs 27"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "27 vs 27"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 45.0,
+     "counts": {
+      "eligibleProducts": 27,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "רק במבצע",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "4 vs 4"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 23.9,
+     "counts": {
+      "eligibleProducts": 4,
+      "shown": 4
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "גם במחיר רגיל בסדר",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "27 vs 27"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "27 vs 27"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 36.9,
+     "counts": {
+      "eligibleProducts": 27,
+      "shown": 24
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-018",
+   "title": "תיקים ← בעצם שלושה לפחות",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקים",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.4,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "לפחות שני תאים",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "17 vs 17"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 30.9,
+     "counts": {
+      "eligibleProducts": 17,
+      "shown": 17
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "בעצם שלושה לפחות",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "7 vs 7"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 21.4,
+     "counts": {
+      "eligibleProducts": 7,
+      "shown": 7
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-019",
+   "title": "תיק גב ← תוריד את ההעדפה",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיק גב",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 25.2,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "רצוי קל",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [('attribute.weight_g', 'lower', ())] expected [('attribute.weight_g', 'lower', ())]"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 24.1,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "תוריד את ההעדפה",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 19.1,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-020",
+   "title": "מעילים ← אפשר שחור או כחול",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "FAIL",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "מעילים",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 25.9,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "רק שחור",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "1 vs 1"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 19.0,
+     "counts": {
+      "eligibleProducts": 1,
+      "shown": 1
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "אפשר שחור או כחול",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": false,
+       "detail": "missing [] extra ['keshet-kids-quilted-parka', 'northline-quilted-parka-pocket-welt', 'sela-classic-lapel-coat', 'sela-classic-quilted-parka']"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": false,
+       "detail": "missing 0 extra 13"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": false,
+       "detail": "5 vs 1"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 22.6,
+     "counts": {
+      "eligibleProducts": 5,
+      "shown": 5
+     },
+     "status": "FAIL"
+    }
+   ],
+   "autoClassification": "UNTRIAGED",
+   "kind": "refine-chain (ideal tool calls)",
+   "classification": "UNTRIAGED",
+   "classificationSource": "automatic rule"
+  },
+  {
+   "id": "CONVERSATION-021",
+   "title": "תיקי גב ← התכוונתי לכל היותר 15",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקי גב",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 24.0,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "לפחות 15 ליטר",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 22.5,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "התכוונתי לכל היותר 15",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "0 vs 0"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "no_matches vs no_matches"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 19.9,
+     "counts": {
+      "eligibleProducts": 0,
+      "shown": 0
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-022",
+   "title": "נעלי ריצה ← בעצם רוחב רגיל",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "נעלי ריצה",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "7 vs 7"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.3,
+     "counts": {
+      "eligibleProducts": 7,
+      "shown": 7
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "רק רחבות",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "4 vs 4"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 23.9,
+     "counts": {
+      "eligibleProducts": 4,
+      "shown": 4
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "בעצם רוחב רגיל",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "3 vs 3"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 22.6,
+     "counts": {
+      "eligibleProducts": 3,
+      "shown": 3
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-023",
+   "title": "תיקים ← רק נייבי",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקים",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.4,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "כחול על כל גווניו",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "10 vs 10"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 25.1,
+     "counts": {
+      "eligibleProducts": 10,
+      "shown": 10
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "רק נייבי",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "9 vs 9"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 26.0,
+     "counts": {
+      "eligibleProducts": 9,
+      "shown": 9
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-024",
+   "title": "תיקי גב ← שיתאים ל־15 אינץ׳",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקי גב",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 24.1,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "עם תא למחשב",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "5 vs 5"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 28.5,
+     "counts": {
+      "eligibleProducts": 5,
+      "shown": 5
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "שיתאים ל־15 אינץ׳",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "5 vs 5"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 23.6,
+     "counts": {
+      "eligibleProducts": 5,
+      "shown": 5
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-025",
+   "title": "תיקים ← אחת תספיק",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "PASS",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקים",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 29.6,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "שתי יחידות זהות",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 31.7,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 3,
+     "message": "אחת תספיק",
+     "tool": "refine_search",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "partition requests succeeded",
+       "ok": true,
+       "detail": "failed: []"
+      },
+      {
+       "name": "partitions add up to the pre-limit product count",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "no partition truncated by the product limit",
+       "ok": true,
+       "detail": ""
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "26 vs 26"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 28.4,
+     "counts": {
+      "eligibleProducts": 26,
+      "shown": 24
+     },
+     "status": "PASS"
+    }
+   ],
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "CONVERSATION-026",
+   "title": "תיקי גב ← מה החומר שלו?",
+   "layer": "conversation",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "status": "SKIPPED",
+   "turns": [
+    {
+     "turn": 1,
+     "message": "תיקי גב",
+     "tool": "search_products",
+     "checks": [
+      {
+       "name": "HTTP 200",
+       "ok": true,
+       "detail": "HTTP 200 None None"
+      },
+      {
+       "name": "effective hard conditions = expected state (unchanged keys survive, changed keys replaced)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "effective preferences = expected state",
+       "ok": true,
+       "detail": "got [] expected []"
+      },
+      {
+       "name": "effective sort = expected",
+       "ok": true,
+       "detail": "None vs None"
+      },
+      {
+       "name": "exact product set (independent oracle)",
+       "ok": true,
+       "detail": "missing [] extra []"
+      },
+      {
+       "name": "exact SKU set (independent oracle)",
+       "ok": true,
+       "detail": "missing 0 extra 0"
+      },
+      {
+       "name": "count = shown + undisplayed (structuredEligibleProducts)",
+       "ok": true,
+       "detail": "8 vs 8"
+      },
+      {
+       "name": "status success / no_matches",
+       "ok": true,
+       "detail": "success vs success"
+      },
+      {
+       "name": "every shown price / stock / sale fact equals the catalog",
+       "ok": true,
+       "detail": ""
+      }
+     ],
+     "latencyMs": 31.1,
+     "counts": {
+      "eligibleProducts": 8,
+      "shown": 8
+     },
+     "status": "PASS"
+    },
+    {
+     "turn": 2,
+     "message": "מה משקל התיק עם {uniqueFeature}?",
+     "tool": "get_products",
+     "checks": [],
+     "status": "SKIPPED",
+     "reason": "package turn uses an unresolved template placeholder ({name1}/{uniqueFeature})"
+    },
+    {
+     "turn": 3,
+     "message": "מה החומר שלו?",
+     "tool": "get_products",
+     "checks": [],
+     "status": "SKIPPED",
+     "reason": "package turn uses an unresolved template placeholder ({name1}/{uniqueFeature})"
+    }
+   ],
+   "reason": "turns [2, 3] not executable (unresolved package template); the other turns passed",
+   "kind": "refine-chain (ideal tool calls)"
+  },
+  {
+   "id": "GROUNDING-001",
+   "title": "valid הדגם הראשון עולה 2",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-002",
+   "title": "valid הדגם הראשון מעור ו",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-003",
+   "title": "valid אין לי נתון מאומת ",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-004",
+   "title": "regular as effective המחיר עכשיו 359.90",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-005",
+   "title": "swapped הראשון ב־300 והשני",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-006",
+   "title": "digits הראשון עולה רק 279",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-007",
+   "title": "empty SKU הראשון זמין בנייבי",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-008",
+   "title": "cross SKU הדגם הראשון בלבן ב",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-009",
+   "title": "material השני עשוי עור אמית",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-010",
+   "title": "false flag הראשון אטום למים.",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-011",
+   "title": "undeclared warranty הראשון במבצע עם אח",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-012",
+   "title": "unknown as false אין אחריות על הראש",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-013",
+   "title": "scope הראשון הכי זול בחנ",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-014",
+   "title": "comparison השני זול מהראשון.",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-015",
+   "title": "quantity נותרו רק שתי יחידו",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-016",
+   "title": "sample count יש בדיוק שני דגמים",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-017",
+   "title": "strict boundary שניהם עולים פחות מ",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-018",
+   "title": "shipping הראשון כולל משלוח ",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-019",
+   "title": "negation הדגם הראשון לא זמי",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-020",
+   "title": "overclaim שני הדגמים מתאימים",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Exact",
+   "status": "SKIPPED",
+   "reason": "conversation/grounding: covered by the refine-chain and grounding runners or the live-run plan"
+  },
+  {
+   "id": "GROUNDING-021",
+   "title": "stockQuantity 0",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = False",
+     "ok": true,
+     "detail": "unavailable"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": false
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "unavailable",
+      "branchIds": [],
+      "qualified": false
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "279.90",
+      "displayValue": "279.90 ₪"
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "current",
+      "value": "359.90",
+      "displayValue": "359.90 ₪"
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "changed",
+      "value": "0",
+      "displayValue": "0"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-022",
+   "title": "salePrice 289.90",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = True",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c1 price status changed value 289.90",
+     "ok": true,
+     "detail": "changed 289.90"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": true,
+    "price": [
+     "changed",
+     "289.90"
+    ]
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "changed",
+      "value": "289.90",
+      "displayValue": "289.90 ₪"
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "current",
+      "value": "359.90",
+      "displayValue": "359.90 ₪"
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "current",
+      "value": "32",
+      "displayValue": "32"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-023",
+   "title": "salePrice None",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = False",
+     "ok": true,
+     "detail": "ineligible"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c1 price status changed value 359.90",
+     "ok": true,
+     "detail": "changed 359.90"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": false,
+    "price": [
+     "changed",
+     "359.90"
+    ]
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "ineligible",
+      "branchIds": [],
+      "qualified": false
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "changed",
+      "value": "359.90",
+      "displayValue": "359.90 ₪"
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "current",
+      "value": "359.90",
+      "displayValue": "359.90 ₪"
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "current",
+      "value": "32",
+      "displayValue": "32"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-024",
+   "title": "salePrice 301.00",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = False",
+     "ok": true,
+     "detail": "ineligible"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c1 price status changed value 301.00",
+     "ok": true,
+     "detail": "changed 301.00"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": false,
+    "price": [
+     "changed",
+     "301.00"
+    ]
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "ineligible",
+      "branchIds": [],
+      "qualified": false
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "changed",
+      "value": "301.00",
+      "displayValue": "301.00 ₪"
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "current",
+      "value": "359.90",
+      "displayValue": "359.90 ₪"
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "current",
+      "value": "32",
+      "displayValue": "32"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-025",
+   "title": "price 400.00",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = True",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c1 price status current",
+     "ok": true,
+     "detail": "current 279.90"
+    },
+    {
+     "name": "c1 regular price changed 400.00",
+     "ok": true,
+     "detail": "changed 400.00"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": true,
+    "price": [
+     "current",
+     null
+    ],
+    "regular": [
+     "changed",
+     "400.00"
+    ]
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "279.90",
+      "displayValue": "279.90 ₪"
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "changed",
+      "value": "400.00",
+      "displayValue": "400.00 ₪"
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "current",
+      "value": "32",
+      "displayValue": "32"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-026",
+   "title": "isActive False",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = False",
+     "ok": true,
+     "detail": "unavailable"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c1 price status unavailable",
+     "ok": true,
+     "detail": "unavailable None"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": false,
+    "price": [
+     "unavailable",
+     null
+    ]
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "unavailable",
+      "branchIds": [],
+      "qualified": false
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "unavailable",
+      "value": null,
+      "displayValue": null
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "unavailable",
+      "value": null,
+      "displayValue": null
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "unavailable",
+      "value": null,
+      "displayValue": null
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-027",
+   "title": "product.isActive False",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = False",
+     "ok": true,
+     "detail": "unavailable"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c1 price status unavailable",
+     "ok": true,
+     "detail": "unavailable None"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": false,
+    "price": [
+     "unavailable",
+     null
+    ]
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "unavailable",
+      "branchIds": [],
+      "qualified": false
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "unavailable",
+      "value": null,
+      "displayValue": null
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "unavailable",
+      "value": null,
+      "displayValue": null
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "unavailable",
+      "value": null,
+      "displayValue": null
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-028",
+   "title": "product.attributes.material canvas",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    }
+   ],
+   "expected": {
+    "attribute_claim": true
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "279.90",
+      "displayValue": "279.90 ₪"
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "current",
+      "value": "359.90",
+      "displayValue": "359.90 ₪"
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "current",
+      "value": "32",
+      "displayValue": "32"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "SKIPPED",
+   "reason": "material claim: finalize rechecks items, prices, stock and typed comparisons only; an attribute claim in prose is checked only by the LLM critic (live-run plan). Finalize output recorded.",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-029",
+   "title": "salePrice 305.00",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = True",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "comparison c1 < c2 verdict failed",
+     "ok": true,
+     "detail": "{'id': 'p1', 'verdict': 'failed'}"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    },
+    {
+     "name": "control after restore: comparison verified again",
+     "ok": true,
+     "detail": "{'id': 'p1', 'verdict': 'verified'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": true,
+    "predicate": "failed"
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "changed",
+      "value": "305.00",
+      "displayValue": "305.00 ₪"
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "current",
+      "value": "359.90",
+      "displayValue": "359.90 ₪"
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "current",
+      "value": "32",
+      "displayValue": "32"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": [
+     {
+      "id": "p1",
+      "verdict": "failed"
+     }
+    ]
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "GROUNDING-030",
+   "title": "stockQuantity 1",
+   "layer": "grounding",
+   "stage": "G5",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "checks": [
+    {
+     "name": "finalize HTTP 200",
+     "ok": true,
+     "detail": "HTTP 200 None"
+    },
+    {
+     "name": "c1 eligible after change = False",
+     "ok": true,
+     "detail": "ineligible"
+    },
+    {
+     "name": "c2 (unchanged) stays eligible",
+     "ok": true,
+     "detail": "eligible"
+    },
+    {
+     "name": "change applied through ProductService",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "restored to R2.2 after the call",
+     "ok": true,
+     "detail": "None"
+    },
+    {
+     "name": "control after restore: both items eligible again",
+     "ok": true,
+     "detail": "{'c1': 'eligible', 'c2': 'eligible'}"
+    }
+   ],
+   "expected": {
+    "c1_eligible": false
+   },
+   "mutation": {
+    "applied": true,
+    "detail": null
+   },
+   "restored": true,
+   "actual": {
+    "http": 200,
+    "items": [
+     {
+      "ref": "c1",
+      "status": "ineligible",
+      "branchIds": [],
+      "qualified": false
+     },
+     {
+      "ref": "c2",
+      "status": "eligible",
+      "branchIds": [
+       "b1"
+      ],
+      "qualified": true
+     }
+    ],
+    "values": [
+     {
+      "ref": "c1.v1.price",
+      "status": "current",
+      "value": "279.90",
+      "displayValue": "279.90 ₪"
+     },
+     {
+      "ref": "c1.v1.regularPrice",
+      "status": "current",
+      "value": "359.90",
+      "displayValue": "359.90 ₪"
+     },
+     {
+      "ref": "c1.v1.stock",
+      "status": "changed",
+      "value": "1",
+      "displayValue": "1"
+     },
+     {
+      "ref": "c2.v1.price",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.regularPrice",
+      "status": "current",
+      "value": "300.00",
+      "displayValue": "300.00 ₪"
+     },
+     {
+      "ref": "c2.v1.stock",
+      "status": "current",
+      "value": "13",
+      "displayValue": "13"
+     }
+    ],
+    "predicates": []
+   },
+   "status": "PASS",
+   "kind": "finalize under data change"
+  },
+  {
+   "id": "SEMANTIC-001",
+   "title": "תיק לנסיעה ברכבת עם מחשב",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Rubric-based",
+   "status": "SKIPPED",
+   "reason": "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"
+  },
+  {
+   "id": "SEMANTIC-002",
+   "title": "איך לארוז מחשב ובגדי החלפה יחד לטיסה?",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Rubric-based",
+   "status": "SKIPPED",
+   "reason": "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"
+  },
+  {
+   "id": "SEMANTIC-003",
+   "title": "תיק שיקל להפריד נעליים מבגדים",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Rubric-based",
+   "status": "SKIPPED",
+   "reason": "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"
+  },
+  {
+   "id": "SEMANTIC-004",
+   "title": "נעל לריצת שטח בשביל עפר",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Rubric-based",
+   "status": "SKIPPED",
+   "reason": "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"
+  },
+  {
+   "id": "SEMANTIC-005",
+   "title": "נעל מסודרת לפגישה בלי להתעסק בשרוכים",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Rubric-based",
+   "status": "SKIPPED",
+   "reason": "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"
+  },
+  {
+   "id": "SEMANTIC-006",
+   "title": "תיק לבית ספר עם מקום נגיש לקלמר",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Rubric-based",
+   "status": "SKIPPED",
+   "reason": "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"
+  },
+  {
+   "id": "SEMANTIC-007",
+   "title": "מחפשת דרך לשאת מחשב על ידית הטרולי",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Rubric-based",
+   "status": "SKIPPED",
+   "reason": "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"
+  },
+  {
+   "id": "SEMANTIC-008",
+   "title": "נעלי ריצה רחבות עם ריפוד גבוה",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Rubric-based",
+   "status": "SKIPPED",
+   "reason": "semantic ranking needs a query embedding (Gemini call); eligible pools are checked by the semantic-pool runner"
+  },
+  {
+   "id": "SEMANTIC-009",
+   "title": "תיק למחשב ברכבת עד 250",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 7,
+    "skuCount": 15
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "7 vs 7"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "15 vs 15"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 7, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 19.8,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 7,
+    "skuCount": 15,
+    "undecidedProducts": 0,
+    "returnedProducts": 7,
+    "warnings": [],
+    "completeProducts": 7,
+    "completeSkus": 15
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 7,
+     "returned": 7,
+     "expected": 7
+    },
+    "skus": {
+     "tp": 15,
+     "returned": 15,
+     "expected": 15
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  },
+  {
+   "id": "SEMANTIC-010",
+   "title": "תיק מחשב לפגישה",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 7,
+    "skuCount": 15
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "7 vs 7"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "15 vs 15"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 7, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 18.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 7,
+    "skuCount": 15,
+    "undecidedProducts": 0,
+    "returnedProducts": 7,
+    "warnings": [],
+    "completeProducts": 7,
+    "completeSkus": 15
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 7,
+     "returned": 7,
+     "expected": 7
+    },
+    "skus": {
+     "tp": 15,
+     "returned": 15,
+     "expected": 15
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  },
+  {
+   "id": "SEMANTIC-011",
+   "title": "תיק ליום עבודה ארוך, רצוי קל",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 28.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  },
+  {
+   "id": "SEMANTIC-012",
+   "title": "תיקים לנסיעות מהזול ליקר",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "sort asc order and representatives",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 27.0,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  },
+  {
+   "id": "SEMANTIC-013",
+   "title": "נעליים להליכה ממושכת",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 59,
+    "skuCount": 452
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "59 vs 59"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "452 vs 452"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "59 vs 59"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 60.4,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 59,
+    "skuCount": 452,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 59,
+    "completeSkus": 452
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 59,
+     "returned": 59,
+     "expected": 59
+    },
+    "skus": {
+     "tp": 452,
+     "returned": 452,
+     "expected": 452
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  },
+  {
+   "id": "SEMANTIC-014",
+   "title": "נעליים אלגנטיות ליומיום",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 59,
+    "skuCount": 452
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "59 vs 59"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "452 vs 452"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "59 vs 59"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 71.3,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 59,
+    "skuCount": 452,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 59,
+    "completeSkus": 452
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 59,
+     "returned": 59,
+     "expected": 59
+    },
+    "skus": {
+     "tp": 452,
+     "returned": 452,
+     "expected": 452
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  },
+  {
+   "id": "SEMANTIC-015",
+   "title": "תיק שנטען מהשמש",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 23.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  },
+  {
+   "id": "SEMANTIC-016",
+   "title": "תיק לוויקנד",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 28.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  },
+  {
+   "id": "SEMANTIC-017",
+   "title": "תיק לסוף שבוע מחוץ לבית",
+   "layer": "semantic-hybrid",
+   "stage": "G3",
+   "priority": "P1",
+   "severity": "major",
+   "method": "Invariant-based",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 34.4,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS",
+   "kind": "semantic eligible pool (hard filters only; ranking not run)"
+  }
+ ],
+ "probes": [
+  {
+   "id": "PROBE-CTX-LEAK",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 8,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "סניקרס",
+     "origin": "explicit",
+     "messageId": "PROBE-CTX-LEAK"
+    },
+    {
+     "key": "size",
+     "op": "eq",
+     "quote": "42",
+     "origin": "context",
+     "messageId": "m0"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-EXPAND-LIST",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 6,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "נעלי ריצה",
+     "origin": "inherited",
+     "messageId": "PROBE-EXPAND-LIST"
+    },
+    {
+     "key": "target_audience",
+     "op": "contains_any",
+     "quote": "לגברים",
+     "origin": "explicit",
+     "messageId": "PROBE-EXPAND-LIST"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-INCLUDE-INACTIVE",
+   "http": 400,
+   "code": null,
+   "path": null,
+   "title": "One or more validation errors occurred.",
+   "status": 400,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-LONG-MESSAGE",
+   "http": 400,
+   "code": "invalid_shape",
+   "path": null,
+   "title": "originalMessage is limited to 4000 characters.",
+   "status": 400,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-NO-TOKEN",
+   "http": 401,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": null,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-NOMATCH-DIAG",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "no_matches",
+   "warnings": [],
+   "eligibleProducts": 0,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "שמלה",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    },
+    {
+     "key": "color_family",
+     "op": "eq",
+     "quote": "שחורה",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    },
+    {
+     "key": "size",
+     "op": "eq",
+     "quote": "S",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-REFINE-ALTERNATIVES",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [
+    "alternatives_not_supported"
+   ],
+   "eligibleProducts": 26,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "תיק",
+     "origin": "inherited",
+     "messageId": "PROBE-REFINE-ALTERNATIVES"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SEASON-ATTR",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 2,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "כובע",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-ATTR"
+    },
+    {
+     "key": "supports_season",
+     "op": "eq",
+     "quote": "לקיץ",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-ATTR"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SEASON-CAP",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 2,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "כובע",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-CAP"
+    },
+    {
+     "key": "supports_season",
+     "op": "eq",
+     "quote": "לקיץ",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-CAP"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SQL-TEXT",
+   "http": 422,
+   "code": "unknown_color",
+   "path": "search.branches[0].must[1].values",
+   "title": "Unknown color 'black'; DROP TABLE products;--'.",
+   "status": 422,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-SRC-NEGATION",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 10,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "תיק",
+     "origin": "explicit",
+     "messageId": "PROBE-SRC-NEGATION"
+    },
+    {
+     "key": "color_family",
+     "op": "eq",
+     "quote": "שחור",
+     "origin": "explicit",
+     "messageId": "PROBE-SRC-NEGATION"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SRC-ONE-LETTER",
+   "http": 422,
+   "code": "source_too_short",
+   "path": "search.branches[0].must[1].sourceText",
+   "title": "Quote the customer's words that state this condition (a whole word, not a single letter).",
+   "status": 422,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-STALE-SCHEMA",
+   "http": 409,
+   "code": "schema_mismatch",
+   "path": null,
+   "title": "The catalog schema changed (sha256:0000 → schema-7b5160e7c9d4b995); reload it before searching.",
+   "status": 409,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-UNKNOWN-PRODUCT",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "items": [
+    {
+     "productId": "999999999",
+     "availability": "unavailable",
+     "name": null
+    }
+   ]
+  }
+ ]
+}

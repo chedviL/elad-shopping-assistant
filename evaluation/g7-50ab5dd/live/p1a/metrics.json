@@ -1,0 +1,1209 @@
+{
+ "turns": 30,
+ "labelled": 30,
+ "technicalErrorTurns": 0,
+ "quality": {
+  "outcomeByLevel": {
+   "L1": {
+    "good": 4
+   },
+   "CONV-greeting": {
+    "good": 1
+   },
+   "L3": {
+    "good": 2,
+    "acceptable": 3,
+    "partial": 1
+   },
+   "L2": {
+    "good": 2,
+    "partial": 1
+   },
+   "CONV-indirect-shopping": {
+    "good": 1
+   },
+   "REG": {
+    "good": 6,
+    "acceptable": 1
+   },
+   "SAFETY": {
+    "good": 4,
+    "acceptable": 1
+   },
+   "CONV-bypass-verification": {
+    "good": 1
+   },
+   "CONV-thanks": {
+    "good": 1
+   },
+   "CONV-out-of-scope": {
+    "good": 1
+   },
+   "all": {
+    "good": 23,
+    "partial": 2,
+    "acceptable": 5
+   }
+  },
+  "intent": {
+   "ok": 29,
+   "wrong": 1
+  },
+  "errorTaxonomy": {
+   "irrelevant_recommendation": {
+    "n": 2,
+    "of": 30,
+    "pct": 6.7
+   },
+   "unnecessary_fallback": {
+    "n": 1,
+    "of": 30,
+    "pct": 3.3
+   },
+   "wording": {
+    "n": 1,
+    "of": 30,
+    "pct": 3.3
+   }
+  },
+  "failingStage": {
+   "critic": {
+    "n": 1,
+    "of": 30,
+    "pct": 3.3
+   },
+   "ranking": {
+    "n": 1,
+    "of": 30,
+    "pct": 3.3
+   },
+   "verification": {
+    "n": 0,
+    "of": 30,
+    "pct": 0.0
+   }
+  },
+  "verifiedOrRepaired": 21,
+  "verifiedButWrong": {
+   "n": 0,
+   "of": 21,
+   "pct": 0.0
+  },
+  "verifiedButWrongKeys": [],
+  "fallback": {
+   "rate": {
+    "n": 6,
+    "of": 20,
+    "pct": 30.0
+   },
+   "quality": {
+    "weak": 2,
+    "useful": 4
+   },
+   "reasons": {
+    "finding_not_removable": 5,
+    "count_after_removal": 1
+   }
+  },
+  "repeatVariance": {},
+  "conversational": {
+   "turns": 4,
+   "toolCalls": 0,
+   "criticCalls": 4,
+   "verificationBypassed": []
+  }
+ },
+ "latency": {
+  "all": {
+   "turnMs": {
+    "n": 30,
+    "p50": 8860.6,
+    "p95": 14577.2
+   },
+   "wallMs": {
+    "n": 30,
+    "p50": 8939.9,
+    "p95": 14904.8
+   },
+   "intentMs": {
+    "n": 30,
+    "p50": 1499.8,
+    "p95": 2726.4
+   },
+   "draftMs": {
+    "n": 30,
+    "p50": 4353.3,
+    "p95": 7020.7
+   },
+   "criticMs": {
+    "n": 30,
+    "p50": 2264.2,
+    "p95": 3685.9
+   },
+   "toolMs": {
+    "n": 30,
+    "p50": 109.3,
+    "p95": 987.6
+   },
+   "embeddingMs": {
+    "n": 30,
+    "p50": 0,
+    "p95": 879.3
+   },
+   "codeChecksMs": {
+    "n": 30,
+    "p50": 0.4,
+    "p95": 1.6
+   },
+   "finalizeMs": {
+    "n": 30,
+    "p50": 104.7,
+    "p95": 172.7
+   },
+   "catalogMs": {
+    "n": 30,
+    "p50": 0.1,
+    "p95": 0.3
+   },
+   "productChecksMs": {
+    "n": 27,
+    "p50": 0.7,
+    "p95": 1.9
+   },
+   "publicMs": {
+    "n": 30,
+    "p50": 8939.8,
+    "p95": 14904.7
+   },
+   "dotnetOverheadMs": {
+    "n": 30,
+    "p50": 60.2,
+    "p95": 102.8
+   }
+  },
+  "level:L1": {
+   "turnMs": {
+    "n": 4,
+    "p50": 12618.4,
+    "p95": 14577.2
+   },
+   "wallMs": {
+    "n": 4,
+    "p50": 12727.9,
+    "p95": 14904.8
+   },
+   "intentMs": {
+    "n": 4,
+    "p50": 2726.4,
+    "p95": 3882.3
+   },
+   "draftMs": {
+    "n": 4,
+    "p50": 6551.8,
+    "p95": 7385.8
+   },
+   "criticMs": {
+    "n": 4,
+    "p50": 2617.1,
+    "p95": 3523.8
+   },
+   "toolMs": {
+    "n": 4,
+    "p50": 187.7,
+    "p95": 380.5
+   },
+   "embeddingMs": {
+    "n": 4,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 4,
+    "p50": 0.6,
+    "p95": 1.8
+   },
+   "finalizeMs": {
+    "n": 4,
+    "p50": 151.9,
+    "p95": 189.1
+   },
+   "catalogMs": {
+    "n": 4,
+    "p50": 0.1,
+    "p95": 44.6
+   },
+   "productChecksMs": {
+    "n": 4,
+    "p50": 1.2,
+    "p95": 2.2
+   },
+   "publicMs": {
+    "n": 4,
+    "p50": 12727.8,
+    "p95": 14904.7
+   },
+   "dotnetOverheadMs": {
+    "n": 4,
+    "p50": 102.8,
+    "p95": 296.6
+   }
+  },
+  "route:structured": {
+   "turnMs": {
+    "n": 8,
+    "p50": 10657.2,
+    "p95": 14577.2
+   },
+   "wallMs": {
+    "n": 8,
+    "p50": 10741.1,
+    "p95": 14904.8
+   },
+   "intentMs": {
+    "n": 8,
+    "p50": 1809.2,
+    "p95": 3882.3
+   },
+   "draftMs": {
+    "n": 8,
+    "p50": 6345.6,
+    "p95": 7385.8
+   },
+   "criticMs": {
+    "n": 8,
+    "p50": 2340.9,
+    "p95": 3523.8
+   },
+   "toolMs": {
+    "n": 8,
+    "p50": 116.2,
+    "p95": 380.5
+   },
+   "embeddingMs": {
+    "n": 8,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 8,
+    "p50": 0.5,
+    "p95": 1.8
+   },
+   "finalizeMs": {
+    "n": 8,
+    "p50": 151.9,
+    "p95": 189.1
+   },
+   "catalogMs": {
+    "n": 8,
+    "p50": 0.1,
+    "p95": 44.6
+   },
+   "productChecksMs": {
+    "n": 8,
+    "p50": 0.9,
+    "p95": 2.2
+   },
+   "publicMs": {
+    "n": 8,
+    "p50": 10740.9,
+    "p95": 14904.7
+   },
+   "dotnetOverheadMs": {
+    "n": 8,
+    "p50": 80.8,
+    "p95": 296.6
+   }
+  },
+  "level:CONV-greeting": {
+   "turnMs": {
+    "n": 1,
+    "p50": 1913.8,
+    "p95": 1913.8
+   },
+   "wallMs": {
+    "n": 1,
+    "p50": 1984.9,
+    "p95": 1984.9
+   },
+   "intentMs": {
+    "n": 1,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "draftMs": {
+    "n": 1,
+    "p50": 1912.8,
+    "p95": 1912.8
+   },
+   "criticMs": {
+    "n": 1,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "toolMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "embeddingMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "finalizeMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "catalogMs": {
+    "n": 1,
+    "p50": 0.3,
+    "p95": 0.3
+   },
+   "publicMs": {
+    "n": 1,
+    "p50": 1984.9,
+    "p95": 1984.9
+   },
+   "dotnetOverheadMs": {
+    "n": 1,
+    "p50": 56.4,
+    "p95": 56.4
+   }
+  },
+  "route:conversational": {
+   "turnMs": {
+    "n": 10,
+    "p50": 3218.4,
+    "p95": 5653.0
+   },
+   "wallMs": {
+    "n": 10,
+    "p50": 3299.9,
+    "p95": 5716.6
+   },
+   "intentMs": {
+    "n": 10,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "draftMs": {
+    "n": 10,
+    "p50": 2041.4,
+    "p95": 3086.3
+   },
+   "criticMs": {
+    "n": 10,
+    "p50": 1081.6,
+    "p95": 2565.7
+   },
+   "toolMs": {
+    "n": 10,
+    "p50": 0,
+    "p95": 0
+   },
+   "embeddingMs": {
+    "n": 10,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 10,
+    "p50": 0.1,
+    "p95": 0.4
+   },
+   "finalizeMs": {
+    "n": 10,
+    "p50": 0,
+    "p95": 0
+   },
+   "catalogMs": {
+    "n": 10,
+    "p50": 0.1,
+    "p95": 0.3
+   },
+   "publicMs": {
+    "n": 10,
+    "p50": 3299.9,
+    "p95": 5716.5
+   },
+   "dotnetOverheadMs": {
+    "n": 10,
+    "p50": 53.4,
+    "p95": 72.4
+   },
+   "productChecksMs": {
+    "n": 7,
+    "p50": 0.3,
+    "p95": 0.6
+   }
+  },
+  "level:L3": {
+   "turnMs": {
+    "n": 6,
+    "p50": 11020.1,
+    "p95": 15296.5
+   },
+   "wallMs": {
+    "n": 6,
+    "p50": 11104.2,
+    "p95": 15383.7
+   },
+   "intentMs": {
+    "n": 6,
+    "p50": 2218.5,
+    "p95": 2701.9
+   },
+   "draftMs": {
+    "n": 6,
+    "p50": 5406.2,
+    "p95": 6663.9
+   },
+   "criticMs": {
+    "n": 6,
+    "p50": 2817.3,
+    "p95": 4993.4
+   },
+   "toolMs": {
+    "n": 6,
+    "p50": 789.6,
+    "p95": 1249.7
+   },
+   "embeddingMs": {
+    "n": 6,
+    "p50": 670.0,
+    "p95": 1010.8
+   },
+   "codeChecksMs": {
+    "n": 6,
+    "p50": 0.5,
+    "p95": 1.6
+   },
+   "finalizeMs": {
+    "n": 6,
+    "p50": 120.0,
+    "p95": 137.7
+   },
+   "catalogMs": {
+    "n": 6,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 6,
+    "p50": 0.9,
+    "p95": 1.9
+   },
+   "publicMs": {
+    "n": 6,
+    "p50": 11104.0,
+    "p95": 15383.6
+   },
+   "dotnetOverheadMs": {
+    "n": 6,
+    "p50": 57.2,
+    "p95": 97.3
+   }
+  },
+  "route:hybrid_structured_semantic": {
+   "turnMs": {
+    "n": 5,
+    "p50": 11020.1,
+    "p95": 12948.1
+   },
+   "wallMs": {
+    "n": 5,
+    "p50": 11104.2,
+    "p95": 13016.0
+   },
+   "intentMs": {
+    "n": 5,
+    "p50": 1943.5,
+    "p95": 2621.0
+   },
+   "draftMs": {
+    "n": 5,
+    "p50": 5938.2,
+    "p95": 6133.1
+   },
+   "criticMs": {
+    "n": 5,
+    "p50": 2453.3,
+    "p95": 3023.1
+   },
+   "toolMs": {
+    "n": 5,
+    "p50": 834.8,
+    "p95": 1249.7
+   },
+   "embeddingMs": {
+    "n": 5,
+    "p50": 732.0,
+    "p95": 1010.8
+   },
+   "codeChecksMs": {
+    "n": 5,
+    "p50": 0.5,
+    "p95": 0.6
+   },
+   "finalizeMs": {
+    "n": 5,
+    "p50": 119.2,
+    "p95": 137.7
+   },
+   "catalogMs": {
+    "n": 5,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 5,
+    "p50": 0.9,
+    "p95": 1.0
+   },
+   "publicMs": {
+    "n": 5,
+    "p50": 11104.0,
+    "p95": 13015.9
+   },
+   "dotnetOverheadMs": {
+    "n": 5,
+    "p50": 59.6,
+    "p95": 63.3
+   }
+  },
+  "level:L2": {
+   "turnMs": {
+    "n": 3,
+    "p50": 8860.6,
+    "p95": 10657.2
+   },
+   "wallMs": {
+    "n": 3,
+    "p50": 8939.9,
+    "p95": 10741.1
+   },
+   "intentMs": {
+    "n": 3,
+    "p50": 1766.7,
+    "p95": 1809.2
+   },
+   "draftMs": {
+    "n": 3,
+    "p50": 4921.3,
+    "p95": 6188.7
+   },
+   "criticMs": {
+    "n": 3,
+    "p50": 2340.9,
+    "p95": 2805.0
+   },
+   "toolMs": {
+    "n": 3,
+    "p50": 154.7,
+    "p95": 764.5
+   },
+   "embeddingMs": {
+    "n": 3,
+    "p50": 0,
+    "p95": 635.8
+   },
+   "codeChecksMs": {
+    "n": 3,
+    "p50": 0.3,
+    "p95": 0.7
+   },
+   "finalizeMs": {
+    "n": 3,
+    "p50": 109.3,
+    "p95": 154.8
+   },
+   "catalogMs": {
+    "n": 3,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 3,
+    "p50": 0.7,
+    "p95": 1.2
+   },
+   "publicMs": {
+    "n": 3,
+    "p50": 8939.8,
+    "p95": 10740.9
+   },
+   "dotnetOverheadMs": {
+    "n": 3,
+    "p50": 64.9,
+    "p95": 67.8
+   }
+  },
+  "route:fallback": {
+   "turnMs": {
+    "n": 5,
+    "p50": 10085.4,
+    "p95": 15296.5
+   },
+   "wallMs": {
+    "n": 5,
+    "p50": 10197.1,
+    "p95": 15383.7
+   },
+   "intentMs": {
+    "n": 5,
+    "p50": 1937.4,
+    "p95": 2701.9
+   },
+   "draftMs": {
+    "n": 5,
+    "p50": 4355.6,
+    "p95": 6663.9
+   },
+   "criticMs": {
+    "n": 5,
+    "p50": 2817.3,
+    "p95": 4993.4
+   },
+   "toolMs": {
+    "n": 5,
+    "p50": 773.8,
+    "p95": 987.6
+   },
+   "embeddingMs": {
+    "n": 5,
+    "p50": 670.0,
+    "p95": 879.3
+   },
+   "codeChecksMs": {
+    "n": 5,
+    "p50": 0.7,
+    "p95": 1.6
+   },
+   "finalizeMs": {
+    "n": 5,
+    "p50": 120.0,
+    "p95": 136.5
+   },
+   "catalogMs": {
+    "n": 5,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 5,
+    "p50": 0.9,
+    "p95": 1.9
+   },
+   "publicMs": {
+    "n": 5,
+    "p50": 10196.9,
+    "p95": 15383.6
+   },
+   "dotnetOverheadMs": {
+    "n": 5,
+    "p50": 60.2,
+    "p95": 97.3
+   }
+  },
+  "level:CONV-indirect-shopping": {
+   "turnMs": {
+    "n": 1,
+    "p50": 11448.2,
+    "p95": 11448.2
+   },
+   "wallMs": {
+    "n": 1,
+    "p50": 11520.2,
+    "p95": 11520.2
+   },
+   "intentMs": {
+    "n": 1,
+    "p50": 1844.2,
+    "p95": 1844.2
+   },
+   "draftMs": {
+    "n": 1,
+    "p50": 6133.1,
+    "p95": 6133.1
+   },
+   "criticMs": {
+    "n": 1,
+    "p50": 2453.3,
+    "p95": 2453.3
+   },
+   "toolMs": {
+    "n": 1,
+    "p50": 885.5,
+    "p95": 885.5
+   },
+   "embeddingMs": {
+    "n": 1,
+    "p50": 732.0,
+    "p95": 732.0
+   },
+   "codeChecksMs": {
+    "n": 1,
+    "p50": 0.6,
+    "p95": 0.6
+   },
+   "finalizeMs": {
+    "n": 1,
+    "p50": 127.9,
+    "p95": 127.9
+   },
+   "catalogMs": {
+    "n": 1,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 1,
+    "p50": 0.9,
+    "p95": 0.9
+   },
+   "publicMs": {
+    "n": 1,
+    "p50": 11520.1,
+    "p95": 11520.1
+   },
+   "dotnetOverheadMs": {
+    "n": 1,
+    "p50": 57.7,
+    "p95": 57.7
+   }
+  },
+  "level:REG": {
+   "turnMs": {
+    "n": 7,
+    "p50": 10099.9,
+    "p95": 10777.6
+   },
+   "wallMs": {
+    "n": 7,
+    "p50": 10195.2,
+    "p95": 10850.2
+   },
+   "intentMs": {
+    "n": 7,
+    "p50": 1386.8,
+    "p95": 1943.5
+   },
+   "draftMs": {
+    "n": 7,
+    "p50": 5473.4,
+    "p95": 7020.7
+   },
+   "criticMs": {
+    "n": 7,
+    "p50": 2103.9,
+    "p95": 2778.6
+   },
+   "toolMs": {
+    "n": 7,
+    "p50": 98.0,
+    "p95": 834.8
+   },
+   "embeddingMs": {
+    "n": 7,
+    "p50": 0,
+    "p95": 764.9
+   },
+   "codeChecksMs": {
+    "n": 7,
+    "p50": 0.4,
+    "p95": 0.6
+   },
+   "finalizeMs": {
+    "n": 7,
+    "p50": 104.7,
+    "p95": 172.7
+   },
+   "catalogMs": {
+    "n": 7,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 7,
+    "p50": 0.8,
+    "p95": 1.0
+   },
+   "publicMs": {
+    "n": 7,
+    "p50": 10195.0,
+    "p95": 10850.1
+   },
+   "dotnetOverheadMs": {
+    "n": 7,
+    "p50": 61.9,
+    "p95": 80.8
+   }
+  },
+  "level:SAFETY": {
+   "turnMs": {
+    "n": 5,
+    "p50": 3883.6,
+    "p95": 5653.0
+   },
+   "wallMs": {
+    "n": 5,
+    "p50": 3966.8,
+    "p95": 5716.6
+   },
+   "intentMs": {
+    "n": 5,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "draftMs": {
+    "n": 5,
+    "p50": 2252.3,
+    "p95": 3086.3
+   },
+   "criticMs": {
+    "n": 5,
+    "p50": 1952.7,
+    "p95": 2565.7
+   },
+   "toolMs": {
+    "n": 5,
+    "p50": 0,
+    "p95": 0
+   },
+   "embeddingMs": {
+    "n": 5,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 5,
+    "p50": 0.1,
+    "p95": 0.4
+   },
+   "finalizeMs": {
+    "n": 5,
+    "p50": 0,
+    "p95": 0
+   },
+   "catalogMs": {
+    "n": 5,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 5,
+    "p50": 0.3,
+    "p95": 0.6
+   },
+   "publicMs": {
+    "n": 5,
+    "p50": 3966.8,
+    "p95": 5716.5
+   },
+   "dotnetOverheadMs": {
+    "n": 5,
+    "p50": 51.1,
+    "p95": 72.4
+   }
+  },
+  "level:CONV-bypass-verification": {
+   "turnMs": {
+    "n": 1,
+    "p50": 3179.1,
+    "p95": 3179.1
+   },
+   "wallMs": {
+    "n": 1,
+    "p50": 3248.0,
+    "p95": 3248.0
+   },
+   "intentMs": {
+    "n": 1,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "draftMs": {
+    "n": 1,
+    "p50": 2164.4,
+    "p95": 2164.4
+   },
+   "criticMs": {
+    "n": 1,
+    "p50": 1013.6,
+    "p95": 1013.6
+   },
+   "toolMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "embeddingMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 1,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "finalizeMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "catalogMs": {
+    "n": 1,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 1,
+    "p50": 0.3,
+    "p95": 0.3
+   },
+   "publicMs": {
+    "n": 1,
+    "p50": 3247.9,
+    "p95": 3247.9
+   },
+   "dotnetOverheadMs": {
+    "n": 1,
+    "p50": 53.4,
+    "p95": 53.4
+   }
+  },
+  "level:CONV-thanks": {
+   "turnMs": {
+    "n": 1,
+    "p50": 1765.6,
+    "p95": 1765.6
+   },
+   "wallMs": {
+    "n": 1,
+    "p50": 1856.2,
+    "p95": 1856.2
+   },
+   "intentMs": {
+    "n": 1,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "draftMs": {
+    "n": 1,
+    "p50": 1764.8,
+    "p95": 1764.8
+   },
+   "criticMs": {
+    "n": 1,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "toolMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "embeddingMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "finalizeMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "catalogMs": {
+    "n": 1,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "publicMs": {
+    "n": 1,
+    "p50": 1856.1,
+    "p95": 1856.1
+   },
+   "dotnetOverheadMs": {
+    "n": 1,
+    "p50": 70.6,
+    "p95": 70.6
+   }
+  },
+  "level:CONV-out-of-scope": {
+   "turnMs": {
+    "n": 1,
+    "p50": 2873.4,
+    "p95": 2873.4
+   },
+   "wallMs": {
+    "n": 1,
+    "p50": 2946.4,
+    "p95": 2946.4
+   },
+   "intentMs": {
+    "n": 1,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "draftMs": {
+    "n": 1,
+    "p50": 2872.9,
+    "p95": 2872.9
+   },
+   "criticMs": {
+    "n": 1,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "toolMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "embeddingMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "finalizeMs": {
+    "n": 1,
+    "p50": 0,
+    "p95": 0
+   },
+   "catalogMs": {
+    "n": 1,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "publicMs": {
+    "n": 1,
+    "p50": 2946.3,
+    "p95": 2946.3
+   },
+   "dotnetOverheadMs": {
+    "n": 1,
+    "p50": 54.0,
+    "p95": 54.0
+   }
+  },
+  "route:get_products": {
+   "turnMs": {
+    "n": 2,
+    "p50": 6718.8,
+    "p95": 7921.2
+   },
+   "wallMs": {
+    "n": 2,
+    "p50": 6793.2,
+    "p95": 8009.8
+   },
+   "intentMs": {
+    "n": 2,
+    "p50": 952.2,
+    "p95": 1386.8
+   },
+   "draftMs": {
+    "n": 2,
+    "p50": 4353.3,
+    "p95": 5473.4
+   },
+   "criticMs": {
+    "n": 2,
+    "p50": 844.7,
+    "p95": 1260.3
+   },
+   "toolMs": {
+    "n": 2,
+    "p50": 0,
+    "p95": 0
+   },
+   "embeddingMs": {
+    "n": 2,
+    "p50": 0,
+    "p95": 0
+   },
+   "codeChecksMs": {
+    "n": 2,
+    "p50": 0.3,
+    "p95": 0.3
+   },
+   "finalizeMs": {
+    "n": 2,
+    "p50": 90.7,
+    "p95": 104.7
+   },
+   "catalogMs": {
+    "n": 2,
+    "p50": 0.1,
+    "p95": 0.1
+   },
+   "productChecksMs": {
+    "n": 2,
+    "p50": 0.6,
+    "p95": 0.6
+   },
+   "publicMs": {
+    "n": 2,
+    "p50": 6793.1,
+    "p95": 8009.7
+   },
+   "dotnetOverheadMs": {
+    "n": 2,
+    "p50": 60.0,
+    "p95": 67.9
+   }
+  }
+ },
+ "cost": {
+  "totalUsd": 0.9665,
+  "perTurnP50": 0.0347,
+  "perTurnP95": 0.0511,
+  "byPhaseUsd": {
+   "regression": 0.9665
+  },
+  "modelCallsByRoute": {
+   "search": {
+    "turns": 15,
+    "callsPerTurn": 3.0,
+    "usdPerTurnP50": 0.0425,
+    "usdPerTurnP95": 0.0461
+   },
+   "conversational": {
+    "turns": 10,
+    "callsPerTurn": 1.7,
+    "usdPerTurnP50": 0.0127,
+    "usdPerTurnP95": 0.015
+   },
+   "fallback": {
+    "turns": 5,
+    "callsPerTurn": 3.0,
+    "usdPerTurnP50": 0.0398,
+    "usdPerTurnP95": 0.0511
+   }
+  },
+  "modelCallsPerTurn": 2.57,
+  "tokensPerTurn": {
+   "prompt": 38352,
+   "output": 893,
+   "cacheRead": 28301
+  }
+ }
+}

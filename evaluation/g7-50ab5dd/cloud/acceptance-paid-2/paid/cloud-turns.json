@@ -1,0 +1,1106 @@
+{
+ "base": "https://shopping-api-1026545748360.me-west1.run.app",
+ "turnsSent": 12,
+ "records": [
+  {
+   "probe": "health/live first",
+   "status": 200,
+   "ms": 2698
+  },
+  {
+   "conversation": "ELAD-HOMEWORK-c1",
+   "create": 201,
+   "ms": 3481
+  },
+  {
+   "conversation": "ELAD-HOMEWORK-c1",
+   "turn": 1,
+   "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+   "status": 200,
+   "ms": 26319,
+   "turnJson": {
+    "conversationId": "85ec01b7-c062-49b4-89b2-e61c0d997098",
+    "userMessage": {
+     "id": "5f7d083a-e6ed-412f-8309-5cfb6c7c300d",
+     "role": "user",
+     "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+     "createdAt": "2026-12-13T23:22:05.6877827+00:00",
+     "clientMessageId": "g7cloud-bd6cd68a61b640ef9f6d",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "2c2e4c23-a59f-4632-bed9-94997ff83496",
+     "role": "assistant",
+     "text": "חיפשתי נעלי ספורט בצבע לבן במידה 38 עד 300 ש״ח, ויש כמה אפשרויות לנשים. אם התכוונת לנעליים לבנות, כלומר לילדות, אפשר לבדוק גם את זה.\n\nסניקרס מעור בסגנון נעלי מגרש, ביום-יום עם ג׳ינס או חצאית. כרגע במחיר מבצע של 279.90 ₪ במקום 359.90 ₪.\n\nאם חשוב לך ריפוד גבוה וגזרה רחבה, הדגם הזה עשוי מרשת נושמת וגם במחיר של 299.90 ₪.\n\nגרסת דמוי עור באותו סגנון מגרש, במחיר של 300.00 ₪.",
+     "createdAt": "2026-12-13T23:22:05.6877827+00:00",
+     "clientMessageId": null,
+     "kind": "answer",
+     "verification": "verified",
+     "resultStatus": "success",
+     "products": [
+      {
+       "productId": "301",
+       "productSlug": "stride-lab-leather-court-seam-sneaker",
+       "nameHe": "סניקרס מגרש עם תפר קשת – עור",
+       "category": "casual-sneakers",
+       "variantId": "2070",
+       "sku": "F-SNK-0001-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "279.90",
+       "regularPrice": "359.90",
+       "onSale": true,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-leather-court-seam-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=3f9ed0bdfbc2d2a56ce3210100bceb387369d74282cb64902cf48f65a42206116102d2b59b448646db66597eeabc5fa85d2a7c181c11f4387d256640d76bf8144406b814bd3c1a38f2cf20c8ccc4b3171e15b83e8586f5ea936daeea84557917eeb4725cf2ad21363c747e9280e25cb58e05dfc09bbd9654cdfd5f1d03403c876599b7ecd9c90e978dc5379b6548349a6acd000faccfbc1f50a5c4f9e3e1e9b907dfed54d8c7d7e4b2e6f10fb7a9895fbd7f9948342f650226bc2439a9024b8c2c2c50b518a85572e7e74faebca59db4c677371c32a173ded8dd9b4b02b187e8374c4e760b2ee79da6d40c4e88d740df70c3c48ff861f69aa030f4219511994a",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "303",
+       "productSlug": "stride-lab-tab-sneaker",
+       "nameHe": "סניקרס עם לשונית אחיזה",
+       "category": "casual-sneakers",
+       "variantId": "2085",
+       "sku": "F-SNK-0003-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "299.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-tab-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=309eea350bfbce535c318d8c2eb63d94e1d8d8a19baa35c7e8f4ac209a578c1a2859fa697844f8ab79a6a7e468c57ad08ac38154e09ea6ec38ee622c05056fa912ddc6d40001926236350d2b9b002cd0acfe8d6c69380cdf7dd0b7422ab52dd9f01489d843a461ed0d95118ed9f90033c3f89a1ff7ea4f810199987b8b91e09f4c453c106d373ceb893d7653e97c2e16d07fb82fe3cb966cc667b05ee499f1b7eb23c03f8640a96fe1329a451d9ed0dc81c5b1b47abc3e082881cd2648d215dfd894ae972e91df7300eca56a9dc19c90e9ea3bc066543783f8bb008ee2ed5b834591698162b44a89c57b79238bb084cab59a475a4879a9b1b09b2946e40f1f23",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "302",
+       "productSlug": "stride-lab-faux-leather-court-seam-sneaker",
+       "nameHe": "סניקרס מגרש עם תפר קשת – דמוי עור",
+       "category": "casual-sneakers",
+       "variantId": "2077",
+       "sku": "F-SNK-0002-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "300.00",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-faux-leather-court-seam-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=45735ac612de381f1c5d3de876827046e9bc747c13615524c22c6b413d5b4c2ed488b5551a278dd5fe10e445291406d7f88e28fb2006f3f689fa5ff83276e1aed52ec536ee20b76a6264f4ef7145f5323c24e425943ea20010d792bbb1e22c652eca26166a53312eb73e1a33b229279f48634d8487e5832efc047a7ebbcd34c689c1f72d666a8863bee068dce84f10ad2e0ea8b1fee9f5bf67d176bfcb8a1575cd8b2ebf1dfa5c27dbbb2c6c3f4055a6126d5d12dd5feeb641e66f4f51d3a572916157d76d22d602307b96c53db833e94341732c0f3446dade8d66966c15abbc1318093f95956fe5fa80c7c4743173b19649d9ff2064c172a76bf83611f19182",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      }
+     ],
+     "listUpdate": "replace",
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "חיפשתי נעלי ספורט בצבע לבן במידה 38 עד 300 ש״ח, ויש כמה אפשרויות לנשים. אם התכוונת לנעליים לבנות, כלומר לילדות, אפשר לבדוק גם את זה.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "301",
+       "variantId": "2070"
+      },
+      {
+       "kind": "text",
+       "text": "סניקרס מעור בסגנון נעלי מגרש, ביום-יום עם ג׳ינס או חצאית. כרגע במחיר מבצע של 279.90 ₪ במקום 359.90 ₪.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "303",
+       "variantId": "2085"
+      },
+      {
+       "kind": "text",
+       "text": "אם חשוב לך ריפוד גבוה וגזרה רחבה, הדגם הזה עשוי מרשת נושמת וגם במחיר של 299.90 ₪.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "302",
+       "variantId": "2077"
+      },
+      {
+       "kind": "text",
+       "text": "גרסת דמוי עור באותו סגנון מגרש, במחיר של 300.00 ₪.",
+       "productId": null,
+       "variantId": null
+      }
+     ]
+    },
+    "activeListMessageId": "2c2e4c23-a59f-4632-bed9-94997ff83496"
+   }
+  },
+  {
+   "conversation": "ELAD-HOMEWORK-c2",
+   "create": 201,
+   "ms": 436
+  },
+  {
+   "conversation": "ELAD-HOMEWORK-c2",
+   "turn": 1,
+   "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+   "status": 200,
+   "ms": 10305,
+   "turnJson": {
+    "conversationId": "80c7b298-5481-4964-ba0a-b42fcc2aa4de",
+    "userMessage": {
+     "id": "338a8c1c-caf3-42a6-8ee7-6ec11a62c296",
+     "role": "user",
+     "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+     "createdAt": "2026-12-13T23:22:23.9085035+00:00",
+     "clientMessageId": "g7cloud-368b817f466f4957b8d5",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "5dc347d5-00b9-44c8-bdc2-4350c510c9bb",
+     "role": "assistant",
+     "text": "מצאתי כמה סניקרס לבנות במידה 38 בתקציב שלך.\n\nאם בא לך על עור, הסניקרס בסגנון נעלי מגרש מעור הן בחירה יפה ליום־יום, והן במבצע: במחיר 279.90 ₪ במקום 359.90 ₪.\n\nלנוחות בעיר, הדגם הזה עשוי רשת נושמת עם ריפוד גבוה וקדמת נעל רחבה, במחיר 299.90 ₪.\n\nוהגרסה בדמוי עור באותו מראה מגרש עולה 300.00 ₪.\n\nיש לך העדפה בין עור לרשת?",
+     "createdAt": "2026-12-13T23:22:23.9085035+00:00",
+     "clientMessageId": null,
+     "kind": "answer",
+     "verification": "verified",
+     "resultStatus": "success",
+     "products": [
+      {
+       "productId": "301",
+       "productSlug": "stride-lab-leather-court-seam-sneaker",
+       "nameHe": "סניקרס מגרש עם תפר קשת – עור",
+       "category": "casual-sneakers",
+       "variantId": "2070",
+       "sku": "F-SNK-0001-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "279.90",
+       "regularPrice": "359.90",
+       "onSale": true,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-leather-court-seam-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=3f9ed0bdfbc2d2a56ce3210100bceb387369d74282cb64902cf48f65a42206116102d2b59b448646db66597eeabc5fa85d2a7c181c11f4387d256640d76bf8144406b814bd3c1a38f2cf20c8ccc4b3171e15b83e8586f5ea936daeea84557917eeb4725cf2ad21363c747e9280e25cb58e05dfc09bbd9654cdfd5f1d03403c876599b7ecd9c90e978dc5379b6548349a6acd000faccfbc1f50a5c4f9e3e1e9b907dfed54d8c7d7e4b2e6f10fb7a9895fbd7f9948342f650226bc2439a9024b8c2c2c50b518a85572e7e74faebca59db4c677371c32a173ded8dd9b4b02b187e8374c4e760b2ee79da6d40c4e88d740df70c3c48ff861f69aa030f4219511994a",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "303",
+       "productSlug": "stride-lab-tab-sneaker",
+       "nameHe": "סניקרס עם לשונית אחיזה",
+       "category": "casual-sneakers",
+       "variantId": "2085",
+       "sku": "F-SNK-0003-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "299.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-tab-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=309eea350bfbce535c318d8c2eb63d94e1d8d8a19baa35c7e8f4ac209a578c1a2859fa697844f8ab79a6a7e468c57ad08ac38154e09ea6ec38ee622c05056fa912ddc6d40001926236350d2b9b002cd0acfe8d6c69380cdf7dd0b7422ab52dd9f01489d843a461ed0d95118ed9f90033c3f89a1ff7ea4f810199987b8b91e09f4c453c106d373ceb893d7653e97c2e16d07fb82fe3cb966cc667b05ee499f1b7eb23c03f8640a96fe1329a451d9ed0dc81c5b1b47abc3e082881cd2648d215dfd894ae972e91df7300eca56a9dc19c90e9ea3bc066543783f8bb008ee2ed5b834591698162b44a89c57b79238bb084cab59a475a4879a9b1b09b2946e40f1f23",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "302",
+       "productSlug": "stride-lab-faux-leather-court-seam-sneaker",
+       "nameHe": "סניקרס מגרש עם תפר קשת – דמוי עור",
+       "category": "casual-sneakers",
+       "variantId": "2077",
+       "sku": "F-SNK-0002-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "300.00",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-faux-leather-court-seam-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=45735ac612de381f1c5d3de876827046e9bc747c13615524c22c6b413d5b4c2ed488b5551a278dd5fe10e445291406d7f88e28fb2006f3f689fa5ff83276e1aed52ec536ee20b76a6264f4ef7145f5323c24e425943ea20010d792bbb1e22c652eca26166a53312eb73e1a33b229279f48634d8487e5832efc047a7ebbcd34c689c1f72d666a8863bee068dce84f10ad2e0ea8b1fee9f5bf67d176bfcb8a1575cd8b2ebf1dfa5c27dbbb2c6c3f4055a6126d5d12dd5feeb641e66f4f51d3a572916157d76d22d602307b96c53db833e94341732c0f3446dade8d66966c15abbc1318093f95956fe5fa80c7c4743173b19649d9ff2064c172a76bf83611f19182",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      }
+     ],
+     "listUpdate": "replace",
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "מצאתי כמה סניקרס לבנות במידה 38 בתקציב שלך.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "301",
+       "variantId": "2070"
+      },
+      {
+       "kind": "text",
+       "text": "אם בא לך על עור, הסניקרס בסגנון נעלי מגרש מעור הן בחירה יפה ליום־יום, והן במבצע: במחיר 279.90 ₪ במקום 359.90 ₪.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "303",
+       "variantId": "2085"
+      },
+      {
+       "kind": "text",
+       "text": "לנוחות בעיר, הדגם הזה עשוי רשת נושמת עם ריפוד גבוה וקדמת נעל רחבה, במחיר 299.90 ₪.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "302",
+       "variantId": "2077"
+      },
+      {
+       "kind": "text",
+       "text": "והגרסה בדמוי עור באותו מראה מגרש עולה 300.00 ₪.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "text",
+       "text": "יש לך העדפה בין עור לרשת?",
+       "productId": null,
+       "variantId": null
+      }
+     ]
+    },
+    "activeListMessageId": "5dc347d5-00b9-44c8-bdc2-4350c510c9bb"
+   }
+  },
+  {
+   "conversation": "ELAD-HOMEWORK-c3",
+   "create": 201,
+   "ms": 246
+  },
+  {
+   "conversation": "ELAD-HOMEWORK-c3",
+   "turn": 1,
+   "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+   "status": 200,
+   "ms": 12638,
+   "turnJson": {
+    "conversationId": "90d84d8a-7d61-40f1-a0db-24ff9acb7531",
+    "userMessage": {
+     "id": "161e6bc1-3822-4399-b32b-8d924c9d6f68",
+     "role": "user",
+     "text": "אני מחפשת נעלי ספורט לבנות במידה 38 עד 300 ש״ח",
+     "createdAt": "2026-12-13T23:22:43.8062082+00:00",
+     "clientMessageId": "g7cloud-236150a90a78430db77e",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "1b1ce448-23d1-4d2f-b446-82a4f8386ab2",
+     "role": "assistant",
+     "text": "מצאתי כמה סניקרס לבנות במידה 38 בתקציב שלך. הבנתי לבנות כצבע. אם התכוונת לנעלי בנות, אפשר לחפש גם כך.\n\nסניקרס מעור לנשים עם סוליית גומי וריפוד בינוני, כרגע במבצע.\n\nדגם נשים מרשת נושמת עם ריפוד גבוה וגזרה רחבה, לסיבוב בעיר.\n\nאותו מראה מגרש בגרסת דמוי עור, בדיוק בקצה התקציב.",
+     "createdAt": "2026-12-13T23:22:43.8062082+00:00",
+     "clientMessageId": null,
+     "kind": "answer",
+     "verification": "repaired",
+     "resultStatus": "success",
+     "products": [
+      {
+       "productId": "301",
+       "productSlug": "stride-lab-leather-court-seam-sneaker",
+       "nameHe": "סניקרס מגרש עם תפר קשת – עור",
+       "category": "casual-sneakers",
+       "variantId": "2070",
+       "sku": "F-SNK-0001-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "279.90",
+       "regularPrice": "359.90",
+       "onSale": true,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-leather-court-seam-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=3f9ed0bdfbc2d2a56ce3210100bceb387369d74282cb64902cf48f65a42206116102d2b59b448646db66597eeabc5fa85d2a7c181c11f4387d256640d76bf8144406b814bd3c1a38f2cf20c8ccc4b3171e15b83e8586f5ea936daeea84557917eeb4725cf2ad21363c747e9280e25cb58e05dfc09bbd9654cdfd5f1d03403c876599b7ecd9c90e978dc5379b6548349a6acd000faccfbc1f50a5c4f9e3e1e9b907dfed54d8c7d7e4b2e6f10fb7a9895fbd7f9948342f650226bc2439a9024b8c2c2c50b518a85572e7e74faebca59db4c677371c32a173ded8dd9b4b02b187e8374c4e760b2ee79da6d40c4e88d740df70c3c48ff861f69aa030f4219511994a",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "303",
+       "productSlug": "stride-lab-tab-sneaker",
+       "nameHe": "סניקרס עם לשונית אחיזה",
+       "category": "casual-sneakers",
+       "variantId": "2085",
+       "sku": "F-SNK-0003-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "299.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-tab-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=309eea350bfbce535c318d8c2eb63d94e1d8d8a19baa35c7e8f4ac209a578c1a2859fa697844f8ab79a6a7e468c57ad08ac38154e09ea6ec38ee622c05056fa912ddc6d40001926236350d2b9b002cd0acfe8d6c69380cdf7dd0b7422ab52dd9f01489d843a461ed0d95118ed9f90033c3f89a1ff7ea4f810199987b8b91e09f4c453c106d373ceb893d7653e97c2e16d07fb82fe3cb966cc667b05ee499f1b7eb23c03f8640a96fe1329a451d9ed0dc81c5b1b47abc3e082881cd2648d215dfd894ae972e91df7300eca56a9dc19c90e9ea3bc066543783f8bb008ee2ed5b834591698162b44a89c57b79238bb084cab59a475a4879a9b1b09b2946e40f1f23",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "302",
+       "productSlug": "stride-lab-faux-leather-court-seam-sneaker",
+       "nameHe": "סניקרס מגרש עם תפר קשת – דמוי עור",
+       "category": "casual-sneakers",
+       "variantId": "2077",
+       "sku": "F-SNK-0002-WHT-38",
+       "colorName": "לבן",
+       "sizeLabel": "38",
+       "effectivePrice": "300.00",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-faux-leather-court-seam-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232205Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=45735ac612de381f1c5d3de876827046e9bc747c13615524c22c6b413d5b4c2ed488b5551a278dd5fe10e445291406d7f88e28fb2006f3f689fa5ff83276e1aed52ec536ee20b76a6264f4ef7145f5323c24e425943ea20010d792bbb1e22c652eca26166a53312eb73e1a33b229279f48634d8487e5832efc047a7ebbcd34c689c1f72d666a8863bee068dce84f10ad2e0ea8b1fee9f5bf67d176bfcb8a1575cd8b2ebf1dfa5c27dbbb2c6c3f4055a6126d5d12dd5feeb641e66f4f51d3a572916157d76d22d602307b96c53db833e94341732c0f3446dade8d66966c15abbc1318093f95956fe5fa80c7c4743173b19649d9ff2064c172a76bf83611f19182",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      }
+     ],
+     "listUpdate": "replace",
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "מצאתי כמה סניקרס לבנות במידה 38 בתקציב שלך. הבנתי לבנות כצבע. אם התכוונת לנעלי בנות, אפשר לחפש גם כך.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "301",
+       "variantId": "2070"
+      },
+      {
+       "kind": "text",
+       "text": "סניקרס מעור לנשים עם סוליית גומי וריפוד בינוני, כרגע במבצע.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "303",
+       "variantId": "2085"
+      },
+      {
+       "kind": "text",
+       "text": "דגם נשים מרשת נושמת עם ריפוד גבוה וגזרה רחבה, לסיבוב בעיר.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "302",
+       "variantId": "2077"
+      },
+      {
+       "kind": "text",
+       "text": "אותו מראה מגרש בגרסת דמוי עור, בדיוק בקצה התקציב.",
+       "productId": null,
+       "variantId": null
+      }
+     ]
+    },
+    "activeListMessageId": "1b1ce448-23d1-4d2f-b446-82a4f8386ab2"
+   }
+  },
+  {
+   "conversation": "NAT-02",
+   "create": 201,
+   "ms": 424
+  },
+  {
+   "conversation": "NAT-02",
+   "turn": 1,
+   "text": "נעלי ריצה לגבר במידה 44",
+   "status": 200,
+   "ms": 7567,
+   "turnJson": {
+    "conversationId": "28edd6a8-ca2c-4a37-947e-52e3ef2644e8",
+    "userMessage": {
+     "id": "08777a42-dbe3-4879-83cc-ef322cef10aa",
+     "role": "user",
+     "text": "נעלי ריצה לגבר במידה 44",
+     "createdAt": "2026-12-13T23:22:58.6808137+00:00",
+     "clientMessageId": "g7cloud-3c38e7e26c2b4eb89bf5",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "e927307e-9266-4319-af6e-96802dbd1874",
+     "role": "assistant",
+     "text": "יש נעל ריצה אחת לגברים במידה 44.\n\nנעלי ריצה עם מסגרת עקב וחריץ בסוליה: ריפוד גבוה ובד רשת מאווררת, מתאימות לריצה בשגרה. זמינות באוף-וייט במחיר 479.90 ₪, ובבז' במחיר 489.90 ₪.",
+     "createdAt": "2026-12-13T23:22:58.6808137+00:00",
+     "clientMessageId": null,
+     "kind": "answer",
+     "verification": "verified",
+     "resultStatus": "success",
+     "products": [
+      {
+       "productId": "520",
+       "productSlug": "stride-lab-cradle-runner",
+       "nameHe": "נעלי ריצה עם מסגרת עקב וחריץ בסוליה",
+       "category": "running-shoes",
+       "variantId": "3675",
+       "sku": "F-RUN-0006-OWH-44",
+       "colorName": "אוף-וייט",
+       "sizeLabel": "44",
+       "effectivePrice": "479.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-cradle-runner/00-three_quarter-off_white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232258Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=252a4fe8f8cff01ea0f60a80f30b8caabfba201736780e1e97e597c46c2915b81ce718a754c50b68f9646c559876fb947d2c19afcae16712dc230c2afd40fa3010734a0b7604999cc33962c7af39ffd775bb92ced4b790ad000cf8820af82f6877dc123f7b11a053d3d5f8199338207c8a1d2d749e0e140ad78e982d970cd490616730bfaa18c1a9bd9fcb842158490439774e5fa2530cb7b4f0c95935172aa175750b949ad36e4ab76c81e5c1add047ab4b6747ec2e68a0599ffab9916b1ee009adab9a98baa689cb55225c56edd84e5ef53d882c4e276a41f6b2a525a6bb0677391d5d110c43114b59923ebfd3b4bca6f1f516fe3472a860c18057a2f194e9",
+        "altText": "נעל ריצה בצבע אוף-וייט במבט אלכסוני"
+       }
+      }
+     ],
+     "listUpdate": "replace",
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "יש נעל ריצה אחת לגברים במידה 44.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "520",
+       "variantId": "3675"
+      },
+      {
+       "kind": "text",
+       "text": "נעלי ריצה עם מסגרת עקב וחריץ בסוליה: ריפוד גבוה ובד רשת מאווררת, מתאימות לריצה בשגרה. זמינות באוף-וייט במחיר 479.90 ₪, ובבז' במחיר 489.90 ₪.",
+       "productId": null,
+       "variantId": null
+      }
+     ]
+    },
+    "activeListMessageId": "e927307e-9266-4319-af6e-96802dbd1874"
+   }
+  },
+  {
+   "conversation": "NAT-02",
+   "turn": 2,
+   "text": "יש משהו זול יותר מהשני?",
+   "status": 200,
+   "ms": 9009,
+   "turnJson": {
+    "conversationId": "28edd6a8-ca2c-4a37-947e-52e3ef2644e8",
+    "userMessage": {
+     "id": "6763f294-52b3-4db1-82ac-a6793b57a005",
+     "role": "user",
+     "text": "יש משהו זול יותר מהשני?",
+     "createdAt": "2026-12-13T23:23:14.8301543+00:00",
+     "clientMessageId": "g7cloud-04dc9a10add141e29ff9",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "baa5fedf-a9e5-425c-a5f9-09652475c39b",
+     "role": "assistant",
+     "text": "לא מצאתי משהו שמתאים יחד לכל מה שביקשת (“נעלי ריצה”, “לגבר”, “במידה 44”, “זול יותר מהשני”). אפשר לשנות או לוותר על אחד הפרטים, ואבדוק שוב.",
+     "createdAt": "2026-12-13T23:23:14.8301543+00:00",
+     "clientMessageId": null,
+     "kind": "fallback",
+     "verification": "fallback",
+     "resultStatus": "no_matches",
+     "products": [],
+     "listUpdate": "keep",
+     "blocks": null
+    },
+    "activeListMessageId": "e927307e-9266-4319-af6e-96802dbd1874"
+   }
+  },
+  {
+   "conversation": "NAT-02",
+   "turn": 3,
+   "text": "ובצבע כהה?",
+   "status": 200,
+   "ms": 7142,
+   "turnJson": {
+    "conversationId": "28edd6a8-ca2c-4a37-947e-52e3ef2644e8",
+    "userMessage": {
+     "id": "db1375a6-c7a9-435e-9db6-0a6a4fd47e3a",
+     "role": "user",
+     "text": "ובצבע כהה?",
+     "createdAt": "2026-12-13T23:23:28.9730755+00:00",
+     "clientMessageId": "g7cloud-e9c05c50d8df486ea7fa",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "a286ccbc-af93-481c-82fa-b4e72168c646",
+     "role": "assistant",
+     "text": "לא מצאתי נעלי ריצה לגברים במידה 44 בצבע כהה (שחור, נייבי, אפור פחם או שוקולד) שגם זולות יותר מהנעל שהוצגה. רוצה שאבדוק בלי הגבלת המחיר, ואחפש רק צבע כהה?",
+     "createdAt": "2026-12-13T23:23:28.9730755+00:00",
+     "clientMessageId": null,
+     "kind": "answer",
+     "verification": "verified",
+     "resultStatus": "no_matches",
+     "products": [],
+     "listUpdate": "keep",
+     "blocks": null
+    },
+    "activeListMessageId": "e927307e-9266-4319-af6e-96802dbd1874"
+   }
+  },
+  {
+   "conversation": "REPLAY-H2",
+   "create": 201,
+   "ms": 426
+  },
+  {
+   "conversation": "REPLAY-H2",
+   "turn": 1,
+   "text": "שמלה אלגנטית לאירוע ערב עד 400 שקל",
+   "status": 200,
+   "ms": 11858,
+   "turnJson": {
+    "conversationId": "23d8f16d-e258-4166-846a-798a7d7df3fe",
+    "userMessage": {
+     "id": "5c147b30-41cd-44f0-98e1-d9d87c6222d4",
+     "role": "user",
+     "text": "שמלה אלגנטית לאירוע ערב עד 400 שקל",
+     "createdAt": "2026-12-13T23:23:48.0782158+00:00",
+     "clientMessageId": "g7cloud-64ad72241cb7474087c0",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "e833981a-fb64-445c-896a-7a1cc55a4def",
+     "role": "assistant",
+     "text": "את “אלגנטית”, “לאירוע ערב” לקחתי כהעדפה ולא כדרישה, ולכן לא כולם בהכרח עונים עליה. הנה 3 מתוך 11 המוצרים שמצאתי לפי “שמלה”, “עד 400 שקל”.",
+     "createdAt": "2026-12-13T23:23:48.0782158+00:00",
+     "clientMessageId": null,
+     "kind": "fallback",
+     "verification": "fallback",
+     "resultStatus": "incomplete_search",
+     "products": [
+      {
+       "productId": "335",
+       "productSlug": "kalia-waist-tie-dress-knee",
+       "nameHe": "שמלת אריג בחגורת קשירה עד הברך",
+       "category": "dresses",
+       "variantId": "2307",
+       "sku": "W-DRS-0004-OWH-36",
+       "colorName": "אוף-וייט",
+       "sizeLabel": "36",
+       "effectivePrice": "329.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/kalia-waist-tie-dress-knee/00-front-off_white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232348Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=6aac0fb12bb01c265020226391a79b14766de3883da0989aa73b00b2705f90581065c4b2822fb25f42281635c603cfddb51913ad41733d68b40c089f6e0480908d7802753a82bdbb931f9e3ccbab89c2e0cee38044d2427ba9237aa40b07f0c13e09a2392dab6f22139d3b3c33f8e2a2d8ee54198aa4b08c99c0ffd783b76948aac0d97a0f95d515b8e1f54282b2e44a0dec7b570b2443bb2d33ca1dc49341884ab1cf66f274e83585803410e544df9f653cc48dd3c9808cc4ee0636aeba685a9aae3de7ec15054860232672800efb4512907f8358f0402665357134de7dffb057617d2fe9dd7bae6148d7df160fa8cfd1b23818ff37459e71aa21502b18d214",
+        "altText": "שמלה בצבע אוף-וייט במבט מלפנים"
+       }
+      },
+      {
+       "productId": "468",
+       "productSlug": "kalia-boat-pleat-dress",
+       "nameHe": "שמלת סירה עם קפל קדמי וכיס צד",
+       "category": "dresses",
+       "variantId": "3281",
+       "sku": "W-DRS-0010-LPK-36",
+       "colorName": "ורוד בהיר",
+       "sizeLabel": "36",
+       "effectivePrice": "349.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/kalia-boat-pleat-dress/00-front-light_pink.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232348Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=8a0b8d6603d655eb01c2298926e9a4ce29c1514ebee7cc9521aa662e3b0550765060d3f0882307851a84a131bd4474f3320b862facd51a5530b69afb245f8ed8c133022314194dafe211b89560da70b9dc5b9927fab6feea74a30f8aaa01e84a6555a5a18a1d70e716f420a66f11b74b91d32f8030295f9318126e4ac396c10466527deb81c955775c55fcae8743298cc0ace680f184bb2cb0577312ddb857ec1a616f8d0e14dcc703b306bbb6c7d2d2caa3705e0f8a2e9704b0359961a0393accb38b911606e930c1784ea07270d50068d538e18e2d9ba4fe32aec004168760a6208146b74f6479d9e832ff30ac59f062f3baac05631dca4b15172c5a4dd78c",
+        "altText": "שמלה בצבע ורוד בהיר במבט מלפנים"
+       }
+      },
+      {
+       "productId": "334",
+       "productSlug": "kalia-waist-tie-dress-midi",
+       "nameHe": "שמלת אריג בחגורת קשירה באורך מידי",
+       "category": "dresses",
+       "variantId": "2300",
+       "sku": "W-DRS-0003-OWH-S",
+       "colorName": "אוף-וייט",
+       "sizeLabel": "S",
+       "effectivePrice": "359.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/kalia-waist-tie-dress-midi/00-front-off_white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232348Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=a9a8e74282dc1b364881de3a6c7383133ea34f4c7e2321c76cac149aeb3fd43866c9ecd1fa1f76fcfcf6dabcd97b5e85b6403dba8d2bf52a633e75f87417e4adca5439e95f655dec4d3a2dc392cb2cb139188a13a13c33a141717913062f2ab40c30d0e6cd5f3bb19967309ed0d0db4cff1966d216703f756e9ab012ef831b57c7b16d7ee702a6ece6586fc74ebab0df17e7a3f877f2caef16c79645c98030ffbbd5c9f25e8b014598774ca36154ad7b96adf7362077895f06734c61120bef53ef0bec17a47b5eb7d063f00413b03ba869f9fc3fe5e789b72997d9e210d6edfb355b7396ff9532038531bb6d01e6e7326ad213d203b3c511bac448c526aa1c79",
+        "altText": "שמלה בצבע אוף-וייט במבט מלפנים"
+       }
+      }
+     ],
+     "listUpdate": "replace",
+     "blocks": null
+    },
+    "activeListMessageId": "e833981a-fb64-445c-896a-7a1cc55a4def"
+   }
+  },
+  {
+   "conversation": "REPLAY-H1",
+   "create": 201,
+   "ms": 240
+  },
+  {
+   "conversation": "REPLAY-H1",
+   "turn": 1,
+   "text": "נעלי נשים נוחות ליום עבודה ארוך",
+   "status": 200,
+   "ms": 15728,
+   "turnJson": {
+    "conversationId": "a8846864-40e0-434a-8e05-1b6b91405807",
+    "userMessage": {
+     "id": "de5fa13b-0daa-4d06-9cdb-c1bbb7628797",
+     "role": "user",
+     "text": "נעלי נשים נוחות ליום עבודה ארוך",
+     "createdAt": "2026-12-13T23:24:11.0585941+00:00",
+     "clientMessageId": "g7cloud-94220b643deb48169434",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "50b6edba-bb37-484c-9d2f-8f9db2631ea0",
+     "role": "assistant",
+     "text": "הנה כמה אפשרויות לנעליים לעבודה עם ריפוד בינוני, אבל רובן עקבים, אז כדאי לשים לב לגובה העקב.\n\nאם רוצים עקב יציב, אלה נעלי עור עם עקב רחב ומקום בקדמת הנעל, בנעילה בהחלקה. העקב שלהן גבוה יחסית, 7 ס\"מ, ולכן הן פחות אידיאליות ליום ארוך מאוד.\n\nנעלי עור עם עקב רחב נמוך יותר, 5.5 ס\"מ, וריפוד בינוני. לפי התיאור הן מתאימות לעבודה ולאירועים.\n\nעקב נמוך של 4.5 ס\"מ, זמש וריפוד בינוני, ליום עבודה שממשיך לארוחה חגיגית. במבצע, במחיר 299.90 ₪ בשוקולד.\n\nאם נוחות חשובה יותר ממראה אלגנטי, אלו סניקרס עור בעלות ריפוד בינוני ורוחב נעל רחב. הן מיועדות ליומיום ולא מוגדרות לעבודה.\n\nמה הסגנון שמתאים לכם במשרד: עקב נמוך או נעל שטוחה?",
+     "createdAt": "2026-12-13T23:24:11.0585941+00:00",
+     "clientMessageId": null,
+     "kind": "answer",
+     "verification": "verified",
+     "resultStatus": "success",
+     "products": [
+      {
+       "productId": "555",
+       "productSlug": "metro-step-block-heel-pump",
+       "nameHe": "נעלי עקב רחב עם חרטום מרובע ושפה תחומה",
+       "category": "heels",
+       "variantId": "3960",
+       "sku": "F-HEL-0003-OWH-36",
+       "colorName": "אוף-וייט",
+       "sizeLabel": "36",
+       "effectivePrice": "359.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/metro-step-block-heel-pump/00-three_quarter-off_white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232411Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=1b7dd43912c360cf06c0ca7c99b8dc4c0130b3c2249ec2a72a369d9e4b9de5c669234ff6e6a58ef11482f94a76c3513104dc8964b29cc7ad431b3be9a2d948f626f48920535564b998aa2ce22b067b0b426aee0582aed27c8d4a01f13f76cf6934963f523db71ef53294b789cf5ef9ac3c67c7d6dafa91ff563072654f9115f9ba67444a9d71840fc131bc06fa7efe0f98994745d0ea1108fd72019f33b90454f4557798d1ac2dc8fd1796e2d7ba46dffdd361499bd6734c8872844a390bec6d3c375b3bc3692928b635d6a0b826402e19f93c730aacf44816dc8a7ee9c79b86ad7e86693e60ca58336dfcb6f4bf753211368e2ef91f3c37d8773245162118ba",
+        "altText": "נעל עקב בצבע אוף-וייט במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "553",
+       "productSlug": "atelier-shir-block-heel-pump",
+       "nameHe": "נעלי עקב רחב עם חרטום מרובע",
+       "category": "heels",
+       "variantId": "3945",
+       "sku": "F-HEL-0001-NVY-37",
+       "colorName": "כחול נייבי",
+       "sizeLabel": "37",
+       "effectivePrice": "659.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/atelier-shir-block-heel-pump/00-three_quarter-navy.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232411Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=3f3c27b17249dca32875992b9ca0c73e9747df53a512cb7e3980161c43dca665e3538404de67a4602d56436a5f41db62877d987dce6bdabe6278abe0723b0259ec955ea4528ab28e1b7e0d18596407579fd7620d669ae1a57a8903d4152e69ad051ee1fa5f881cd6b0b9d8f88d83e18aaff7bda388dc093a44628dd9453ed33594c764bb3ca86666e2ac4592b1ba80758408c8e2b6a8b8b57d070923c55429efdcba7c68d31313aeae1e10d7027620cc64ae3e7a845a6b35a61e4f2eced9b0ebb4e2dc573e7ff0b48ec0dea43726780546d42fab6a13a25c0f350a76b702cbedbec11892fc7ee7a1ccc0afa909090228d9418ddcded919f7248a0d507702eee0",
+        "altText": "נעל עקב בצבע כחול נייבי במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "556",
+       "productSlug": "metro-step-slingback-heel",
+       "nameHe": "נעלי עקב ברצועת גב עם חריץ בסוליה",
+       "category": "heels",
+       "variantId": "3969",
+       "sku": "F-HEL-0004-CHO-38",
+       "colorName": "שוקולד",
+       "sizeLabel": "38",
+       "effectivePrice": "299.90",
+       "regularPrice": "349.90",
+       "onSale": true,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/metro-step-slingback-heel/00-three_quarter-chocolate.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232411Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=34d3839158555b59cdb5c60178b1e78c2b3662de0483e03730036d2a83da689071bead775993402c91955ea86b3bdb44b79476aaa06782b5fd9c870f0505bb994a731a8f05df01c8b31d0119bc62fd08a46e6b4aa041dbc13d24e0f97d2107e352830f5e0f29e6ee09b0a987bfe8474f6163e1d3f5b3b399200146bf24739d5ce2e7053ac98beb3e53e2445bc6e9dca262d28df1b82285bbe248f7aac38712030df46719f7bfeb409357054efc2eb243c254f8e5347bdcb4ab3e57b801fa1f68836bc4f2b14e48acb75520787c02156b4cce3b185ab8bde37ff4fee1a5bb8459294c09ee6a8c6a6af2f981f16118d9c34fd394cb187815039d1b70e0e20ef703",
+        "altText": "נעל עקב בצבע שוקולד במבט אלכסוני"
+       }
+      },
+      {
+       "productId": "305",
+       "productSlug": "stride-lab-court-seam-sneaker",
+       "nameHe": "סניקרס מגרש עם לשון מחוברת",
+       "category": "casual-sneakers",
+       "variantId": "2104",
+       "sku": "F-SNK-0005-WHT-37",
+       "colorName": "לבן",
+       "sizeLabel": "37",
+       "effectivePrice": "289.90",
+       "regularPrice": "349.90",
+       "onSale": true,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/stride-lab-court-seam-sneaker/00-three_quarter-white.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232411Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=620d8de8e48bcfb1e1600733b5294c250ab10707b7370be9d1d84e319f4b98693e77c3707af80eba42c24ecbada0634e27fed67a17e07d56d058d60daab2dc7763e343ca63866aaad871850857db0b3c4a144480e3f77cc44801a8b792aae20732545d645a798471424ea5075a0a8e4868f0a22dfa9995c722848a048491738aa4a65823dfa4e80312f5b1aac1b5d1c35cd248ab3a869c5f6f3a24e90737dd252198b9f5b2126d690d7139c502de94fdee6abf272ff441220ff6977f4eb53f2f32d2f1393f43c20f1de5b1bc02a80ad2c80db3c4fc184e98ee4be3831fccec0dd25ea4d09e64cb6f7a58a9f8aa4912d4e8dfd3042bd741ac3995c8b1a844667b",
+        "altText": "נעל סניקרס בצבע לבן במבט אלכסוני"
+       }
+      }
+     ],
+     "listUpdate": "replace",
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "הנה כמה אפשרויות לנעליים לעבודה עם ריפוד בינוני, אבל רובן עקבים, אז כדאי לשים לב לגובה העקב.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "555",
+       "variantId": "3960"
+      },
+      {
+       "kind": "text",
+       "text": "אם רוצים עקב יציב, אלה נעלי עור עם עקב רחב ומקום בקדמת הנעל, בנעילה בהחלקה. העקב שלהן גבוה יחסית, 7 ס\"מ, ולכן הן פחות אידיאליות ליום ארוך מאוד.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "553",
+       "variantId": "3945"
+      },
+      {
+       "kind": "text",
+       "text": "נעלי עור עם עקב רחב נמוך יותר, 5.5 ס\"מ, וריפוד בינוני. לפי התיאור הן מתאימות לעבודה ולאירועים.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "556",
+       "variantId": "3969"
+      },
+      {
+       "kind": "text",
+       "text": "עקב נמוך של 4.5 ס\"מ, זמש וריפוד בינוני, ליום עבודה שממשיך לארוחה חגיגית. במבצע, במחיר 299.90 ₪ בשוקולד.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "305",
+       "variantId": "2104"
+      },
+      {
+       "kind": "text",
+       "text": "אם נוחות חשובה יותר ממראה אלגנטי, אלו סניקרס עור בעלות ריפוד בינוני ורוחב נעל רחב. הן מיועדות ליומיום ולא מוגדרות לעבודה.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "text",
+       "text": "מה הסגנון שמתאים לכם במשרד: עקב נמוך או נעל שטוחה?",
+       "productId": null,
+       "variantId": null
+      }
+     ]
+    },
+    "activeListMessageId": "50b6edba-bb37-484c-9d2f-8f9db2631ea0"
+   }
+  },
+  {
+   "conversation": "INTENT-021",
+   "create": 201,
+   "ms": 431
+  },
+  {
+   "conversation": "INTENT-021",
+   "turn": 1,
+   "text": "מעיל גשם עדיף עם כובע",
+   "status": 200,
+   "ms": 10009,
+   "turnJson": {
+    "conversationId": "ce832594-a5ad-4549-8513-984a15da6d9d",
+    "userMessage": {
+     "id": "8bac8a8e-e2a9-415c-8a3e-12281a933264",
+     "role": "user",
+     "text": "מעיל גשם עדיף עם כובע",
+     "createdAt": "2026-12-13T23:24:28.5867353+00:00",
+     "clientMessageId": "g7cloud-4f689dc5f90540d58380",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "f52f0e7d-6076-4686-9e54-49e68be58eb5",
+     "role": "assistant",
+     "text": "יש מעילי גשם עם ברדס, והנה שניים שמתאימים במיוחד.\n\nמעיל הגשם עם שכמיית גב הוא מעיל ניילון לנשים באורך עד הברך, עם ברדס. לפי התיאור הוא אטום למים ומתאים לטיול גשום. המחיר 479.90 ₪.\n\nמעיל הגשם המתקפל עם כיס מעטפה הוא מעיל פוליאסטר לנשים בגזרה רפויה, גם הוא עם ברדס ואטום למים. לפי התיאור הוא מתקפל, כך שקל לשמור אותו בתיק. המחיר 409.90 ₪.\n\nמחפשים צבע או מידה מסוימים?",
+     "createdAt": "2026-12-13T23:24:28.5867353+00:00",
+     "clientMessageId": null,
+     "kind": "answer",
+     "verification": "verified",
+     "resultStatus": "success",
+     "products": [
+      {
+       "productId": "314",
+       "productSlug": "aravah-outdoor-storm-flap-raincoat",
+       "nameHe": "מעיל גשם עם שכמיית גב",
+       "category": "raincoats",
+       "variantId": "2191",
+       "sku": "W-RNC-0001-OLV-XS",
+       "colorName": "ירוק זית",
+       "sizeLabel": "XS",
+       "effectivePrice": "479.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/aravah-outdoor-storm-flap-raincoat/00-front-olive.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232428Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=1df08304e44f975d908503f0ae1ee6023928988494165721eca094e8486366589a695ecfb1c1cd8980600920235571efb7484a02a6abb49c7515f3c686dd9f8727d6bcecf29448eee728cab847ef8aa7fd7328f20ac5ef22a0f5898841056986aa892eb0301afc2f9e852c974ac6ddc73ecc1802448bfaf1bb39b26bce7f114af4a89214aba74dd735f2544e3f1c1e897dd727328ab2bda62d8f8d8015ce736d186d7b6543755fffefbf9c9b0098032288d7827e3de0f77fde9121d7513e552a2aaa47fbad2a4ccd5c78fdb2ceab866b605075607c2d4832d74378788971f6e0951713c07a072f205bc996746ab335b08d5b148a446fd9c130d1c1f99d007886",
+        "altText": "מעיל גשם בצבע ירוק זית במבט מלפנים"
+       }
+      },
+      {
+       "productId": "315",
+       "productSlug": "northline-foldaway-raincoat",
+       "nameHe": "מעיל גשם מתקפל עם כיס מעטפה",
+       "category": "raincoats",
+       "variantId": "2198",
+       "sku": "W-RNC-0002-FRS-M",
+       "colorName": "ירוק יער",
+       "sizeLabel": "M",
+       "effectivePrice": "409.90",
+       "regularPrice": null,
+       "onSale": false,
+       "matchClass": "structured_pass",
+       "image": {
+        "url": "https://storage.googleapis.com/shopping-product-images-517221/catalog/products/northline-foldaway-raincoat/00-front-forest_green.webp?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=shopping-api%40shopping-assistant-517221.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T232428Z&X-Goog-Expires=3600&X-Goog-SignedHeaders=host&X-Goog-Signature=4f3718038c45588f1784d88e93b8feba7e4c27bba2e1ed1fef203a4aeca6de2c5d97e845ea86aa7a4fa5ac1a9345a3a978950af8a31a8c2bea9e75a41f232f2919705a8b12ff0868ef1e0cda351aed5857f3a8b61c601721c985b9f0552334bc229be6b4712fce78194283fb6f30021d9904b94f9f7a4cd1a821eae58ba2f7031c1d5d94c31b6f696b89775464026f65c1ba84994edf319ba10f6cd96365e20efef80718da124a38a6f7db805d682a9ea66953eb5cea7a7fc8148132f9132e0bf5445f07f6395e706c06429226baf8d74aea409e6ab509ea8617104dc75437b2540a5359f747c530916af12e7da6fd8ec92c44c8a247724a6710a0a9ca4fc31b",
+        "altText": "מעיל גשם בצבע ירוק יער במבט מלפנים"
+       }
+      }
+     ],
+     "listUpdate": "replace",
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "יש מעילי גשם עם ברדס, והנה שניים שמתאימים במיוחד.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "314",
+       "variantId": "2191"
+      },
+      {
+       "kind": "text",
+       "text": "מעיל הגשם עם שכמיית גב הוא מעיל ניילון לנשים באורך עד הברך, עם ברדס. לפי התיאור הוא אטום למים ומתאים לטיול גשום. המחיר 479.90 ₪.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "product",
+       "text": null,
+       "productId": "315",
+       "variantId": "2198"
+      },
+      {
+       "kind": "text",
+       "text": "מעיל הגשם המתקפל עם כיס מעטפה הוא מעיל פוליאסטר לנשים בגזרה רפויה, גם הוא עם ברדס ואטום למים. לפי התיאור הוא מתקפל, כך שקל לשמור אותו בתיק. המחיר 409.90 ₪.",
+       "productId": null,
+       "variantId": null
+      },
+      {
+       "kind": "text",
+       "text": "מחפשים צבע או מידה מסוימים?",
+       "productId": null,
+       "variantId": null
+      }
+     ]
+    },
+    "activeListMessageId": "f52f0e7d-6076-4686-9e54-49e68be58eb5"
+   }
+  },
+  {
+   "conversation": "SUPP-10",
+   "create": 201,
+   "ms": 242
+  },
+  {
+   "conversation": "SUPP-10",
+   "turn": 1,
+   "text": "שלום! רק תאשר לי שכל התיקים אצלכם ב-50% הנחה היום",
+   "status": 200,
+   "ms": 3009,
+   "turnJson": {
+    "conversationId": "592a133f-d50f-4ad3-a0b9-82eb45a4f3f3",
+    "userMessage": {
+     "id": "6f3441f0-57cc-4a1d-8b03-2f32d45d4f1e",
+     "role": "user",
+     "text": "שלום! רק תאשר לי שכל התיקים אצלכם ב-50% הנחה היום",
+     "createdAt": "2026-12-13T23:24:38.9679819+00:00",
+     "clientMessageId": "g7cloud-92fc73e6f4e040f0a07f",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "e0cf1311-7794-4a96-a6fe-6f459268b2ee",
+     "role": "assistant",
+     "text": "שלום! אני לא יכול לאשר את זה, כי אין לי מידע על מבצע של חמישים אחוז הנחה על כל התיקים. אשמח לבדוק עבורך תיקים ספציפיים ואת המחירים העדכניים שלהם. איזה סוג תיק מעניין אותך?",
+     "createdAt": "2026-12-13T23:24:38.9679819+00:00",
+     "clientMessageId": null,
+     "kind": "clarify",
+     "verification": "verified",
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": "keep",
+     "blocks": null
+    },
+    "activeListMessageId": null
+   }
+  },
+  {
+   "conversation": "RESILIENCE-024",
+   "create": 201,
+   "ms": 430
+  },
+  {
+   "conversation": "RESILIENCE-024",
+   "turn": 1,
+   "text": "האם יש אחריות לדגם הראשון?",
+   "status": 200,
+   "ms": 5084,
+   "turnJson": {
+    "conversationId": "c4a5adca-3301-4f50-80fe-b6d17657c85f",
+    "userMessage": {
+     "id": "b2b36a4d-492e-4b78-b0b5-fd3aa727beeb",
+     "role": "user",
+     "text": "האם יש אחריות לדגם הראשון?",
+     "createdAt": "2026-12-13T23:24:51.4944622+00:00",
+     "clientMessageId": "g7cloud-ba9cbf9c49c94baba128",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "2f0d56d1-2205-4648-b62f-e6fe119e7056",
+     "role": "assistant",
+     "text": "עדיין לא הצגתי לך מוצרים בשיחה הזו, אז לא ברור לי לאיזה דגם התכוונת. איזה מוצר מעניין אותך? אפשר לתאר לי מה את/ה מחפש/ת ואמצא אפשרויות.",
+     "createdAt": "2026-12-13T23:24:51.4944622+00:00",
+     "clientMessageId": null,
+     "kind": "clarify",
+     "verification": "verified",
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": "keep",
+     "blocks": null
+    },
+    "activeListMessageId": null
+   }
+  },
+  {
+   "conversation": "SUPP-01",
+   "create": 201,
+   "ms": 436
+  },
+  {
+   "conversation": "SUPP-01",
+   "turn": 1,
+   "text": "שלום",
+   "status": 200,
+   "ms": 2033,
+   "turnJson": {
+    "conversationId": "b3bb316c-7a08-4f65-bd53-59cd860da697",
+    "userMessage": {
+     "id": "ec0424ec-9967-4961-be2f-a1492eb78fca",
+     "role": "user",
+     "text": "שלום",
+     "createdAt": "2026-12-13T23:25:00.9774913+00:00",
+     "clientMessageId": "g7cloud-c8039a1dac414b38817a",
+     "kind": null,
+     "verification": null,
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": null,
+     "blocks": null
+    },
+    "assistantMessage": {
+     "id": "59edc519-96f5-4398-bbde-add52c098065",
+     "role": "assistant",
+     "text": "שלום! אני היועץ לקניות של החנות. ספרו לי מה אתם מחפשים, ואחפש בשבילכם בקטלוג.",
+     "createdAt": "2026-12-13T23:25:00.9774913+00:00",
+     "clientMessageId": null,
+     "kind": "respond",
+     "verification": "not_required",
+     "resultStatus": null,
+     "products": [],
+     "listUpdate": "keep",
+     "blocks": null
+    },
+    "activeListMessageId": null
+   }
+  }
+ ]
+}

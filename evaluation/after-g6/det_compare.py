@@ -10,6 +10,7 @@ S6 (season meaning, a build-session change NOT in the owner's decision list) rep
 from __future__ import annotations
 
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -19,6 +20,8 @@ RUNS = ["20261212-220823-g5", "20261212-221114-g5", "20261212-221312-g5", "20261
         "20261212-220635-g5"]  # conversation + grounding + semantic-hybrid
 # Independently verified (after-g6/s5_overlay.py + live/oracle.py, 2026-12-13): the G6 sets equal the decision's sets.
 DECISION = {
+    "CONVERSATION-006": ("relativePrice", "t3 now implemented (needs a displayed-product reference); the G5 executor sends none -> 422 "
+                                          "reference_required. Harness predates the capability; covered live instead"),
     "SMOKE-012": ("S5", "color eq blue -> blue family: 154 products / 498 SKUs = independent overlay"),
     "SMOKE-024": ("S5", "red M | blue L -> families: 41 / 55 = independent overlay"),
     "CONVERSATION-001": ("S5", "t3 'בעצם כחול': blue family, 10 bags = independent oracle (was no_matches)"),
@@ -35,6 +38,10 @@ def cases(run: str) -> dict[str, dict]:
 
 
 def main() -> None:
+    global RUNS
+    if "--runs" in sys.argv:  # G7 and later: another set of batch runs, written to --out
+        RUNS = sys.argv[sys.argv.index("--runs") + 1].split(",")
+    dest = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path("after-g6/deterministic")
     base = cases(BASELINE)
     after: dict[str, dict] = {}
     for run in RUNS:
@@ -68,8 +75,8 @@ def main() -> None:
            "fixed": [r for r in rows if r["kind"] == "FIXED"],
            "afterNotPass": [r for r in executed if r["after"] != "PASS"],
            "rows": rows}
-    Path("after-g6/deterministic").mkdir(parents=True, exist_ok=True)
-    Path("after-g6/deterministic/compare.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "compare.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("kinds", "statusBefore", "statusAfter", "baselinePassStillPass",
                                           "baselinePassChangedByDecision")}, ensure_ascii=False, indent=1))
     for r in out["regressions"] + out["fixed"] + out["afterNotPass"]:

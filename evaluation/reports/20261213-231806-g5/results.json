@@ -1,0 +1,4073 @@
+{
+ "schema": "elad-eval-report/1",
+ "runId": "20261213-231806-g5",
+ "suite": "g5",
+ "depth": "full",
+ "selection": {
+  "ids": null,
+  "stages": [
+   "G0",
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ],
+  "layers": [
+   "smoke"
+  ],
+  "priorities": null
+ },
+ "startedAt": "2026-12-13T23:18:06+00:00",
+ "finishedAt": "2026-12-13T23:19:00+00:00",
+ "system": {
+  "gitCommit": "f085e2318f81020394a3fc1df022caa83bd9a6dc",
+  "branch": "evaluation-suite",
+  "productionCodeBase": "cff685e48d6cc6ff58a364306c5e0969c6677029",
+  "productionCodeChanges": [
+   "ai-service/app/api/routes.py",
+   "ai-service/app/chat/audit.py",
+   "ai-service/app/chat/draft.py",
+   "ai-service/app/chat/facts.py",
+   "ai-service/app/chat/grounding.py",
+   "ai-service/app/chat/orchestrator.py",
+   "ai-service/app/chat/projection.py",
+   "ai-service/app/chat/prompt.py",
+   "ai-service/app/chat/schemas.py",
+   "ai-service/app/clients/dotnet_client.py",
+   "ai-service/app/core/config.py",
+   "ai-service/app/core/google_identity.py",
+   "ai-service/app/core/security.py",
+   "ai-service/app/main.py",
+   "ai-service/app/providers/anthropic_provider.py",
+   "ai-service/app/providers/base.py",
+   "ai-service/app/providers/fake.py",
+   "ai-service/app/providers/gemini.py",
+   "backend/Shopping.Api/Authentication/InternalServiceAuthentication.cs",
+   "backend/Shopping.Api/Controllers/CatalogController.cs",
+   "backend/Shopping.Api/Controllers/ConversationsController.cs",
+   "backend/Shopping.Api/Middleware/ApiExceptionHandler.cs",
+   "backend/Shopping.Api/Program.cs",
+   "backend/Shopping.Api/PublicApi/OwnerCookie.cs",
+   "backend/Shopping.Api/PublicApi/PublicApiOptions.cs",
+   "backend/Shopping.Api/PublicApi/PublicRateLimiting.cs",
+   "backend/Shopping.Api/Shopping.Api.csproj",
+   "backend/Shopping.Api/StartupGuards.cs",
+   "backend/Shopping.Api/StorefrontHosting.cs",
+   "backend/Shopping.Api/appsettings.Development.json",
+   "backend/Shopping.Api/appsettings.json",
+   "backend/Shopping.Api/packages.lock.json",
+   "backend/Shopping.Application/Abstractions/IAiServiceClient.cs",
+   "backend/Shopping.Application/Catalog/Storefront/IStorefrontQueries.cs",
+   "backend/Shopping.Application/Catalog/Storefront/StorefrontContracts.cs",
+   "backend/Shopping.Application/Catalog/Storefront/StorefrontService.cs",
+   "backend/Shopping.Application/Common/Exceptions.cs",
+   "backend/Shopping.Application/Conversations/AiChatContracts.cs",
+   "backend/Shopping.Application/Conversations/ConversationContracts.cs",
+   "backend/Shopping.Application/Conversations/ConversationService.cs",
+   "backend/Shopping.Application/Conversations/IConversationStore.cs",
+   "backend/Shopping.Application/Conversations/ProductImages.cs",
+   "backend/Shopping.Application/Search/Structured/Eligibility.cs",
+   "backend/Shopping.Application/Search/Structured/GetProductsService.cs",
+   "backend/Shopping.Application/Search/Structured/IntentDelta.cs",
+   "backend/Shopping.Application/Search/Structured/IntentNormalizer.cs",
+   "backend/Shopping.Application/Search/Structured/SearchContracts.cs",
+   "backend/Shopping.Application/Search/Structured/SearchFields.cs",
+   "backend/Shopping.Application/Search/Structured/StructuredSearchService.cs",
+   "backend/Shopping.Domain/Conversations/Conversation.cs",
+   "backend/Shopping.Domain/Conversations/ConversationMessage.cs",
+   "backend/Shopping.Infrastructure/AiService/AiServiceClient.cs",
+   "backend/Shopping.Infrastructure/AiService/GoogleIdTokenHandler.cs",
+   "backend/Shopping.Infrastructure/DependencyInjection.cs",
+   "backend/Shopping.Infrastructure/Images/GcsImageUrlSigner.cs",
+   "backend/Shopping.Infrastructure/Images/GcsV4Signing.cs",
+   "backend/Shopping.Infrastructure/Images/GoogleAccessTokenSource.cs",
+   "backend/Shopping.Infrastructure/Images/ImageSigningOptions.cs",
+   "backend/Shopping.Infrastructure/Persistence/Configurations/ConversationConfigurations.cs",
+   "backend/Shopping.Infrastructure/Persistence/ConversationStore.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/20261211092433_PublicConversations.Designer.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/20261211092433_PublicConversations.cs",
+   "backend/Shopping.Infrastructure/Persistence/Migrations/ShoppingDbContextModelSnapshot.cs",
+   "backend/Shopping.Infrastructure/Persistence/ProductImageLookup.cs",
+   "backend/Shopping.Infrastructure/Persistence/ShoppingDbContext.cs",
+   "backend/Shopping.Infrastructure/Persistence/StorefrontQueries.cs",
+   "backend/Shopping.Infrastructure/Persistence/StructuredSearchQueries.cs"
+  ]
+ },
+ "package": {
+  "version": "elad-dev@sha256:080353da40d65f8b",
+  "sourceSha256": "080353da40d65f8ba4c1d99b19eb4f94de636f85558dd8788e31be7774eede3a",
+  "cases": 613
+ },
+ "catalog": {
+  "release": "R2.2",
+  "productsSha256": "13a4fedb11babcf1db76cbf364232a3f0196fa97b625f77a64b40a2822a4279e",
+  "packageCatalogSha256": "ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672"
+ },
+ "provider": {
+  "llm": "none",
+  "model": null,
+  "note": "deterministic run: no LLM and no embedding calls"
+ },
+ "integrity": [
+  {
+   "name": "package files match package-manifest.json",
+   "status": "PASS",
+   "detail": "20 files, source sha256 080353da40d65f8ba4c1d99b19eb4f94de636f85558dd8788e31be7774eede3a"
+  },
+  {
+   "name": "case, schema, id and truth-set counts",
+   "status": "PASS",
+   "detail": "613 cases {'attribute': 344, 'conversation': 26, 'grounding': 30, 'intent-tool': 46, 'performance': 12, 'resilience-security': 25, 'semantic-hybrid': 17, 'smoke': 34, 'structured-search': 62, 'ui-acceptance': 17}; 401 truth sets (38 empty); 300 products / 2068 SKUs exist"
+  },
+  {
+   "name": "reference oracle is standalone (stdlib only, no application imports, no eval/exec)",
+   "status": "PASS",
+   "detail": "imports=['decimal', 'hashlib', 'json', 'pathlib', 'sys'] risky_calls=[]"
+  },
+  {
+   "name": "package verify.py",
+   "status": "PASS",
+   "detail": "PASS 613 cases 401 snapshot checks (exit 0)"
+  },
+  {
+   "name": "package reference-oracle.py",
+   "status": "PASS",
+   "detail": "Verified 401 sets; 1716 eligible rows (exit 0)"
+  },
+  {
+   "name": "R2.2 products file matches its MANIFEST",
+   "status": "PASS",
+   "detail": "catalog-products-r2.2.json sha256 13a4fedb11babcf1db76cbf364232a3f0196fa97b625f77a64b40a2822a4279e"
+  },
+  {
+   "name": "package catalog.json == R2.2 byte-for-byte (after LF->CRLF)",
+   "status": "PASS",
+   "detail": "package sha256 ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672 / R2.2-as-CRLF sha256 ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672 / registry.json declares ea2d4b4a977266ac67d780ab782484408a89eb68ef3d8bb0040087ff5ec11672"
+  },
+  {
+   "name": "package catalog.json == R2.2 as parsed JSON",
+   "status": "PASS",
+   "detail": "content equality of the parsed documents"
+  },
+  {
+   "name": "package registry.json == real Registry contract 2.1 (tree, colour families, attribute types)",
+   "status": "PASS",
+   "detail": "53 categories, 40 colours, 39 attribute types; inactive in the real Registry: ['archive']"
+  },
+  {
+   "name": "independent cross-check of all truth sets (real R2.2 file + real Registry, separate code)",
+   "status": "PASS",
+   "detail": "1716 eligible SKU rows; differing sets: none"
+  }
+ ],
+ "execution": {
+  "startedAt": "2026-12-13T23:18:50.1547747+00:00",
+  "finishedAt": "2026-12-13T23:18:58.8688031+00:00",
+  "calls": 51,
+  "catalog": "R2.2 via CatalogImportService into a Testcontainers database (pgvector/pgvector:1.0.0-pg17)",
+  "transport": "in-process ASP.NET Core TestServer over HTTP pipeline (WebApplicationFactory)",
+  "executed": true,
+  "exitCode": 0
+ },
+ "summary": {
+  "total": 34,
+  "byStatus": {
+   "PASS": 32,
+   "FAIL": 2,
+   "ERROR": 0,
+   "SKIPPED": 0,
+   "NOT_IMPLEMENTED": 0
+  },
+  "byLayer": {
+   "smoke": {
+    "PASS": 32,
+    "FAIL": 2
+   }
+  },
+  "byStage": {
+   "G1": {
+    "PASS": 8
+   },
+   "G2": {
+    "PASS": 24,
+    "FAIL": 2
+   }
+  },
+  "bySeverity": {
+   "critical": {
+    "PASS": 32,
+    "FAIL": 2
+   }
+  },
+  "byPriority": {
+   "P0": {
+    "PASS": 32,
+    "FAIL": 2
+   }
+  },
+  "failuresByClassification": {
+   "UNTRIAGED": 2
+  },
+  "criticalFailures": [
+   "SMOKE-012",
+   "SMOKE-024"
+  ]
+ },
+ "releaseDecision": {
+  "verdict": "BLOCKED",
+  "blockingClasses": [
+   "UNTRIAGED"
+  ],
+  "note": "Only executed cases are evidence. SKIPPED / NOT_IMPLEMENTED layers give no release evidence."
+ },
+ "metrics": {
+  "exactSetMatch": {
+   "numerator": 24,
+   "denominator": 26,
+   "value": 0.9231
+  },
+  "exactCounts": {
+   "numerator": 24,
+   "denominator": 26,
+   "value": 0.9231
+  },
+  "setCasesAcceptedByContract": {
+   "numerator": 26,
+   "denominator": 26,
+   "value": 1.0
+  },
+  "invalidInputRejected": {
+   "numerator": 8,
+   "denominator": 8,
+   "value": 1.0
+  },
+  "hardConstraintViolations": 630,
+  "commercialFactErrors": 0,
+  "productsPrecision(micro)": {
+   "numerator": 557,
+   "denominator": 722,
+   "value": 0.7715
+  },
+  "productsRecall(micro)": {
+   "numerator": 557,
+   "denominator": 557,
+   "value": 1.0
+  },
+  "skusPrecision(micro)": {
+   "numerator": 2302,
+   "denominator": 2795,
+   "value": 0.8236
+  },
+  "skusRecall(micro)": {
+   "numerator": 2302,
+   "denominator": 2302,
+   "value": 1.0
+  }
+ },
+ "latency": {
+  "scope": "server-side in-process HTTP pipeline + PostgreSQL (TestServer); not end-to-end, no network, no LLM",
+  "baseRequests": {
+   "n": 34,
+   "p50": 27.1,
+   "p95": 102.5,
+   "max": 328.6
+  },
+  "partitionRequests": {
+   "n": 217,
+   "p50": 26.7,
+   "p95": 36.0
+  }
+ },
+ "usage": {
+  "toolHttpCalls": 268,
+  "llmCalls": 0,
+  "tokens": 0,
+  "cost": "0 (no paid calls)"
+ },
+ "knownLimitations": [
+  "Suite 'deterministic' executes G1/G2 only. Suite 'g5' adds, without any LLM or embedding call: conversation refine mechanics (ideal tool calls translated from the package's expected state), finalize under data change (catalog mutation + restore + control), the hard-filter pool of semantic cases, and contract/security probes. G0 intent, semantic ranking, LLM tool choice and natural-answer quality need a live (paid) run and are reported as SKIPPED; G6 is NOT_IMPLEMENTED.",
+  "The system is driven at the tool contract (POST /internal/tools/*) with the package query fed directly; natural-language messages (end-to-end) are not used in this run.",
+  "Conversation turns written as unresolved package templates are SKIPPED, and a conversation with any skipped turn is SKIPPED as a whole (never PASS).",
+  "Latency is measured in-process (TestServer + PostgreSQL in a container) on a developer machine: not production latency.",
+  "Complete sets beyond the tool limits (24 products, 6 SKUs per product) are reconstructed with catalog-derived partition requests; partitions are verified to add up to the system's own pre-limit counts.",
+  "The package truth sets were computed by the external oracle and re-derived by an independent cross-check; the semantic relevance labels (G3) are first-pass judgments, not double-blind reviewed.",
+  "Ambiguous natural-language intents (e.g. 'white sneakers' vs 'white women's sneakers') are a G0/G4 concern and are not decided by this run; G2 cases state their constraints explicitly."
+ ],
+ "cases": [
+  {
+   "id": "SMOKE-001",
+   "title": "דוגמת המטלה",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 4,
+    "skuCount": 4
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "4 vs 4"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "4 vs 4"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 4, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 328.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 4,
+    "skuCount": 4,
+    "undecidedProducts": 0,
+    "returnedProducts": 4,
+    "warnings": [],
+    "completeProducts": 4,
+    "completeSkus": 4
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 4,
+     "returned": 4,
+     "expected": 4
+    },
+    "skus": {
+     "tp": 4,
+     "returned": 4,
+     "expected": 4
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-002",
+   "title": "inactive product",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "no_matches (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 37.6,
+   "actual": {
+    "http": 200,
+    "status": "no_matches",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 0,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-003",
+   "title": "inactive SKU",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "no_matches (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 28.2,
+   "actual": {
+    "http": 200,
+    "status": "no_matches",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 0,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-004",
+   "title": "empty SKU",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "no_matches (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 20.6,
+   "actual": {
+    "http": 200,
+    "status": "no_matches",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 0,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-005",
+   "title": "one left",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 1
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 22.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 1,
+    "undecidedProducts": 0,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 1
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-006",
+   "title": "cannot pool units",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "no_matches (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 20.2,
+   "actual": {
+    "http": 200,
+    "status": "no_matches",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 0,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-007",
+   "title": "category footwear",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 59,
+    "skuCount": 452
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "59 vs 59"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "452 vs 452"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "59 vs 59"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 68.8,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 59,
+    "skuCount": 452,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 59,
+    "completeSkus": 452
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 59,
+     "returned": 59,
+     "expected": 59
+    },
+    "skus": {
+     "tp": 452,
+     "returned": 452,
+     "expected": 452
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-008",
+   "title": "category tops",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 75,
+    "skuCount": 479
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "75 vs 75"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "479 vs 479"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "75 vs 75"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 69.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 75,
+    "skuCount": 479,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 75,
+    "completeSkus": 479
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 75,
+     "returned": 75,
+     "expected": 75
+    },
+    "skus": {
+     "tp": 479,
+     "returned": 479,
+     "expected": 479
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-009",
+   "title": "category travel",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 13,
+    "skuCount": 54
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "13 vs 13"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "54 vs 54"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 13, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 28.6,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 13,
+    "skuCount": 54,
+    "undecidedProducts": 0,
+    "returnedProducts": 13,
+    "warnings": [],
+    "completeProducts": 13,
+    "completeSkus": 54
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 13,
+     "returned": 13,
+     "expected": 13
+    },
+    "skus": {
+     "tp": 54,
+     "returned": 54,
+     "expected": 54
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-010",
+   "title": "category last-season",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "no_matches (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 20.3,
+   "actual": {
+    "http": 200,
+    "status": "no_matches",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 0,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-011",
+   "title": "family blue",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 154,
+    "skuCount": 498
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "154 vs 154"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "498 vs 498"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "154 vs 154"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 58.4,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 154,
+    "skuCount": 498,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 154,
+    "completeSkus": 498
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 154,
+     "returned": 154,
+     "expected": 154
+    },
+    "skus": {
+     "tp": 498,
+     "returned": 498,
+     "expected": 498
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-012",
+   "title": "color blue",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 18,
+    "skuCount": 48
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": false,
+     "detail": "154 vs 18"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": false,
+     "detail": "498 vs 48"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": false,
+     "detail": "product stride-lab-leather-court-seam-sneaker returned but not eligible; SKU F-SNK-0001-NVY-39 (stride-lab-leather-court-seam-sneaker) returned but does not satisfy a whole branch; SKU F-SNK-0001-NVY-41 (stride-lab-leather-court-seam-sneaker) returned but does not satisfy a whole branch; product stride-lab-faux-leather-court-seam-sneaker returned but not eligible; SKU F-SNK-0002-NVY-36 (stride-lab-faux-leather-court-seam-sneaker) returned but does not satisfy a whole branch"
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "154 vs 154"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": false,
+     "detail": "missing [] extra ['aravah-outdoor-approach-hiking-shoe', 'aravah-outdoor-approach-hiking-shoe-sole-line', 'aravah-outdoor-cross-strap-sandal-edge-sole', 'aravah-outdoor-rail-duffel', 'aravah-outdoor-sport-slide-sandal', 'aravah-outdoor-storm-flap-raincoat-inside-loop', 'aravah-outdoor-vented-track-top', 'atelier-shir-arched-handle-bag']"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": false,
+     "detail": "missing [] extra ['A-SCF-0002-NVY', 'A-SUN-0001-NVY', 'B-BPK-0001-NVY', 'B-BPK-0002-NVY', 'B-BPK-0005-NVY', 'B-BPK-0006-RYL', 'B-BPK-0008-NVY', 'B-CRB-0002-NVY']"
+    }
+   ],
+   "hardConstraintViolations": [
+    "product stride-lab-leather-court-seam-sneaker returned but not eligible",
+    "SKU F-SNK-0001-NVY-39 (stride-lab-leather-court-seam-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0001-NVY-41 (stride-lab-leather-court-seam-sneaker) returned but does not satisfy a whole branch",
+    "product stride-lab-faux-leather-court-seam-sneaker returned but not eligible",
+    "SKU F-SNK-0002-NVY-36 (stride-lab-faux-leather-court-seam-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0002-NVY-38 (stride-lab-faux-leather-court-seam-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0002-NVY-39 (stride-lab-faux-leather-court-seam-sneaker) returned but does not satisfy a whole branch",
+    "product stride-lab-tab-sneaker returned but not eligible",
+    "SKU F-SNK-0003-NVY-39 (stride-lab-tab-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0003-NVY-40 (stride-lab-tab-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0003-NVY-41 (stride-lab-tab-sneaker) returned but does not satisfy a whole branch",
+    "product stride-lab-twin-strap-sneaker returned but not eligible",
+    "SKU F-SNK-0004-NVY-36 (stride-lab-twin-strap-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0004-NVY-37 (stride-lab-twin-strap-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0004-NVY-38 (stride-lab-twin-strap-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0004-NVY-39 (stride-lab-twin-strap-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0004-NVY-40 (stride-lab-twin-strap-sneaker) returned but does not satisfy a whole branch",
+    "product stride-lab-low-deck-sneaker returned but not eligible",
+    "SKU F-SNK-0006-NVY-40 (stride-lab-low-deck-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0006-NVY-41 (stride-lab-low-deck-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0006-NVY-42 (stride-lab-low-deck-sneaker) returned but does not satisfy a whole branch",
+    "product keshet-kids-twin-strap-sneaker returned but not eligible",
+    "SKU F-SNK-0008-NVY-36 (keshet-kids-twin-strap-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0008-NVY-37 (keshet-kids-twin-strap-sneaker) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0008-NVY-38 (keshet-kids-twin-strap-sneaker) returned but does not satisfy a whole branch",
+    "product stride-lab-court-seam-sneaker-toe-panel returned but not eligible",
+    "SKU F-SNK-0009-LBL-35 (stride-lab-court-seam-sneaker-toe-panel) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0009-LBL-36 (stride-lab-court-seam-sneaker-toe-panel) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0009-LBL-37 (stride-lab-court-seam-sneaker-toe-panel) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0009-LBL-38 (stride-lab-court-seam-sneaker-toe-panel) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0009-RYL-36 (stride-lab-court-seam-sneaker-toe-panel) returned but does not satisfy a whole branch",
+    "SKU F-SNK-0009-RYL-37 (stride-lab-court-seam-sneaker-toe-panel) returned but does not satisfy a whole branch",
+    "product stride-lab-channel-runner-heel-panel returned but not eligible",
+    "SKU F-RUN-0002-NVY-36 (stride-lab-channel-runner-heel-panel) returned but does not satisfy a whole branch",
+    "SKU F-RUN-0002-NVY-38 (stride-lab-channel-runner-heel-panel) returned but does not satisfy a whole branch",
+    "SKU F-RUN-0002-NVY-39 (stride-lab-channel-runner-heel-panel) returned but does not satisfy a whole branch",
+    "SKU F-RUN-0002-NVY-40 (stride-lab-channel-runner-heel-panel) returned but does not satisfy a whole branch",
+    "product ofek-active-cradle-runner returned but not eligible",
+    "SKU F-RUN-0003-RYL-36 (ofek-active-cradle-runner) returned but does not satisfy a whole branch",
+    "SKU F-RUN-0003-RYL-37 (ofek-active-cradle-runner) returned but does not satisfy a whole branch",
+    "SKU F-RUN-0003-RYL-38 (ofek-active-cradle-runner) returned but does not satisfy a whole branch",
+    "SKU F-RUN-0003-RYL-39 (ofek-active-cradle-runner) returned but does not satisfy a whole branch",
+    "SKU F-RUN-0003-RYL-40 (ofek-active-cradle-runner) returned but does not satisfy a whole branch",
+    "SKU F-RUN-0003-NVY-37 (ofek-active-cradle-runner) returned but does not satisfy a whole branch",
+    "product northline-foldaway-raincoat returned but not eligible",
+    "SKU W-RNC-0002-NVY-XS (northline-foldaway-raincoat) returned but does not satisfy a whole branch",
+    "SKU W-RNC-0002-NVY-S (northline-foldaway-raincoat) returned but does not satisfy a whole branch",
+    "product aravah-outdoor-approach-hiking-shoe returned but not eligible",
+    "SKU F-HIK-0002-NVY-39 (aravah-outdoor-approach-hiking-shoe) returned but does not satisfy a whole branch",
+    "SKU F-HIK-0002-NVY-40 (aravah-outdoor-approach-hiking-shoe) returned but does not satisfy a whole branch",
+    "SKU F-HIK-0002-NVY-41 (aravah-outdoor-approach-hiking-shoe) returned but does not satisfy a whole branch",
+    "product tavor-works-nylon-station-backpack returned but not eligible",
+    "SKU B-BPK-0001-NVY (tavor-works-nylon-station-backpack) returned but does not satisfy a whole branch",
+    "product tavor-works-polyester-station-backpack returned but not eligible",
+    "SKU B-BPK-0002-NVY (tavor-works-polyester-station-backpack) returned but does not satisfy a whole branch",
+    "product tavor-works-school-arch-backpack returned but not eligible",
+    "SKU B-BPK-0005-NVY (tavor-works-school-arch-backpack) returned but does not satisfy a whole branch",
+    "product keshet-kids-school-arch-backpack returned but not eligible",
+    "SKU B-BPK-0006-RYL (keshet-kids-school-arch-backpack) returned but does not satisfy a whole branch",
+    "product aravah-outdoor-rail-duffel returned but not eligible",
+    "SKU B-TRV-0001-NVY (aravah-outdoor-rail-duffel) returned but does not satisfy a whole branch",
+    "product kalia-panel-dress-knee returned but not eligible",
+    "SKU W-DRS-0002-NVY-36 (kalia-panel-dress-knee) returned but does not satisfy a whole branch",
+    "SKU W-DRS-0002-NVY-38 (kalia-panel-dress-knee) returned but does not satisfy a whole branch",
+    "product ofek-active-drop-shoulder-tee returned but not eligible",
+    "SKU K-TSH-0001-TRQ-104 (ofek-active-drop-shoulder-tee) returned but does not satisfy a whole branch",
+    "SKU K-TSH-0001-TRQ-110 (ofek-active-drop-shoulder-tee) returned but does not satisfy a whole branch",
+    "SKU K-TSH-0001-TRQ-116 (ofek-active-drop-shoulder-tee) returned but does not satisfy a whole branch",
+    "SKU K-TSH-0001-TRQ-122 (ofek-active-drop-shoulder-tee) returned but does not satisfy a whole branch",
+    "product keshet-kids-button-neck-henley returned but not eligible",
+    "SKU K-TSH-0002-NVY-104 (keshet-kids-button-neck-henley) returned but does not satisfy a whole branch",
+    "SKU K-TSH-0002-RYL-110 (keshet-kids-button-neck-henley) returned but does not satisfy a whole branch",
+    "SKU K-TSH-0002-RYL-116 (keshet-kids-button-neck-henley) returned but does not satisfy a whole branch",
+    "SKU K-TSH-0002-NVY-116 (keshet-kids-button-neck-henley) returned but does not satisfy a whole branch",
+    "product sela-classic-cotton-concealed-placket-shirt returned but not eligible",
+    "SKU M-SHR-0001-NVY-L (sela-classic-cotton-concealed-placket-shirt) returned but does not satisfy a whole branch",
+    "SKU M-SHR-0001-NVY-XL (sela-classic-cotton-concealed-placket-shirt) returned but does not satisfy a whole branch",
+    "SKU M-SHR-0001-NVY-XXL (sela-classic-cotton-concealed-placket-shirt) returned but does not satisfy a whole branch",
+    "product metro-step-ballet-flat returned but not eligible",
+    "SKU F-FLT-0001-NVY-37 (metro-step-ballet-flat) returned but does not satisfy a whole branch",
+    "SKU F-FLT-0001-NVY-38 (metro-step-ballet-flat) returned but does not satisfy a whole branch",
+    "SKU F-FLT-0001-NVY-39 (metro-step-ballet-flat) returned but does not satisfy a whole branch",
+    "SKU F-FLT-0001-NVY-40 (metro-step-ballet-flat) returned but does not satisfy a whole branch",
+    "SKU F-FLT-0001-NVY-41 (metro-step-ballet-flat) returned but does not satisfy a whole branch",
+    "product noa-basics-straight-yoke-jeans returned but not eligible",
+    "SKU W-JNS-0001-DNM-36 (noa-basics-straight-yoke-jeans) returned but does not satisfy a whole branch",
+    "SKU W-JNS-0001-DNM-38 (noa-basics-straight-yoke-jeans) returned but does not satisfy a whole branch",
+    "SKU W-JNS-0001-DNM-40 (noa-basics-straight-yoke-jeans) returned but does not satisfy a whole branch",
+    "SKU W-JNS-0001-NVY-40 (noa-basics-straight-yoke-jeans) returned but does not satisfy a whole branch",
+    "SKU W-JNS-0001-NVY-42 (noa-basics-straight-yoke-jeans) returned but does not satisfy a whole branch",
+    "SKU W-JNS-0001-NVY-44 (noa-basics-straight-yoke-jeans) returned but does not satisfy a whole branch",
+    "product noa-basics-split-hem-tee returned but not eligible",
+    "SKU W-TSH-0001-NVY-XS (noa-basics-split-hem-tee) returned but does not satisfy a whole branch",
+    "SKU W-TSH-0001-NVY-S (noa-basics-split-hem-tee) returned but does not satisfy a whole branch",
+    "SKU A-SCF-0002-NVY in complete set but not eligible",
+    "SKU A-SUN-0001-NVY in complete set but not eligible",
+    "SKU B-BPK-0001-NVY in complete set but not eligible",
+    "SKU B-BPK-0002-NVY in complete set but not eligible",
+    "SKU B-BPK-0005-NVY in complete set but not eligible",
+    "SKU B-BPK-0006-RYL in complete set but not eligible",
+    "SKU B-BPK-0008-NVY in complete set but not eligible",
+    "SKU B-CRB-0002-NVY in complete set but not eligible",
+    "SKU B-HBG-0001-NVY in complete set but not eligible",
+    "SKU B-LAP-0003-NVY in complete set but not eligible",
+    "SKU B-TOT-0003-NVY in complete set but not eligible",
+    "SKU B-TRV-0001-NVY in complete set but not eligible",
+    "SKU F-BOT-0003-NVY-38 in complete set but not eligible",
+    "SKU F-BOT-0003-NVY-39 in complete set but not eligible",
+    "SKU F-BOT-0004-NVY-40 in complete set but not eligible",
+    "SKU F-BOT-0004-NVY-41 in complete set but not eligible",
+    "SKU F-BOT-0004-NVY-42 in complete set but not eligible",
+    "SKU F-BOT-0004-NVY-43 in complete set but not eligible",
+    "SKU F-BOT-0005-NVY-34 in complete set but not eligible",
+    "SKU F-BOT-0005-NVY-36 in complete set but not eligible",
+    "SKU F-FLT-0001-NVY-37 in complete set but not eligible",
+    "SKU F-FLT-0001-NVY-38 in complete set but not eligible",
+    "SKU F-FLT-0001-NVY-39 in complete set but not eligible",
+    "SKU F-FLT-0001-NVY-40 in complete set but not eligible",
+    "SKU F-FLT-0001-NVY-41 in complete set but not eligible",
+    "SKU F-HEL-0001-NVY-37 in complete set but not eligible",
+    "SKU F-HEL-0001-NVY-38 in complete set but not eligible",
+    "SKU F-HEL-0001-NVY-39 in complete set but not eligible",
+    "SKU F-HEL-0001-NVY-40 in complete set but not eligible",
+    "SKU F-HEL-0001-NVY-41 in complete set but not eligible",
+    "SKU F-HEL-0003-NVY-36 in complete set but not eligible",
+    "SKU F-HEL-0003-NVY-37 in complete set but not eligible",
+    "SKU F-HEL-0003-NVY-38 in complete set but not eligible",
+    "SKU F-HIK-0002-NVY-39 in complete set but not eligible",
+    "SKU F-HIK-0002-NVY-40 in complete set but not eligible",
+    "SKU F-HIK-0002-NVY-41 in complete set but not eligible",
+    "SKU F-HIK-0004-NVY-40 in complete set but not eligible",
+    "SKU F-HIK-0004-NVY-41 in complete set but not eligible",
+    "SKU F-HIK-0004-NVY-42 in complete set but not eligible",
+    "SKU F-LOF-0001-LBL-40 in complete set but not eligible",
+    "SKU F-LOF-0001-LBL-41 in complete set but not eligible",
+    "SKU F-LOF-0001-LBL-42 in complete set but not eligible",
+    "SKU F-LOF-0001-LBL-44 in complete set but not eligible",
+    "SKU F-LOF-0002-LBL-44 in complete set but not eligible",
+    "SKU F-LOF-0002-LBL-45 in complete set but not eligible",
+    "SKU F-LOF-0004-NVY-26 in complete set but not eligible",
+    "SKU F-LOF-0004-NVY-27 in complete set but not eligible",
+    "SKU F-LOF-0004-NVY-28 in complete set but not eligible",
+    "SKU F-LOF-0004-NVY-29 in complete set but not eligible",
+    "SKU F-LOF-0004-NVY-30 in complete set but not eligible",
+    "SKU F-RUN-0002-NVY-36 in complete set but not eligible",
+    "SKU F-RUN-0002-NVY-38 in complete set but not eligible",
+    "SKU F-RUN-0002-NVY-39 in complete set but not eligible",
+    "SKU F-RUN-0002-NVY-40 in complete set but not eligible",
+    "SKU F-RUN-0003-NVY-37 in complete set but not eligible",
+    "SKU F-RUN-0003-NVY-38 in complete set but not eligible",
+    "SKU F-RUN-0003-NVY-39 in complete set but not eligible",
+    "SKU F-RUN-0003-NVY-40 in complete set but not eligible",
+    "SKU F-RUN-0003-NVY-41 in complete set but not eligible",
+    "SKU F-RUN-0003-RYL-36 in complete set but not eligible",
+    "SKU F-RUN-0003-RYL-37 in complete set but not eligible",
+    "SKU F-RUN-0003-RYL-38 in complete set but not eligible",
+    "SKU F-RUN-0003-RYL-39 in complete set but not eligible",
+    "SKU F-RUN-0003-RYL-40 in complete set but not eligible",
+    "SKU F-RUN-0005-NVY-41 in complete set but not eligible",
+    "SKU F-RUN-0005-NVY-42 in complete set but not eligible",
+    "SKU F-RUN-0007-NVY-41 in complete set but not eligible",
+    "SKU F-RUN-0007-NVY-42 in complete set but not eligible",
+    "SKU F-RUN-0007-NVY-43 in complete set but not eligible",
+    "SKU F-SDL-0003-LBL-36 in complete set but not eligible",
+    "SKU F-SDL-0003-LBL-37 in complete set but not eligible",
+    "SKU F-SDL-0003-LBL-38 in complete set but not eligible",
+    "SKU F-SDL-0003-LBL-39 in complete set but not eligible",
+    "SKU F-SDL-0006-NVY-41 in complete set but not eligible",
+    "SKU F-SDL-0010-NVY-30 in complete set but not eligible",
+    "SKU F-SDL-0010-NVY-32 in complete set but not eligible",
+    "SKU F-SDL-0010-NVY-33 in complete set but not eligible",
+    "SKU F-SDL-0010-NVY-34 in complete set but not eligible",
+    "SKU F-SLI-0001-LBL-36 in complete set but not eligible",
+    "SKU F-SLI-0001-LBL-37 in complete set but not eligible",
+    "SKU F-SLI-0001-LBL-38 in complete set but not eligible",
+    "SKU F-SLI-0001-LBL-39 in complete set but not eligible",
+    "SKU F-SLI-0004-LBL-21 in complete set but not eligible",
+    "SKU F-SLI-0004-LBL-22 in complete set but not eligible",
+    "SKU F-SLI-0004-LBL-24 in complete set but not eligible",
+    "SKU F-SNK-0001-NVY-39 in complete set but not eligible",
+    "SKU F-SNK-0001-NVY-41 in complete set but not eligible",
+    "SKU F-SNK-0002-NVY-36 in complete set but not eligible",
+    "SKU F-SNK-0002-NVY-38 in complete set but not eligible",
+    "SKU F-SNK-0002-NVY-39 in complete set but not eligible",
+    "SKU F-SNK-0003-NVY-39 in complete set but not eligible",
+    "SKU F-SNK-0003-NVY-40 in complete set but not eligible",
+    "SKU F-SNK-0003-NVY-41 in complete set but not eligible",
+    "SKU F-SNK-0004-NVY-36 in complete set but not eligible",
+    "SKU F-SNK-0004-NVY-37 in complete set but not eligible",
+    "SKU F-SNK-0004-NVY-38 in complete set but not eligible",
+    "SKU F-SNK-0004-NVY-39 in complete set but not eligible",
+    "SKU F-SNK-0004-NVY-40 in complete set but not eligible",
+    "SKU F-SNK-0006-NVY-40 in complete set but not eligible",
+    "SKU F-SNK-0006-NVY-41 in complete set but not eligible",
+    "SKU F-SNK-0006-NVY-42 in complete set but not eligible",
+    "SKU F-SNK-0008-NVY-36 in complete set but not eligible",
+    "SKU F-SNK-0008-NVY-37 in complete set but not eligible",
+    "SKU F-SNK-0008-NVY-38 in complete set but not eligible",
+    "SKU F-SNK-0009-LBL-35 in complete set but not eligible",
+    "SKU F-SNK-0009-LBL-36 in complete set but not eligible",
+    "SKU F-SNK-0009-LBL-37 in complete set but not eligible",
+    "SKU F-SNK-0009-LBL-38 in complete set but not eligible",
+    "SKU F-SNK-0009-RYL-36 in complete set but not eligible",
+    "SKU F-SNK-0009-RYL-37 in complete set but not eligible",
+    "SKU F-SNK-0009-RYL-38 in complete set but not eligible",
+    "SKU F-SNK-0009-RYL-39 in complete set but not eligible",
+    "SKU F-SNK-0010-NVY-38 in complete set but not eligible",
+    "SKU F-SNK-0010-NVY-39 in complete set but not eligible",
+    "SKU F-SNK-0010-NVY-40 in complete set but not eligible",
+    "SKU F-SNK-0013-LBL-41 in complete set but not eligible",
+    "SKU F-SNK-0013-LBL-42 in complete set but not eligible",
+    "SKU F-SNK-0013-LBL-43 in complete set but not eligible",
+    "SKU F-TRN-0002-NVY-38 in complete set but not eligible",
+    "SKU F-TRN-0002-NVY-39 in complete set but not eligible",
+    "SKU F-TRN-0002-NVY-40 in complete set but not eligible",
+    "SKU F-TRN-0002-RYL-38 in complete set but not eligible",
+    "SKU F-TRN-0002-RYL-40 in complete set but not eligible",
+    "SKU F-TRN-0003-NVY-41 in complete set but not eligible",
+    "SKU F-TRN-0003-NVY-42 in complete set but not eligible",
+    "SKU F-TRN-0005-NVY-36 in complete set but not eligible",
+    "SKU F-TRN-0005-NVY-37 in complete set but not eligible",
+    "SKU F-TRN-0005-NVY-38 in complete set but not eligible",
+    "SKU K-ACT-0001-NVY-128 in complete set but not eligible",
+    "SKU K-ACT-0001-NVY-134 in complete set but not eligible",
+    "SKU K-ACT-0001-NVY-140 in complete set but not eligible",
+    "SKU K-COT-0001-NVY-128 in complete set but not eligible",
+    "SKU K-COT-0001-NVY-140 in complete set but not eligible",
+    "SKU K-COT-0002-TRQ-128 in complete set but not eligible",
+    "SKU K-COT-0002-TRQ-134 in complete set but not eligible",
+    "SKU K-COT-0002-TRQ-146 in complete set but not eligible",
+    "SKU K-DRS-0003-NVY-140 in complete set but not eligible",
+    "SKU K-JKT-0002-NVY-116 in complete set but not eligible",
+    "SKU K-JKT-0002-NVY-122 in complete set but not eligible",
+    "SKU K-JKT-0002-TRQ-116 in complete set but not eligible",
+    "SKU K-JKT-0002-TRQ-122 in complete set but not eligible",
+    "SKU K-JKT-0003-DNM-134 in complete set but not eligible",
+    "SKU K-JKT-0003-DNM-140 in complete set but not eligible",
+    "SKU K-JKT-0003-NVY-134 in complete set but not eligible",
+    "SKU K-JKT-0003-NVY-140 in complete set but not eligible",
+    "SKU K-JKT-0004-TRQ-104 in complete set but not eligible",
+    "SKU K-JKT-0004-TRQ-110 in complete set but not eligible",
+    "SKU K-JKT-0004-TRQ-116 in complete set but not eligible",
+    "SKU K-JKT-0004-TRQ-122 in complete set but not eligible",
+    "SKU K-JNS-0001-DNM-104 in complete set but not eligible",
+    "SKU K-JNS-0001-DNM-116 in complete set but not eligible",
+    "SKU K-JNS-0001-DNM-122 in complete set but not eligible",
+    "SKU K-JNS-0002-NVY-116 in complete set but not eligible",
+    "SKU K-JNS-0002-NVY-122 in complete set but not eligible",
+    "SKU K-JNS-0002-NVY-128 in complete set but not eligible",
+    "SKU K-JNS-0002-NVY-134 in complete set but not eligible",
+    "SKU K-JNS-0002-RYL-116 in complete set but not eligible",
+    "SKU K-JNS-0002-RYL-122 in complete set but not eligible",
+    "SKU K-JNS-0003-NVY-128 in complete set but not eligible",
+    "SKU K-JNS-0003-NVY-134 in complete set but not eligible",
+    "SKU K-JNS-0005-DNM-128 in complete set but not eligible",
+    "SKU K-KNT-0001-LBL-122 in complete set but not eligible",
+    "SKU K-KNT-0001-LBL-128 in complete set but not eligible",
+    "SKU K-KNT-0001-LBL-134 in complete set but not eligible",
+    "SKU K-KNT-0002-NVY-128 in complete set but not eligible",
+    "SKU K-KNT-0002-NVY-134 in complete set but not eligible",
+    "SKU K-KNT-0002-NVY-152 in complete set but not eligible",
+    "SKU K-KNT-0002-NVY-158 in complete set but not eligible",
+    "SKU K-RNC-0001-RYL-116 in complete set but not eligible",
+    "SKU K-RNC-0001-RYL-122 in complete set but not eligible",
+    "SKU K-SHO-0001-DNM-128 in complete set but not eligible",
+    "SKU K-SHO-0001-DNM-134 in complete set but not eligible",
+    "SKU K-SHO-0001-DNM-146 in complete set but not eligible",
+    "SKU K-SHR-0002-NVY-116 in complete set but not eligible",
+    "SKU K-SHR-0002-NVY-122 in complete set but not eligible",
+    "SKU K-SHR-0002-NVY-128 in complete set but not eligible",
+    "SKU K-SKR-0001-NVY-128 in complete set but not eligible",
+    "SKU K-SKR-0001-NVY-134 in complete set but not eligible",
+    "SKU K-SKR-0001-RYL-134 in complete set but not eligible",
+    "SKU K-SKR-0002-RYL-104 in complete set but not eligible",
+    "SKU K-SKR-0002-RYL-110 in complete set but not eligible",
+    "SKU K-SKR-0002-RYL-116 in complete set but not eligible",
+    "SKU K-SKR-0002-RYL-122 in complete set but not eligible",
+    "SKU K-SKR-0002-RYL-128 in complete set but not eligible",
+    "SKU K-SKR-0002-RYL-134 in complete set but not eligible",
+    "SKU K-SLP-0001-LBL-104 in complete set but not eligible",
+    "SKU K-SLP-0001-LBL-110 in complete set but not eligible",
+    "SKU K-SLP-0001-LBL-92 in complete set but not eligible",
+    "SKU K-SLP-0001-LBL-98 in complete set but not eligible",
+    "SKU K-SLP-0001-NVY-104 in complete set but not eligible",
+    "SKU K-SLP-0001-NVY-110 in complete set but not eligible",
+    "SKU K-SLP-0001-NVY-92 in complete set but not eligible",
+    "SKU K-SLP-0001-NVY-98 in complete set but not eligible",
+    "SKU K-SLP-0002-RYL-104 in complete set but not eligible",
+    "SKU K-SLP-0002-RYL-110 in complete set but not eligible",
+    "SKU K-SLP-0002-RYL-116 in complete set but not eligible",
+    "SKU K-SLP-0002-RYL-122 in complete set but not eligible",
+    "SKU K-SWT-0003-NVY-134 in complete set but not eligible",
+    "SKU K-SWT-0003-NVY-140 in complete set but not eligible",
+    "SKU K-SWT-0003-NVY-146 in complete set but not eligible",
+    "SKU K-SWT-0003-TRQ-140 in complete set but not eligible",
+    "SKU K-SWT-0003-TRQ-146 in complete set but not eligible",
+    "SKU K-SWT-0003-TRQ-152 in complete set but not eligible",
+    "SKU K-SWT-0004-NVY-104 in complete set but not eligible",
+    "SKU K-SWT-0004-NVY-110 in complete set but not eligible",
+    "SKU K-SWT-0004-NVY-116 in complete set but not eligible",
+    "SKU K-SWT-0004-NVY-122 in complete set but not eligible",
+    "SKU K-SWT-0005-NVY-116 in complete set but not eligible",
+    "SKU K-SWT-0005-NVY-122 in complete set but not eligible",
+    "SKU K-SWT-0005-NVY-128 in complete set but not eligible",
+    "SKU K-SWT-0005-NVY-134 in complete set but not eligible",
+    "SKU K-SWT-0006-NVY-134 in complete set but not eligible",
+    "SKU K-TRS-0001-NVY-116 in complete set but not eligible",
+    "SKU K-TRS-0001-NVY-122 in complete set but not eligible",
+    "SKU K-TRS-0002-NVY-128 in complete set but not eligible",
+    "SKU K-TRS-0002-NVY-134 in complete set but not eligible",
+    "SKU K-TRS-0003-LBL-110 in complete set but not eligible",
+    "SKU K-TRS-0003-LBL-116 in complete set but not eligible",
+    "SKU K-TRS-0003-LBL-122 in complete set but not eligible",
+    "SKU K-TRS-0004-DNM-116 in complete set but not eligible",
+    "SKU K-TRS-0004-DNM-122 in complete set but not eligible",
+    "SKU K-TRS-0004-DNM-128 in complete set but not eligible",
+    "SKU K-TRS-0004-DNM-134 in complete set but not eligible",
+    "SKU K-TSH-0001-TRQ-104 in complete set but not eligible",
+    "SKU K-TSH-0001-TRQ-110 in complete set but not eligible",
+    "SKU K-TSH-0001-TRQ-116 in complete set but not eligible",
+    "SKU K-TSH-0001-TRQ-122 in complete set but not eligible",
+    "SKU K-TSH-0002-NVY-104 in complete set but not eligible",
+    "SKU K-TSH-0002-NVY-116 in complete set but not eligible",
+    "SKU K-TSH-0002-RYL-110 in complete set but not eligible",
+    "SKU K-TSH-0002-RYL-116 in complete set but not eligible",
+    "SKU K-TSH-0003-NVY-104 in complete set but not eligible",
+    "SKU K-TSH-0003-NVY-110 in complete set but not eligible",
+    "SKU K-TSH-0003-NVY-116 in complete set but not eligible",
+    "SKU K-TSH-0003-NVY-122 in complete set but not eligible",
+    "SKU K-TSH-0004-LBL-122 in complete set but not eligible",
+    "SKU K-TSH-0004-LBL-128 in complete set but not eligible",
+    "SKU K-TSH-0005-NVY-104 in complete set but not eligible",
+    "SKU K-TSH-0005-NVY-110 in complete set but not eligible",
+    "SKU K-TSH-0005-NVY-122 in complete set but not eligible",
+    "SKU K-TSH-0005-NVY-128 in complete set but not eligible",
+    "SKU K-TSH-0005-NVY-134 in complete set but not eligible",
+    "SKU K-TSH-0005-TRQ-104 in complete set but not eligible",
+    "SKU K-TSH-0005-TRQ-110 in complete set but not eligible",
+    "SKU K-TSH-0005-TRQ-116 in complete set but not eligible",
+    "SKU M-ACT-0003-NVY-M in complete set but not eligible",
+    "SKU M-ACT-0004-NVY-XL in complete set but not eligible",
+    "SKU M-ACT-0004-NVY-XXL in complete set but not eligible",
+    "SKU M-COT-0002-NVY-M in complete set but not eligible",
+    "SKU M-COT-0003-NVY-L in complete set but not eligible",
+    "SKU M-COT-0003-NVY-M in complete set but not eligible",
+    "SKU M-COT-0003-NVY-S in complete set but not eligible",
+    "SKU M-COT-0003-NVY-XL in complete set but not eligible",
+    "SKU M-COT-0003-NVY-XXL in complete set but not eligible",
+    "SKU M-JKT-0001-NVY-L in complete set but not eligible",
+    "SKU M-JKT-0001-NVY-M in complete set but not eligible",
+    "SKU M-JKT-0001-NVY-S in complete set but not eligible",
+    "SKU M-JKT-0001-NVY-XL in complete set but not eligible",
+    "SKU M-JKT-0002-LBL-L in complete set but not eligible",
+    "SKU M-JKT-0002-LBL-M in complete set but not eligible",
+    "SKU M-JKT-0003-NVY-L in complete set but not eligible",
+    "SKU M-JKT-0003-NVY-XL in complete set but not eligible",
+    "SKU M-JKT-0005-DNM-L in complete set but not eligible",
+    "SKU M-JKT-0005-DNM-XL in complete set but not eligible",
+    "SKU M-JKT-0005-NVY-L in complete set but not eligible",
+    "SKU M-JKT-0005-NVY-XL in complete set but not eligible",
+    "SKU M-JNS-0001-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0001-DNM-M in complete set but not eligible",
+    "SKU M-JNS-0001-DNM-S in complete set but not eligible",
+    "SKU M-JNS-0001-DNM-XL in complete set but not eligible",
+    "SKU M-JNS-0002-NVY-M in complete set but not eligible",
+    "SKU M-JNS-0002-NVY-S in complete set but not eligible",
+    "SKU M-JNS-0003-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0003-DNM-M in complete set but not eligible",
+    "SKU M-JNS-0003-DNM-XL in complete set but not eligible",
+    "SKU M-JNS-0004-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0004-DNM-M in complete set but not eligible",
+    "SKU M-JNS-0004-NVY-L in complete set but not eligible",
+    "SKU M-JNS-0004-NVY-M in complete set but not eligible",
+    "SKU M-JNS-0005-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0005-DNM-M in complete set but not eligible",
+    "SKU M-JNS-0005-DNM-XL in complete set but not eligible",
+    "SKU M-JNS-0006-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0006-DNM-S in complete set but not eligible",
+    "SKU M-JNS-0006-DNM-XL in complete set but not eligible",
+    "SKU M-KNT-0001-NVY-M in complete set but not eligible",
+    "SKU M-KNT-0001-NVY-S in complete set but not eligible",
+    "SKU M-KNT-0004-NVY-L in complete set but not eligible",
+    "SKU M-KNT-0004-NVY-XL in complete set but not eligible",
+    "SKU M-RNC-0001-NVY-XL in complete set but not eligible",
+    "SKU M-RNC-0001-NVY-XXL in complete set but not eligible",
+    "SKU M-SHO-0001-DNM-XL in complete set but not eligible",
+    "SKU M-SHO-0001-DNM-XXL in complete set but not eligible",
+    "SKU M-SHO-0002-DNM-M in complete set but not eligible",
+    "SKU M-SHO-0002-NVY-L in complete set but not eligible",
+    "SKU M-SHO-0002-NVY-M in complete set but not eligible",
+    "SKU M-SHO-0003-DNM-XL in complete set but not eligible",
+    "SKU M-SHO-0004-NVY-L in complete set but not eligible",
+    "SKU M-SHO-0004-NVY-M in complete set but not eligible",
+    "SKU M-SHO-0004-NVY-S in complete set but not eligible",
+    "SKU M-SHR-0001-NVY-L in complete set but not eligible",
+    "SKU M-SHR-0001-NVY-XL in complete set but not eligible",
+    "SKU M-SHR-0001-NVY-XXL in complete set but not eligible",
+    "SKU M-SHR-0002-LBL-L in complete set but not eligible",
+    "SKU M-SHR-0002-LBL-S in complete set but not eligible",
+    "SKU M-SHR-0003-LBL-XL in complete set but not eligible",
+    "SKU M-SHR-0003-LBL-XXL in complete set but not eligible",
+    "SKU M-SHR-0004-LBL-M in complete set but not eligible",
+    "SKU M-SHR-0004-LBL-S in complete set but not eligible",
+    "SKU M-SHR-0005-LBL-L in complete set but not eligible",
+    "SKU M-SHR-0005-LBL-S in complete set but not eligible",
+    "SKU M-SHR-0005-LBL-XL in complete set but not eligible",
+    "SKU M-SHR-0005-LBL-XXL in complete set but not eligible",
+    "SKU M-SHR-0006-NVY-L in complete set but not eligible",
+    "SKU M-SHR-0006-NVY-XL in complete set but not eligible",
+    "SKU M-SHR-0007-DNM-M in complete set but not eligible",
+    "SKU M-SHR-0007-DNM-S in complete set but not eligible",
+    "SKU M-SWT-0001-NVY-L in complete set but not eligible",
+    "SKU M-SWT-0001-NVY-M in complete set but not eligible",
+    "SKU M-SWT-0001-NVY-XL in complete set but not eligible",
+    "SKU M-SWT-0002-NVY-L in complete set but not eligible",
+    "SKU M-SWT-0002-NVY-M in complete set but not eligible",
+    "SKU M-SWT-0002-NVY-S in complete set but not eligible",
+    "SKU M-TRS-0001-LBL-L in complete set but not eligible",
+    "SKU M-TRS-0001-LBL-S in complete set but not eligible",
+    "SKU M-TRS-0001-LBL-XL in complete set but not eligible",
+    "SKU M-TRS-0001-NVY-M in complete set but not eligible",
+    "SKU M-TRS-0001-NVY-S in complete set but not eligible",
+    "SKU M-TRS-0001-NVY-XL in complete set but not eligible",
+    "SKU M-TRS-0002-DNM-L in complete set but not eligible",
+    "SKU M-TRS-0002-DNM-S in complete set but not eligible",
+    "SKU M-TRS-0002-DNM-XL in complete set but not eligible",
+    "SKU M-TRS-0004-LBL-M in complete set but not eligible",
+    "SKU M-TRS-0004-LBL-S in complete set but not eligible",
+    "SKU M-TRS-0004-NVY-M in complete set but not eligible",
+    "SKU M-TRS-0004-NVY-S in complete set but not eligible",
+    "SKU M-TSH-0001-NVY-L in complete set but not eligible",
+    "SKU M-TSH-0001-NVY-M in complete set but not eligible",
+    "SKU M-TSH-0001-NVY-S in complete set but not eligible",
+    "SKU M-TSH-0001-NVY-XL in complete set but not eligible",
+    "SKU M-TSH-0003-RYL-XL in complete set but not eligible",
+    "SKU M-TSH-0003-RYL-XXL in complete set but not eligible",
+    "SKU M-TSH-0003-RYL-XXXL in complete set but not eligible",
+    "SKU M-TSH-0003-TRQ-XL in complete set but not eligible",
+    "SKU M-TSH-0003-TRQ-XXXL in complete set but not eligible",
+    "SKU M-TSH-0004-NVY-L in complete set but not eligible",
+    "SKU M-TSH-0004-NVY-M in complete set but not eligible",
+    "SKU M-TSH-0004-NVY-S in complete set but not eligible",
+    "SKU M-TSH-0004-NVY-XL in complete set but not eligible",
+    "SKU M-TSH-0004-TRQ-L in complete set but not eligible",
+    "SKU M-TSH-0004-TRQ-M in complete set but not eligible",
+    "SKU M-TSH-0004-TRQ-S in complete set but not eligible",
+    "SKU M-TSH-0004-TRQ-XL in complete set but not eligible",
+    "SKU M-TSH-0007-NVY-L in complete set but not eligible",
+    "SKU M-TSH-0007-NVY-M in complete set but not eligible",
+    "SKU M-TSH-0007-NVY-S in complete set but not eligible",
+    "SKU M-TSH-0007-NVY-XL in complete set but not eligible",
+    "SKU M-TSH-0008-NVY-M in complete set but not eligible",
+    "SKU U-ACT-0001-NVY-M in complete set but not eligible",
+    "SKU U-ACT-0001-NVY-S in complete set but not eligible",
+    "SKU U-SWT-0001-NVY-L in complete set but not eligible",
+    "SKU U-SWT-0001-NVY-M in complete set but not eligible",
+    "SKU U-SWT-0001-NVY-S in complete set but not eligible",
+    "SKU U-SWT-0001-NVY-XL in complete set but not eligible",
+    "SKU U-SWT-0002-NVY-M in complete set but not eligible",
+    "SKU U-SWT-0002-NVY-S in complete set but not eligible",
+    "SKU U-TSH-0001-DNM-L in complete set but not eligible",
+    "SKU U-TSH-0001-NVY-L in complete set but not eligible",
+    "SKU U-TSH-0001-NVY-XL in complete set but not eligible",
+    "SKU U-TSH-0002-TRQ-L in complete set but not eligible",
+    "SKU U-TSH-0002-TRQ-M in complete set but not eligible",
+    "SKU U-TSH-0002-TRQ-S in complete set but not eligible",
+    "SKU W-ACT-0001-RYL-M in complete set but not eligible",
+    "SKU W-ACT-0001-RYL-S in complete set but not eligible",
+    "SKU W-COT-0003-NVY-M in complete set but not eligible",
+    "SKU W-COT-0003-NVY-S in complete set but not eligible",
+    "SKU W-DRS-0002-NVY-36 in complete set but not eligible",
+    "SKU W-DRS-0002-NVY-38 in complete set but not eligible",
+    "SKU W-DRS-0006-NVY-M in complete set but not eligible",
+    "SKU W-DRS-0006-NVY-S in complete set but not eligible",
+    "SKU W-DRS-0009-NVY-M in complete set but not eligible",
+    "SKU W-DRS-0009-NVY-S in complete set but not eligible",
+    "SKU W-DRS-0009-NVY-XS in complete set but not eligible",
+    "SKU W-DRS-0010-NVY-36 in complete set but not eligible",
+    "SKU W-DRS-0010-NVY-38 in complete set but not eligible",
+    "SKU W-JNS-0001-DNM-36 in complete set but not eligible",
+    "SKU W-JNS-0001-DNM-38 in complete set but not eligible",
+    "SKU W-JNS-0001-DNM-40 in complete set but not eligible",
+    "SKU W-JNS-0001-NVY-40 in complete set but not eligible",
+    "SKU W-JNS-0001-NVY-42 in complete set but not eligible",
+    "SKU W-JNS-0001-NVY-44 in complete set but not eligible",
+    "SKU W-JNS-0002-NVY-38 in complete set but not eligible",
+    "SKU W-JNS-0002-NVY-40 in complete set but not eligible",
+    "SKU W-JNS-0002-NVY-42 in complete set but not eligible",
+    "SKU W-JNS-0003-NVY-L in complete set but not eligible",
+    "SKU W-JNS-0003-NVY-M in complete set but not eligible",
+    "SKU W-JNS-0003-NVY-S in complete set but not eligible",
+    "SKU W-JNS-0005-DNM-38 in complete set but not eligible",
+    "SKU W-JNS-0005-DNM-40 in complete set but not eligible",
+    "SKU W-JNS-0006-NVY-42 in complete set but not eligible",
+    "SKU W-JNS-0006-NVY-46 in complete set but not eligible",
+    "SKU W-JNS-0006-NVY-48 in complete set but not eligible",
+    "SKU W-KNT-0006-NVY-L in complete set but not eligible",
+    "SKU W-KNT-0006-NVY-M in complete set but not eligible",
+    "SKU W-RNC-0002-NVY-S in complete set but not eligible",
+    "SKU W-RNC-0002-NVY-XS in complete set but not eligible",
+    "SKU W-SHR-0002-NVY-M in complete set but not eligible",
+    "SKU W-SHR-0002-NVY-S in complete set but not eligible",
+    "SKU W-SHR-0003-NVY-M in complete set but not eligible",
+    "SKU W-SHR-0003-NVY-S in complete set but not eligible",
+    "SKU W-SHR-0004-NVY-L in complete set but not eligible",
+    "SKU W-SHR-0004-NVY-M in complete set but not eligible",
+    "SKU W-SHR-0006-NVY-M in complete set but not eligible",
+    "SKU W-SHR-0006-NVY-S in complete set but not eligible",
+    "SKU W-SKR-0003-NVY-M in complete set but not eligible",
+    "SKU W-SKR-0003-NVY-S in complete set but not eligible",
+    "SKU W-SKR-0003-NVY-XS in complete set but not eligible",
+    "SKU W-SKR-0004-NVY-36 in complete set but not eligible",
+    "SKU W-SKR-0004-NVY-38 in complete set but not eligible",
+    "SKU W-SKR-0004-NVY-40 in complete set but not eligible",
+    "SKU W-SKR-0004-NVY-42 in complete set but not eligible",
+    "SKU W-SKR-0008-NVY-36 in complete set but not eligible",
+    "SKU W-SKR-0008-NVY-38 in complete set but not eligible",
+    "SKU W-SKR-0008-NVY-40 in complete set but not eligible",
+    "SKU W-SKR-0008-NVY-42 in complete set but not eligible",
+    "SKU W-SWT-0001-NVY-M in complete set but not eligible",
+    "SKU W-SWT-0001-NVY-S in complete set but not eligible",
+    "SKU W-SWT-0001-NVY-XS in complete set but not eligible",
+    "SKU W-SWT-0003-NVY-L in complete set but not eligible",
+    "SKU W-SWT-0003-NVY-M in complete set but not eligible",
+    "SKU W-SWT-0003-NVY-S in complete set but not eligible",
+    "SKU W-SWT-0003-NVY-XS in complete set but not eligible",
+    "SKU W-TRS-0004-NVY-38 in complete set but not eligible",
+    "SKU W-TRS-0004-NVY-40 in complete set but not eligible",
+    "SKU W-TRS-0004-NVY-42 in complete set but not eligible",
+    "SKU W-TSH-0001-NVY-S in complete set but not eligible",
+    "SKU W-TSH-0001-NVY-XS in complete set but not eligible",
+    "SKU W-TSH-0003-LBL-M in complete set but not eligible",
+    "SKU W-TSH-0003-LBL-S in complete set but not eligible",
+    "SKU W-TSH-0004-NVY-L in complete set but not eligible",
+    "SKU W-TSH-0004-NVY-M in complete set but not eligible",
+    "SKU W-TSH-0005-NVY-L in complete set but not eligible",
+    "SKU W-TSH-0006-NVY-S in complete set but not eligible",
+    "SKU W-TSH-0006-NVY-XS in complete set but not eligible",
+    "SKU W-TSH-0006-NVY-XXS in complete set but not eligible",
+    "SKU W-TSH-0008-NVY-M in complete set but not eligible",
+    "SKU W-TSH-0008-NVY-S in complete set but not eligible",
+    "SKU W-TSH-0008-NVY-XS in complete set but not eligible",
+    "SKU W-TSH-0008-TRQ-S in complete set but not eligible",
+    "SKU W-TSH-0008-TRQ-XS in complete set but not eligible"
+   ],
+   "commercialFactErrors": [],
+   "latencyMs": 102.5,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 154,
+    "skuCount": 498,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 154,
+    "completeSkus": 498
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 18,
+     "returned": 154,
+     "expected": 18
+    },
+    "skus": {
+     "tp": 48,
+     "returned": 498,
+     "expected": 48
+    }
+   },
+   "status": "FAIL",
+   "autoClassification": "UNTRIAGED",
+   "classification": "UNTRIAGED",
+   "classificationSource": "automatic rule"
+  },
+  {
+   "id": "SMOKE-013",
+   "title": "sale True",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 56,
+    "skuCount": 203
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "56 vs 56"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "203 vs 203"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "56 vs 56"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 41.7,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 56,
+    "skuCount": 203,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 56,
+    "completeSkus": 203
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 56,
+     "returned": 56,
+     "expected": 56
+    },
+    "skus": {
+     "tp": 203,
+     "returned": 203,
+     "expected": 203
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-014",
+   "title": "waterproof False",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 21,
+    "skuCount": 159
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "21 vs 21"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "159 vs 159"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 21, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 65.7,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 21,
+    "skuCount": 159,
+    "undecidedProducts": 34,
+    "returnedProducts": 21,
+    "warnings": [],
+    "completeProducts": 21,
+    "completeSkus": 159
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 21,
+     "returned": 21,
+     "expected": 21
+    },
+    "skus": {
+     "tp": 159,
+     "returned": 159,
+     "expected": 159
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-015",
+   "title": "material leather",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 33,
+    "skuCount": 171
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "33 vs 33"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "171 vs 171"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "33 vs 33"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 47.4,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 33,
+    "skuCount": 171,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 33,
+    "completeSkus": 171
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 33,
+     "returned": 33,
+     "expected": 33
+    },
+    "skus": {
+     "tp": 171,
+     "returned": 171,
+     "expected": 171
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-016",
+   "title": "size footwear_eu:38",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 38,
+    "skuCount": 68
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "38 vs 38"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "68 vs 68"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "38 vs 38"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 29.2,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 38,
+    "skuCount": 68,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 38,
+    "completeSkus": 68
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 38,
+     "returned": 38,
+     "expected": 38
+    },
+    "skus": {
+     "tp": 68,
+     "returned": 68,
+     "expected": 68
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-017",
+   "title": "size clothing_eu:38",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 18,
+    "skuCount": 34
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "18 vs 18"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "34 vs 34"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 18, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 36.3,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 18,
+    "skuCount": 34,
+    "undecidedProducts": 0,
+    "returnedProducts": 18,
+    "warnings": [],
+    "completeProducts": 18,
+    "completeSkus": 34
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 18,
+     "returned": 18,
+     "expected": 18
+    },
+    "skus": {
+     "tp": 34,
+     "returned": 34,
+     "expected": 34
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-018",
+   "title": "sale boundary eq",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 1
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 20.8,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 1,
+    "undecidedProducts": 0,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 1
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-019",
+   "title": "sale boundary lt",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "no_matches (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 21.9,
+   "actual": {
+    "http": 200,
+    "status": "no_matches",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 0,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-020",
+   "title": "sale boundary lte",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 1
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 21.4,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 1,
+    "undecidedProducts": 0,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 1
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-021",
+   "title": "sale boundary gt",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "no_matches (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 23.7,
+   "actual": {
+    "http": 200,
+    "status": "no_matches",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 0,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-022",
+   "title": "sale boundary gte",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 1,
+    "skuCount": 1
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "1 vs 1"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 1, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 27.1,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 1,
+    "skuCount": 1,
+    "undecidedProducts": 0,
+    "returnedProducts": 1,
+    "warnings": [],
+    "completeProducts": 1,
+    "completeSkus": 1
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    },
+    "skus": {
+     "tp": 1,
+     "returned": 1,
+     "expected": 1
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-023",
+   "title": "cross SKU trap",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 0,
+    "skuCount": 0
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "no_matches (expected ['insufficient_evidence', 'no_matches'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "0 vs 0"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 0, \"hasMoreEligibleCandidates\": false, \"allEligibleCandidatesRetrieved\": true}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 21.3,
+   "actual": {
+    "http": 200,
+    "status": "no_matches",
+    "productCount": 0,
+    "skuCount": 0,
+    "undecidedProducts": 0,
+    "returnedProducts": 0,
+    "warnings": [],
+    "completeProducts": 0,
+    "completeSkus": 0
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    },
+    "skus": {
+     "tp": 0,
+     "returned": 0,
+     "expected": 0
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-024",
+   "title": "paired OR",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 12,
+    "skuCount": 12
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": false,
+     "detail": "41 vs 12"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": false,
+     "detail": "55 vs 12"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": false,
+     "detail": "product sela-classic-cotton-concealed-placket-shirt returned but not eligible; SKU M-SHR-0001-NVY-L (sela-classic-cotton-concealed-placket-shirt) returned but does not satisfy a whole branch; SKU W-TSH-0002-BRG-M (kalia-ribbed-neck-tee) returned but does not satisfy a whole branch; product noa-basics-pocket-tee returned but not eligible; SKU W-TSH-0004-NVY-L (noa-basics-pocket-tee) returned but does not satisfy a whole branch"
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "41 vs 41"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": false,
+     "detail": "missing [] extra ['atelier-shir-denim-seam-skirt', 'harbor-lane-bermuda-shorts', 'harbor-lane-boat-neck-tee', 'harbor-lane-bound-collar-polo', 'harbor-lane-carpenter-jeans', 'harbor-lane-easy-waist-shorts-back-tab', 'harbor-lane-front-pocket-jeans', 'harbor-lane-work-jacket']"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": false,
+     "detail": "missing [] extra ['M-COT-0003-NVY-L', 'M-JKT-0001-NVY-L', 'M-JKT-0002-LBL-L', 'M-JKT-0003-NVY-L', 'M-JKT-0005-DNM-L', 'M-JKT-0005-NVY-L', 'M-JNS-0001-DNM-L', 'M-JNS-0003-DNM-L']"
+    }
+   ],
+   "hardConstraintViolations": [
+    "product sela-classic-cotton-concealed-placket-shirt returned but not eligible",
+    "SKU M-SHR-0001-NVY-L (sela-classic-cotton-concealed-placket-shirt) returned but does not satisfy a whole branch",
+    "SKU W-TSH-0002-BRG-M (kalia-ribbed-neck-tee) returned but does not satisfy a whole branch",
+    "product noa-basics-pocket-tee returned but not eligible",
+    "SKU W-TSH-0004-NVY-L (noa-basics-pocket-tee) returned but does not satisfy a whole branch",
+    "product noa-basics-boat-neck-tee returned but not eligible",
+    "SKU W-TSH-0005-NVY-L (noa-basics-boat-neck-tee) returned but does not satisfy a whole branch",
+    "product harbor-lane-bound-collar-polo returned but not eligible",
+    "SKU M-TSH-0001-NVY-L (harbor-lane-bound-collar-polo) returned but does not satisfy a whole branch",
+    "product ofek-active-rolled-sleeve-tee returned but not eligible",
+    "SKU M-TSH-0004-TRQ-L (ofek-active-rolled-sleeve-tee) returned but does not satisfy a whole branch",
+    "SKU M-TSH-0004-NVY-L (ofek-active-rolled-sleeve-tee) returned but does not satisfy a whole branch",
+    "product ofek-active-raglan-tee returned but not eligible",
+    "SKU M-TSH-0007-NVY-L (ofek-active-raglan-tee) returned but does not satisfy a whole branch",
+    "product harbor-lane-boat-neck-tee returned but not eligible",
+    "SKU U-TSH-0001-DNM-L (harbor-lane-boat-neck-tee) returned but does not satisfy a whole branch",
+    "SKU U-TSH-0001-NVY-L (harbor-lane-boat-neck-tee) returned but does not satisfy a whole branch",
+    "product ofek-active-curved-hem-tee returned but not eligible",
+    "SKU U-TSH-0002-TRQ-L (ofek-active-curved-hem-tee) returned but does not satisfy a whole branch",
+    "product kalia-box-pleat-shirt returned but not eligible",
+    "SKU W-SHR-0002-BRG-M (kalia-box-pleat-shirt) returned but does not satisfy a whole branch",
+    "product kalia-pinstripe-shirt returned but not eligible",
+    "SKU W-SHR-0004-NVY-L (kalia-pinstripe-shirt) returned but does not satisfy a whole branch",
+    "product kalia-pintuck-front-blouse returned but not eligible",
+    "SKU W-SHR-0007-BRG-M (kalia-pintuck-front-blouse) returned but does not satisfy a whole branch",
+    "product kalia-popover-shirt returned but not eligible",
+    "SKU W-SHR-0010-BRG-M (kalia-popover-shirt) returned but does not satisfy a whole branch",
+    "SKU M-SHR-0002-LBL-L (sela-classic-linen-concealed-placket-shirt) returned but does not satisfy a whole branch",
+    "product sela-classic-box-pleat-shirt returned but not eligible",
+    "SKU M-SHR-0005-LBL-L (sela-classic-box-pleat-shirt) returned but does not satisfy a whole branch",
+    "SKU M-SHR-0006-NVY-L (harbor-lane-utility-overshirt) returned but does not satisfy a whole branch",
+    "product northline-seed-stitch-pullover returned but not eligible",
+    "SKU W-KNT-0006-NVY-L (northline-seed-stitch-pullover) returned but does not satisfy a whole branch",
+    "product northline-seed-stitch-pullover-raised-seam returned but not eligible",
+    "SKU M-KNT-0004-NVY-L (northline-seed-stitch-pullover-raised-seam) returned but does not satisfy a whole branch",
+    "product northline-quarter-zip-sweatshirt returned but not eligible",
+    "SKU W-SWT-0003-NVY-L (northline-quarter-zip-sweatshirt) returned but does not satisfy a whole branch",
+    "product northline-half-snap-pullover returned but not eligible",
+    "SKU M-SWT-0001-NVY-L (northline-half-snap-pullover) returned but does not satisfy a whole branch",
+    "product ofek-active-kangaroo-hoodie returned but not eligible",
+    "SKU M-SWT-0002-NVY-L (ofek-active-kangaroo-hoodie) returned but does not satisfy a whole branch",
+    "SKU U-SWT-0001-NVY-L (harbor-lane-panel-sweatshirt) returned but does not satisfy a whole branch",
+    "SKU W-JNS-0003-NVY-L (noa-basics-carpenter-jeans) returned but does not satisfy a whole branch",
+    "SKU M-COT-0003-NVY-L in complete set but not eligible",
+    "SKU M-JKT-0001-NVY-L in complete set but not eligible",
+    "SKU M-JKT-0002-LBL-L in complete set but not eligible",
+    "SKU M-JKT-0003-NVY-L in complete set but not eligible",
+    "SKU M-JKT-0005-DNM-L in complete set but not eligible",
+    "SKU M-JKT-0005-NVY-L in complete set but not eligible",
+    "SKU M-JNS-0001-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0003-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0004-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0004-NVY-L in complete set but not eligible",
+    "SKU M-JNS-0005-DNM-L in complete set but not eligible",
+    "SKU M-JNS-0006-DNM-L in complete set but not eligible",
+    "SKU M-KNT-0004-NVY-L in complete set but not eligible",
+    "SKU M-SHO-0002-NVY-L in complete set but not eligible",
+    "SKU M-SHO-0004-NVY-L in complete set but not eligible",
+    "SKU M-SHR-0001-NVY-L in complete set but not eligible",
+    "SKU M-SHR-0002-LBL-L in complete set but not eligible",
+    "SKU M-SHR-0005-LBL-L in complete set but not eligible",
+    "SKU M-SHR-0006-NVY-L in complete set but not eligible",
+    "SKU M-SWT-0001-NVY-L in complete set but not eligible",
+    "SKU M-SWT-0002-NVY-L in complete set but not eligible",
+    "SKU M-TRS-0001-LBL-L in complete set but not eligible",
+    "SKU M-TRS-0002-DNM-L in complete set but not eligible",
+    "SKU M-TSH-0001-NVY-L in complete set but not eligible",
+    "SKU M-TSH-0004-NVY-L in complete set but not eligible",
+    "SKU M-TSH-0004-TRQ-L in complete set but not eligible",
+    "SKU M-TSH-0007-NVY-L in complete set but not eligible",
+    "SKU U-SWT-0001-NVY-L in complete set but not eligible",
+    "SKU U-TSH-0001-DNM-L in complete set but not eligible",
+    "SKU U-TSH-0001-NVY-L in complete set but not eligible",
+    "SKU U-TSH-0002-TRQ-L in complete set but not eligible",
+    "SKU W-DRS-0012-BRG-M in complete set but not eligible",
+    "SKU W-JNS-0003-NVY-L in complete set but not eligible",
+    "SKU W-KNT-0006-NVY-L in complete set but not eligible",
+    "SKU W-SHR-0002-BRG-M in complete set but not eligible",
+    "SKU W-SHR-0004-NVY-L in complete set but not eligible",
+    "SKU W-SHR-0007-BRG-M in complete set but not eligible",
+    "SKU W-SHR-0010-BRG-M in complete set but not eligible",
+    "SKU W-SKR-0003-BRG-M in complete set but not eligible",
+    "SKU W-SWT-0003-NVY-L in complete set but not eligible",
+    "SKU W-TSH-0002-BRG-M in complete set but not eligible",
+    "SKU W-TSH-0004-NVY-L in complete set but not eligible",
+    "SKU W-TSH-0005-NVY-L in complete set but not eligible"
+   ],
+   "commercialFactErrors": [],
+   "latencyMs": 29.5,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 41,
+    "skuCount": 55,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 41,
+    "completeSkus": 55
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 12,
+     "returned": 41,
+     "expected": 12
+    },
+    "skus": {
+     "tp": 12,
+     "returned": 55,
+     "expected": 12
+    }
+   },
+   "status": "FAIL",
+   "autoClassification": "UNTRIAGED",
+   "classification": "UNTRIAGED",
+   "classificationSource": "automatic rule"
+  },
+  {
+   "id": "SMOKE-025",
+   "title": "rank before limit asc",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "sort asc order and representatives (top-3 prefix)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 48.9,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-026",
+   "title": "rank before limit desc",
+   "layer": "smoke",
+   "stage": "G2",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Set-based",
+   "kind": "set",
+   "expected": {
+    "productCount": 26,
+    "skuCount": 58
+   },
+   "checks": [
+    {
+     "name": "expected HTTP 200",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "result status",
+     "ok": true,
+     "detail": "success (expected ['success'])"
+    },
+    {
+     "name": "product count (pre-limit)",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "SKU count (pre-limit)",
+     "ok": true,
+     "detail": "58 vs 58"
+    },
+    {
+     "name": "coverage self-consistency",
+     "ok": true,
+     "detail": "{\"retrievedEligibleProducts\": 24, \"hasMoreEligibleCandidates\": true, \"allEligibleCandidatesRetrieved\": false}"
+    },
+    {
+     "name": "returned products/SKUs all eligible (no cross-SKU match)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of returned SKUs (price, sale, stock, availability)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "sort desc order and representatives (top-3 prefix)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "partition requests succeeded",
+     "ok": true,
+     "detail": "failed: []"
+    },
+    {
+     "name": "partitions add up to the pre-limit product count",
+     "ok": true,
+     "detail": "26 vs 26"
+    },
+    {
+     "name": "no partition truncated by the product limit",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "commercial facts of every SKU retrieved through partitions",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "exact product set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    },
+    {
+     "name": "exact SKU set",
+     "ok": true,
+     "detail": "missing [] extra []"
+    }
+   ],
+   "hardConstraintViolations": [],
+   "commercialFactErrors": [],
+   "latencyMs": 34.0,
+   "actual": {
+    "http": 200,
+    "status": "success",
+    "productCount": 26,
+    "skuCount": 58,
+    "undecidedProducts": 0,
+    "returnedProducts": 24,
+    "warnings": [],
+    "completeProducts": 26,
+    "completeSkus": 58
+   },
+   "verification": "full-set",
+   "setMetrics": {
+    "products": {
+     "tp": 26,
+     "returned": 26,
+     "expected": 26
+    },
+    "skus": {
+     "tp": 58,
+     "returned": 58,
+     "expected": 58
+    }
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-027",
+   "title": "reject brand",
+   "layer": "smoke",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 36.3,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'gt' is not allowed for enum attribute 'brand'. Allowed: eq, neq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-028",
+   "title": "reject waterproof",
+   "layer": "smoke",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 18.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'lt' is not allowed for boolean attribute 'waterproof'. Allowed: eq, neq."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-029",
+   "title": "reject style",
+   "layer": "smoke",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_value"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.1,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_value",
+    "errorPath": "search.branches[0].must[0].values",
+    "errorDetail": "1..20 values are required."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-030",
+   "title": "reject weight_g",
+   "layer": "smoke",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_value"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.3,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_value",
+    "errorPath": "search.branches[0].must[0].values",
+    "errorDetail": "'abc' is not a plain decimal number (e.g. 300 or 22.5)."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-031",
+   "title": "reject category",
+   "layer": "smoke",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_operator"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.0,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_operator",
+    "errorPath": "search.branches[0].must[0].operator",
+    "errorDetail": "'neq' is not allowed for category. Allowed: eq, in."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-032",
+   "title": "reject stock",
+   "layer": "smoke",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_value"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 16.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_value",
+    "errorPath": "search.branches[0].must[0].values",
+    "errorDetail": "Quantity is a whole number 1..100."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-033",
+   "title": "reject quantity",
+   "layer": "smoke",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 invalid_value"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 17.6,
+   "actual": {
+    "http": 422,
+    "errorCode": "invalid_value",
+    "errorPath": "search.branches[0].must[0].values",
+    "errorDetail": "Quantity is a whole number 1..100."
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "SMOKE-034",
+   "title": "reject sql",
+   "layer": "smoke",
+   "stage": "G1",
+   "priority": "P0",
+   "severity": "critical",
+   "method": "Invariant-based",
+   "kind": "reject",
+   "checks": [
+    {
+     "name": "rejected with a client error (no retrieval, no clause dropped)",
+     "ok": true,
+     "detail": "HTTP 422 unknown_field"
+    }
+   ],
+   "expected": {
+    "outcome": "rejected before retrieval (HTTP 400/422)"
+   },
+   "latencyMs": 15.5,
+   "actual": {
+    "http": 422,
+    "errorCode": "unknown_field",
+    "errorPath": "search.branches[0].must[0].field",
+    "errorDetail": "Unknown field 'sql'. Use a core field, attribute.<key> or capability.<key>."
+   },
+   "status": "PASS"
+  }
+ ],
+ "probes": [
+  {
+   "id": "PROBE-CTX-LEAK",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 8,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "סניקרס",
+     "origin": "explicit",
+     "messageId": "PROBE-CTX-LEAK"
+    },
+    {
+     "key": "size",
+     "op": "eq",
+     "quote": "42",
+     "origin": "context",
+     "messageId": "m0"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-EXPAND-LIST",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 6,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "נעלי ריצה",
+     "origin": "inherited",
+     "messageId": "PROBE-EXPAND-LIST"
+    },
+    {
+     "key": "target_audience",
+     "op": "contains_any",
+     "quote": "לגברים",
+     "origin": "explicit",
+     "messageId": "PROBE-EXPAND-LIST"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-INCLUDE-INACTIVE",
+   "http": 400,
+   "code": null,
+   "path": null,
+   "title": "One or more validation errors occurred.",
+   "status": 400,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-LONG-MESSAGE",
+   "http": 400,
+   "code": "invalid_shape",
+   "path": null,
+   "title": "originalMessage is limited to 4000 characters.",
+   "status": 400,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-NO-TOKEN",
+   "http": 401,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": null,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-NOMATCH-DIAG",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "no_matches",
+   "warnings": [],
+   "eligibleProducts": 0,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "שמלה",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    },
+    {
+     "key": "color_family",
+     "op": "eq",
+     "quote": "שחורה",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    },
+    {
+     "key": "size",
+     "op": "eq",
+     "quote": "S",
+     "origin": "explicit",
+     "messageId": "PROBE-NOMATCH-DIAG"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-REFINE-ALTERNATIVES",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [
+    "alternatives_not_supported"
+   ],
+   "eligibleProducts": 26,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "תיק",
+     "origin": "inherited",
+     "messageId": "PROBE-REFINE-ALTERNATIVES"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SEASON-ATTR",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 2,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "כובע",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-ATTR"
+    },
+    {
+     "key": "supports_season",
+     "op": "eq",
+     "quote": "לקיץ",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-ATTR"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SEASON-CAP",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 2,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "כובע",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-CAP"
+    },
+    {
+     "key": "supports_season",
+     "op": "eq",
+     "quote": "לקיץ",
+     "origin": "explicit",
+     "messageId": "PROBE-SEASON-CAP"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SQL-TEXT",
+   "http": 422,
+   "code": "unknown_color",
+   "path": "search.branches[0].must[1].values",
+   "title": "Unknown color 'black'; DROP TABLE products;--'.",
+   "status": 422,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-SRC-NEGATION",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "eligibleProducts": 10,
+   "requirements": [
+    {
+     "key": "category",
+     "op": "eq",
+     "quote": "תיק",
+     "origin": "explicit",
+     "messageId": "PROBE-SRC-NEGATION"
+    },
+    {
+     "key": "color_family",
+     "op": "eq",
+     "quote": "שחור",
+     "origin": "explicit",
+     "messageId": "PROBE-SRC-NEGATION"
+    }
+   ],
+   "responseKeys": [
+    "candidates",
+    "contractVersion",
+    "coverage",
+    "effectiveArguments",
+    "intentFingerprint",
+    "normalizedIntent",
+    "requestId",
+    "retrievalMode",
+    "schemaVersion",
+    "searchId",
+    "snapshotAt",
+    "status",
+    "toolCallId",
+    "warnings"
+   ]
+  },
+  {
+   "id": "PROBE-SRC-ONE-LETTER",
+   "http": 422,
+   "code": "source_too_short",
+   "path": "search.branches[0].must[1].sourceText",
+   "title": "Quote the customer's words that state this condition (a whole word, not a single letter).",
+   "status": 422,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-STALE-SCHEMA",
+   "http": 409,
+   "code": "schema_mismatch",
+   "path": null,
+   "title": "The catalog schema changed (sha256:0000 → schema-7b5160e7c9d4b995); reload it before searching.",
+   "status": 409,
+   "warnings": null
+  },
+  {
+   "id": "PROBE-UNKNOWN-PRODUCT",
+   "http": 200,
+   "code": null,
+   "path": null,
+   "title": null,
+   "status": "success",
+   "warnings": [],
+   "items": [
+    {
+     "productId": "999999999",
+     "availability": "unavailable",
+     "name": null
+    }
+   ]
+  }
+ ]
+}
