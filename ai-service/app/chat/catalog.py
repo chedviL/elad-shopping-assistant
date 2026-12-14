@@ -17,6 +17,8 @@ _SIZE_NOTES = {
     "kids_eu": "children's clothing by body height in cm",
     "footwear_eu": "EU shoe sizes",
 }
+# Store identifiers a customer never asks for; a shown product is referred to through get_products.
+_INTERNAL_FIELDS = frozenset({"sku", "product_slug"})
 
 
 @dataclass(frozen=True)
@@ -74,6 +76,15 @@ def render(snapshot: dict[str, Any]) -> str:
     out.append("\n## Derived capabilities (field capability.<key>)")
     for cap in snapshot["capabilities"]:
         out.append(f"- {cap['key']} (operators {', '.join(cap['operators'])}): {cap['meaning']}")
+    core = [f for f in snapshot.get("coreFields", []) if f["field"] not in _INTERNAL_FIELDS]
+    if core:
+        # Published by .NET from the same table it validates with, so the model is offered exactly what the
+        # server accepts (operators included) and nothing it would reject.
+        out.append("\n## Core fields (field: operators; scope sku = must hold for the same SKU)")
+        for f in core:
+            out.append(f"- {f['field']}: {', '.join(f['operators'])}; scope {f['scope']}; {f['valueFormat']}")
+    if snapshot.get("sortOptions"):
+        out.append("Sort options (options.sortBy): " + ", ".join(snapshot["sortOptions"]))
     return "\n".join(out)
 
 

@@ -426,6 +426,50 @@ public sealed class R22SearchTests(PostgresFixture postgres) : IAsyncLifetime
     }
 
     private static VariantView Rep(SearchCandidate c) => c.MatchingVariants.First(v => v.VariantId == c.RepresentativeVariantId);
+
+    // ------------------------------------------------------------------------------------------------ sale and stock (G8 F1)
+
+    [Fact]
+    public async Task Sale_and_stock_combine_with_category_price_and_sorting_on_the_same_sku_and_survive_a_refine()
+    {
+        WireClause[] request = [C("category", "eq", "footwear"), C("on_sale", "eq", "true"), C("quantity", "eq", "2"),
+            C("effective_price", "lte", "400")];
+        var (result, expected) = await Check(request);
+        Assert.True(expected.Products >= 2, $"needs ≥2 discounted shoes with 2+ units, catalog has {expected.Products}");
+        var skus = _oracle.RecommendableRows().ToDictionary(x => x.V.Sku, x => x.V);
+        // Every SKU offered is itself on sale, has the units and its SALE price is within the limit.
+        Assert.All(result.Candidates.SelectMany(c => c.MatchingVariants), v =>
+        {
+            var row = skus[v.Sku];
+            Assert.True(row.OnSale && row.Stock >= 2 && row.Effective <= 400m, v.Sku);
+        });
+
+        var cheap = await Search(new SearchArguments([new WireBranch(request)], Options: new WireOptions("price_asc")));
+        AssertResult(cheap, expected);
+        var prices = cheap.Candidates.Select(c => decimal.Parse(Rep(c).EffectivePrice, CultureInfo.InvariantCulture)).ToList();
+        Assert.Equal(prices.Order(), prices);
+
+        // A follow-up that adds a color keeps the sale and stock conditions (nothing is silently dropped).
+        var color = skus[Rep(result.Candidates[0]).Sku].Family!;
+        var refine = new RefineArguments([new WireDelta("add", "color_family", [C("color_family", "eq", color)], "מקור")]);
+        var refined = await SearchRelative(new SearchToolRequest("1.0", "req-test", "tc-test", "m2", null, null, null, refine,
+            new SearchArguments([new WireBranch(request)]), StructuredSearchService.MaxLimit));
+        AssertResult(refined, Expect(_oracle, [[.. request, C("color_family", "eq", color)]]));
+        var must = Assert.Single(refined.EffectiveArguments.Branches).Must;
+        Assert.Contains(must, c => c.Field == "on_sale" && c.Values.Single() == "true");
+        Assert.Contains(must, c => c.Field == "quantity" && c.Values.Single() == "2");
+        Assert.All(refined.Candidates.SelectMany(c => c.MatchingVariants), v => Assert.True(skus[v.Sku].OnSale && skus[v.Sku].Stock >= 2));
+
+        // "Not on sale" is the complement, and more units than any SKU has is a reliable empty result, not a relaxation.
+        var (regular, _) = await Check([C("category", "eq", "footwear"), C("on_sale", "eq", "false")]);
+        Assert.All(regular.Candidates.SelectMany(c => c.MatchingVariants), v => Assert.False(skus[v.Sku].OnSale));
+        var most = _oracle.RecommendableRows().Max(x => x.V.Stock);
+        if (most < 100)
+        {
+            var (none, _) = await Check([C("quantity", "eq", (most + 1).ToString(CultureInfo.InvariantCulture))]);
+            Assert.Equal("no_matches", none.Status);
+        }
+    }
 }
 
 /// <summary>Seeded generator of valid wire intents around real catalog rows (each field at most once per branch).</summary>

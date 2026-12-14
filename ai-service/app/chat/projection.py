@@ -6,6 +6,7 @@ only through this book or the trusted displayed products, never from an id the m
 """
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 from app.chat.facts import VALUE_FIELDS, FactBook, ProductEntry, ValueEntry, VariantEntry, numbers_in
@@ -105,10 +106,17 @@ def _variant(
     out["price"] = v["effectivePrice"]
     if v.get("salePrice"):
         out["regularPrice"] = v["price"]
+    # Stated for every SKU (the same rule as .NET's on_sale: a sale price below the regular price), so the
+    # model never concludes that the store has no sale data.
+    out["onSale"] = _on_sale(v)
     out["stock"] = v["stockQuantity"]
     if v.get("availability") and v["availability"] != "available":
         out["availability"] = v["availability"]
     return out
+
+
+def _on_sale(v: dict[str, Any]) -> bool:
+    return bool(v.get("salePrice")) and Decimal(v["salePrice"]) < Decimal(v["price"])
 
 
 def _register_text_numbers(book: FactBook, name: str, attributes: dict[str, Any], description: str) -> None:
