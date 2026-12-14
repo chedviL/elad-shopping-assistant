@@ -114,7 +114,7 @@ Content-Type: application/json
 ### `Conversation`
 
 ```json
-{ "id": "3f1c…", "createdAt": "…", "updatedAt": "…", "messages": [ /* Message, לפי הסדר */ ], "activeListMessageId": "…" }
+{ "id": "3f1c…", "title": "נעלי ריצה לבנות…" /* או null עד התור הראשון */, "createdAt": "…", "updatedAt": "…", "messages": [ /* Message, לפי הסדר */ ], "activeListMessageId": "…" }
 ```
 
 אחרי רענון דף, `activeListMessageId` מכאן משחזר את הרשימה בראש החנות (בדיקה:
@@ -122,7 +122,7 @@ Content-Type: application/json
 
 ## קטלוג (חזית החנות)
 
-קריאה בלבד, בלי עוגייה ובלי AI. אותם כללים: מחירים כמחרוזות `"0.00"`, הלקוח לא מחשב כלום.
+קריאה בלבד ובלי AI, למשתמש מחובר בלבד (‏401 בלי סשן). אותם כללים: מחירים כמחרוזות `"0.00"`, הלקוח לא מחשב כלום.
 
 - `CategoryTree`: ‏`{ roots: [{ slug, nameHe, productCount, children: [...] }] }`. קטגוריות נסתרות או ריקות לא מופיעות.
   ‏`productCount` סופר מוצרים פעילים בכל תת-העץ.
