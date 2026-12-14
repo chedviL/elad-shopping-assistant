@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 
 import { ConversationStore } from '../advisor/conversation.store';
 import { LayoutService } from '../core/layout/layout.service';
@@ -14,7 +22,8 @@ const OUTCOME_TEXT = {
 /**
  * The advisor's active list, at the top of the store. It changes only when the server says a reply replaced the list
  * (never on typing, thanks, clarifications or details of one product), in the server's order, numbered like in the
- * conversation. A search that found nothing says so, and the previous list is labelled as previous.
+ * conversation. A search that found nothing says so, and the previous list is labelled as previous. The request itself
+ * is not repeated here: it is in the conversation, and out of that context a quote is long and unclear.
  */
 @Component({
   selector: 'app-recommendations',
@@ -25,15 +34,19 @@ const OUTCOME_TEXT = {
     @if (list || outcome) {
       <section id="recommendations" class="recs" aria-labelledby="recs-title">
         <header class="recs__head">
-          <div>
-            <p class="eyebrow eyebrow--brand">מהשיחה עם היועץ</p>
-            <h2 id="recs-title" class="recs__title">{{ outcome && list ? 'ההמלצות הקודמות' : 'ההמלצות עבורך' }}</h2>
-            @if (list?.requestText; as request) {
-              <p class="recs__request">
-                <span class="recs__request-label">בעקבות הבקשה</span>
-                <q>{{ request }}</q>
-              </p>
-            }
+          <div class="recs__heading">
+            <span class="recs__mark" aria-hidden="true"><span></span></span>
+            <div>
+              <p class="eyebrow eyebrow--brand">מהשיחה עם היועץ</p>
+              <h2 id="recs-title" class="recs__title">
+                {{ outcome && list ? 'ההמלצות הקודמות' : 'ההמלצות עבורך' }}
+                @if (list) {
+                  <span class="recs__count">{{
+                    list.products.length === 1 ? 'פריט אחד' : list.products.length + ' פריטים'
+                  }}</span>
+                }
+              </h2>
+            </div>
           </div>
           @if (list) {
             <button
@@ -54,24 +67,35 @@ const OUTCOME_TEXT = {
             <app-icon name="info" [size]="18" />
             <p>
               {{ outcomeText() }}
-              <button type="button" class="link-button" (click)="layout.openAdvisor()">לפרטים בשיחה</button>
+              <button type="button" class="link-button" (click)="layout.openAdvisor()">
+                לפרטים בשיחה
+              </button>
             </p>
           </div>
         }
 
-        @if (list && !collapsed()) {
-          <div id="recs-grid" class="product-grid product-grid--recs" [class.is-previous]="!!outcome">
-            @for (card of cards(); track card.key; let i = $index) {
-              <app-product-card
-                class="enter-rise"
-                [style.--i]="i"
-                [card]="card.view"
-                [number]="i + 1"
-                [priority]="i < 4"
-                [showDescription]="false"
-                (imageExpired)="store.imageExpired()"
-              />
-            }
+        @if (list) {
+          <div
+            id="recs-grid"
+            class="recs__body"
+            [class.is-collapsed]="collapsed()"
+            [attr.inert]="collapsed() ? '' : null"
+          >
+            <div class="recs__clip">
+              <div class="product-grid product-grid--recs" [class.is-previous]="!!outcome">
+                @for (card of cards(); track card.key; let i = $index) {
+                  <app-product-card
+                    class="enter-rise"
+                    [style.--i]="i"
+                    [card]="card.view"
+                    [number]="i + 1"
+                    [priority]="i < 4"
+                    [showDescription]="false"
+                    (imageExpired)="store.imageExpired()"
+                  />
+                }
+              </div>
+            </div>
           </div>
         }
       </section>
@@ -86,7 +110,10 @@ export class Recommendations {
 
   protected readonly cards = computed(() => {
     const list = this.store.activeList();
-    return (list?.products ?? []).map((p, i) => ({ key: `${list!.messageId}:${i}`, view: fromRecommendation(p) }));
+    return (list?.products ?? []).map((p, i) => ({
+      key: `${list!.messageId}:${i}`,
+      view: fromRecommendation(p),
+    }));
   });
 
   protected readonly outcomeText = computed(() => {

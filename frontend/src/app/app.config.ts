@@ -9,6 +9,7 @@ import { CatalogApi } from './core/api/catalog-api';
 import { authInterceptor } from './core/auth/auth.interceptor';
 import { AuthStore } from './core/auth/auth.store';
 import { SESSION_SCOPED } from './core/auth/session-reset';
+import { CategoryCovers } from './store/category-covers';
 import { CategoryStore } from './store/category.store';
 
 export const appConfig: ApplicationConfig = {
@@ -29,5 +30,6 @@ export const appConfig: ApplicationConfig = {
     { provide: SESSION_SCOPED, useExisting: HistoryStore, multi: true },
     { provide: SESSION_SCOPED, useExisting: CatalogApi, multi: true },
     { provide: SESSION_SCOPED, useExisting: CategoryStore, multi: true },
+    { provide: SESSION_SCOPED, useExisting: CategoryCovers, multi: true },
   ],
 };
