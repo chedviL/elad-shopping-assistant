@@ -15,6 +15,7 @@ same model-call budget and deadline.
 """
 
 import asyncio
+import re
 import time
 import uuid
 from collections.abc import Awaitable
@@ -120,6 +121,9 @@ class _Turn:
     guard: CallGuard | None = None
     schema_refreshed: bool = False
     tool_counter: int = 0
+    # Customer quotes of conditions the store found contradictory this turn (G8 F4): a later search keeps
+    # every one of them; dropping one to get results is never the answer.
+    contradicted: list[str] = field(default_factory=list)
 
     def remaining(self) -> float:
         return self.deadline - time.perf_counter()
@@ -341,6 +345,11 @@ class ChatOrchestrator:
             body |= {"refine": contract.wire(args), "activeSearch": turn.active_search}
         else:
             body["search"] = contract.wire(args)
+        if (
+            problem := _search_problem(args, body.get("search") or body.get("refine"), turn.contradicted)
+        ) is not None:
+            self._trace_tool(turn, call, "rejected", problem)
+            return problem
         if args.reference is not None:
             # "Cheaper than the first one": the reference is resolved here from the trusted displayed list,
             # never from the model's words; .NET reads that SKU's live price.
@@ -367,6 +376,9 @@ class ChatOrchestrator:
                 cap,
             )
         except _ToolRejected as ex:
+            if ex.error["error"]["code"] == "contradiction":
+                turn.contradicted += _quotes(body.get("search") or body.get("refine"))
+                ex.error["error"]["message"] += _CONTRADICTION_NOTE
             self._trace_tool(turn, call, "rejected", ex.error)
             return ex.error
         except _Terminal as ex:
@@ -576,6 +588,8 @@ class ChatOrchestrator:
             earlier_customer_messages=[m.text for m in turn.request.recent_messages if m.role == "user"],
             conversation=self._model_context(turn),
             cards=turn.cards_by_ref,
+            color_families=turn.catalog.color_families,
+            attributes=turn.catalog.attributes,
         )
 
     def _apply(self, turn: _Turn, reply: Any) -> tuple[ReplyKind, str]:
@@ -698,6 +712,66 @@ def _displayed_list(turn: "_Turn | None") -> str:
         return "keep"
     shown_from_search = [c for c in turn.cards if c.ref and c.ref.split(".")[0] in turn.search_refs]
     return "replace" if shown_from_search else "keep"
+
+
+# Filler a model writes when it has no need to describe: never a meaning to rank by.
+_FILLER_QUERIES = {
+    *("placeholder", "none", "null", "n/a", "na", "test", "query", "tbd", "todo", "string", "text"),
+    *("semantic", "semantic query", "any", "all", "general", "כללי", "הכל", "כלום", "אין"),
+}
+# Price words in a meaning query: the price is ranked by meaning instead of being checked as a number (G7
+# INTENT-027 "מחיר בסביבות 200 שקלים"). A number alone ("15 אינץ'") is fine.
+_PRICE_TEXT = re.compile(r"₪|ש\"ח|ש״ח|(?<![א-ת])(שקל|שקלים|מחיר|במחיר|תקציב|בתקציב)(?![א-ת])")
+_CONTRADICTION_NOTE = (
+    " If the customer really asked for both, do not search again: answer (action clarify), say in plain"
+    " words which two conditions cannot hold together and ask which one to keep. Search again only to fix"
+    " a condition you mapped wrongly, keeping every one the customer stated."
+)
+
+
+def _quotes(value: Any) -> list[str]:
+    """Every sourceText in a wire search or refine (the customer's words behind each condition)."""
+    if isinstance(value, dict):
+        own = [value["sourceText"]] if isinstance(value.get("sourceText"), str) else []
+        return own + [q for v in value.values() for q in _quotes(v)]
+    if isinstance(value, list):
+        return [q for v in value for q in _quotes(v)]
+    return []
+
+
+def _search_problem(args: Any, wire: Any, contradicted: list[str]) -> dict[str, Any] | None:
+    """G8 F4: a search that would bypass the customer's request instead of answering it. A semanticQuery
+    with no meaning (empty, filler, no letters) is an invalid call to fix; after a contradiction, a search
+    that leaves out one of the contradicting conditions is not run: the customer is asked instead."""
+    query = getattr(args, "semanticQuery", None)
+    if query is not None:
+        bare = query.strip().strip(".…-_ ").lower()
+        if _PRICE_TEXT.search(query):
+            return tool_error(
+                "invalid_semantic_query",
+                "A price is a number for effective_price (a limit, a range or a preference), never text in"
+                " semanticQuery: remove it from semanticQuery.",
+                path="semanticQuery",
+            )
+        if not any(ch.isalpha() for ch in bare) or bare in _FILLER_QUERIES:
+            return tool_error(
+                "invalid_semantic_query",
+                "semanticQuery must describe the customer's need in their own words; leave it out when"
+                " there is none.",
+                path="semanticQuery",
+            )
+    if contradicted:
+        kept = " ".join(_quotes(wire))
+        dropped = [q for q in dict.fromkeys(contradicted) if q not in kept]
+        if dropped:
+            return tool_error(
+                "contradiction_unresolved",
+                f"This search leaves out what the customer asked ({', '.join(dropped)}) after the store found"
+                " the conditions contradict each other. Do not search: answer (action clarify), say which two"
+                " conditions cannot hold together and ask which one to keep.",
+                recoverable=False,
+            )
+    return None
 
 
 def _unmatched_reference(reference: Any) -> dict[str, Any]:

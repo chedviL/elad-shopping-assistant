@@ -6,7 +6,7 @@ visible categories are published by .NET, so a hidden branch is never offered to
 """
 
 import asyncio
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from app.clients.dotnet_client import DotnetToolsClient
@@ -17,12 +17,38 @@ _SIZE_NOTES = {
     "kids_eu": "children's clothing by body height in cm",
     "footwear_eu": "EU shoe sizes",
 }
+# Store identifiers a customer never asks for; a shown product is referred to through get_products.
+_INTERNAL_FIELDS = frozenset({"sku", "product_slug"})
+
+
+@dataclass(frozen=True)
+class AttributeLabel:
+    label: str  # Hebrew label of the attribute
+    values: dict[str, str]  # allowed value code -> Hebrew label
+    data_type: str
 
 
 @dataclass(frozen=True)
 class CatalogContext:
     schema_version: str
     text: str  # compact, deterministic text for the system prompt (no products, no SKUs)
+    # Hebrew color name -> Hebrew name of its family, from the store's color table (search decision S5).
+    color_families: dict[str, str] = field(default_factory=dict)
+    attributes: dict[str, AttributeLabel] = field(default_factory=dict)  # Registry key -> Hebrew labels
+
+
+def color_families(snapshot: dict[str, Any]) -> dict[str, str]:
+    names = {c["code"]: c["nameHe"] for c in snapshot["colors"]}
+    return {c["nameHe"]: names.get(c["family"], c["family"]) for c in snapshot["colors"]}
+
+
+def attribute_labels(snapshot: dict[str, Any]) -> dict[str, AttributeLabel]:
+    return {
+        a["key"]: AttributeLabel(
+            a["labelHe"], {v["value"]: v["labelHe"] for v in a.get("allowedValues") or []}, a["dataType"]
+        )
+        for a in snapshot["attributes"]
+    }
 
 
 def render(snapshot: dict[str, Any]) -> str:
@@ -74,6 +100,15 @@ def render(snapshot: dict[str, Any]) -> str:
     out.append("\n## Derived capabilities (field capability.<key>)")
     for cap in snapshot["capabilities"]:
         out.append(f"- {cap['key']} (operators {', '.join(cap['operators'])}): {cap['meaning']}")
+    core = [f for f in snapshot.get("coreFields", []) if f["field"] not in _INTERNAL_FIELDS]
+    if core:
+        # Published by .NET from the same table it validates with, so the model is offered exactly what the
+        # server accepts (operators included) and nothing it would reject.
+        out.append("\n## Core fields (field: operators; scope sku = must hold for the same SKU)")
+        for f in core:
+            out.append(f"- {f['field']}: {', '.join(f['operators'])}; scope {f['scope']}; {f['valueFormat']}")
+    if snapshot.get("sortOptions"):
+        out.append("Sort options (options.sortBy): " + ", ".join(snapshot["sortOptions"]))
     return "\n".join(out)
 
 
@@ -89,5 +124,10 @@ class CatalogSchemaCache:
         async with self._lock:
             if self._context is None or refresh:
                 snapshot = await self._client.catalog_schema(correlation_id)
-                self._context = CatalogContext(snapshot["schemaVersion"], render(snapshot))
+                self._context = CatalogContext(
+                    snapshot["schemaVersion"],
+                    render(snapshot),
+                    color_families(snapshot),
+                    attribute_labels(snapshot),
+                )
             return self._context

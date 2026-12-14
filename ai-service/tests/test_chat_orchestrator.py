@@ -243,7 +243,7 @@ async def test_search_then_answer_uses_the_real_result_and_returns_the_new_activ
         "ref": "c1", "name": "סניקרס מגרש", "category": "sneakers", "matchClass": "structured_pass",
         "matchingVariantCount": 1, "description": "סניקרס עור לבנות ליום יום.",
         "variants": [{"ref": "c1.v1", "color": "לבן", "size": "38", "price": "279.90", "regularPrice": "359.90",
-                      "stock": 3}],
+                      "onSale": True, "stock": 3}],
     }  # fmt: skip
     assert "11" not in str(view["products"])  # no raw database ids for the model
     assert response.products[0].product_id == "11" and response.products[0].effective_price == "279.90"

@@ -38,6 +38,10 @@ def numbers_in(text: str | None) -> set[str]:
     return {k for k in (number_key(n) for n in NUMBER.findall(text or "")) if k is not None}
 
 
+# Claim refs that name an attribute by its plain name; each resolves only to the real key on that product.
+_ATTRIBUTE_ALIASES = {"audience": "target_audience"}
+
+
 @dataclass(frozen=True)
 class ProductEntry:
     ref: str
@@ -100,6 +104,9 @@ class FactBook:
         if rest in ("category", "name"):  # both are in every projected product the model saw
             return head
         if rest in product.attributes:
+            return head
+        # A model shorthand for an attribute the product has ("c1.audience" = target_audience).
+        if _ATTRIBUTE_ALIASES.get(rest) in product.attributes:
             return head
         # c1.v2.color / c1.v2.size: identity facts of a SKU
         variant, _, attr = ref.rpartition(".")

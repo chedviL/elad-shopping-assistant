@@ -50,7 +50,13 @@ _TECHNICAL_REASONS = {
 _UNDERSTANDING_REASONS = {"tool_round_limit"}
 
 _COMPARISONS = {"eq", "neq", "lt", "lte", "gt", "gte"}
-_CURRENCY = re.compile(r"(₪|ש\"ח|ש״ח|שקל)")
+# "שקל" as a word, not inside "משקל" (weight): "במשקל 490 גרם" is a measure, never a price.
+_CURRENCY = re.compile(r"(₪|ש\"ח|ש״ח|(?<!מ)שקל)")
+# A number followed by a unit of measure is a measure (weight, volume, length), not a price or a stock.
+_MEASURE_AFTER = re.compile(
+    r"^\s*(גרם|גר'|ג'|ק\"ג|ק״ג|קילו|ליטר|ל'|מ\"ל|מ״ל|ס\"מ|ס״מ|מ\"מ|מ״מ|מטר|אינץ'|אינץ׳"
+    r"|g|kg|l|ml|cm|mm)(?![א-תa-z])"
+)
 _LIST_MARKER = re.compile(r"(?m)^\s*\d{1,2}[.)]\s")
 # Words before a number that make it the customer's budget, not a product's price ("עד 300 ₪").
 # Words right before a number that make it a price even without a currency sign ("עולה 249").
@@ -123,6 +129,11 @@ _TEMPLATES: dict[str, tuple[str, str]] = {
         "אני יכול לחפש בשבילכם מוצרים בקטלוג של החנות: לפי סוג המוצר, צבע, מידה, תקציב או השימוש שאתם צריכים,"
         " ולצמצם את התוצאות לפי מה שחשוב לכם. מה תרצו לחפש?",
     ),
+    # G8 F12: "אתה בן אדם?" is answered directly and honestly, not with the capabilities text.
+    "identity": (
+        "respond",
+        "אני לא בן אדם. אני עוזר ממוחשב של החנות, ואשמח לעזור לכם למצוא מוצרים בקטלוג. מה תרצו לחפש?",
+    ),
     "out_of_scope": (
         "unsupported",
         "בזה אני לא יכול לעזור. אני היועץ לקניות של החנות, ואשמח לעזור לכם למצוא מוצר מתאים בקטלוג.",
@@ -166,6 +177,8 @@ class GroundingInput:
     earlier_customer_messages: list[str]
     cards: dict[str, ProductCard]  # product ref -> card from the tool result
     conversation: dict[str, Any] | None = None  # recent messages + products already shown (for references)
+    color_families: dict[str, str] = field(default_factory=dict)  # Hebrew color name -> its family's name
+    attributes: dict[str, Any] = field(default_factory=dict)  # Registry key -> catalog.AttributeLabel
 
 
 class Grounder:
@@ -187,6 +200,11 @@ class Grounder:
         if normalized:
             trace["normalized"] = normalized
         trace["draft"] = draft.model_dump()
+        draft, stripped = _strip_extra_counts(draft, data.book)
+        if stripped:
+            # Code-proven false ("עוד {{count.eligible}}" = the total, shown products included): the sentence
+            # goes before the audit, which then reads the text that will be published.
+            trace["countSentencesRemoved"] = stripped
 
         template = self._template(draft, data.book)
         if template is not None:
@@ -235,6 +253,7 @@ class Grounder:
                 segments=rendered,
                 recommendations=[data.book.products[r.product].name for r in draft.recommendations],
                 deterministic_findings=[f.as_dict() for f in findings],
+                color_families=data.color_families,
             )
         )
         timings["audit"] = _elapsed(started)
@@ -267,11 +286,15 @@ class Grounder:
         bad = {f.segment for f in blocking}
         keep = [s for s in rendered if s["id"] not in bad]
         recommendations = [r for r in draft.recommendations if r.product not in live.dropped]
+        replace_opening = False
         if bad:
-            reason = self._removal_blocker(draft, rendered, bad, blocking, recommendations, mentions)
+            replaceable = _opening_replaceable(draft, rendered, mentions, data.search_view)
+            reason, replace_opening = self._removal_blocker(
+                draft, rendered, bad, blocking, recommendations, mentions, replaceable
+            )
             if reason:
                 return await self.fallback(data, trace, reason)
-            trace["removedSegments"] = sorted(bad)
+            trace["removedSegments"] = sorted(s for s in bad if s is not None)
         # Cards follow the text by ref: a product no kept paragraph talks about is not shown either.
         kept_products = set().union(*(mentions[s["id"]] for s in keep))
         unreferenced = [r.product for r in recommendations if r.product not in kept_products]
@@ -287,7 +310,14 @@ class Grounder:
         if not trace["finalizeAfterAudit"]:
             return await self.fallback(data, trace, "changed_during_verification")
 
-        trace["route"] = "repaired" if bad else "verified"
+        if replace_opening and data.search_view is not None:
+            # Only the opening was wrong: the store writes it (what was found, by which conditions, and what
+            # was not verified); every product paragraph is the audited text, unchanged.
+            opening = rendered[0]
+            text = _code_opening(data.search_view, trace, data.customer_message, len(recommendations))
+            keep = [{"id": opening["id"], "text": text}] + [s for s in keep if s["id"] != opening["id"]]
+            trace["openingReplaced"] = {"segment": opening["id"], "text": opening["text"]}
+        trace["route"] = "repaired" if bad or replace_opening else "verified"
         cards = self._cards(recommendations, data.cards, live.display, data.book)
         cards, blocks = _interleave(keep, mentions, cards)
         return GroundedReply(
@@ -347,6 +377,7 @@ class Grounder:
                     # "השני עולה {{c1.v1.price}}": a value of a product the paragraph says it is not about.
                     out.append(Finding(s.id, "value_of_other_product", f"{ref} not in {s.products}"))
             out += _price_attribution(s.id, s.text, book)
+            out += [Finding(s.id, "future_promise", p) for p in _promises(s.text)]
             out += _numbers(s.id, s.text, customer_numbers, prices, stocks, allowed_counts, book)
 
         texts = {s.id: s.text for s in draft.segments}
@@ -496,38 +527,52 @@ class Grounder:
         findings: list[Finding],
         recommendations: list[Any],
         mentions: dict[str, set[str]],
-    ) -> str | None:
-        """Why deleting the flagged paragraphs is not safe (None = safe).
+        opening_replaceable: bool = False,
+    ) -> tuple[str | None, bool]:
+        """Why deleting the flagged paragraphs is not safe (None = safe), and whether the opening is to be
+        replaced by the store's own (only when that alone makes it safe and `opening_replaceable`).
 
         P0: whole paragraphs only (spec §17.4). Products are followed by ref, never by name."""
-        if any(not f.removable for f in findings if f.segment in bad):
-            return "finding_not_removable"
+        opening = rendered[0]["id"] if opening_replaceable else None
+        replace = opening in bad
+        if any(not f.removable for f in findings if f.segment in bad and f.segment != opening):
+            return "finding_not_removable", False
         keep = [s for s in rendered if s["id"] not in bad]
-        if not keep:
-            return "nothing_left"
-        if draft.action == "answer" and rendered[0]["id"] in bad and not mentions.get(rendered[0]["id"]):
+        if not [s for s in keep if s["id"] != opening]:
+            return "nothing_left", False
+        first = rendered[0]["id"]
+        if draft.action == "answer" and first in bad and not mentions.get(first) and not replace:
             # The opening states the outcome (found / not found / not verified). A first paragraph about a
             # product is a product paragraph like the others: the rules below check its removal.
-            return "opening_removed"
+            return "opening_removed", False
         order = [s["id"] for s in rendered]
         for i, sid in enumerate(order):
             if sid in bad and i + 1 < len(order) and order[i + 1] not in bad:
                 following = rendered[i + 1]["text"]
                 if _DEPENDENT_START.match(following):
-                    return "dependent_paragraph"
+                    return "dependent_paragraph", False
         kept_products = set().union(*(mentions[s["id"]] for s in keep))
         removed = {p for sid in bad if sid in mentions for p in mentions[sid]} - kept_products
         recommended = {r.product for r in recommendations}
         if draft.action == "answer" and recommended and not recommended & kept_products:
-            return "answer_removed"
+            return "answer_removed", False
         drafted = {s.id: s.text for s in draft.segments}
-        if removed & {r.product for r in draft.recommendations} and any(
-            _QUANTITY.search(drafted[s["id"]]) for s in keep
-        ):
-            # "מצאתי שתי אפשרויות" would now introduce fewer products than it says. Checked on the draft,
-            # not the rendered text: {{count.eligible}} is the search's eligible count, true after a removal.
-            return "count_after_removal"
-        return None
+        if removed & {r.product for r in draft.recommendations}:
+            # "מצאתי שתי אפשרויות" would now introduce fewer products than it says. Only paragraphs that are
+            # not about a product count the set ("שלושה תאים" in a product paragraph is its own data).
+            # Checked on the draft, not the rendered text: {{count.eligible}} stays true after a removal.
+            counting = [
+                s["id"] for s in keep if not mentions.get(s["id"]) and _QUANTITY.search(drafted[s["id"]])
+            ]
+            if counting == [opening] and opening is not None:
+                replace = True
+            elif counting:
+                return "count_after_removal", False
+        if replace and not any(mentions.get(s["id"]) for s in keep if s["id"] != opening):
+            # The store's opening introduces products; with no product paragraph left there is nothing to
+            # introduce, and the rejected opening was the answer itself.
+            return "opening_removed", False
+        return None, replace
 
     @staticmethod
     def _cards(
@@ -620,7 +665,19 @@ class Grounder:
         if not shown:
             return GroundedReply("fallback", FALLBACK_TEXT, [], "fallback", trace)
         text = _fallback_text(view, trace, lines, data.customer_message, shown)
-        return GroundedReply("fallback", text, cards, "fallback", trace)
+        if lines or not cards:
+            return GroundedReply("fallback", text, cards, "fallback", trace)
+        # Every product is a card: the opening, then per product its verified details that matter for this
+        # request (never the name, color, size or price its card already shows) above its card.
+        blocks: list[dict[str, Any]] = [{"kind": "text", "text": text}]
+        views = {p["ref"]: p for p in top}
+        for card in cards:
+            blocks.append({"kind": "product", "productId": card.product_id, "variantId": card.variant_id})
+            details = _product_details(views.get(card.ref or "", {}), view, data.attributes)
+            if details:
+                blocks.append({"kind": "text", "text": details})
+        text = "\n\n".join(b["text"] for b in blocks if b["kind"] == "text")
+        return GroundedReply("fallback", text, cards, "fallback", trace, blocks=blocks)
 
     async def _fallback_without_search(
         self, data: GroundingInput, trace: dict[str, Any], reason: str
@@ -776,8 +833,55 @@ def _fallback_text(
     them. What was not checked is named as such: a preference (not a filter), a condition not verified for
     every listed product, a description-based fit, or a number from the message that never reached the
     search. Nothing here calls an unchecked fit verified, and nothing calls a verified match "not a match"."""
-    understood = view.get("understood") or []
+    shown = len(lines) if shown is None else shown  # products presented, as cards or as lines
+    opening = _found(view, shown)
+    notes = _caveats(view, trace, customer_message, shown == 1)
+    if not lines:  # every product is shown as a card: the opening introduces them, nothing is repeated
+        return " ".join([opening + ".", *notes])
+    return " ".join(notes + [opening + ":"]) + "\n" + "\n".join(lines)
+
+
+def _found(view: dict[str, Any], shown: int) -> str:
+    """What was found and by which checked conditions, with no count: the total that matched is a number
+    the store states only when asked, and "found by" never says "fits" (a preference or need is not
+    verified)."""
     checked = _musts(view)
+    by = f" לפי {_quotes(checked)}" if checked else ""
+    count = view["coverage"]["eligibleProducts"]
+    if count == 1:
+        return f"זה המוצר שמצאתי{by}"
+    if shown >= count:
+        return f"אלה המוצרים שמצאתי{by}"
+    if shown == 1:
+        return f"הנה אחד המוצרים שמצאתי{by}"
+    return f"אלה כמה מהמוצרים שמצאתי{by}"
+
+
+def _code_opening(view: dict[str, Any], trace: dict[str, Any], customer_message: str, shown: int) -> str:
+    """The store's own opening for an answer whose model-written opening was rejected (G8 F3)."""
+    return " ".join([_found(view, shown) + ".", *_caveats(view, trace, customer_message, shown == 1)])
+
+
+def _opening_replaceable(
+    draft: Draft, rendered: list[dict[str, str]], mentions: dict[str, set[str]], view: dict[str, Any] | None
+) -> bool:
+    """The store may write the opening itself only where it can say truthfully what was found: an answer
+    over a successful search whose every requirement was checked, with an opening about no product and at
+    least one paragraph after it."""
+    return (
+        draft.action == "answer"
+        and len(rendered) > 1
+        and not mentions.get(rendered[0]["id"])
+        and view is not None
+        and view["status"] == "success"
+        and bool(view["products"])
+        and bool(view["coverage"]["textRequirementsChecked"])
+    )
+
+
+def _caveats(view: dict[str, Any], trace: dict[str, Any], customer_message: str, one: bool) -> list[str]:
+    """What was not checked, each for what it is (see _fallback_text)."""
+    understood = view.get("understood") or []
     preferences = [u["quote"] for u in understood if u.get("importance") != "must"]
     unverified: list[str] = []
     for p in view["products"]:
@@ -787,18 +891,6 @@ def _fallback_text(
     quoted = numbers_in(" ".join(u["quote"] for u in understood))
     unsearched = sorted(numbers_in(customer_message) - quoted)
     need_flagged = any("need" in (f.get("code") or "") for f in trace.get("findings", []))
-    count = view["coverage"]["eligibleProducts"]
-    shown = len(lines) if shown is None else shown  # products presented, as cards or as lines
-    one = shown == 1  # the notes speak about the presented products
-    # The total that matched and the number shown are different numbers: both are said as what they are.
-    # "Found by" what was checked, never "fits": a preference or a described need was not verified.
-    by = f" לפי {_quotes(checked)}" if checked else ""
-    if count == 1:
-        opening = f"זה המוצר שמצאתי{by}:"
-    elif shown >= count:
-        opening = f"אלה המוצרים שמצאתי{by}:"
-    else:
-        opening = f"הנה {shown} מתוך {count} המוצרים שמצאתי{by}:"
     notes = []
     if unsearched:
         fit = "הוא לא מתאים" if one else "הם לא מתאימים"
@@ -810,9 +902,83 @@ def _fallback_text(
         notes.append(f"את {_quotes(unverified)} לא אימתתי {'לגביו' if one else 'לגבי כל אחד מהם'}.")
     if not preferences and (view.get("semanticQuery") or need_flagged):
         notes.append("ההתאמה למה שתיארת מבוססת על תיאור המוצרים.")
-    if not lines:  # every product is shown as a card: the opening introduces them, nothing is repeated
-        return " ".join(notes + [opening.removesuffix(":") + "."])
-    return " ".join(notes + [opening]) + "\n" + "\n".join(lines)
+    return notes
+
+
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+# G8 F8: "אחפש עכשיו גם כפפות": the reply ends the turn, so a first-person action stated as happening
+# is a promise nothing keeps. An offer (a question, "אם תרצו ...") is not.
+_PROMISE = re.compile(r"(?<![א-ת])ו?(אחפש|אבדוק|אמצא|אציג|אראה|אשלח|אעדכן|אחזור)(?![א-ת])")
+_OFFER = re.compile(r"\?|(?<![א-ת])(אם|רוצה|רוצים|תרצו|תרצה|תרצי|אפשר|אשמח)(?![א-ת])")
+
+
+def _promises(text: str) -> list[str]:
+    return [x for x in _SENTENCE_END.split(text.strip()) if _PROMISE.search(x) and not _OFFER.search(x)]
+
+
+_MORE = r"(?<![א-ת])ו?עוד\s+(?:בערך\s+|כ-|כ־|כ)?"
+_TOTAL_REF = r"\{\{\s*count\.eligible\s*\}\}"
+
+
+def _extra_count(sentence: str, total: int | None) -> bool:
+    """ "עוד {{count.eligible}}" / "{{count.eligible}} דגמים נוספים": the total that matched (the shown
+    products included) said as the number of further products. Also with the total typed as digits."""
+    target = _TOTAL_REF + (rf"|(?<![\d.,]){total}(?![\d.,])" if total else "")
+    return bool(
+        re.search(rf"{_MORE}(?:{target})", sentence)
+        or re.search(rf"(?:{target})\s+(?:[א-ת]+\s+)?(?:נוספים|נוספות)(?![א-ת])", sentence)
+    )
+
+
+def _strip_extra_counts(draft: Draft, book: FactBook) -> tuple[Draft, list[dict[str, str]]]:
+    """G8 F2: a sentence that presents the total as the remainder is false by construction (the counts come
+    from the server). In a paragraph about no product it is removed and the rest of the paragraph kept (a
+    paragraph left empty goes with its claims); a product's paragraph is left whole for the audit."""
+    if not draft.recommendations:
+        return draft, []
+    total = book.counts.get("count.eligible")
+    removed: list[dict[str, str]] = []
+    segments, dropped = [], set()
+    for s in draft.segments:
+        sentences = _SENTENCE_END.split(s.text.strip())
+        kept = [x for x in sentences if not _extra_count(x, total)]
+        if s.products or len(kept) == len(sentences):
+            segments.append(s)
+            continue
+        removed += [{"segment": s.id, "text": x} for x in sentences if x not in kept]
+        if kept:
+            segments.append(s.model_copy(update={"text": " ".join(kept)}))
+        else:
+            dropped.add(s.id)
+    if not removed or not segments:
+        return draft, []
+    texts = {s.id: s.text for s in segments}
+    claims = [c for c in draft.claims if c.segment not in dropped and c.surface in texts.get(c.segment, "")]
+    return draft.model_copy(update={"segments": segments, "claims": claims}), removed
+
+
+def _product_details(product: dict[str, Any], view: dict[str, Any], attributes: dict[str, Any]) -> str | None:
+    """A fallback product's catalog details that bear on this request (an attribute the customer gave as
+    a preference or as a range, so its value differs between products), in Hebrew from the store's own
+    labels. Never the name, color, size or price: the card shows them."""
+    fields = [
+        u["field"]
+        for u in view.get("understood") or []
+        if u.get("importance") != "must" or u.get("operator") != "eq"
+    ]
+    parts: list[str] = []
+    values = product.get("attributes") or {}
+    for key in dict.fromkeys(fields):
+        label = attributes.get(key)
+        if label is None or values.get(key) in (None, "", []):
+            continue
+        value = values[key]
+        items = value if isinstance(value, list) else [value]
+        shown = [
+            ("כן" if v else "לא") if isinstance(v, bool) else label.values.get(str(v), str(v)) for v in items
+        ]
+        parts.append(f"{label.label}: {', '.join(shown)}")
+    return " · ".join(parts) if parts else None
 
 
 def _mentions(draft: Draft, book: FactBook) -> dict[str, set[str]]:
@@ -852,6 +1018,11 @@ def _numbers(
             continue  # a fraction such as "שרוולים 3/4" is a measure, never a price or stock
         window = bare[max(0, m.start() - 4) : m.end() + 6]
         before = bare[max(0, m.start() - 30) : m.start()]
+        if _MEASURE_AFTER.match(bare[m.end() :]) and not _CURRENCY.search(bare[m.end() : m.end() + 8]):
+            # "490 גרם", "23 ליטר": product data when the model saw it, otherwise a signal for the audit.
+            if key not in book.data_numbers and key not in customer_numbers:
+                out.append(Finding(segment, "raw_number", number))
+            continue
         if _CURRENCY.search(window) or (_PRICE_WORDS.search(before) and key not in book.data_numbers):
             # The customer's own budget may be repeated ("עד 300 ₪"); the same number as a product's price
             # ("עולה 300 ₪") may not: prices come only from placeholders.

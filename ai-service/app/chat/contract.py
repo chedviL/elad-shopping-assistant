@@ -50,6 +50,14 @@ _COMMON = {
     },
 }
 _FIELD_VOCAB = (
+    "One of: category, color, color_family, size, effective_price (ILS, sale price if any), on_sale (eq "
+    "'true'/'false': the SKU is on sale now), quantity (eq N: at least N units in stock of the same SKU), "
+    "attribute.<key> (a Registry attribute key, e.g. attribute.material), capability.<key>, text (a requirement "
+    "the catalog has no field for)."
+)
+# G0 froze the lean contract with the field list before on_sale/quantity were offered (G8 F1); that list is the
+# only difference from the G0 declarations (tests/test_chat_contract.py).
+G0_FIELD_VOCAB = (
     "One of: category, color, color_family, size, effective_price (ILS, sale price if any), attribute.<key> "
     "(a Registry attribute key, e.g. attribute.material), text (a requirement the catalog has no field for)."
 )
