@@ -198,10 +198,23 @@ async def test_a_paragraph_that_depends_on_a_deleted_one_forces_the_fallback() -
     assert reply.verification == "fallback" and reply.trace["fallbackReason"] == "dependent_paragraph"
 
 
-async def test_the_opening_paragraph_is_never_deleted() -> None:
+async def test_a_rejected_opening_is_replaced_by_the_stores_own_and_the_products_stay() -> None:
+    """G8 F3: only the opening was wrong; the audited product paragraph is kept, the store writes the opening."""
     draft = _draft(OPEN, PRICE1, claims=[PRICE1_CLAIM])
-    reply = await Grounder(Auditor({"s1": (True, True)}), Live()).ground(_input(draft))
+    reply = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(_input(draft))
+    assert reply.verification == "repaired" and reply.trace["openingReplaced"]["segment"] == "s1"
+    assert reply.text == "הנה אחד המוצרים שמצאתי.\n\nמעיל גשם אפור עולה 329.90 ₪."
+    assert [c.ref for c in reply.cards] == ["c1"] and "מתאימ" not in reply.text.split("\n")[0]
+
+
+async def test_the_opening_is_never_deleted_where_the_store_cannot_say_what_was_found() -> None:
+    draft = _draft(OPEN, PRICE1, claims=[PRICE1_CLAIM])
+    unchecked = _input(draft)
+    unchecked.search_view["coverage"]["textRequirementsChecked"] = False  # a free-text requirement pending
+    reply = await Grounder(Auditor({"s1": (True, True)}), Live()).ground(unchecked)
     assert reply.trace["fallbackReason"] == "opening_removed"
+    only_opening = await Grounder(Auditor({"s1": (True, True)}), Live()).ground(_input(_draft(OPEN, recs=[])))
+    assert only_opening.verification == "fallback"  # nothing after it to introduce
 
 
 async def test_each_card_comes_right_before_the_paragraph_that_first_talks_about_it_in_the_same_order() -> None:
@@ -222,9 +235,15 @@ async def test_each_card_comes_right_before_the_paragraph_that_first_talks_about
     assert all(b["variantId"] for b in reply.blocks if b["kind"] == "product")
 
 
-async def test_fallbacks_and_replies_without_cards_carry_no_blocks() -> None:
-    fallback = await Grounder(Auditor({"s1": (True, False)}), Live()).ground(_input(_draft(OPEN, PRICE1)))
-    assert fallback.verification == "fallback" and fallback.blocks is None
+async def test_fallbacks_without_cards_carry_no_blocks_and_with_cards_lay_out_the_same_text() -> None:
+    no_cards = await Grounder(Auditor({"s1": (True, False)}), Live(ineligible={"c1", "c2"})).ground(
+        _input(_draft(OPEN, PRICE1))
+    )
+    assert no_cards.verification == "fallback" and no_cards.blocks is None
+    carded = await Grounder(Auditor({"s2": (True, False)}), Live()).ground(_input(_draft(OPEN, PRICE1)))
+    assert carded.verification == "fallback" and carded.blocks is not None
+    assert "\n\n".join(b["text"] for b in carded.blocks if b["kind"] == "text") == carded.text
+    assert [b["productId"] for b in carded.blocks if b["kind"] == "product"] == [c.product_id for c in carded.cards]
 
 
 async def test_a_first_paragraph_about_a_product_is_removed_like_any_product_paragraph() -> None:
@@ -371,8 +390,8 @@ async def test_a_deleted_paragraph_removes_its_card_by_ref_even_when_its_name_is
     assert reply.verification == "repaired" and [c.ref for c in reply.cards] == ["c2"]
 
 
-async def test_deleting_a_product_paragraph_under_a_count_falls_back() -> None:
-    """Review C2/C11: "מצאתי שתי אפשרויות" stayed while only one product was left."""
+async def test_deleting_a_product_paragraph_under_a_counting_opening_replaces_the_opening() -> None:
+    """Review C2/C11: "מצאתי שתי אפשרויות" never stays over one product; G8 F3: the store rewrites the opening."""
     draft = {"action": "answer",
              "recommendations": [{"product": "c1", "variant": "c1.v1"}, {"product": "c2", "variant": "c2.v1"}],
              "segments": [{"id": "s1", "text": "מצאתי שתי אפשרויות.", "products": []},
@@ -380,7 +399,31 @@ async def test_deleting_a_product_paragraph_under_a_count_falls_back() -> None:
                           {"id": "s3", "text": f"{LONG}: עור, {{{{c2.v1.price}}}}.", "products": ["c2"]}],
              "claims": []}  # fmt: skip
     reply = await Grounder(Auditor({"s2": (True, True)}), Live()).ground(_names_input(draft))
+    assert reply.verification == "repaired" and "שתי" not in reply.text and [c.ref for c in reply.cards] == ["c2"]
+
+
+async def test_deleting_a_product_paragraph_under_a_later_counting_paragraph_falls_back() -> None:
+    draft = {"action": "answer",
+             "recommendations": [{"product": "c1", "variant": "c1.v1"}, {"product": "c2", "variant": "c2.v1"}],
+             "segments": [{"id": "s1", "text": "יש כמה נעלי עקב.", "products": []},
+                          {"id": "s2", "text": f"{SHORT}: נוחות לכל היום, {{{{c1.v1.price}}}}.", "products": ["c1"]},
+                          {"id": "s3", "text": f"{LONG}: עור, {{{{c2.v1.price}}}}.", "products": ["c2"]},
+                          {"id": "s4", "text": "שתיהן בעקב רחב. מה חשוב לך?", "products": []}],
+             "claims": []}  # fmt: skip
+    reply = await Grounder(Auditor({"s2": (True, True)}), Live()).ground(_names_input(draft))
     assert reply.verification == "fallback" and reply.trace["fallbackReason"] == "count_after_removal"
+
+
+async def test_a_quantity_word_in_a_kept_product_paragraph_is_that_products_data() -> None:
+    """G7 SEMANTIC-001: "שלושה תאים" in another product's paragraph is no count of the presented set."""
+    draft = {"action": "answer",
+             "recommendations": [{"product": "c1", "variant": "c1.v1"}, {"product": "c2", "variant": "c2.v1"}],
+             "segments": [{"id": "s1", "text": "יש כמה נעלי עקב.", "products": []},
+                          {"id": "s2", "text": f"{SHORT}: נוחות לכל היום, {{{{c1.v1.price}}}}.", "products": ["c1"]},
+                          {"id": "s3", "text": f"{LONG}: שלושה חורי שרוך, {{{{c2.v1.price}}}}.", "products": ["c2"]}],
+             "claims": []}  # fmt: skip
+    reply = await Grounder(Auditor({"s2": (True, True)}), Live()).ground(_names_input(draft))
+    assert reply.verification == "repaired" and [c.ref for c in reply.cards] == ["c2"]
 
 
 async def test_deleting_a_product_paragraph_under_the_eligible_count_placeholder_keeps_the_answer() -> None:
