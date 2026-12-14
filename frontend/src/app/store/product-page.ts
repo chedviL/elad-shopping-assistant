@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -57,25 +66,27 @@ import { ProductImage } from '../shared/product-image';
             <ol class="breadcrumb">
               <li><a routerLink="/">החנות</a></li>
               @for (c of p.breadcrumb; track c.slug) {
-                <li><app-icon name="chevron-left" [size]="14" /><a [routerLink]="['/c', c.slug]">{{ c.nameHe }}</a></li>
+                <li>
+                  <app-icon name="chevron-left" [size]="14" /><a [routerLink]="['/c', c.slug]">{{
+                    c.nameHe
+                  }}</a>
+                </li>
               }
             </ol>
           </nav>
 
-          <article class="pdp enter-rise">
+          <article class="pdp">
             <div class="pdp__gallery">
               <div class="pdp__main-image">
-                @for (img of [mainImage()]; track img?.url ?? selectedColor()) {
-                  <app-product-image
-                    class="enter-fade"
-                    [image]="img"
-                    [hex]="selectedHex()"
-                    [caption]="selectedColorName()"
-                    [fallbackAlt]="p.nameHe"
-                    [priority]="true"
-                    (expired)="imageExpired()"
-                  />
-                }
+                <!-- One image element for the whole visit: a new color crossfades over the previous photo. -->
+                <app-product-image
+                  [image]="mainImage()"
+                  [hex]="selectedHex()"
+                  [caption]="selectedColorName()"
+                  [fallbackAlt]="p.nameHe"
+                  [priority]="true"
+                  (expired)="imageExpired()"
+                />
               </div>
               @if (gallery().length > 1) {
                 <div class="pdp__thumbs" role="group" aria-label="תמונות נוספות">
@@ -103,7 +114,12 @@ import { ProductImage } from '../shared/product-image';
 
               @if (selected(); as v) {
                 <div class="pdp__price-row">
-                  <app-price size="large" [effective]="v.effectivePrice" [regular]="v.regularPrice" [onSale]="v.onSale" />
+                  <app-price
+                    size="large"
+                    [effective]="v.effectivePrice"
+                    [regular]="v.regularPrice"
+                    [onSale]="v.onSale"
+                  />
                   <span class="stock" [class.stock--out]="!v.inStock">
                     <span class="stock__dot" aria-hidden="true"></span>
                     {{ v.inStock ? 'במלאי' : 'אזל מהמלאי' }}
@@ -116,7 +132,9 @@ import { ProductImage } from '../shared/product-image';
                   </p>
                 }
                 @if (priceChangedFrom(); as was) {
-                  <p class="pdp__snapshot-note">המחיר עודכן מאז ההמלצה (בשיחה הוצג {{ was }}). המחיר כאן הוא העדכני.</p>
+                  <p class="pdp__snapshot-note">
+                    המחיר עודכן מאז ההמלצה (בשיחה הוצג {{ was }}). המחיר כאן הוא העדכני.
+                  </p>
                 }
               }
 
@@ -160,7 +178,11 @@ import { ProductImage } from '../shared/product-image';
                         [class.is-soldout]="v && !v.inStock"
                         [disabled]="!v"
                         [attr.aria-pressed]="s.label === selectedSize()"
-                        [attr.aria-label]="'מידה ' + s.label + (!v ? ', לא קיימת בצבע הזה' : v.inStock ? '' : ', אזלה מהמלאי')"
+                        [attr.aria-label]="
+                          'מידה ' +
+                          s.label +
+                          (!v ? ', לא קיימת בצבע הזה' : v.inStock ? '' : ', אזלה מהמלאי')
+                        "
                         (click)="chooseSize(s.label)"
                       >
                         {{ s.label }}
@@ -197,7 +219,9 @@ import { ProductImage } from '../shared/product-image';
                 </section>
               }
               @if (selected(); as v) {
-                <p class="pdp__sku">מק״ט <span dir="ltr">{{ v.sku }}</span></p>
+                <p class="pdp__sku">
+                  מק״ט <span dir="ltr">{{ v.sku }}</span>
+                </p>
               }
             </div>
           </article>
@@ -205,6 +229,7 @@ import { ProductImage } from '../shared/product-image';
       }
     }
   `,
+  host: { class: 'page-enter' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductPage {
@@ -232,12 +257,16 @@ export class ProductPage {
 
   protected readonly fromRecommendation = computed(() => this.from() === 'rec');
 
-  protected readonly selected = computed<Variant | null>(() => this.variantFor(this.selectedColor(), this.selectedSize()));
+  protected readonly selected = computed<Variant | null>(() =>
+    this.variantFor(this.selectedColor(), this.selectedSize()),
+  );
 
   protected readonly selectedColorName = computed(
     () => this.product()?.colors.find((c) => c.code === this.selectedColor())?.nameHe ?? null,
   );
-  protected readonly selectedHex = computed(() => this.product()?.colors.find((c) => c.code === this.selectedColor())?.hex ?? null);
+  protected readonly selectedHex = computed(
+    () => this.product()?.colors.find((c) => c.code === this.selectedColor())?.hex ?? null,
+  );
 
   /** The photos of the selected color; if that color has none, the general photos. Never another color's photo. */
   protected readonly gallery = computed<ProductImageEntry[]>(() => {
@@ -245,10 +274,15 @@ export class ProductPage {
     const own = images.filter((i) => i.colorCode !== null && i.colorCode === this.selectedColor());
     return own.length ? own : images.filter((i) => i.colorCode === null);
   });
-  protected readonly mainImage = computed(() => this.gallery()[this.imageIndex()] ?? this.gallery()[0] ?? null);
+  protected readonly mainImage = computed(
+    () => this.gallery()[this.imageIndex()] ?? this.gallery()[0] ?? null,
+  );
 
   protected readonly isRecommendedVariant = computed(
-    () => this.fromRecommendation() && !!this.selected() && this.selected()!.variantId === this.recommendedVariantId(),
+    () =>
+      this.fromRecommendation() &&
+      !!this.selected() &&
+      this.selected()!.variantId === this.recommendedVariantId(),
   );
 
   /** The live price differs from what the recommendation showed then: say which one is current. */
@@ -260,7 +294,9 @@ export class ProductPage {
       .flatMap((m) => m.products)
       .reverse()
       .find((c) => c.variantId === v.variantId);
-    return card?.effectivePrice && card.effectivePrice !== v.effectivePrice ? formatPrice(card.effectivePrice) : null;
+    return card?.effectivePrice && card.effectivePrice !== v.effectivePrice
+      ? formatPrice(card.effectivePrice)
+      : null;
   });
 
   constructor() {
@@ -295,19 +331,24 @@ export class ProductPage {
       next: (product) => {
         this.product.set(product);
         const wanted = untracked(() => this.variant());
-        const start = product.variants.find((v) => v.variantId === wanted) ?? product.variants.find((v) => v.variantId === product.defaultVariantId);
+        const start =
+          product.variants.find((v) => v.variantId === wanted) ??
+          product.variants.find((v) => v.variantId === product.defaultVariantId);
         this.recommendedVariantId.set(this.fromRecommendation() && wanted ? wanted : null);
         this.selectedColor.set(start?.colorCode ?? null);
         this.selectedSize.set(start?.sizeLabel ?? null);
         this.imageIndex.set(0);
         this.status.set('ready');
       },
-      error: (error: unknown) => this.status.set(toApiFailure(error).status === 404 ? 'not_found' : 'error'),
+      error: (error: unknown) =>
+        this.status.set(toApiFailure(error).status === 404 ? 'not_found' : 'error'),
     });
   }
 
   protected variantFor(color: string | null, size: string | null): Variant | null {
-    return this.product()?.variants.find((v) => v.colorCode === color && v.sizeLabel === size) ?? null;
+    return (
+      this.product()?.variants.find((v) => v.colorCode === color && v.sizeLabel === size) ?? null
+    );
   }
 
   protected colorInStock(color: string): boolean {

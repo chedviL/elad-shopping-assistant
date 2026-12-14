@@ -31,7 +31,9 @@ const COUNTER_FROM = MAX_MESSAGE_LENGTH - 300;
     <form class="composer" (submit)="$event.preventDefault(); submit()">
       @if (store.productContext(); as ctx) {
         <div class="composer__context">
-          <span class="composer__context-thumb"><app-product-image [image]="ctx.image" [fallbackAlt]="ctx.nameHe" /></span>
+          <span class="composer__context-thumb"
+            ><app-product-image [image]="ctx.image" [fallbackAlt]="ctx.nameHe"
+          /></span>
           <span class="composer__context-text">
             <span class="composer__context-label">שאלה על</span>
             <span class="composer__context-name">{{ ctx.nameHe }}</span>
@@ -56,17 +58,31 @@ const COUNTER_FROM = MAX_MESSAGE_LENGTH - 300;
           [value]="store.draft()"
           [attr.maxlength]="maxLength"
           [placeholder]="placeholder()"
+          dir="auto"
           (input)="onInput($event)"
           (keydown)="onKeydown($event)"
           enterkeyhint="send"
           autocomplete="off"
         ></textarea>
         @if (store.busy()) {
-          <button type="button" class="send-button send-button--stop" (click)="store.cancel()" aria-label="עצירת ההמתנה לתשובה" data-tip="עצירה">
-            <app-icon name="stop" [size]="18" />
+          <button
+            type="button"
+            class="send-button send-button--stop"
+            (click)="store.cancel()"
+            aria-label="עצירת ההמתנה לתשובה"
+            data-tip="עצירה"
+          >
+            <app-icon name="stop" [size]="16" />
           </button>
         } @else {
-          <button type="submit" class="send-button" [disabled]="!canSend()" aria-label="שליחה" data-tip="שליחה (Enter)">
+          <button
+            type="submit"
+            class="send-button"
+            [class.is-ready]="canSend()"
+            [disabled]="!canSend()"
+            aria-label="שליחה"
+            data-tip="שליחה (Enter)"
+          >
             <app-icon name="arrow-up" [size]="18" [stroke]="2.25" />
           </button>
         }
@@ -76,8 +92,14 @@ const COUNTER_FROM = MAX_MESSAGE_LENGTH - 300;
           <span class="composer__warn">ההודעה ארוכה מדי ({{ length() }}/{{ maxLength }})</span>
         } @else if (length() >= counterFrom) {
           <span>{{ length() }}/{{ maxLength }}</span>
+        } @else if (store.busy()) {
+          <span class="composer__hint composer__hint--busy"
+            >אפשר לעצור את ההמתנה בכל רגע. הטקסט יחזור לתיבה.</span
+          >
         } @else {
-          <span class="composer__hint">Enter לשליחה · Shift+Enter לשורה חדשה</span>
+          <span class="composer__hint"
+            ><kbd>Enter</kbd> לשליחה · <kbd>Shift</kbd>+<kbd>Enter</kbd> לשורה חדשה</span
+          >
         }
       </div>
     </form>
@@ -92,11 +114,19 @@ export class Composer {
   protected readonly maxLength = MAX_MESSAGE_LENGTH;
   protected readonly counterFrom = COUNTER_FROM;
   /** Length of what will actually be sent (with the product reference), against the server's limit. */
-  protected readonly length = computed(() => composeText(this.store.draft().trim(), this.store.productContext()).length);
+  protected readonly length = computed(
+    () => composeText(this.store.draft().trim(), this.store.productContext()).length,
+  );
   protected readonly tooLong = computed(() => this.length() > MAX_MESSAGE_LENGTH);
-  protected readonly canSend = computed(() => !!this.store.draft().trim() && !this.tooLong() && !this.store.busy());
+  protected readonly canSend = computed(
+    () => !!this.store.draft().trim() && !this.tooLong() && !this.store.busy(),
+  );
   protected readonly placeholder = computed(() =>
-    this.store.productContext() ? 'מה תרצו לדעת על המוצר?' : this.store.isEmpty() ? 'מה אתם מחפשים?' : 'אפשר לדייק, לשאול או לחפש משהו אחר',
+    this.store.productContext()
+      ? 'מה תרצו לדעת על המוצר?'
+      : this.store.isEmpty()
+        ? 'מה אתם מחפשים?'
+        : 'אפשר לדייק, לשאול או לחפש משהו אחר',
   );
 
   constructor() {

@@ -29,7 +29,12 @@ import { Recommendations } from './recommendations';
       @if (chips().length) {
         <nav class="chips" aria-label="תת־קטגוריות">
           @if (chipsParent(); as parent) {
-            <a class="chip" [routerLink]="['/c', parent.slug]" [class.is-active]="parent.slug === slug()">הכול</a>
+            <a
+              class="chip"
+              [routerLink]="['/c', parent.slug]"
+              [class.is-active]="parent.slug === slug()"
+              >הכול</a
+            >
           }
           @for (child of chips(); track child.slug) {
             <a class="chip" [routerLink]="['/c', child.slug]" routerLinkActive="is-active">
@@ -50,6 +55,7 @@ import { Recommendations } from './recommendations';
       <app-catalog-grid [category]="slug() ?? null" />
     }
   `,
+  host: { class: 'page-enter' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoryPage {
@@ -58,16 +64,24 @@ export class CategoryPage {
   readonly slug = input<string | undefined>(undefined);
 
   protected readonly entry = computed(() => this.categories.find(this.slug()));
-  protected readonly unknown = computed(() => !!this.slug() && this.categories.status() === 'ready' && !this.entry());
-  protected readonly title = computed(() => (this.slug() ? (this.entry()?.node.nameHe ?? '') : 'כל הקטלוג'));
-  protected readonly count = computed(() => (this.slug() ? (this.entry()?.node.productCount ?? null) : null));
+  protected readonly unknown = computed(
+    () => !!this.slug() && this.categories.status() === 'ready' && !this.entry(),
+  );
+  protected readonly title = computed(() =>
+    this.slug() ? (this.entry()?.node.nameHe ?? '') : 'כל הקטלוג',
+  );
+  protected readonly count = computed(() =>
+    this.slug() ? (this.entry()?.node.productCount ?? null) : null,
+  );
   /** Children of this category; for a leaf, its siblings (so the shopper can move sideways). */
   protected readonly chipsParent = computed<CategoryNode | null>(() => {
     const entry = this.entry();
     if (!entry) return null;
     return entry.node.children.length ? entry.node : entry.parent;
   });
-  protected readonly chips = computed(() => this.chipsParent()?.children ?? (this.slug() ? [] : this.categories.roots()));
+  protected readonly chips = computed(
+    () => this.chipsParent()?.children ?? (this.slug() ? [] : this.categories.roots()),
+  );
 
   constructor() {
     this.categories.load();
